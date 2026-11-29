@@ -8,7 +8,9 @@ name: Publish container images
 # The sha-<sha7> tag is what Argo CD Image Updater follows. It is added to all three manifest lists as the very last
 # registry step, so it never exists on a partial set (fpm/web/ssr of one commit appear together).
 #
-# Nothing is built unless the Build workflow (lint, PHPStan, unit/feature/browser tests) passes first, via the `test` job.
+# The images are built IN PARALLEL with the Build workflow (lint, PHPStan, unit/feature/browser tests), which is the long pole.
+# Only the `publish` job waits for the tests: the per-arch tags <sha7>-<arch> it consumes are inert (Image Updater follows
+# ^sha-<7 hex>$ and ^beta-sha-<7 hex>$), so a commit whose tests fail or are cancelled never gets a tag anything deploys.
 #
 # Each architecture is built natively on its own runner (no qemu emulation, which makes the PHP extension compile
 # take far too long), pushed as <sha7>-<arch>, then merged into one multi-arch tag per image.
@@ -22,7 +24,7 @@ on:
   workflow_dispatch:
 
 # There is deliberately no concurrency group on this workflow: a newer push may cancel the tests of an older commit (see build.yml), which
-# then builds no images, but once the image jobs have started they always run to the end, so a commit never ends up with only some of
+# then publishes nothing, but once the image jobs have started they always run to the end, so a commit never ends up with only some of
 # its images (one architecture built, the other cancelled, or tags added to only some manifests).
 
 permissions:
@@ -36,7 +38,6 @@ jobs:
 
   bake:
     name: 'Bake ${{ matrix.arch }}'
-    needs: build
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
@@ -82,7 +83,7 @@ jobs:
 
   publish:
     name: 'Publish multi-arch tags'
-    needs: bake
+    needs: [build, bake]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
