@@ -51,7 +51,7 @@ return [
     'description' => 'The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key\'s permissions allow.',
     'url' => 'URL du serveur',
     'placeholderKey' => 'The key in the examples below is made up, it will not work. Replace it with one of your own keys.',
-    'claudeCode' => 'Add it to Claude Code with:',
+    'claudeCode' => 'Ajouter au code de claude avec :',
     'otherClients' => 'Other clients take a similar configuration, with the URL and an Authorization header:',
   ],
 ];

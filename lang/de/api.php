@@ -5,8 +5,8 @@ return [
   'description' => 'Erstellen Sie Zeitstempel und ändern Sie die Einstellungen Ihrer App über Ihre eigenen Programme. Jeder Endpunkt entspricht einem App-Befehl, und die Anfragen richten sich nach den Einstellungen des Discord-Kontos, für das der Schlüssel erstellt wurde.',
   'overview' => [
     'baseUrl' => 'Basis-URL',
-    'reference' => 'Interactive reference',
-    'spec' => 'OpenAPI specification',
+    'reference' => 'Interactive Referenz',
+    'spec' => 'OpenAPI Spezifikationen',
   ],
   'keys' => [
     'loginPrompt' => 'Melden Sie sich an, um API-Schlüssel zu erstellen. Die Schlüssel fungieren als eines der mit Ihrem Profil verknüpften Discord-Konten.',
@@ -38,7 +38,7 @@ return [
     'errors' => 'Fehler',
     'errorsDescription' => 'Jede Fehlerantwort enthält diesen Textkörper. Der Statuscode gibt an, um welche Art von Fehler es sich handelt, und „error.code“ nennt den genauen Grund.',
     'optional' => 'optional',
-    'unavailable' => 'The reference could not be loaded right now. The interactive reference has the same information.',
+    'unavailable' => 'Die interaktive Referenz nicht geladen werden. Die Interactive Referenz hat dieselben Informationen.',
     'permission' => 'Berechtigung',
     'anyKey' => 'Jeder gültige Schlüssel',
     'noKey' => 'Kein Schlüssel benötigt',

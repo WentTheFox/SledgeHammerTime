@@ -36,7 +36,7 @@ return [
       'intro' => 'U kunt zich te allen tijde afmelden voor prestatiebewaking via het onderstaande formulier. Zolang u bent afgemeld, worden er geen prestatiegegevens van uw bezoeken op onze server vastgelegd.',
       'cookie' => 'Uw keuze wordt opgeslagen in een cookie op uw apparaat. De geldigheidsduur ervan wordt telkens verlengd wanneer u een pagina van de website opent terwijl u zich hebt afgemeld, het wissen van uw cookies leidt tot het verwijderen van uw keuze.',
       'cookieLongest' => 'De cookie staat op uw apparaat voor de maximale tijd die uw browser toestaat.',
-      'cookieExpiry' => 'The cookie stays on this device for the longest time your browser allows, which currently means it expires <1/>.',
+      'cookieExpiry' => 'De cookie staat op uw apparaat voor de maximale tijd die uw browser toestaat, wat betekend dat het verloopt <1/>/.',
       'label' => 'Leg geen prestatiegegevens van mijn bezoeken vast',
       'statusOptedOut' => 'Op dit apparaat hebt u zich momenteel afgemeld.',
       'statusNotOptedOut' => 'U hebt zich op dit apparaat momenteel niet afgemeld.',

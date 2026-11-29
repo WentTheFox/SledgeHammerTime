@@ -51,7 +51,7 @@ return [
   ],
   'readOnly' => [
     'title' => 'Vain luku -tila.',
-    'body' => 'Kaikki on silti nähtävissä, mutta muutokset, kuten asetusten tallentaminen ja sisään kirjautuminen eivät ole tällä hetkellä mahdollista.',
+    'body' => 'Kaikki on silti nähtävissä, mutta muutokset, kuten asetusten tallentaminen ja sisäänkirjautuminen eivät ole tällä hetkellä mahdollista.',
   ],
   'nav' => [
     'menu' => 'Valikko',

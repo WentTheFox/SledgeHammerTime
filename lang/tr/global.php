@@ -51,7 +51,7 @@ return [
   ],
   'readOnly' => [
     'title' => 'Read-only mode.',
-    'body' => 'Everything can still be viewed, but changes such as saving settings or logging in are not possible right now.',
+    'body' => 'Her şey hala görüntülenebilir, fakat giriş yapma veya ayar kaydetme seçenekleri anlık olarak olası değil.',
   ],
   'nav' => [
     'menu' => 'Menü',

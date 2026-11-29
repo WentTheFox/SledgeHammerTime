@@ -143,7 +143,7 @@ return [
       'openSourceSoftware' => 'Oprogramowanie open-source',
       'viewSourceCode' => 'Zobacz kod źródłowy',
       'notAffiliated' => 'Ten projekt nie jest powiązany z Discordem.',
-      'status' => 'Service status',
+      'status' => 'Stan usługi',
     ],
     'themeButton' => [
       'dark' => 'Ciemny motyw',
