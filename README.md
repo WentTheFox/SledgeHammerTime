@@ -272,6 +272,7 @@ English and Hungarian translations have been included, so no translators will be
   - [AlpacaMan](https://crowdin.com/profile/Alpaca_Man)
   - [Bartek Koszutowski](https://crowdin.com/profile/koszutowski.bartek)
   - [kaczuszki są najlepsze!](https://crowdin.com/profile/ToMacMa)
+  - [lord _filip](https://crowdin.com/profile/filipnedza2009)
   - [Luna A](https://crowdin.com/profile/LumiKitten)
   - [meeekos](https://crowdin.com/profile/meeekos)
   - [MinerPL](https://github.com/minerpl)
