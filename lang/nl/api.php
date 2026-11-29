@@ -48,7 +48,7 @@ return [
   ],
   'mcp' => [
     'heading' => 'Gebruik van de MCP-server',
-    'description' => 'The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key\'s permissions allow.',
+    'description' => 'De MCP-server maakt gebruik van het Streamable HTTP-transport en dezelfde sleutels. De server biedt één tool per opdracht plus instellingen, en uitsluitend de tools waarvoor de machtigingen van uw sleutel toestemming toe verlenen.',
     'url' => 'Server URL',
     'placeholderKey' => 'De sleutel in de onderstaande voorbeelden is verzonnen; deze werkt niet. Vervang deze door één van uw eigen sleutels.',
     'claudeCode' => 'Voeg het toe aan Claude Code met:',

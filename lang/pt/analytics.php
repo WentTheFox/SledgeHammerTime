@@ -7,7 +7,7 @@ return [
   'lastUpdated' => 'A informação nesta página é armazenada em cache durante um curto período de tempo, a fim de reduzir a carga do servidor. Os dados que vê foram atualizados pela última vez em <1/>.',
   'charts' => [
     'dailyTotal' => 'Total diário de visualizações de páginas',
-    'breakdown' => 'Page Views Breakdown',
+    'breakdown' => 'Exibição de página',
     'byPage' => 'Por páginas',
     'byLanguage' => 'Por idioma',
   ],
