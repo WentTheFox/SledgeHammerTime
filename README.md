@@ -422,6 +422,7 @@ English and Hungarian translations have been included, so no translators will be
   - [Bohdan Buchko](https://crowdin.com/profile/Indi_Mops)
   - [GameHacker](https://crowdin.com/profile/GameHacker)
   - [i](https://crowdin.com/profile/enky)
+  - [LQGP](https://crowdin.com/profile/lqgp)
   - [Mykhailo Yaremenko](https://crowdin.com/profile/WhiteBear60)
   - [O5](https://crowdin.com/profile/O5)
   - [Sheva She](https://crowdin.com/profile/Sheva09)
