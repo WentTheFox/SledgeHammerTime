@@ -1,6 +1,7 @@
 pub mod add_bot;
 pub mod api;
 pub mod auth;
+pub mod bot_commands;
 pub mod bot_login_links;
 pub mod bot_logins;
 pub mod credit_override_reviews;

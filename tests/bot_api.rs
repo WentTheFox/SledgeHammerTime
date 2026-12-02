@@ -1,4 +1,7 @@
-use app::models::{ApiToken, BOT_ENDPOINTS, DiscordUser, Setting, User};
+use app::models::{
+    ApiToken, BOT_ENDPOINTS, BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation, DiscordUser,
+    Setting, User,
+};
 use laravel::model::create;
 use laravel::testing::prelude::*;
 use serde_json::json;
@@ -111,4 +114,54 @@ async fn login_links_need_the_bot_token(app: Application) {
         .json(profile())
         .await
         .assert_status(401);
+}
+
+fn registered_commands() -> serde_json::Value {
+    json!([{
+        "id": "1001",
+        "name": "at",
+        "type": 1,
+        "description": "Pick a time",
+        "name_localizations": { "de": "um" },
+        "options": [{
+            "name": "zone",
+            "type": 3,
+            "required": true,
+            "description": "Where",
+            "choices": [{ "name": "UTC", "value": "utc", "name_localizations": { "de": "UTC-Zeit" } }]
+        }]
+    }])
+}
+
+async fn put_commands(app: &Application, authorization: &str, body: serde_json::Value, status: u16) {
+    app.put("/api/bot-commands")
+        .header("authorization", authorization)
+        .json(body)
+        .await
+        .assert_status(status);
+}
+
+#[laravel::test]
+async fn the_bot_reports_its_commands_and_can_do_it_again(app: Application) {
+    let authorization = bot_token().await;
+
+    for _ in 0..2 {
+        put_commands(&app, &authorization, registered_commands(), 200).await;
+    }
+
+    assert_eq!(BotCommand::query().count().await.unwrap(), 1);
+    assert_eq!(BotCommandOption::query().count().await.unwrap(), 1);
+    assert_eq!(BotCommandOptionChoice::query().count().await.unwrap(), 1);
+    // The command's name, and the choice's name, in German
+    assert_eq!(BotCommandTranslation::query().count().await.unwrap(), 2);
+}
+
+#[laravel::test]
+async fn reported_commands_are_checked(app: Application) {
+    let authorization = bot_token().await;
+    let invalid = json!([{ "id": "1", "name": "", "type": 9 }]);
+
+    put_commands(&app, &authorization, invalid, 422).await;
+    put_commands(&app, &authorization, json!([]), 422).await;
+    put_commands(&app, "Bearer 1|wrong", registered_commands(), 401).await;
 }
