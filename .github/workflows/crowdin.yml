@@ -29,75 +29,10 @@ on:
         description: 'Import only this Crowdin language code, e.g. uk or pt-BR (empty: all languages)'
         type: string
         default: ''
-      copy_context:
-        description: 'Instead of syncing, copy the translator notes of the old PHP strings to the JSON strings (dry-run lists the changes)'
-        type: choice
-        options: [ none, dry-run, apply ]
-        default: none
-
-      fill_mode:
-        description: 'Instead of syncing, give fill_language the source text as its translation for strings that need none (dry-run lists them)'
-        type: choice
-        options: [ none, dry-run, apply ]
-        default: none
-      fill_kind:
-        description: 'What fill_mode does: source (same text as the source) or backfill-php (copy JSON translations to the old PHP strings)'
-        type: choice
-        options: [ source, backfill-php ]
-        default: source
-      fill_language:
-        description: 'Crowdin language code for fill_mode, e.g. en-GB'
-        type: string
-        default: ''
-      fill_only:
-        description: 'Only strings whose identifier matches this regular expression (empty: all)'
-        type: string
-        default: ''
 
 jobs:
-  fill-translations:
-    name: Fill translations that equal the source
-    if: inputs.fill_mode != 'none'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - run: |
-          if [ "$KIND" = backfill-php ]; then
-            python3 -I .github/scripts/crowdin_backfill_php.py "$MODE" "$LANGUAGE"
-          else
-            python3 -I .github/scripts/crowdin_fill_translations.py "$MODE" "$LANGUAGE" "$ONLY"
-          fi
-        env:
-          KIND: ${{ inputs.fill_kind }}
-          MODE: ${{ inputs.fill_mode }}
-          LANGUAGE: ${{ inputs.fill_language }}
-          ONLY: ${{ inputs.fill_only }}
-          CROWDIN_PROJECT_ID: ${{ vars.CROWDIN_PROJECT_ID }}
-          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
-
-  copy-context:
-    name: Copy translator context
-    if: inputs.copy_context != 'none' && inputs.fill_mode == 'none'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - run: python3 -I .github/scripts/crowdin_copy_context.py "$MODE"
-        env:
-          MODE: ${{ inputs.copy_context }}
-          CROWDIN_PROJECT_ID: ${{ vars.CROWDIN_PROJECT_ID }}
-          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
-
   synchronize-with-crowdin:
     name: Synchronize with Crowdin
-    if: inputs.copy_context == 'none' && inputs.fill_mode == 'none'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
