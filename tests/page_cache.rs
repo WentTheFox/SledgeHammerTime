@@ -1,0 +1,124 @@
+use app::http::middleware::{is_complete_page, is_shared_page};
+use laravel::cache;
+use laravel::prelude::*;
+use laravel::testing::prelude::*;
+use serde_json::{Value, json};
+
+const EN_KEY: &str = "page-html-test-en-v0";
+const PAGE: &str = r#"<!DOCTYPE html><html><body><script data-page="app" type="application/json">{"component":"Picker","props":{"status":null,"errors":{}}}</script><div data-server-rendered="true" id="app">rendered earlier</div></body></html>"#;
+
+fn app_with_page_cache() -> Application {
+    app::testing::configure()
+        .with_envs([("APP_PAGE_CACHE_ENABLED", "true"), ("GIT_COMMIT_HASH", "test")])
+        .create()
+}
+
+fn app_with_cache_left_off() -> Application {
+    app::testing::configure().with_env("GIT_COMMIT_HASH", "test").create()
+}
+
+async fn store(key: &str, html: &str, last_modified: i64) {
+    cache::put(key, json!({ "html": html, "last_modified": last_modified }), 1.hour())
+        .await
+        .unwrap();
+}
+
+#[laravel::test(app = app_with_page_cache)]
+async fn a_cached_page_is_served_with_its_validators(app: Application) {
+    store(EN_KEY, PAGE, 1_796_000_000).await;
+
+    app.get("/en")
+        .await
+        .assert_ok()
+        .assert_see("rendered earlier")
+        .assert_header("cache-control", "public, max-age=0, must-revalidate")
+        .assert_header("last-modified", "Mon, 30 Nov 2026 00:53:20 GMT");
+}
+
+#[laravel::test(app = app_with_page_cache)]
+async fn a_browser_with_the_current_copy_gets_not_modified(app: Application) {
+    store(EN_KEY, PAGE, 1_796_000_000).await;
+
+    app.get("/en")
+        .header("if-modified-since", "Mon, 30 Nov 2026 00:53:20 GMT")
+        .await
+        .assert_status(304);
+    app.get("/en")
+        .header("if-modified-since", "Sun, 29 Nov 2026 00:00:00 GMT")
+        .await
+        .assert_ok()
+        .assert_see("rendered earlier");
+}
+
+#[laravel::test(app = app_with_page_cache)]
+async fn every_language_has_its_own_page(app: Application) {
+    store(EN_KEY, PAGE, 1_796_000_000).await;
+
+    app.get("/pt-BR").await.assert_ok().assert_dont_see("rendered earlier");
+}
+
+#[laravel::test(app = app_with_page_cache)]
+async fn inertia_visits_are_never_served_from_the_cache(app: Application) {
+    store(EN_KEY, PAGE, 1_796_000_000).await;
+
+    app.get("/en")
+        .header("x-inertia", "true")
+        .await
+        .assert_dont_see("rendered earlier")
+        .assert_header_missing("last-modified");
+}
+
+#[laravel::test(app = app_with_page_cache)]
+async fn a_page_the_ssr_server_did_not_render_is_not_stored(app: Application) {
+    app.get("/en").await.assert_ok().assert_header_missing("last-modified");
+
+    assert!(cache::get::<Value>(EN_KEY).await.unwrap().is_none());
+}
+
+#[laravel::test(app = app_with_page_cache)]
+async fn an_incomplete_cached_page_is_dropped_and_rendered_again(app: Application) {
+    store(EN_KEY, "<!DOCTYPE html><html><body>cut short", 1_796_000_000).await;
+
+    app.get("/en").await.assert_ok().assert_dont_see("cut short");
+
+    assert!(cache::get::<Value>(EN_KEY).await.unwrap().is_none());
+}
+
+#[laravel::test(app = app_with_cache_left_off)]
+async fn nothing_is_cached_unless_it_is_switched_on(app: Application) {
+    store(EN_KEY, PAGE, 1_796_000_000).await;
+
+    app.get("/en")
+        .await
+        .assert_ok()
+        .assert_dont_see("rendered earlier")
+        .assert_header_missing("last-modified");
+}
+
+#[test]
+fn only_a_whole_server_rendered_document_counts_as_a_page() {
+    assert!(is_complete_page(PAGE));
+
+    // The empty mount element of the client-only fallback
+    assert!(!is_complete_page(&PAGE.replace(r#" data-server-rendered="true""#, "")));
+    // Cut short
+    assert!(!is_complete_page(&PAGE.replace("</html>", "")));
+    // Page data that does not parse, or is not an Inertia page
+    assert!(!is_complete_page(&PAGE.replace(
+        r#"{"component":"Picker","props":{"status":null,"errors":{}}}"#,
+        r#"{"compon"#
+    )));
+    assert!(!is_complete_page(&PAGE.replace("component", "components")));
+}
+
+#[test]
+fn a_page_showing_one_visitors_flash_or_errors_is_not_shared() {
+    assert!(is_shared_page(PAGE));
+
+    assert!(!is_shared_page(
+        &PAGE.replace(r#""status":null"#, r#""status":"Saved""#)
+    ));
+    assert!(!is_shared_page(
+        &PAGE.replace(r#""errors":{}"#, r#""errors":{"name":"Required"}"#)
+    ));
+}

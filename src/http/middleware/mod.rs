@@ -1,11 +1,13 @@
 mod handle_inertia_requests;
 mod language;
+mod page_cache;
 
 use laravel::http::{Next, middleware};
 use laravel::prelude::*;
 
 pub use handle_inertia_requests::HandleInertiaRequests;
 pub use language::redirect_to_detected_language;
+pub use page_cache::{cache_page, is_complete_page, is_shared_page};
 
 #[middleware]
 pub async fn example_middleware(request: Request, next: Next) -> Response {

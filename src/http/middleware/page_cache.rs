@@ -1,0 +1,164 @@
+use laravel::axum::body::{Body, to_bytes};
+use laravel::axum::http::{HeaderValue, StatusCode, header};
+use laravel::cache;
+use laravel::http::{Method, Next, middleware};
+use laravel::prelude::*;
+use laravel::time::{Timestamp, fmt::strtime};
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+use crate::config::page_cache::PageCache;
+use crate::support::locales;
+
+const HTTP_DATE: &str = "%a, %d %b %Y %H:%M:%S GMT";
+const MAX_PAGE_BYTES: usize = 8 * 1024 * 1024;
+
+#[derive(Serialize, Deserialize)]
+struct CachedPage {
+    html: String,
+    last_modified: i64,
+}
+
+/// Serves a language's page from the cache and stores it after the first full server-side render.
+///
+/// The cache holds one page per language: the page does not depend on the visitor, and the theme lives in the browser.
+#[middleware]
+pub async fn cache_page(request: Request, next: Next) -> Response {
+    let config = laravel::config();
+    let settings = config.section::<PageCache>();
+
+    // Inertia visits get fresh props, and a request for another host (a raw server address) is not the public site
+    if !settings.enabled
+        || request.method() != Method::GET
+        || request.header("x-inertia").is_some()
+        || !is_app_host(&request, &config.app.url)
+    {
+        return next.run(request).await;
+    }
+
+    let key = format!(
+        "page-html-{}-{}-v{}",
+        settings.build,
+        locales::for_request(&request),
+        settings.version
+    );
+    let if_modified_since = request.header("if-modified-since").and_then(parse_http_date);
+    // A visit with a query may be served the plain page, but what it renders is never stored under the plain URL
+    let has_query = request.full_url().contains('?');
+
+    // A broken cache must never break the page
+    match cache::get::<CachedPage>(&key).await {
+        Ok(Some(cached)) if is_complete_page(&cached.html) => {
+            return serve(cached, if_modified_since);
+        }
+        Ok(Some(_)) => {
+            let _ = cache::forget(&key).await;
+        }
+        Ok(None) => {}
+        Err(error) => tracing::warn!(%error, "reading the page cache failed"),
+    }
+
+    let response = next.run(request).await;
+
+    if has_query || response.status() != StatusCode::OK {
+        return response;
+    }
+
+    let (parts, body) = response.into_http().into_parts();
+    let Ok(bytes) = to_bytes(body, MAX_PAGE_BYTES).await else {
+        return Response::new(StatusCode::INTERNAL_SERVER_ERROR);
+    };
+    let mut response = Response::from_http(laravel::axum::http::Response::from_parts(
+        parts,
+        Body::from(bytes.clone()),
+    ));
+
+    let Ok(html) = String::from_utf8(bytes.to_vec()) else {
+        return response;
+    };
+    if !is_complete_page(&html) || !is_shared_page(&html) {
+        return response;
+    }
+
+    let last_modified = laravel::now().timestamp().as_second();
+    set_cache_headers(&mut response, last_modified);
+
+    if let Err(error) = cache::put(&key, CachedPage { html, last_modified }, 1.day()).await {
+        tracing::warn!(%error, "writing the page cache failed");
+    }
+
+    response
+}
+
+/// True only for a whole document that the SSR server rendered. When it is unreachable the page falls back to an empty
+/// mount element, which must never be stored, and neither may a document that was cut short.
+pub fn is_complete_page(html: &str) -> bool {
+    html.contains("<!DOCTYPE html")
+        && html.contains("</html>")
+        && html.contains(r#"data-server-rendered="true""#)
+        && page_data(html).is_some_and(|page| page.get("component").is_some())
+}
+
+/// A page that shows a flash message or validation errors belongs to one visitor
+pub fn is_shared_page(html: &str) -> bool {
+    let Some(page) = page_data(html) else {
+        return false;
+    };
+    let props = &page["props"];
+
+    props["status"].is_null() && props["errors"].as_object().is_none_or(|errors| errors.is_empty())
+}
+
+fn page_data(html: &str) -> Option<Value> {
+    let marker = html.find(r#"type="application/json""#)?;
+    let start = marker + html[marker..].find('>')? + 1;
+    let end = start + html[start..].find("</script>")?;
+
+    serde_json::from_str(&html[start..end]).ok()
+}
+
+fn serve(cached: CachedPage, if_modified_since: Option<i64>) -> Response {
+    let not_modified = if_modified_since.is_some_and(|since| since >= cached.last_modified);
+
+    let mut response = if not_modified {
+        Response::new(StatusCode::NOT_MODIFIED)
+    } else {
+        let mut response = Response::new(cached.html);
+        response.headers_mut().insert(
+            header::CONTENT_TYPE,
+            HeaderValue::from_static("text/html; charset=UTF-8"),
+        );
+        response
+    };
+    set_cache_headers(&mut response, cached.last_modified);
+
+    response
+}
+
+fn set_cache_headers(response: &mut Response, last_modified: i64) {
+    response.headers_mut().insert(
+        header::CACHE_CONTROL,
+        HeaderValue::from_static("public, max-age=0, must-revalidate"),
+    );
+    if let Some(date) = Timestamp::from_second(last_modified)
+        .ok()
+        .and_then(|timestamp| HeaderValue::from_str(&timestamp.strftime(HTTP_DATE).to_string()).ok())
+    {
+        response.headers_mut().insert(header::LAST_MODIFIED, date);
+    }
+}
+
+fn parse_http_date(value: &str) -> Option<i64> {
+    let date_time = strtime::parse(HTTP_DATE, value).ok()?.to_datetime().ok()?;
+    let zoned = date_time.in_tz("UTC").ok()?;
+
+    Some(zoned.timestamp().as_second())
+}
+
+fn is_app_host(request: &Request, app_url: &str) -> bool {
+    let without_port = |authority: &str| authority.split(':').next().unwrap_or_default().to_ascii_lowercase();
+    let authority = app_url.split_once("://").map_or(app_url, |(_, rest)| rest);
+    let authority = authority.split('/').next().unwrap_or_default();
+
+    authority.is_empty() || without_port(authority) == without_port(&request.host())
+}
