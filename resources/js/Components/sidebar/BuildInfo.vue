@@ -19,7 +19,8 @@ const commitTs = computed(() => (commitDate && dtl?.value ? dtl.value.fromIsoStr
 
 <template>
     <Tippy v-if="commitHash && commitUrl" class="build-info">
-        <HtExternalLink :href="commitUrl">
+        <!-- The page cache only stores a page whose server render says it is of the same build as the app -->
+        <HtExternalLink :href="commitUrl" :data-ssr-build="commitHash">
             {{ commitHash }}
         </HtExternalLink>
         <template v-if="commitTs" #content>

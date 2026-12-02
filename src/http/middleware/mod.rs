@@ -15,7 +15,7 @@ pub use content_security_policy::add_content_security_policy;
 pub use handle_inertia_requests::HandleInertiaRequests;
 pub use internal_secret::internal_service;
 pub use language::{redirect_to_detected_language, remember_language, require_language_in_url};
-pub use page_cache::{cache_page, is_complete_page, is_shared_page};
+pub use page_cache::{cache_page, is_complete_page, is_rendered_by, is_shared_page};
 pub use page_views::track_page_views;
 pub use query_strings::clean_query_strings;
 pub use read_only::block_writes_in_read_only_mode;

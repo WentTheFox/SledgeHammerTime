@@ -4,12 +4,22 @@ use laravel::cache;
 use laravel::testing::prelude::*;
 use serde_json::Value;
 
+/// The commit the SSR bundle was built from, which is what a plain `pnpm run build:ssr` puts into it
+fn commit() -> String {
+    let output = std::process::Command::new("git")
+        .args(["rev-parse", "--short", "HEAD"])
+        .output()
+        .expect("git runs");
+
+    String::from_utf8_lossy(&output.stdout).trim().to_owned()
+}
+
 fn app_with_ssr_and_page_cache() -> Application {
     app::testing::configure()
         .with_envs([
             ("APP_PAGE_CACHE_ENABLED", "true"),
             ("INERTIA_SSR", "true"),
-            ("GIT_COMMIT_HASH", "test"),
+            ("GIT_COMMIT_HASH", &commit()),
         ])
         .create()
 }
@@ -25,7 +35,8 @@ async fn a_server_rendered_page_is_stored_and_served_again(app: Application) {
         .assert_header_present("last-modified")
         .assert_header("cache-control", "public, max-age=0, must-revalidate");
 
-    assert!(cache::get::<Value>("page-html-test-en-v0").await.unwrap().is_some());
+    let key = format!("page-html-{}-en-system-v0", commit());
+    assert!(cache::get::<Value>(&key).await.unwrap().is_some());
 
     app.get("/en")
         .await

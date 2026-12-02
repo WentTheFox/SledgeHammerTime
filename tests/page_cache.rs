@@ -1,4 +1,4 @@
-use app::http::middleware::{is_complete_page, is_shared_page};
+use app::http::middleware::{is_complete_page, is_rendered_by, is_shared_page};
 use laravel::cache;
 use laravel::prelude::*;
 use laravel::testing::prelude::*;
@@ -148,4 +148,16 @@ fn a_page_with_a_user_is_not_shared() {
     assert!(!app::http::middleware::is_shared_page(&page(
         r#"{"id":1,"name":"Fox"}"#
     )));
+}
+
+#[test]
+fn only_a_page_rendered_by_the_apps_own_build_is_kept() {
+    let page = r#"<a data-ssr-build="58cb1ad8" href="x">58cb1ad8</a>"#;
+
+    assert!(is_rendered_by(page, "58cb1ad"));
+    assert!(is_rendered_by(page, "58cb1ad8d50c3ba577afbb5aebf25b032c2192c9"));
+    // An SSR process that is still on the previous build, or too old to say
+    assert!(!is_rendered_by(page, "562fb362"));
+    assert!(!is_rendered_by(PAGE, "58cb1ad"));
+    assert!(is_rendered_by(PAGE, "dev"));
 }

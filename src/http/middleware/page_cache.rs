@@ -91,7 +91,7 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
     let Ok(html) = String::from_utf8(bytes.to_vec()) else {
         return response;
     };
-    if !is_complete_page(&html) || !is_shared_page(&html) {
+    if !is_complete_page(&html) || !is_shared_page(&html) || !is_rendered_by(&html, &config.section::<Site>().build) {
         return response;
     }
 
@@ -112,6 +112,22 @@ pub fn is_complete_page(html: &str) -> bool {
         && html.contains("</html>")
         && html.contains(r#"data-server-rendered="true""#)
         && page_data(html).is_some_and(|page| page.get("component").is_some())
+}
+
+/// Whether the SSR server that rendered the page is of the app's own build. During a rollout a new app can still reach the
+/// old SSR process, whose page would not hydrate with the new assets and must not be kept for a day under the new build.
+/// The frontend shortens the commit hash differently from place to place, so the two are compared by their first letters.
+pub fn is_rendered_by(html: &str, build: &str) -> bool {
+    // A local build has no commit to compare
+    if build == "dev" {
+        return true;
+    }
+
+    let wanted = &build[..build.len().min(7)];
+
+    html.split(r#"data-ssr-build=""#)
+        .nth(1)
+        .is_some_and(|rest| rest.starts_with(wanted))
 }
 
 /// A page that shows a flash message, validation errors or the logged-in user belongs to one visitor
