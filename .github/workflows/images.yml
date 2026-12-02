@@ -34,10 +34,15 @@ permissions:
 jobs:
   build:
     name: 'Lint, PHPStan and tests'
+    # BETA IS PAUSED while it is the Laravel Rust experiment: it has no Rust image or deployment manifests yet, and the
+    # beta-sha-<sha7> tag published at the end of this workflow is what deploys beta. Remove these three `if` lines (build, bake,
+    # publish) once beta has an image that starts there.
+    if: ${{ github.ref_name != 'beta' }}
     uses: ./.github/workflows/build.yml
 
   bake:
     name: 'Bake ${{ matrix.arch }}'
+    if: ${{ github.ref_name != 'beta' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
@@ -83,6 +88,7 @@ jobs:
 
   publish:
     name: 'Publish multi-arch tags'
+    if: ${{ github.ref_name != 'beta' }}
     needs: [build, bake]
     runs-on: ubuntu-24.04
     steps:
