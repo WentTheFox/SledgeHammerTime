@@ -5,6 +5,8 @@ The PHP strings (array['maintenanceMode']['heading'] in global.php) carry hand-w
 name and the key path. The notes are rewritten for the new syntax: <1/> becomes <t1></t1>, <1>..</1> becomes <t1>..</t1> and
 :name becomes {name} where the new source text has that placeholder.
 
+Also reports (read-only) which screenshot tags sit on strings that have a JSON counterpart.
+
 Usage: crowdin_copy_context.py dry-run|apply   (CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN in the environment)
 """
 
@@ -12,6 +14,7 @@ import json
 import os
 import re
 import sys
+import urllib.error
 import urllib.request
 
 API = "https://api.crowdin.com/api/v2"
@@ -101,6 +104,46 @@ for string_id, key, context in changes:
 
 for key, note in unmatched:
     print(f"\nNO COUNTERPART: {key}\n  {note}")
+
+def check_screenshots():
+    """Read-only: do the screenshot tags (the highlighted strings) of the PHP strings have a JSON counterpart?"""
+    print("\n--- Screenshots")
+    try:
+        screenshots = list(paged(f"/projects/{PROJECT}/screenshots"))
+    except urllib.error.HTTPError as error:
+        print(f"Cannot list screenshots: HTTP {error.code} {error.read().decode()[:300]}")
+        return
+
+    by_id = {string["id"]: string for string in strings}
+    counterpart = {
+        old["id"]: json_strings[key]["id"] for key, old in php.items() if key in json_strings
+    }
+    total = movable = already = 0
+
+    print(f"{len(screenshots)} screenshots")
+    for screenshot in screenshots:
+        try:
+            tags = list(paged(f"/projects/{PROJECT}/screenshots/{screenshot['id']}/tags"))
+        except urllib.error.HTTPError as error:
+            print(f"Cannot list the tags of screenshot {screenshot['id']}: HTTP {error.code}")
+            return
+
+        tagged = {tag["stringId"] for tag in tags}
+        on_php = [tag for tag in tags if tag["stringId"] in counterpart]
+        done = [tag for tag in on_php if counterpart[tag["stringId"]] in tagged]
+        total += len(tags)
+        movable += len(on_php)
+        already += len(done)
+        print(
+            f"  [{screenshot['id']}] {screenshot.get('name')}: {len(tags)} tags, "
+            f"{len(on_php)} on PHP strings with a JSON counterpart ({len(done)} already tagged), "
+            f"{sum(1 for tag in tags if tag['stringId'] in by_id and by_id[tag['stringId']]['fileId'] and tag['stringId'] not in counterpart)} other"
+        )
+
+    print(f"Total {total} tags, {movable} could be copied, {already} of those already exist on the JSON string.")
+
+
+check_screenshots()
 
 if not APPLY:
     print("\nDry run: nothing changed. Run again with copy_context=apply.")
