@@ -1,6 +1,9 @@
 import type { BotInfoUsageData, BotInfoUsageFetchOptions } from '@/injection-keys';
 import { rangeLimitInput } from '@/utils/time';
+import { format, subDays } from 'date-fns';
 import { ModelRef, Ref } from 'vue';
+
+export const getAppName = () => import.meta.env.VITE_APP_NAME || 'Laravel';
 
 export const inputRangeLimitBlurHandlerFactory =
     (targetRef: Ref<number> | ModelRef<number>) =>
@@ -25,3 +28,53 @@ export const usageDataFetcherFactory =
 
         return (await response.json()) as BotInfoUsageData[];
     };
+
+/**
+ * Deterministic replacement for Math.random (mulberry32). Server rendered output must equal the client's first render to hydrate cleanly,
+ * so anything random that is rendered during SSR needs a fresh generator with a fixed seed created in the component's setup
+ * (not at module level, where the state would carry over between SSR requests).
+ */
+export const createSeededRandom = (seed: number) => {
+    let state = seed >>> 0;
+    return (): number => {
+        state = (state + 0x6d2b79f5) >>> 0;
+        let t = state;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+};
+
+export const randomlyGenerateCommandUsageData = (totalCount: number): BotInfoUsageData[] => {
+    const results: BotInfoUsageData[] = [];
+    let remainingCount = totalCount;
+    const distributeDays = 90;
+    const amplifyFactor = totalCount / 500;
+    const averageDailyUse = totalCount / distributeDays;
+    const now = new Date();
+    for (let i = distributeDays; i >= 0; i--) {
+        const dailyCount =
+            i === 0 || remainingCount < averageDailyUse
+                ? remainingCount
+                : Math.round(averageDailyUse + Math.sin(remainingCount / distributeDays) * amplifyFactor);
+        remainingCount -= dailyCount;
+        results.push({
+            date: format(subDays(now, i), 'yyyy-MM-dd'),
+            value: dailyCount,
+        });
+    }
+    return results;
+};
+
+/**
+ * The bot's usage plus an API source that starts a month in and an MCP source that only picked up in the last weeks
+ */
+export const randomlyGenerateMixedSourceUsageData = (): BotInfoUsageData[] => {
+    const botData = randomlyGenerateCommandUsageData(Math.round(10e3 + Math.random() * 5e3));
+    return botData.flatMap(({ date, value }, index) => {
+        const rows: BotInfoUsageData[] = [{ date, value, source: 'discord-bot' }];
+        if (index > 30) rows.push({ date, value: Math.round(value * Math.random() * 0.3), source: 'api' });
+        if (index > 70) rows.push({ date, value: Math.round(value * Math.random() * 0.15), source: 'mcp' });
+        return rows;
+    });
+};

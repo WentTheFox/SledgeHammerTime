@@ -4,12 +4,18 @@ import '../css/app.scss';
 import 'tippy.js/dist/tippy.css';
 import { i18nPlugin } from '@went.tf/laravel-rust-i18n/inertia/vue';
 import { getDateFnsNormalizedLocaleName, preloadDateFnsLocale } from '@/classes/DateFnsDTL';
+import { withReadOnlyRetry } from '@/utils/read-only-retry';
+import { withRequestFailedToast } from '@/utils/request-failed-toast';
+import { renewTraceOptOut } from '@/utils/trace-opt-out';
+import { xhrHttpClient } from '@inertiajs/core';
 import { createInertiaApp, router } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 
 void createInertiaApp({
     serverHead: true,
+    // Writes rejected while a deploy has the site read-only (503 + Retry-After) are sent again once it is over
+    http: withRequestFailedToast(withReadOnlyRetry(xhrHttpClient)),
     progress: {
         color: '#F53003',
     },
@@ -23,6 +29,7 @@ void createInertiaApp({
 }).then(() => {
     // Lets the post-deploy smoke test (tests/smoke) know the client app is interactive; Vue sets no marker when it hydrates
     document.getElementById('app')?.setAttribute('data-mounted', 'true');
+    renewTraceOptOut();
 });
 
 if (import.meta.env.DEV && typeof document !== 'undefined') {

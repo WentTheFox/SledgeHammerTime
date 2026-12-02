@@ -44,6 +44,8 @@ export default defineConfig({
             'target/**',
             'resources/js/ziggy/**',
             'resources/js/types/routes.d.ts',
+            // The type-aware linter cannot resolve a .vue import, which `vue-tsc --noEmit` checks
+            'resources/js/pages/Design/DesignEditor.test.ts',
         ],
         options: { denyWarnings: true, typeAware: true, typeCheck: true },
         overrides: [

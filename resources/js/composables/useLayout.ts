@@ -1,3 +1,4 @@
+import { IDDQD, useCheatCode } from '@/composables/useCheatCode';
 import { useChrono } from '@/composables/useChrono';
 import { provideCrowdinData } from '@/composables/useCrowdinData';
 import { useDateTimeLibrary } from '@/composables/useDateTimeLibrary';
@@ -65,8 +66,8 @@ export const useLayout = (layoutProps: LayoutProps) => {
         { immediate: true },
     );
 
-    // The picker components only use this to show developer details
-    provide(devModeInject, ref(false));
+    // Typing a cheat code turns on the developer details of the picker components and the design editor
+    provide(devModeInject, useCheatCode(IDDQD));
 
     watch(
         currentLanguage,
