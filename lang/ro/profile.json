@@ -1,0 +1,123 @@
+{
+  "title": "Profil",
+  "intro": "Pagina de profil vă permite să gestionați informațiile contului dvs. legate în mod specific de site-ul web. Dacă doriți să aflați unde puteți modifica setările implicite și alte setări pentru aplicația Discord, accesați pagina <t1>Setări aplicație</t1>.",
+  "information": {
+    "heading": "Informații profil",
+    "description": "Actualizați informațiile din profilul contului dvs.",
+    "displayName": "Numele afișat",
+    "hiddenFormats": "Formate ascunse din tabelul de selectare",
+    "saveSuccess": "Profilul dvs. a fost actualizat cu succes."
+  },
+  "accounts": {
+    "heading": "Conturi conectate",
+    "description": "Puteți conecta mai multe conturi la contul dvs. HammerTime pentru a le putea gestiona dintr-un singur loc. Informațiile de bază despre utilizator afișate aici sunt actualizate automat cel mult o dată pe oră, atunci când încărcați această pagină.",
+    "discord": "Conturi Discord",
+    "crowdin": "Conturi Crowdin",
+    "noConnectedAccounts": "Nu aveți niciun cont conectat în acest moment",
+    "linkAdditional": {
+      "heading": "Conectare conturi suplimentare",
+      "description": "Utilizați butoanele de mai jos pentru a conecta conturi suplimentare la contul dvs. HammerTime actual.",
+      "discord": {
+        "description": "Dacă fotografia de profil sau numele afișat s-au schimbat, poți utiliza această opțiune pentru a actualiza informațiile pentru orice cont Discord care este deja conectat.",
+        "authorize": "Autorizați contul Discord"
+      },
+      "crowdin": {
+        "description": "If you are a translator for the project, linking your Crowdin account lets you customize how your name appears in the translation credits, and also serves as an extra level of verification that these accounts belong to you in case you join the project's Discord server.",
+        "authorize": "Autorizați contul Crowdin"
+      }
+    }
+  },
+  "apiKeys": {
+    "heading": "API Keys",
+    "description": "API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account's settings, the same way the app commands do.",
+    "none": "You have not created any API keys yet.",
+    "limitReached": "You can have at most {max} API keys, revoke one to create another.",
+    "newKey": {
+      "heading": "Your new API key \"{name}\"",
+      "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
+    },
+    "create": {
+      "heading": "Create an API key",
+      "name": "Name",
+      "namePlaceholder": "What will it be used for?",
+      "account": "Acts as Discord account",
+      "scopes": "Permissions",
+      "expiry": "Expires",
+      "neverExpires": "Never",
+      "expiresInDays": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
+      "submit": "Create key"
+    },
+    "scopes": {
+      "timestamps:create": "Generate timestamps",
+      "settings:read": "Read the app settings",
+      "settings:write": "Change the app settings"
+    },
+    "list": {
+      "actsAs": "Acts as: {accountName}",
+      "createdAt": "Created: {createdAt}",
+      "lastUsedAt": "Last used: {lastUsedAt}",
+      "neverUsed": "Never used",
+      "expiresAt": "Expires: {expiresAt}",
+      "expired": "Expired",
+      "rotate": "Rotate",
+      "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
+      "revoke": "Revoke",
+      "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
+    }
+  },
+  "creditOverrides": {
+    "heading": "Translation Credits",
+    "description": "Customize how you appear in the translation credits for each language where you are a contributor.",
+    "updateMethodLabel": "Update method",
+    "updateMethodDescription": "Copying from another language does not require manual review",
+    "updateMethodCopyLabel": "Copy from another language",
+    "updateMethodEditLabel": "Specify individual values",
+    "creditSourceLanguage": "Language to copy from",
+    "displayName": "Display Name",
+    "avatarProvider": "Avatar",
+    "avatarProviders": {
+      "discord": "Discord",
+      "gravatar": "Gravatar",
+      "libravatar": "Libravatar",
+      "crowdin": "Crowdin"
+    },
+    "gravatarEmail": "Email address",
+    "gravatarDescription": "<t1>Gravatar</t1> allows you to use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+    "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+    "avatarAccount": "Account",
+    "url": "Link",
+    "visibility": "Visibility",
+    "submit": "Submit for approval",
+    "saveSuccess": "Submitted for approval",
+    "saveHideSuccess": "Visibility updated",
+    "copySuccess": "Credits copied",
+    "cancel": "Cancel changes",
+    "statusPrefix": "Status",
+    "status": {
+      "approved": "Approved",
+      "inReview": "In review",
+      "rejected": "Rejected"
+    },
+    "currentlyApproved": "Currently approved values",
+    "reApprovalWarning": "Changing anything besides visibility will require a manual review. You can cancel the review request at any time from this page.",
+    "deleteOverride": "Remove override",
+    "deleteOverrideConfirm": "Are you sure you want to remove your translation credit override? Your entry will revert to the default information from Crowdin.",
+    "approvedValues": {
+      "displayName": "Name",
+      "avatarProvider": "Avatar provider",
+      "avatarId": "Avatar ID",
+      "url": "Profile URL",
+      "visible": "Visible",
+      "hidden": "Hidden"
+    }
+  },
+  "deletion": {
+    "heading": "Ștergerea contului",
+    "description": "Odată ce contul dvs. este șters, toate resursele și datele sale vor fi șterse definitiv. Înainte de a șterge contul, vă rugăm să descărcați toate datele sau informațiile pe care doriți să le păstrați.",
+    "deleteButton": "Șterge contul",
+    "confirmDialog": {
+      "header": "Ești sigur că vrei să-ți ștergi contul?",
+      "body": "Odată ce contul dvs. este șters, toate resursele și datele sale vor fi șterse definitiv."
+    }
+  }
+}

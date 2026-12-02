@@ -1,0 +1,78 @@
+{
+  "heading": "Discord Uygulaması",
+  "description": "HammerTime Uygulaması, slash ve bağlam menüsü komutlarını kullanarak Discord kullanıcı arayüzü içerisinden kolayca kopyalanabilir zaman damgası kodları almanızı sağlar.",
+  "customizeSettingsGuest": "Bazı işlevleri, <t1>giriş yapıp</t1> ardından <t3>Uygulama Ayarları</t3> sayfasına gidilerek de özelleştirilebilir (bu sayfaya kenar çubuğundaki kullanıcı adınıza tıklayarak da ulaşabilirsiniz).",
+  "customizeSettingsAuthenticated": "Bazı işlevleri, <t1>Uygulama Ayarları</t1> sayfası ziyaret edilerek de özelleştirilebilir (bu sayfaya kenar çubuğundaki kullanıcı adınıza tıklayarak da erişilebilir).",
+  "addAppLead": "Uygulamayı sunucunuza veya hesabınıza ekleyin ve tarayıcıyı açmakla uğraşmak istemeyip bir zaman damgasına ihtiyaç duyduğunuzda kullanın.",
+  "appDiscoveryLead": "Uygulamayı, buradan göz atabileceğiniz Discord Uygulama Dizini sayfasında bulabilirsiniz:",
+  "appDiscoveryCta": "Uygulama Dizininde Görüntüle",
+  "shareableLink": "Ayrıca, başkalarının uygulamayı herhangi bir ek dikkat dağıtıcı unsur olmadan eklemesini sağlayan aşağıdaki bağlantıyı paylaşabilirsiniz:",
+  "webhookDeliveryStats": {
+    "title": "Webhook İletim Süreleri",
+    "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
+    "noData": "Henüz herhangi bir iletim verisi kaydedilmedi.",
+    "latencyChartTitle": "Yanıt süresi",
+    "latencyAvgLabel": "Ortalama",
+    "latencyP95Label": "95. yüzdelik",
+    "latencyMedianLabel": "Medyan",
+    "latencyLimitLabel": "Discord yanıt süresi sınırı",
+    "healthChartTitle": "Uygulama durumu",
+    "successRateLabel": "Başarı oranı"
+  },
+  "commandsReference": {
+    "title": "Komut Kılavuzu",
+    "description": "Aşağıda, incelemeniz için tüm komutların ve seçeneklerinin bir listesini bulabilirsiniz. Bu sayfa şu anda, komutu çalıştırırken Discord'da göreceğiniz açıklamaların aynısını sunmaktadır; ancak ilerleyen zamanlarda ek bilgiler ve örneklerle genişletilebilir.",
+    "commandType": "Tür",
+    "commandTypeNames": {
+      "1": "slash komutu",
+      "2": "user context menu command",
+      "3": "mesaj bağlam menüsü komutu"
+    },
+    "totalExecutions": "Toplam çalıştırılma sayısı (saymaya başladığımızdan beri)",
+    "shortDescription": "Kısa Açıklama",
+    "commandOptions": "Seçenekler",
+    "requiredOption": "Gerekli",
+    "removedOption": "Kaldırıldı",
+    "optionType": "Tür",
+    "optionTypes": {
+      "1": "Sub-command",
+      "2": "Sub-command Group",
+      "3": "Metin",
+      "4": "Tam Sayı",
+      "5": "Evet/Hayır",
+      "6": "User",
+      "7": "Channel",
+      "8": "Role",
+      "9": "Mentionable",
+      "10": "Sayı",
+      "11": "Attachment"
+    },
+    "totalUses": "Toplam kullanım sayısı (saymaya başladığımızdan beri)",
+    "values": "Değerler",
+    "valuesBetween": "<t0></t0>–<t2></t2>",
+    "minValue": "Minimum değer",
+    "maxValue": "Maximum value",
+    "length": "Uzunluk",
+    "lengthBetween": "<t0></t0>–<t2></t2>",
+    "minLength": "Minimum uzunluk",
+    "maxLength": "Maximum length",
+    "choices": "Olası değerler:",
+    "usageGraphNoData": "Son zamanlara ait kullanım verisi yok",
+    "usageSources": {
+      "discord-bot": "Discord uygulaması",
+      "api": "API",
+      "mcp": "MCP"
+    },
+    "additionalDescription": {
+      "commands": {
+        "in": "Değiştirmek için en az bir zaman bileşeni belirtmelisiniz",
+        "ago": "Değiştirmek için en az bir zaman bileşeni belirtmelisiniz",
+        "add": "Değiştirmek için en az bir zaman bileşeni belirtmelisiniz",
+        "subtract": "Değiştirmek için en az bir zaman bileşeni belirtmelisiniz",
+        "Message Sent": "Bir mesajın gönderildiği zamana ait zaman damgası kodunu sağlar",
+        "Message Last Edited": "Bir mesajın düzenlendiği zamana ait zaman damgası kodunu sağlar",
+        "Extract Timestamps": "Belirli bir mesajda bulunan tüm dinamik zaman damgalarının bir listesini sağlar"
+      }
+    }
+  }
+}

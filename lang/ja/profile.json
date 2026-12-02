@@ -1,0 +1,123 @@
+{
+  "title": "プロフィール",
+  "intro": "プロフィールページでは、当ウェブサイトに関連するアカウント情報を管理できます。Discordアプリのデフォルト設定やその他の設定を変更する場所をお探しの場合は、<t1>アプリ設定</t1>ページをご覧ください。",
+  "information": {
+    "heading": "プロフィール情報",
+    "description": "プロフィール情報を変更します。",
+    "displayName": "表示名",
+    "hiddenFormats": "選択テーブルから非表示のフォーマット",
+    "saveSuccess": "プロフィールが正常に更新されました。"
+  },
+  "accounts": {
+    "heading": "アカウント連携",
+    "description": "複数のアカウントをHammerTimeアカウントに連携させ、一箇所で管理できます。ここに表示される基本ユーザー情報は、このページを読み込む際に最大1時間に1回自動更新されます。",
+    "discord": "Discordアカウント",
+    "crowdin": "Crowdinアカウント",
+    "noConnectedAccounts": "現在、接続されているアカウントはありません",
+    "linkAdditional": {
+      "heading": "連携アカウントの追加",
+      "description": "以下のボタンを使用して、現在のHammerTimeアカウントに追加のアカウントを接続してください。",
+      "discord": {
+        "description": "プロフィール画像や表示名が変更された場合、既に連携済みのDiscordアカウントについても、この方法で情報を更新できます。",
+        "authorize": "Discordアカウントを認証する"
+      },
+      "crowdin": {
+        "description": "プロジェクトの翻訳者の方はCrowdinアカウントを連携していただくと、翻訳クレジットでの名前の表示形式の変更が可能なほか、プロジェクトのDiscordサーバーに参加された際により高位の認証を得ることができます。",
+        "authorize": "Crowdinアカウントを認証する"
+      }
+    }
+  },
+  "apiKeys": {
+    "heading": "APIキー",
+    "description": "APIキーを使用すると、タイムスタンプの生成・連携しているDiscordアカウントのアプリ設定の変更をプログラムから行うことができます。アプリコマンドと同様、動作はアカウントの設定に従います。",
+    "none": "作成したAPIキーがありません。",
+    "limitReached": "APIキーの保持数上限は {max} 個です。新しく作成するには、一つを削除してください。",
+    "newKey": {
+      "heading": "新しいAPIキー「{name}」",
+      "warning": "これは再表示できません。忘れずにコピーしてください。このキーを持つ人は誰でも、与えた権限の範囲内で、作成されたDiscordアカウントとして動作することができます。"
+    },
+    "create": {
+      "heading": "APIキーを作成",
+      "name": "名前",
+      "namePlaceholder": "用途などを表現してください",
+      "account": "どのDiscordアカウントとして動作するか",
+      "scopes": "権限",
+      "expiry": "有効期限",
+      "neverExpires": "無期限",
+      "expiresInDays": "{count}日",
+      "submit": "キーを作成"
+    },
+    "scopes": {
+      "timestamps:create": "タイムスタンプの生成",
+      "settings:read": "アプリ設定の読み取り",
+      "settings:write": "アプリ設定の変更"
+    },
+    "list": {
+      "actsAs": "動作に使用するアカウント：{accountName}",
+      "createdAt": "作成日時：{createdAt}",
+      "lastUsedAt": "最終使用日時：{lastUsedAt}",
+      "neverUsed": "使用履歴なし",
+      "expiresAt": "有効期限：{expiresAt}",
+      "expired": "期限切れ",
+      "rotate": "再発行",
+      "rotateConfirm": "「{name}」を再発行しますか？同じ設定のキーが新たに発行され、現在のキーはただちに動作を停止します。",
+      "revoke": "削除",
+      "revokeConfirm": "「{name}」を削除しますか？これを使用しているプログラムはただちに動作を停止します。"
+    }
+  },
+  "creditOverrides": {
+    "heading": "翻訳クレジット",
+    "description": "ご寄稿いただいた各言語それぞれについて、翻訳クレジット上の名前の表示形式を変更できます。",
+    "updateMethodLabel": "更新方法",
+    "updateMethodDescription": "他の言語からコピーする場合、手動の審査を受ける必要はありません",
+    "updateMethodCopyLabel": "他の言語からコピー",
+    "updateMethodEditLabel": "固有の値を設定",
+    "creditSourceLanguage": "コピー元の言語",
+    "displayName": "表示名",
+    "avatarProvider": "アバター",
+    "avatarProviders": {
+      "discord": "Discord",
+      "gravatar": "Gravater",
+      "libravatar": "Libravatar",
+      "crowdin": "Crowdin"
+    },
+    "gravatarEmail": "メールアドレス",
+    "gravatarDescription": "<t1>Gravatar</t1>を使用すると、Gravatarに対応している複数のウェブサイト間で一つのアバターを共用できます。メールアドレスはMD5ハッシュで保存されます。",
+    "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+    "avatarAccount": "アカウント",
+    "url": "リンク先",
+    "visibility": "表示・非表示",
+    "submit": "提出して承認要請",
+    "saveSuccess": "承認要請を提出しました",
+    "saveHideSuccess": "表示・非表示が更新されました",
+    "copySuccess": "クレジットをコピーしました",
+    "cancel": "変更を破棄",
+    "statusPrefix": "状態",
+    "status": {
+      "approved": "承認済",
+      "inReview": "審査中",
+      "rejected": "却下"
+    },
+    "currentlyApproved": "現在承認中の値",
+    "reApprovalWarning": "表示・非表示以外の値は、変更にあたって手動の審査が必要です。審査要請はこのページからいつでもキャンセルできます。",
+    "deleteOverride": "上書き設定を削除",
+    "deleteOverrideConfirm": "翻訳クレジットの上書き設定を削除してもよろしいですか？あなたの項目はCrowdinからのデフォルト情報に戻ります。",
+    "approvedValues": {
+      "displayName": "名前",
+      "avatarProvider": "アバター参照先",
+      "avatarId": "アバターID",
+      "url": "プロフィールURL",
+      "visible": "表示",
+      "hidden": "非表示"
+    }
+  },
+  "deletion": {
+    "heading": "アカウント削除",
+    "description": "アカウントを削除すると、そのアカウントに関連するすべてのリソースとデータが完全に削除されます。アカウントを削除する前に、保存したいデータや情報は必ずダウンロードしてください。",
+    "deleteButton": "アカウントを削除する",
+    "confirmDialog": {
+      "header": "アカウントを削除してもよろしいですか？",
+      "body": "アカウントが削除されると、そのアカウントに関連するすべてのリソースとデータは永久に削除されます。"
+    }
+  }
+}

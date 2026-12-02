@@ -1,0 +1,123 @@
+{
+  "title": "Profil",
+  "intro": "Auf der Profilseite kannst du deine Kontoinformationen speziell für die Website verwalten. Wenn du wissen möchten, wo du Standardwerte und andere Einstellungen für die Discord-App ändern kannst, besuche die Seite <t1>App-Einstellungen</t1>.",
+  "information": {
+    "heading": "Profilinformationen",
+    "description": "Aktualisiere die Profilinformationen deines Kontos.",
+    "displayName": "Anzeigename",
+    "hiddenFormats": "Ausgeblendete Formate der Auswahlliste",
+    "saveSuccess": "Dein Profil wurde erfolgreich aktualisiert."
+  },
+  "accounts": {
+    "heading": "Verknüpfte Konten",
+    "description": "Du kannst mehrere Konten mit deinem HammerTime-Konto verknüpfen, um sie alle an einem Ort zu verwalten. Die grundlegenden Benutzerinformationen, die du hier siehst, werden automatisch höchstens einmal pro Stunde aktualisiert, wenn du diese Seite lädst.",
+    "discord": "Discord Konten",
+    "crowdin": "Crowdin-Konten",
+    "noConnectedAccounts": "Du hast zur Zeit keine Konten verbunden",
+    "linkAdditional": {
+      "heading": "Zusätzliche Konten verknüpfen",
+      "description": "Nutze die Knöpfe unten, um weitere Konten mit deinem aktuellen HammerTime-Konto zu verbinden.",
+      "discord": {
+        "description": "Wenn sich dein Profilbild oder Ihr Anzeigename geändert hat, kannst du diese Informationen auch für alle Discord-Konten aktualisieren, die bereits verknüpft sind.",
+        "authorize": "Discord-Konto autorisieren"
+      },
+      "crowdin": {
+        "description": "Wenn du als Übersetzer für das Projekt tätig bist, kannst du durch die Verknüpfung deines Crowdin-Kontos anpassen, wie dein Name in den Übersetzungs-Credits erscheint. Ausserdem dient es als zusätzliche Verifizierung, dass diese Konten dir gehören, falls du dem Discord-Server des Projekts beitrittst.",
+        "authorize": "Crowdin-Konto autorisieren"
+      }
+    }
+  },
+  "apiKeys": {
+    "heading": "API-Schlüssel",
+    "description": "Mithilfe von API-Schlüsseln können Programme Zeitstempel generieren und die App-Einstellungen eines Ihrer verknüpften Discord-Konten ändern. Dabei richten sie sich nach den Einstellungen dieses Kontos, genau wie die App-Befehle.",
+    "none": "Du hast noch keine API-Schlüssel erstellt.",
+    "limitReached": "Sie können höchstens {max} API-Schlüssel besitzen; um einen neuen zu erstellen, müssen Sie einen bestehenden widerrufen.",
+    "newKey": {
+      "heading": "Ihr neuer API-Schlüssel „{name}“",
+      "warning": "Notieren Sie sich diesen Schlüssel jetzt, er wird nicht erneut angezeigt. Jeder, der über diesen Schlüssel verfügt, kann im Rahmen der von Ihnen erteilten Berechtigungen im Namen des Discord-Kontos handeln, für das der Schlüssel erstellt wurde."
+    },
+    "create": {
+      "heading": "Erstelle einen API-Schlüssel",
+      "name": "Name",
+      "namePlaceholder": "Wofür wird er verwendet?",
+      "account": "Fungiert als Discord-Konto",
+      "scopes": "Berechtigungen",
+      "expiry": "Endet am",
+      "neverExpires": "Nie",
+      "expiresInDays": "{count, plural, one {# Tag} other {# Tage}}",
+      "submit": "Schlüssel erstellen"
+    },
+    "scopes": {
+      "timestamps:create": "Zeitstempel generieren",
+      "settings:read": "App-Einstellungen lesen",
+      "settings:write": "App-Einstellungen ändern"
+    },
+    "list": {
+      "actsAs": "Verhält sich als: {accountName}",
+      "createdAt": "Erstellt: {createdAt}",
+      "lastUsedAt": "Als letztes verwendet: {lastUsedAt}",
+      "neverUsed": "Nie verwendet",
+      "expiresAt": "Gültig bis: {expiresAt}",
+      "expired": "Abgelaufen",
+      "rotate": "Rotieren",
+      "rotateConfirm": "„{name}“ rotieren? Sie erhalten einen neuen Schlüssel mit denselben Einstellungen, und der aktuelle Schlüssel wird sofort deaktiviert.",
+      "revoke": "Widerrufen",
+      "revokeConfirm": "„{name}“ widerrufen? Programme, die diesen Namen verwenden, werden sofort nicht mehr funktionieren."
+    }
+  },
+  "creditOverrides": {
+    "heading": "Mitwirkende Übersetzer",
+    "description": "Passe an, wie du in den Übersetzungs-Credits für jede Sprache erscheinst, in der du ein Mitwirkender bist.",
+    "updateMethodLabel": "Aktualisierungsmethode",
+    "updateMethodDescription": "Das Kopieren aus einer anderen Sprache erfordert keine manuelle Überprüfung",
+    "updateMethodCopyLabel": "Aus einer anderen Sprache kopieren",
+    "updateMethodEditLabel": "Individuelle Werte festlegen",
+    "creditSourceLanguage": "Zu kopierende Sprache",
+    "displayName": "Anzeigename",
+    "avatarProvider": "Profilbild",
+    "avatarProviders": {
+      "discord": "Discord",
+      "gravatar": "Gravatar",
+      "libravatar": "Libravatar",
+      "crowdin": "Crowdin"
+    },
+    "gravatarEmail": "E-Mail Adresse",
+    "gravatarDescription": "<t1>Gravatar</t1> ermöglicht dir, einen einzigen Avatar auf mehreren Webseiten zu verwenden, die das unterstützen. Deine E-Mail-Adresse wird als MD5-Hash gespeichert.",
+    "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+    "avatarAccount": "Konto",
+    "url": "Link",
+    "visibility": "Sichtbarkeit",
+    "submit": "Zur Genehmigung einreichen",
+    "saveSuccess": "Zur Genehmigung eingereicht",
+    "saveHideSuccess": "Sichtbarkeit aktualisiert",
+    "copySuccess": "Mitwirkende kopiert",
+    "cancel": "Änderungen verwerfen",
+    "statusPrefix": "Status",
+    "status": {
+      "approved": "Genehmigt",
+      "inReview": "Wird geprüft",
+      "rejected": "Abgelehnt"
+    },
+    "currentlyApproved": "Derzeit genehmigte Werte",
+    "reApprovalWarning": "Wenn du was anderes als die Sichtbarkeit änderst, muss das manuell geprüft werden. Du kannst die Prüfanfrage jederzeit von dieser Seite aus stornieren.",
+    "deleteOverride": "Überschreibung zurücksetzen",
+    "deleteOverrideConfirm": "Sind Sie sicher, dass Sie Ihre Übersetzungsgutschrift entfernen möchten? Ihr Eintrag wird auf die Standardinformationen von Crowdin zurückgesetzt.",
+    "approvedValues": {
+      "displayName": "Name",
+      "avatarProvider": "Avatar Anbieter",
+      "avatarId": "Avatar ID",
+      "url": "Profil URL",
+      "visible": "Sichtbar",
+      "hidden": "Versteckt"
+    }
+  },
+  "deletion": {
+    "heading": "Konto-Löschung",
+    "description": "Sobald dein Konto gelöscht wurde, werden alle seine Ressourcen und Daten dauerhaft gelöscht. Bevor du dein Konto löschst, lade bitte alle Daten oder Informationen herunter, die du behalten möchtest.",
+    "deleteButton": "Konto löschen",
+    "confirmDialog": {
+      "header": "Bist du dir sicher, dass du deinen Account löschen willst?",
+      "body": "Sobald dein Konto gelöscht ist, werden alle Ressourcen und Daten dauerhaft gelöscht."
+    }
+  }
+}

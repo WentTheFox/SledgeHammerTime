@@ -1,0 +1,78 @@
+{
+  "heading": "App di Discord",
+  "description": "L'app HammerTime consente di ottenere codici timestamp facili da copiare all'interno dell'interfaccia utente Discord utilizzando i comandi del menu slash e contestuale.",
+  "customizeSettingsGuest": "Alcune funzionalità possono essere personalizzate effettuando <t1>il login</t1>, quindi visitando la pagina delle <t3>Impostazioni dell'App</t3> (disponibile anche cliccando sul tuo nome utente nella barra laterale).",
+  "customizeSettingsAuthenticated": "Alcune funzionalità possono essere personalizzate visitando la pagina delle <t1>Impostazioni dell'App</t1> (disponibile anche cliccando sul tuo nome utente nella barra laterale).",
+  "addAppLead": "Aggiungi l'app al tuo server o al tuo account e usala ogni volta che hai bisogno di un timestamp ma non ti sembra di aprire il browser.",
+  "appDiscoveryLead": "L'app può essere trovata sulla pagina Discord App Discovery che puoi consultare qui:",
+  "appDiscoveryCta": "Visualizza su App Discovery",
+  "shareableLink": "È inoltre possibile condividere il link qui sotto con altri che permetterà loro di aggiungere l'app senza ulteriori distrazioni:",
+  "webhookDeliveryStats": {
+    "title": "Webhook Delivery Times",
+    "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
+    "noData": "No delivery data has been recorded yet.",
+    "latencyChartTitle": "Response time",
+    "latencyAvgLabel": "Average",
+    "latencyP95Label": "95th percentile",
+    "latencyMedianLabel": "Median",
+    "latencyLimitLabel": "Discord response limit",
+    "healthChartTitle": "App health",
+    "successRateLabel": "Success rate"
+  },
+  "commandsReference": {
+    "title": "Riferimento Comandi",
+    "description": "Di seguito troverai un elenco di tutti i comandi e le loro opzioni per il tuo riferimento. Questa pagina al momento mostra le stesse descrizioni che vedresti in Discord mentre stai eseguendo il comando, ma potrebbe essere esteso con ulteriori informazioni ed esempi in seguito.",
+    "commandType": "Tipo",
+    "commandTypeNames": {
+      "1": "comando slash",
+      "2": "user context menu command",
+      "3": "comando del menu contestuale del messaggio"
+    },
+    "totalExecutions": "Numero totale di volte eseguito (da quando abbiamo iniziato il conteggio)",
+    "shortDescription": "Descrizione Breve",
+    "commandOptions": "Opzioni",
+    "requiredOption": "Obbligatorio",
+    "removedOption": "Rimosso",
+    "optionType": "Tipo",
+    "optionTypes": {
+      "1": "Sub-command",
+      "2": "Sub-command Group",
+      "3": "Stringa",
+      "4": "Intero",
+      "5": "Booleano",
+      "6": "User",
+      "7": "Channel",
+      "8": "Role",
+      "9": "Mentionable",
+      "10": "Numero",
+      "11": "Attachment"
+    },
+    "totalUses": "Numero totale di volte utilizzato (da quando abbiamo iniziato a contare)",
+    "values": "Valori",
+    "valuesBetween": "<t0></t0>-<t2></t2>",
+    "minValue": "Valore minimo",
+    "maxValue": "Maximum value",
+    "length": "Lunghezza",
+    "lengthBetween": "<t0></t0>-<t2></t2>",
+    "minLength": "Lunghezza minima",
+    "maxLength": "Maximum length",
+    "choices": "Possibili valori:",
+    "usageGraphNoData": "Nessun dato di utilizzo recente trovato",
+    "usageSources": {
+      "discord-bot": "Discord app",
+      "api": "API",
+      "mcp": "MCP"
+    },
+    "additionalDescription": {
+      "commands": {
+        "in": "È necessario specificare almeno un componente di tempo da cambiare",
+        "ago": "È necessario specificare almeno un componente di tempo da cambiare",
+        "add": "È necessario specificare almeno un componente di tempo da cambiare",
+        "subtract": "È necessario specificare almeno un componente di tempo da cambiare",
+        "Message Sent": "Fornisce la sintassi del timestamp per l'ora in cui è stato inviato un messaggio",
+        "Message Last Edited": "Fornisce la sintassi del timestamp per l'ora in cui un messaggio è stato modificato per l'ultima volta",
+        "Extract Timestamps": "Fornisce un elenco di tutti i timestamp dinamici trovati in un messaggio specifico"
+      }
+    }
+  }
+}

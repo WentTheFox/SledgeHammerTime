@@ -1,0 +1,123 @@
+{
+  "title": "Profilo",
+  "intro": "La pagina del profilo consente di gestire le informazioni del tuo account in modo specifico relative al sito web. Se stai cercando dove modificare le impostazioni predefinite e altre impostazioni per l'app Discord, visita la pagina <t1>Impostazioni app</t1>.",
+  "information": {
+    "heading": "Informazioni sul profilo",
+    "description": "Aggiorna le informazioni del profilo del tuo account.",
+    "displayName": "Nome Visualizzato",
+    "hiddenFormats": "Formati nascosti dalla tabella del selettore",
+    "saveSuccess": "Il tuo profilo è stato aggiornato correttamente."
+  },
+  "accounts": {
+    "heading": "Account Connessi",
+    "description": "Puoi collegare più account al tuo account HammerTime per poterli gestire in un unico posto. Le informazioni basilari sull'utente visualizzate qui vengono aggiornate automaticamente al massimo una volta all'ora durante il caricamento di questa pagina.",
+    "discord": "Account Discord",
+    "crowdin": "Account Crowdin",
+    "noConnectedAccounts": "Al momento non hai alcun account connesso",
+    "linkAdditional": {
+      "heading": "Collega Account Aggiuntivi",
+      "description": "Utilizzi i pulsanti sottostanti per collegare altri account al tuo account HammerTime attuale.",
+      "discord": {
+        "description": "Se l'immagine del profilo o il nome visualizzato sono cambiati, è anche possibile utilizzare questo per aggiornare tali informazioni per qualsiasi account Discord già collegato.",
+        "authorize": "Autorizza account Discord"
+      },
+      "crowdin": {
+        "description": "Se sei un traduttore per il progetto, collegare il tuo account Crowdin ti permette di personalizzare come appare il tuo nome nei crediti di traduzione, e serve anche come un ulteriore livello di verifica che questi account appartengono a voi nel caso in cui si unisce al server Discord del progetto.",
+        "authorize": "Autorizza account Crowdin"
+      }
+    }
+  },
+  "apiKeys": {
+    "heading": "API Keys",
+    "description": "API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account's settings, the same way the app commands do.",
+    "none": "You have not created any API keys yet.",
+    "limitReached": "You can have at most {max} API keys, revoke one to create another.",
+    "newKey": {
+      "heading": "Your new API key \"{name}\"",
+      "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
+    },
+    "create": {
+      "heading": "Create an API key",
+      "name": "Name",
+      "namePlaceholder": "What will it be used for?",
+      "account": "Acts as Discord account",
+      "scopes": "Permissions",
+      "expiry": "Expires",
+      "neverExpires": "Never",
+      "expiresInDays": "{count, plural, one {# giorno} other {# giorni}}",
+      "submit": "Create key"
+    },
+    "scopes": {
+      "timestamps:create": "Generate timestamps",
+      "settings:read": "Read the app settings",
+      "settings:write": "Change the app settings"
+    },
+    "list": {
+      "actsAs": "Acts as: {accountName}",
+      "createdAt": "Created: {createdAt}",
+      "lastUsedAt": "Last used: {lastUsedAt}",
+      "neverUsed": "Never used",
+      "expiresAt": "Expires: {expiresAt}",
+      "expired": "Expired",
+      "rotate": "Rotate",
+      "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
+      "revoke": "Revoke",
+      "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
+    }
+  },
+  "creditOverrides": {
+    "heading": "Riconoscimenti Traduzione",
+    "description": "Personalizza il modo in cui appari nei crediti di traduzione per ogni lingua in cui sei un collaboratore.",
+    "updateMethodLabel": "Metodo di aggiornamento",
+    "updateMethodDescription": "La copia da un'altra lingua non richiede una revisione manuale",
+    "updateMethodCopyLabel": "Copia da un'altra lingua",
+    "updateMethodEditLabel": "Specifica valori individuali",
+    "creditSourceLanguage": "Lingua da cui copiare",
+    "displayName": "Nome Visualizzato",
+    "avatarProvider": "Avatar",
+    "avatarProviders": {
+      "discord": "Discord",
+      "gravatar": "Gravatar",
+      "libravatar": "Libravatar",
+      "crowdin": "Crowdin"
+    },
+    "gravatarEmail": "Indirizzo e-mail",
+    "gravatarDescription": "<t1>Gravatar</t1> consente di utilizzare un singolo avatar su più siti web che lo supportano. Il tuo indirizzo e-mail verrà salvato come hash MD5.",
+    "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+    "avatarAccount": "Account",
+    "url": "Link",
+    "visibility": "Visibilità",
+    "submit": "Invia per l'approvazione",
+    "saveSuccess": "Inviato per l'approvazione",
+    "saveHideSuccess": "Visibilità aggiornata",
+    "copySuccess": "Crediti copiati",
+    "cancel": "Annulla le modifiche",
+    "statusPrefix": "Stato",
+    "status": {
+      "approved": "Approvato",
+      "inReview": "In revisione",
+      "rejected": "Rifiutato"
+    },
+    "currentlyApproved": "Valori attualmente approvati",
+    "reApprovalWarning": "La modifica di qualsiasi cosa oltre alla visibilità richiederà una revisione manuale. È possibile annullare la richiesta di revisione in qualsiasi momento da questa pagina.",
+    "deleteOverride": "Ripristina valori predefiniti",
+    "deleteOverrideConfirm": "Sei sicuro di voler rimuovere l'override del credito di traduzione? La tua voce tornerà alle informazioni predefinite da Crowdin.",
+    "approvedValues": {
+      "displayName": "Nome",
+      "avatarProvider": "Fornitore avatar",
+      "avatarId": "ID Avatar",
+      "url": "URL del profilo",
+      "visible": "Visibile",
+      "hidden": "Nascosto"
+    }
+  },
+  "deletion": {
+    "heading": "Eliminazione Account",
+    "description": "Una volta eliminato il tuo account, tutte le sue risorse e i relativi dati verranno eliminati definitivamente. Prima di eliminarlo, scarica tutti i dati o le informazioni che desideri conservare.",
+    "deleteButton": "Elimina Account",
+    "confirmDialog": {
+      "header": "Sei sicuro di voler eliminare il tuo account?",
+      "body": "Una volta cancellato il suo account, tutte le sue risorse e i suoi dati saranno eliminati in modo permanente."
+    }
+  }
+}

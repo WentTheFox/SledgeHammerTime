@@ -1,0 +1,123 @@
+{
+  "title": "Profiili",
+  "intro": "Profiili-sivulla voit hallita käyttäjäsi erityisesti sivuun liittyvia tietoja. Jos etsit missä vaihtaa oletuksia ja muita asetuksia Discord appia varten, vieraile <t1>apin asetukset</t1> sivulla.",
+  "information": {
+    "heading": "Profiilin tiedot",
+    "description": "Päivitä käyttäjäsi profiilitietoja.",
+    "displayName": "Näyttönimi",
+    "hiddenFormats": "Muodot piiloitettu valintataulukosta",
+    "saveSuccess": "Profiilisi on päivitetty onnistuneesti."
+  },
+  "accounts": {
+    "heading": "Yhdistetyt tilit",
+    "description": "Voit yhdistää useita tilejä HammerTime tiliisi jotta voit hallita niitä yhdessä paikassa. Käyttäjän perustiedot päivittyvät automaattisesti enintään kerran tunnissa, kun lataat tämän sivun.",
+    "discord": "Discord tilit",
+    "crowdin": "Crowdin tilit",
+    "noConnectedAccounts": "Sinulla ei tällä hetkellä ole yhdistettyjä tilejä",
+    "linkAdditional": {
+      "heading": "Yhdistä lisätilejä",
+      "description": "Käytä alla olevia nappeja yhdistääksesi lisätilejä nykyiseen HammerTime tiliisi.",
+      "discord": {
+        "description": "Jos profiilikuvasi tai näyttönimesi on muuttunut, voit myös käyttää tätä päivittäksesi tieto mille vain Discord käyttäjälle, joka on jo linkitetty.",
+        "authorize": "Valtuuta Discord tili"
+      },
+      "crowdin": {
+        "description": "Jos olet projektin kääntäjä, Crowdin käyttäjäsi yhdistäminen antaa sinun muokata miten nimesi näkyy krediiteissä, ja myös palvelee ylimääräisenä varmistustapana, että käyttäjät kuuluvat sinulle, siltä varalta että liityt projektin Discord palvelimelle.",
+        "authorize": "Valtuuta Crowdin tili"
+      }
+    }
+  },
+  "apiKeys": {
+    "heading": "API-avaimet",
+    "description": "API-avainten avulla ohjelmat voivat luoda aikaleimoja ja vaihtaa jonkun sinun linkitetyn Discord-tilin apin asetuksia. Ne noudattavat kyseisen tilin asetuksia, samalla tavalla kuin apin komennot tekee.",
+    "none": "Et ole vielä luonut API-avaimia.",
+    "limitReached": "Sinulla voi olla enintään {max} API-avainta, mitätöi yksi luodaksesi toisen.",
+    "newKey": {
+      "heading": "Uusi API-avaimesi \"{name}\"",
+      "warning": "Kopio se nyt, sitä ei näytetä uudelleen. Kuka tahansa jolla tämä avain on hallussa voi toimia sen Discord-tilin nimissä, jolle avain oli luotu, myöntämiesi käyttöoikeuksien sisällä."
+    },
+    "create": {
+      "heading": "Luo API-avain",
+      "name": "Nimi",
+      "namePlaceholder": "Mihin sitä käytetään?",
+      "account": "Toimii Discord-tilinä",
+      "scopes": "Käyttöoikeudet",
+      "expiry": "Vanhenee",
+      "neverExpires": "Ei koskaan",
+      "expiresInDays": "{count, plural, one {# päivä} other {# päivää}}",
+      "submit": "Luo avain"
+    },
+    "scopes": {
+      "timestamps:create": "Luo aikaleimoja",
+      "settings:read": "Lue apin asetukset",
+      "settings:write": "Vaihda apin asetuksia"
+    },
+    "list": {
+      "actsAs": "Toimii nimellä: {accountName}",
+      "createdAt": "Luotu: {createdAt}",
+      "lastUsedAt": "Käytetty viimeksi: {lastUsedAt}",
+      "neverUsed": "Käyttämätön",
+      "expiresAt": "Vanhenee: {expiresAt}",
+      "expired": "Vanhentunut",
+      "rotate": "Kierrä",
+      "rotateConfirm": "Kierrä \"{name}\"? Saat uuden avaimen samoin asetuksin, ja nykyinen lakkaa toimimasta välittömästi.",
+      "revoke": "Mitätöi",
+      "revokeConfirm": "Mitätöi \"{name}\"? Sitä käyttävät ohjelmat lakkaavat toimimasta välittömästi."
+    }
+  },
+  "creditOverrides": {
+    "heading": "Käännöskrediitit",
+    "description": "Muokkaa miten näyt käännöskrediiteissä jokaiselle kielelle joissa olet avustaja.",
+    "updateMethodLabel": "Päivitysmetodi",
+    "updateMethodDescription": "Toisesta kielestä kopiointi ei edellytä manuaalista tarkistusta",
+    "updateMethodCopyLabel": "Kopio toisesta kielestä",
+    "updateMethodEditLabel": "Täsmennä yksittäisiä arvoja",
+    "creditSourceLanguage": "Kieli josta kopioida",
+    "displayName": "Näyttönimi",
+    "avatarProvider": "Avatari",
+    "avatarProviders": {
+      "discord": "Discord",
+      "gravatar": "Gravatar",
+      "libravatar": "Libravatar",
+      "crowdin": "Crowdin"
+    },
+    "gravatarEmail": "Sähköpostiosoite",
+    "gravatarDescription": "<t1>Gravatar</t1> antaa sinun käyttää tiettyä avataria useilla sivustoilla, jotka sitä sallivat. Sähköpostisi tallennetaan MD5-hashina.",
+    "libravatarDescription": "<t1>Libravatar</t1> on ilmainen ja avoimen lähdekoodin työkalu vaihtoehto Gravatarille, joka sallii sinun käyttävän samaa avatarilla useilla sitä tukevilla sivustoilla. Sähköpostiosoitteesi tallennetaan MD5-tiivisteenä.",
+    "avatarAccount": "Käyttäjä",
+    "url": "Linkki",
+    "visibility": "Näkyvyys",
+    "submit": "Lähetä hyväksyttäväksi",
+    "saveSuccess": "Lähetetty hyväksyttäväksi",
+    "saveHideSuccess": "Näkyvyys päivitetty",
+    "copySuccess": "Krediitit kopioitu",
+    "cancel": "Peruuta muutokset",
+    "statusPrefix": "Tila",
+    "status": {
+      "approved": "Hyväksytty",
+      "inReview": "Tarkasteltavana",
+      "rejected": "Hylätty"
+    },
+    "currentlyApproved": "Tällä hetkellä hyväksytyt arvot",
+    "reApprovalWarning": "Minkä vain, paitsi näkyvyyden muuttaminen vaatii manuaalisen tarkistuksen. Voit peruuttaa tarkistuspyynnön milloin tahansa tältä sivulta.",
+    "deleteOverride": "Poista mukautetut tiedot",
+    "deleteOverrideConfirm": "Oletko varma että haluat poistaa mukautetut tietosi? Merkintäsi palaa takaisin Crowdinin oletusarvoihin.",
+    "approvedValues": {
+      "displayName": "Nimi",
+      "avatarProvider": "Avatarin tarjoaja",
+      "avatarId": "Avatarin tunnus",
+      "url": "Profiilin URL-osoite",
+      "visible": "Näkyvillä",
+      "hidden": "Piiloitettu"
+    }
+  },
+  "deletion": {
+    "heading": "Käyttäjän poistaminen",
+    "description": "Kun tilisi poistetaan, kaikki sen resurssit ja tiedot poistetaan pysyvästi. Ennen kuin poistat tilisi, lataa tiedot mitä haluat säilyttää.",
+    "deleteButton": "Poista käyttäjä",
+    "confirmDialog": {
+      "header": "Oletko varma, että haluat poistaa tilisi?",
+      "body": "Kun tilisi poistetaan, kaikki sen resurssit ja tiedot poistetaan pysyvästi."
+    }
+  }
+}

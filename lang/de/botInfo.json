@@ -1,0 +1,78 @@
+{
+  "heading": "Discord App",
+  "description": "Mit der HammerTime App erhältst du einfach zu kopierende Timestamp-Codes innerhalb der Discord Benutzeroberfläche mithilfe von Shash- und Kontextmenü-Befehlen.",
+  "customizeSettingsGuest": "Einige der Funktionen können auch angepasst werden, indem du <t1>dich anmeldest</t1> und dann die Seite mit <t3>den App-Einstellungen</t3> aufrufst (auch durch Klicken auf deinen Benutzernamen in der Seitenleiste erreichbar).",
+  "customizeSettingsAuthenticated": "Einige der Funktionen können auch über die Seite <t1>App-Einstellungen</t1> angepasst werden (auch über einen Klick auf deinen Benutzernamen in der Seitenleiste erreichbar).",
+  "addAppLead": "Füge die App zu deinem Server oder Konto hinzu und verwenden sie, wann immer du einen Zeitstempel benötigst, aber keine Lust haben, den Browser zu öffnen.",
+  "appDiscoveryLead": "Die App kann auf Discord's App Entdeckungs-Seite gefunden werden, die du hier aufrufen kannst:",
+  "appDiscoveryCta": "Auf App-Entdeckung anzeigen",
+  "shareableLink": "Du kannst den unten stehenden Link auch mit anderen teilen, damit diese die App ohne zusätzliche Ablenkung hinzufügen können:",
+  "webhookDeliveryStats": {
+    "title": "Webhook Zustellzeiten",
+    "description": "{count, plural, one {Die App läuft über den HTTP-Interactions-Endpunkt von Discord, was bedeutet, dass jede Antwort innerhalb eines streng begrenzten Zeitrahmens zurückgesendet werden muss. Nachstehend sehen Sie, wie schnell die App in der letzten Stunde reagiert hat und wie oft diese Antworten fehlgeschlagen sind.} other {Die App läuft über den HTTP-Interactions-Endpunkt von Discord, was bedeutet, dass jede Antwort innerhalb eines streng begrenzten Zeitrahmens zurückgesendet werden muss. Nachstehend sehen Sie, wie schnell die App in den letzten # Stunden reagiert hat und wie oft diese Antworten fehlgeschlagen sind.}}",
+    "noData": "Es wurden noch keine Lieferdaten erfasst.",
+    "latencyChartTitle": "Antwortzeit",
+    "latencyAvgLabel": "Durchschnitt",
+    "latencyP95Label": "95. Perzentil",
+    "latencyMedianLabel": "Median",
+    "latencyLimitLabel": "Discord Antwortlimit",
+    "healthChartTitle": "App-Status",
+    "successRateLabel": "Erfolgsrate"
+  },
+  "commandsReference": {
+    "title": "Befehlsreferenz",
+    "description": "Nachfolgend findest du eine Liste aller Befehle und ihrer Optionen zu deiner Information. Diese Seite zeigt derzeit die gleichen Beschreibungen, die du in Discord sehen würdest, wenn du den Befehl ausführst, aber es kann später mit zusätzlichen Informationen und Beispielen erweitert werden.",
+    "commandType": "Typ",
+    "commandTypeNames": {
+      "1": "Slash-Befehl",
+      "2": "user context menu command",
+      "3": "Befehl im Kontextmenü der Nachricht"
+    },
+    "totalExecutions": "Gesamtzahl der Ausführungen (seit Beginn der Zählung)",
+    "shortDescription": "Kurze Beschreibung",
+    "commandOptions": "Optionen",
+    "requiredOption": "Erforderlich",
+    "removedOption": "Entfernt",
+    "optionType": "Typ",
+    "optionTypes": {
+      "1": "Sub-command",
+      "2": "Sub-command Group",
+      "3": "Text",
+      "4": "Ganzzahl",
+      "5": "Boolean",
+      "6": "User",
+      "7": "Channel",
+      "8": "Role",
+      "9": "Mentionable",
+      "10": "Zahl",
+      "11": "Attachment"
+    },
+    "totalUses": "Gesamtzahl der Verwendungen (seit wir mit dem Zählen begonnen haben)",
+    "values": "Werte",
+    "valuesBetween": "<t0></t0>–<t2></t2>",
+    "minValue": "Minimalwert",
+    "maxValue": "Maximum value",
+    "length": "Länge",
+    "lengthBetween": "<t0></t0>–<t2></t2>",
+    "minLength": "Mindestlänge",
+    "maxLength": "Maximum length",
+    "choices": "Mögliche Werte:",
+    "usageGraphNoData": "Keine aktuellen Nutzungsdaten gefunden",
+    "usageSources": {
+      "discord-bot": "Discord App",
+      "api": "API",
+      "mcp": "MCP"
+    },
+    "additionalDescription": {
+      "commands": {
+        "in": "Du musst mindestens eine Zeitkomponente zum Ändern angeben",
+        "ago": "Du musst mindestens eine Zeitkomponente zum Ändern angeben",
+        "add": "Du musst mindestens eine Zeitkomponente zum Ändern angeben",
+        "subtract": "Du musst mindestens eine Zeitkomponente zum Ändern angeben",
+        "Message Sent": "Liefert den Zeitstempel-Syntax für den Zeitpunkt, an dem eine Nachricht zuletzt bearbeitet wurde",
+        "Message Last Edited": "Liefert die Zeitstempel-Syntax für den Zeitpunkt, an dem eine Nachricht zuletzt bearbeitet wurde",
+        "Extract Timestamps": "Liefert eine Liste aller dynamischen Zeitstempel, die in einer bestimmten Nachricht gefunden wurden"
+      }
+    }
+  }
+}

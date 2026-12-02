@@ -1,0 +1,78 @@
+{
+  "heading": "Discord App",
+  "description": "A HammerTime App slash és környezeti menü parancsokkal segít könnyen kimásolható időbélyeg kódokat beszerezni a Discord felületén belül.",
+  "customizeSettingsGuest": "A működése részben testreszabható <t1>bejelentkezés</t1> után az <t3>App Beállítások</t3> oldal meglátogatásával (az oldalsávban a felhasználónevedre kattintva is elérhető).",
+  "customizeSettingsAuthenticated": "A működése részben testreszabható az <t1>App Beállítások</t1> oldal meglátogatásával (az oldalsávban a felhasználónevedre kattintva is elérhető).",
+  "addAppLead": "Add hozzá az appot a szerveredhez vagy a fiókodhoz, és amikor időbélyegre van szükséged, használd azt a böngésző helyett.",
+  "appDiscoveryLead": "Az alkalmazás megtalálható a Discord App Discovery oldalán, amelyet itt nézhetsz meg:",
+  "appDiscoveryCta": "Megtekintés az App Discovery-n",
+  "shareableLink": "Az alábbi linket is megoszthatod másokkal, amivel bármilyen zavaró tényező nélkül hozzá tudják adni az appot:",
+  "webhookDeliveryStats": {
+    "title": "Webhook Kezelési Idő",
+    "description": "Az alkalmazás a Discord HTTP Interactions végpontján keresztül működik, ami azt jelenti, hogy minden választ szigorú időkorláton belül kell visszaküldeni. Az alábbiakban látható, hogy az elmúlt {count} óra alatt milyen gyorsan reagált az alkalmazás, és milyen gyakran voltak sikertelenek a válaszok.",
+    "noData": "Még nincs rögzített kezelési adat.",
+    "latencyChartTitle": "Válaszidő",
+    "latencyAvgLabel": "Átlag",
+    "latencyP95Label": "Legroszabb 5%",
+    "latencyMedianLabel": "Medián",
+    "latencyLimitLabel": "Discord válasz időkeret",
+    "healthChartTitle": "App állapota",
+    "successRateLabel": "Sikerességi arány"
+  },
+  "commandsReference": {
+    "title": "Parancsok listája",
+    "description": "Lentebb találsz egy listát az összes parancsról és a paramétereikről. Ez az oldal jelenleg a parancs futtatása közben a Discord felületen látható leírásokkal azonos, de a jövőben további információval és példákkal bővülhet.",
+    "commandType": "Típus",
+    "commandTypeNames": {
+      "1": "slash parancs",
+      "2": "felhasználó környezeti menü parancs",
+      "3": "üzenet környezeti menü parancs"
+    },
+    "totalExecutions": "Futtatások száma összesen (amita elkezdtük számolni)",
+    "shortDescription": "Rövid Leírás",
+    "commandOptions": "Paraméterek",
+    "requiredOption": "Kötelező",
+    "removedOption": "Megszűnt",
+    "optionType": "Típus",
+    "optionTypes": {
+      "1": "Al-parancs",
+      "2": "Al-parancs Csoport",
+      "3": "Karakterlánc",
+      "4": "Egész Szám",
+      "5": "Logikai Érték",
+      "6": "Felhasználó",
+      "7": "Csatorna",
+      "8": "Szerepkör",
+      "9": "Megemlíthető",
+      "10": "Szám",
+      "11": "Csatolt Fájl"
+    },
+    "totalUses": "Használatok száma összesen (amita elkezdtük számolni)",
+    "values": "Értékek",
+    "valuesBetween": "<t0></t0>–<t2></t2>",
+    "minValue": "Minimum érték",
+    "maxValue": "Maximum érték",
+    "length": "Hossz",
+    "lengthBetween": "<t0></t0>–<t2></t2>",
+    "minLength": "Minimum hossz",
+    "maxLength": "Maximum hossz",
+    "choices": "Lehetséges értékek:",
+    "usageGraphNoData": "Nem találhatóak friss használati adatok",
+    "usageSources": {
+      "discord-bot": "Discord app",
+      "api": "API",
+      "mcp": "MCP"
+    },
+    "additionalDescription": {
+      "commands": {
+        "in": "Legalább egy módosítandó időegység megadása kötelező",
+        "ago": "Legalább egy módosítandó időegység megadása kötelező",
+        "add": "Legalább egy módosítandó időegység megadása kötelező",
+        "subtract": "Legalább egy módosítandó időegység megadása kötelező",
+        "Message Sent": "Visszaadja az üzenet elküldésének időpontját jelző időbélyeg kódját",
+        "Message Last Edited": "Visszaadja az üzenet utolsó szerkesztésének időpontját jelző időbélyeg kódját",
+        "Extract Timestamps": "Visszaadja az üzenetben található összes dinamikus időbélyeg kódját"
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "heading": "Додаток Discord",
+  "description": "Додаток HammerTime дозволяє отримувати коди часових міток, які легко скопіювати, безпосередньо в інтерфейсі Discord за допомогою команд зі знаком \"/\" та контекстного меню.",
+  "customizeSettingsGuest": "Деякі функції можна також налаштувати, <t1>увійшовши на сайт</t1>, а потім перейшовши на сторінку <t3>«Налаштування додатка»</t3> (до неї також можна перейти, натиснувши на своє ім’я користувача в бічній панелі).",
+  "customizeSettingsAuthenticated": "Деякі функції додатка також можна налаштувати на сторінці <t1>«Налаштування додатка»</t1> (доступ до якої також можна отримати, натиснувши на своє ім’я користувача в бічній панелі).",
+  "addAppLead": "Додайте додаток на свій сервер або до свого облікового запису та користуйтеся ним, коли вам потрібна мітка часу, але не хочеться відкривати браузер.",
+  "appDiscoveryLead": "Цей додаток можна знайти на сторінці \"App Discovery\" у Discord, яку можна переглянути тут:",
+  "appDiscoveryCta": "View on App Discovery",
+  "shareableLink": "Ви також можете поділитися з іншими наведеним нижче посиланням, що дозволить їм встановити додаток без зайвих відволікань:",
+  "webhookDeliveryStats": {
+    "title": "Webhook Delivery Times",
+    "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
+    "noData": "No delivery data has been recorded yet.",
+    "latencyChartTitle": "Response time",
+    "latencyAvgLabel": "Average",
+    "latencyP95Label": "95th percentile",
+    "latencyMedianLabel": "Median",
+    "latencyLimitLabel": "Discord response limit",
+    "healthChartTitle": "App health",
+    "successRateLabel": "Success rate"
+  },
+  "commandsReference": {
+    "title": "Довідник команд",
+    "description": "Нижче наведено перелік усіх команд та їхніх параметрів для довідки. Наразі на цій сторінці наведено ті самі описи, які ви бачите в Discord під час виконання команди, але згодом їх можуть доповнити додатковою інформацією та прикладами.",
+    "commandType": "Тип",
+    "commandTypeNames": {
+      "1": "команда із косою рискою (/)",
+      "2": "user context menu command",
+      "3": "message context menu command"
+    },
+    "totalExecutions": "Загальна кількість виконань (від початку підрахунку)",
+    "shortDescription": "Короткий опис",
+    "commandOptions": "Параметри",
+    "requiredOption": "Обов'язкове",
+    "removedOption": "Видалено",
+    "optionType": "Тип",
+    "optionTypes": {
+      "1": "Sub-command",
+      "2": "Sub-command Group",
+      "3": "String",
+      "4": "Integer",
+      "5": "Boolean",
+      "6": "User",
+      "7": "Channel",
+      "8": "Role",
+      "9": "Mentionable",
+      "10": "Номер",
+      "11": "Attachment"
+    },
+    "totalUses": "Загальна кількість використань (від початку підрахунку)",
+    "values": "Значення",
+    "valuesBetween": "<t0></t0>–<t2></t2>",
+    "minValue": "Мінімальне значення",
+    "maxValue": "Maximum value",
+    "length": "Довжина",
+    "lengthBetween": "<t0></t0>–<t2></t2>",
+    "minLength": "Мінімальна довжина",
+    "maxLength": "Maximum length",
+    "choices": "Допустимі значення:",
+    "usageGraphNoData": "Не знайдено останніх даних про використання",
+    "usageSources": {
+      "discord-bot": "Discord app",
+      "api": "API",
+      "mcp": "MCP"
+    },
+    "additionalDescription": {
+      "commands": {
+        "in": "Щоб внести зміни, необхідно вказати принаймні одну часову складову",
+        "ago": "Щоб внести зміни, необхідно вказати принаймні одну часову складову",
+        "add": "Щоб внести зміни, необхідно вказати принаймні одну часову складову",
+        "subtract": "Щоб внести зміни, необхідно вказати принаймні одну часову складову",
+        "Message Sent": "Визначає синтаксис позначки часу для моменту відправлення повідомлення",
+        "Message Last Edited": "Забезпечує синтаксис позначки часу для моменту останнього редагування повідомлення",
+        "Extract Timestamps": "Надає перелік усіх динамічних часових міток, виявлених у конкретному повідомленні"
+      }
+    }
+  }
+}

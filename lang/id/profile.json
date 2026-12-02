@@ -1,0 +1,123 @@
+{
+  "title": "Profil",
+  "intro": "Halaman profil memungkinkan Anda mengelola informasi akun Anda yang khusus terkait dengan situs web. Jika Anda mencari tempat untuk mengubah pengaturan default dan pengaturan lainnya untuk aplikasi Discord, kunjungi halaman <t1>Pengaturan Aplikasi</t1>.",
+  "information": {
+    "heading": "Informasi Profil",
+    "description": "Perbarui informasi profil akun Anda",
+    "displayName": "Nama Tampilan",
+    "hiddenFormats": "Format yang disembunyikan dari tabel pemilih",
+    "saveSuccess": "Profil Anda telah berhasil diperbarui."
+  },
+  "accounts": {
+    "heading": "Akun Terhubung",
+    "description": "Anda dapat menautkan beberapa akun ke akun HammerTime Anda agar dapat mengelolanya di satu tempat. Informasi pengguna dasar yang ditampilkan di sini diperbarui secara otomatis paling lambat satu kali per jam saat Anda memuat halaman ini.",
+    "discord": "Akun Discord",
+    "crowdin": "Akun Crowdin",
+    "noConnectedAccounts": "Anda tidak memiliki akun yang terhubung saat ini",
+    "linkAdditional": {
+      "heading": "Tautkan Akun Tambahan",
+      "description": "Gunakan tombol di bawah ini untuk menghubungkan akun tambahan ke akun HammerTime Anda saat ini.",
+      "discord": {
+        "description": "Jika gambar profil atau nama tampilan Anda berubah, Anda juga dapat menggunakan fitur ini untuk memperbarui informasi tersebut untuk akun Discord mana pun yang sudah terhubung.",
+        "authorize": "Otorisasi akun Discord"
+      },
+      "crowdin": {
+        "description": "Jika Anda adalah penerjemah untuk proyek ini, menautkan akun Crowdin Anda memungkinkan Anda untuk menyesuaikan bagaimana nama Anda muncul dalam kredit terjemahan, dan juga berfungsi sebagai tingkat verifikasi tambahan bahwa akun-akun ini milik Anda jika Anda bergabung dengan server Discord proyek ini.",
+        "authorize": "Otorisasi akun Crowdin"
+      }
+    }
+  },
+  "apiKeys": {
+    "heading": "Kunci API",
+    "description": "Kunci API memungkinkan program untuk membuat stempel waktu serta mengubah pengaturan aplikasi pada salah satu akun Discord Anda yang telah ditautkan. Kunci ini mengikuti pengaturan akun tersebut, sama seperti yang dilakukan oleh perintah aplikasi.",
+    "none": "You have not created any API keys yet.",
+    "limitReached": "You can have at most {max} API keys, revoke one to create another.",
+    "newKey": {
+      "heading": "Your new API key \"{name}\"",
+      "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
+    },
+    "create": {
+      "heading": "Create an API key",
+      "name": "Name",
+      "namePlaceholder": "What will it be used for?",
+      "account": "Acts as Discord account",
+      "scopes": "Permissions",
+      "expiry": "Expires",
+      "neverExpires": "Never",
+      "expiresInDays": "{count} hari",
+      "submit": "Create key"
+    },
+    "scopes": {
+      "timestamps:create": "Generate timestamps",
+      "settings:read": "Read the app settings",
+      "settings:write": "Change the app settings"
+    },
+    "list": {
+      "actsAs": "Acts as: {accountName}",
+      "createdAt": "Created: {createdAt}",
+      "lastUsedAt": "Last used: {lastUsedAt}",
+      "neverUsed": "Never used",
+      "expiresAt": "Expires: {expiresAt}",
+      "expired": "Expired",
+      "rotate": "Rotate",
+      "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
+      "revoke": "Revoke",
+      "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
+    }
+  },
+  "creditOverrides": {
+    "heading": "Kredit Penerjemahan",
+    "description": "Sesuaikan tampilan Anda dalam daftar penerjemah untuk setiap bahasa tempat Anda berkontribusi.",
+    "updateMethodLabel": "Metode pembaruan",
+    "updateMethodDescription": "Menyalin dari bahasa lain tidak memerlukan peninjauan manual.",
+    "updateMethodCopyLabel": "Salin dari bahasa lain",
+    "updateMethodEditLabel": "Tentukan nilai individual.",
+    "creditSourceLanguage": "Bahasa untuk disalin",
+    "displayName": "Nama Tampilan",
+    "avatarProvider": "Avatar",
+    "avatarProviders": {
+      "discord": "Discord",
+      "gravatar": "Gravatar",
+      "libravatar": "Libravatar",
+      "crowdin": "Crowdin"
+    },
+    "gravatarEmail": "Alamat email",
+    "gravatarDescription": "<t1>Gravatar</t1> memungkinkan Anda menggunakan satu avatar di berbagai situs web yang mendukungnya. Alamat email Anda akan disimpan sebagai hash MD5.",
+    "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+    "avatarAccount": "Akun",
+    "url": "Tautan",
+    "visibility": "Visibilitas",
+    "submit": "Ajukan untuk persetujuan",
+    "saveSuccess": "Diajukan untuk persetujuan",
+    "saveHideSuccess": "Visibilitas diperbarui",
+    "copySuccess": "Kredit disalin",
+    "cancel": "Batalkan perubahan",
+    "statusPrefix": "Status",
+    "status": {
+      "approved": "Disetujui",
+      "inReview": "Sedang Ditinjau",
+      "rejected": "Ditolak"
+    },
+    "currentlyApproved": "Nilai yang disetujui saat ini",
+    "reApprovalWarning": "Mengubah apa pun selain visibilitas akan memerlukan peninjauan manual. Anda dapat membatalkan permintaan peninjauan kapan saja dari halaman ini.",
+    "deleteOverride": "Hapus penggantian",
+    "deleteOverrideConfirm": "Apakah Anda yakin ingin menghapus penggantian kredit terjemahan Anda? Entri Anda akan kembali ke informasi default dari Crowdin.",
+    "approvedValues": {
+      "displayName": "Nama",
+      "avatarProvider": "Penyedia avatar",
+      "avatarId": "Avatar ID",
+      "url": "URL Profil",
+      "visible": "Terlihat",
+      "hidden": "Tersembunyi"
+    }
+  },
+  "deletion": {
+    "heading": "Penghapusan Akun",
+    "description": "Setelah akun Anda dihapus, semua sumber daya dan data di dalamnya akan dihapus secara permanen. Sebelum menghapus akun Anda, harap unduh data atau informasi apa pun yang ingin Anda simpan.",
+    "deleteButton": "Hapus Akun",
+    "confirmDialog": {
+      "header": "Apakah Anda yakin ingin menghapus akun Anda?",
+      "body": "Setelah akun Anda dihapus, semua sumber daya dan data di dalamnya akan dihapus secara permanen."
+    }
+  }
+}

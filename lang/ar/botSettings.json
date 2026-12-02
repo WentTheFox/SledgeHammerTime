@@ -1,0 +1,49 @@
+{
+  "title": "إعدادات التطبيق",
+  "description": "Below you can see your current settings in the HammerTime App for each connected account.",
+  "learnMore": "Not sure what the app is or curious about what it can do? Visit the <t1>Discord App</t1> link to learn more.",
+  "advancedSettings": {
+    "toggleText": "Advanced settings"
+  },
+  "defaultOption": "افتراضي",
+  "fields": {
+    "timezone": {
+      "displayName": "المنطقة الزمنية"
+    },
+    "format": {
+      "displayName": "تنسيق"
+    },
+    "formatMinimalReply": {
+      "displayName": "المعاينة-فقط الرد عند استخدام خيار التنسيق"
+    },
+    "columns": {
+      "displayName": "أعمدة"
+    },
+    "ephemeral": {
+      "displayName": "سريع الزوال"
+    },
+    "header": {
+      "displayName": "رأس"
+    },
+    "boldPreview": {
+      "displayName": "تنسيق المعاينة بخط عريض"
+    },
+    "defaultAtHour": {
+      "displayName": "الخيار الافتراضي \"{hourOptionName}\" للأمر /{atCommandName}"
+    },
+    "defaultAtMinute": {
+      "displayName": "خيار \"{minuteOptionName}\" الافتراضي للأمر /{atCommandName}"
+    },
+    "defaultAtSecond": {
+      "displayName": "خيار \"{secondOptionName}\" الافتراضي للأمر /{atCommandName}"
+    },
+    "telemetry": {
+      "displayName": "Allow Telemetry collection",
+      "explanation": "This is entirely optional and has no effect your ability to use the bot. See the <t1></t1> page for details."
+    },
+    "defaultAt12Hour": {
+      "displayName": "Default \"{hourOptionName}\" option for /{at12CommandName} command"
+    }
+  },
+  "saveSuccess": "تم حفظ إعداداتك بنجاح."
+}

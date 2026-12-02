@@ -1,0 +1,78 @@
+{
+  "heading": "Discord app",
+  "description": "Met de HammerTime App kun je makkelijk tijdstempel codes genereren en kopiëren. Allemaal vanuit de Discord gebruikersinterface door middel van slash- en context menu commands.",
+  "customizeSettingsGuest": "Sommige functies kunnen ook worden aangepast door <t1>in te loggen</t1> en de <t3>App instellingen</t3> pagina te bezoeken (of klik op je gebruikersnaam in de sidebar).",
+  "customizeSettingsAuthenticated": "Sommige functies kunnen ook worden aangepast door de <t1>App instellingen</t1> pagina te bezoeken (of klik op je gebruikersnaam in de sidebar).",
+  "addAppLead": "Voeg de app toe aan je server of account en gebruik deze wanneer je een tijdstempel nodig hebt maar je geen zin hebt om de browser te openen.",
+  "appDiscoveryLead": "De app is te vinden op de Appgids pagina van Discord:",
+  "appDiscoveryCta": "Bekijk in de Appgids",
+  "shareableLink": "Je kan ook onderstaande link met anderen delen om de app zonder omwegen toe te voegen:",
+  "webhookDeliveryStats": {
+    "title": "Webhook levertijden",
+    "description": "{count, plural, one {De app draait achter de HTTP-interacties Endpoint van Discord, wat betekent dat elk antwoord binnen een strikt tijdsbestek moet worden teruggestuurd. Hieronder staat hoe snel het heeft gereageerd en hoe vaak deze reacties het laatste uur hebben gefaald.} other {De app draait achter de HTTP-interacties Endpoint van Discord, wat betekent dat elk antwoord binnen een strikt tijdsbestek moet worden teruggestuurd. Hieronder staat hoe snel het heeft gereageerd en hoe vaak deze reacties hebben gefaald gedurende de laatste # uren.}}",
+    "noData": "Er zijn nog geen leveringsgegevens geregistreerd.",
+    "latencyChartTitle": "Reactietijd",
+    "latencyAvgLabel": "Gemiddelde",
+    "latencyP95Label": "95e percentiel",
+    "latencyMedianLabel": "Mediaan",
+    "latencyLimitLabel": "Discord reactielimiet",
+    "healthChartTitle": "App status",
+    "successRateLabel": "Succes percentage"
+  },
+  "commandsReference": {
+    "title": "Commands naslagwerk",
+    "description": "Hieronder vind je een lijst met alle commands en bijhorende opties. Ze hebben hier dezelfde omschrijving als die je ziet in Discord bij het uitvoeren van het command. Mogelijk wordt dit later uitgebreid.",
+    "commandType": "Soort",
+    "commandTypeNames": {
+      "1": "slash command",
+      "2": "user context menu command",
+      "3": "bericht context menu command"
+    },
+    "totalExecutions": "Aantal keren uitgevoerd (sinds start telling)",
+    "shortDescription": "Korte omschrijving",
+    "commandOptions": "Opties",
+    "requiredOption": "Verplicht",
+    "removedOption": "Verwijderd",
+    "optionType": "Type",
+    "optionTypes": {
+      "1": "Sub-command",
+      "2": "Sub-command Group",
+      "3": "Tekst",
+      "4": "Heel getal",
+      "5": "Waar of niet waar",
+      "6": "User",
+      "7": "Channel",
+      "8": "Role",
+      "9": "Mentionable",
+      "10": "Nummer",
+      "11": "Attachment"
+    },
+    "totalUses": "Aantal keren uitgevoerd (sinds start telling)",
+    "values": "Waarden",
+    "valuesBetween": "<t0></t0>–<t2></t2>",
+    "minValue": "Minimumwaarde",
+    "maxValue": "Maximum value",
+    "length": "Lengte",
+    "lengthBetween": "<t0></t0>–<t2></t2>",
+    "minLength": "Minimale lengte",
+    "maxLength": "Maximum length",
+    "choices": "Mogelijke waarden:",
+    "usageGraphNoData": "Geen recente gebruiksgegevens gevonden",
+    "usageSources": {
+      "discord-bot": "Discord app",
+      "api": "API",
+      "mcp": "MCP"
+    },
+    "additionalDescription": {
+      "commands": {
+        "in": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
+        "ago": "U moet minstens één tijdscomponent opgeven die u wilt wijzigen",
+        "add": "Je moet minstens één tijdonderdeel specificeren dat je gewijzigd wilt hebben",
+        "subtract": "Je moet minstens één tijdonderdeel specificeren dat je gewijzigd wilt hebben",
+        "Message Sent": "Geeft de tijdstempel voor het tijdstip waarop een bericht verstuurd is",
+        "Message Last Edited": "Specificeer de tijd syntaxis voor de tijd wanneer een bericht laatst was aangepast",
+        "Extract Timestamps": "Geeft een lijst weer van alle dynamische tijdstempels die in een specifiek bericht zijn gevonden"
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "heading": "Discord-sovellus",
+  "description": "HammerTime-appi antaa sinulle helposti kopioitavan aikaleimakoodin Discordin käyttöliittymästä käyttämällä kauttaviiva ja kontekstivalikon komentoja.",
+  "customizeSettingsGuest": "Osia sen toiminnalisuudesta voi muokata <t1>kirjautumalla sisään</t1>, sitten vierailemalla <t3>sovelluksen asetuksissa</t3> (myös käytettävissä napsauttamalla käyttäjätunnustasi sivupalkissa).",
+  "customizeSettingsAuthenticated": "Osia sen toiminnalisuudesta voi myös muokata vierailemalla <t1>apin asetukset</t1> sivulla (myös käytettävissä napsauttamalla käyttäjänimeäsi sivupalkissa).",
+  "addAppLead": "Lisää appi palvelimellesi tai käyttäjällesi kun haluat aikaleiman mutta et halua avata selainta.",
+  "appDiscoveryLead": "Apin voit löytää Discordin App-hakemisto sivulla, jonka voit tarkistaa täällä:",
+  "appDiscoveryCta": "Näytä App-hakemistossa",
+  "shareableLink": "Voit myös jakaa alhaalta löytyvän linkin joka antaa heidän lisätä apin ilman mitään häiriötekijöitä:",
+  "webhookDeliveryStats": {
+    "title": "Webhook-toimitusajat",
+    "description": "{count, plural, one {Appi toimii Discordin HTTP-interaktiopäätepisteen kautta, joka tarkoittaa että jokainen vastaus on lähetettävä takaisin tiukassa aikarajassa. Alla näkyy kuinka nopeasti appi on vastannut, ja kuinka usein vastaukset ovat epäonnistuneet, viimeisen tunnin sisään.} other {Appi toimii Discordin HTTP-interaktiopäätepisteen kautta, joka tarkoittaa että jokainen vastaus on lähetettävä takaisin tiukassa aikarajassa. Alla näkyy kuinka nopeasti appi on vastannut, ja kuinka usein vastaukset ovat epäonnistuneet, viimeisen # tunnin sisään.}}",
+    "noData": "Toimitustietoja ei ole vielä tallennettu.",
+    "latencyChartTitle": "Vasteaika",
+    "latencyAvgLabel": "Keskimääräinen",
+    "latencyP95Label": "95. persentiili",
+    "latencyMedianLabel": "Mediaani",
+    "latencyLimitLabel": "Discordin vastausaikarajoitus",
+    "healthChartTitle": "Apin kunto",
+    "successRateLabel": "Onnistumisprosentti"
+  },
+  "commandsReference": {
+    "title": "Komentojen viite",
+    "description": "Alla löydät listan komennoista ja niiden asetuksista viitteeksesi. Tämä sivu näyttää tällä hetkellä samat kuvaukset jotka näkisit Discordissa kun suoritat komentoa, mutta siihen saatetaan lisätä lisää tietoa ja esimerkkejä myöhemmin.",
+    "commandType": "Tyyppi",
+    "commandTypeNames": {
+      "1": "kauttaviivakomento",
+      "2": "user context menu command",
+      "3": "viestin kontekstivalikon komento"
+    },
+    "totalExecutions": "Suorituskertojen kokonaismäärä (siitä lähtien kun aloimme laskemaan)",
+    "shortDescription": "Lyhyt kuvaus",
+    "commandOptions": "Asetukset",
+    "requiredOption": "Vaadittu",
+    "removedOption": "Poistettu",
+    "optionType": "Tyyppi",
+    "optionTypes": {
+      "1": "Sub-command",
+      "2": "Sub-command Group",
+      "3": "Merkkijono",
+      "4": "Kokonaisluku",
+      "5": "Totuusarvo",
+      "6": "User",
+      "7": "Channel",
+      "8": "Role",
+      "9": "Mentionable",
+      "10": "Numero",
+      "11": "Attachment"
+    },
+    "totalUses": "Käyttökertojen kokonaismäärä (siitä lähtien kun aloimme laskemaan)",
+    "values": "Arvot",
+    "valuesBetween": "<t0></t0>–<t2></t2>",
+    "minValue": "Minimiarvo",
+    "maxValue": "Maximum value",
+    "length": "Pituus",
+    "lengthBetween": "<t0></t0>–<t2></t2>",
+    "minLength": "Minimipituus",
+    "maxLength": "Maximum length",
+    "choices": "Mahdolliset arvot:",
+    "usageGraphNoData": "Viimeaikaisia käyttötietoja ei löytynyt",
+    "usageSources": {
+      "discord-bot": "Discord-sovellus",
+      "api": "API",
+      "mcp": "MCP"
+    },
+    "additionalDescription": {
+      "commands": {
+        "in": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
+        "ago": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
+        "add": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
+        "subtract": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
+        "Message Sent": "Antaa aikaleima syntaksin ajalle jolloinka viesti oli lähetetty",
+        "Message Last Edited": "Antaa ajankohtaleima syntaksin ajalle milloin viestiä oli viimeksi muokattua",
+        "Extract Timestamps": "Antaa listan kaikista dynaamisista aikaleimoista tietyssä viestissä"
+      }
+    }
+  }
+}
