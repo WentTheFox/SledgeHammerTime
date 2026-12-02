@@ -1,9 +1,8 @@
 preserve_hierarchy: true
 
 files:
-  - source: /lang/en/*.json
-    # Their own Crowdin folder: next to the PHP files of the same name the CLI mistakes global.json for a new version of
-    # global.php and fails with "Invalid file extension. The supported ones are: *.php".
+  - source: /lang/en/_index.json
+    # Their own Crowdin folder, so the CLI cannot mistake a JSON file for a new version of a PHP file and fail with "Invalid file extension. The supported ones are: *.php".
     dest: /rust/%original_file_name%
     translation: /lang/%two_letters_code%/%original_file_name%
     # Crowdin's Serbian (Latin) is sr-CS, which would otherwise get a folder the app's locale negotiation cannot reach: browsers

@@ -1,0 +1,658 @@
+{
+  "addApp": {
+    "title": "Виберіть, де ви хочете додати цю програму",
+    "user": {
+      "title": "Додати до моїх програм",
+      "description": "Користуйтеся цією програмою будь-де!"
+    },
+    "guild": {
+      "title": "Додати на сервер",
+      "description": "Налаштуйте свій сервер, додавши цю програму"
+    }
+  },
+  "analytics": {
+    "heading": "Аналітика переглядів сторінок",
+    "description": "{count, plural, one {Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні # день.} few {Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні # дні.} many {Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні # днів.} other {Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні # днів.}}",
+    "collectionMethod": "Дані збираються на стороні сервера на основі відповідей, надісланих на обмежений набір сторінок. Перегляди сторінок фіксуються окремо, але щодня агрегуються фоновим процесом.",
+    "lastUpdated": "Інформація на цій сторінці зберігається в кеші протягом короткого періоду, щоб зменшити навантаження на сервер. Дані, які ви бачите, востаннє оновлювалися <t1></t1>.",
+    "charts": {
+      "dailyTotal": "Всього переглядів сторінок",
+      "breakdown": "Розподіл переглядів сторінок",
+      "byPage": "За сторінками",
+      "byLanguage": "За мовою"
+    },
+    "values": {
+      "unknown": "Unknown"
+    }
+  },
+  "api": {
+    "heading": "API Access",
+    "description": "Generate timestamps and change your app settings from your own programs. Every endpoint matches an app command, and requests follow the settings of the Discord account the key was created for.",
+    "overview": {
+      "baseUrl": "Base URL",
+      "reference": "Interactive reference",
+      "spec": "OpenAPI specification"
+    },
+    "keys": {
+      "loginPrompt": "Log in to create API keys. The keys act as one of the Discord accounts linked to your profile."
+    },
+    "usage": {
+      "heading": "Using the API",
+      "authentication": "Send your key as a bearer token in the Authorization header of every request.",
+      "example": "This returns the timestamp for 18:30 today in your saved time zone. The key in the examples is made up, use your own:",
+      "limits": "Requests are rate limited per key. The RateLimit headers of every response tell you where you stand, and a 429 response comes with a Retry-After header.",
+      "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
+    },
+    "permissions": {
+      "heading": "Permissions",
+      "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
+      "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
+      "columns": {
+        "permission": "Permission",
+        "allows": "Allows"
+      },
+      "scopes": {
+        "timestamps:create": "Generating timestamps with the timestamp endpoints and MCP tools, as the Discord account the key acts as.",
+        "settings:read": "Reading the app settings of that account.",
+        "settings:write": "Changing the app settings of that account, only the fields that are sent."
+      }
+    },
+    "reference": {
+      "heading": "Endpoint reference",
+      "description": "Every endpoint with the fields it takes and the responses it gives. This is read from the OpenAPI specification of the API server, so it always matches the version that is running.",
+      "errors": "Errors",
+      "errorsDescription": "Every error response has this body. The status code tells what kind of error it is, and error.code the exact reason.",
+      "optional": "optional",
+      "unavailable": "The reference could not be loaded right now. The interactive reference has the same information.",
+      "permission": "Permission",
+      "anyKey": "Any valid key",
+      "noKey": "No key needed",
+      "requestBody": "Request body (JSON)",
+      "responses": "Responses",
+      "nullable": "Can be null"
+    },
+    "mcp": {
+      "heading": "Using the MCP server",
+      "description": "The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key's permissions allow.",
+      "url": "Server URL",
+      "placeholderKey": "The key in the examples below is made up, it will not work. Replace it with one of your own keys.",
+      "claudeCode": "Add it to Claude Code with:",
+      "otherClients": "Other clients take a similar configuration, with the URL and an Authorization header:"
+    }
+  },
+  "botInfo": {
+    "heading": "Додаток Discord",
+    "description": "Додаток HammerTime дозволяє отримувати коди часових міток, які легко скопіювати, безпосередньо в інтерфейсі Discord за допомогою команд зі знаком \"/\" та контекстного меню.",
+    "customizeSettingsGuest": "Деякі функції можна також налаштувати, <t1>увійшовши на сайт</t1>, а потім перейшовши на сторінку <t3>«Налаштування додатка»</t3> (до неї також можна перейти, натиснувши на своє ім’я користувача в бічній панелі).",
+    "customizeSettingsAuthenticated": "Деякі функції додатка також можна налаштувати на сторінці <t1>«Налаштування додатка»</t1> (доступ до якої також можна отримати, натиснувши на своє ім’я користувача в бічній панелі).",
+    "addAppLead": "Додайте додаток на свій сервер або до свого облікового запису та користуйтеся ним, коли вам потрібна мітка часу, але не хочеться відкривати браузер.",
+    "appDiscoveryLead": "Цей додаток можна знайти на сторінці \"App Discovery\" у Discord, яку можна переглянути тут:",
+    "appDiscoveryCta": "View on App Discovery",
+    "shareableLink": "Ви також можете поділитися з іншими наведеним нижче посиланням, що дозволить їм встановити додаток без зайвих відволікань:",
+    "webhookDeliveryStats": {
+      "title": "Webhook Delivery Times",
+      "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
+      "noData": "No delivery data has been recorded yet.",
+      "latencyChartTitle": "Response time",
+      "latencyAvgLabel": "Average",
+      "latencyP95Label": "95th percentile",
+      "latencyMedianLabel": "Median",
+      "latencyLimitLabel": "Discord response limit",
+      "healthChartTitle": "App health",
+      "successRateLabel": "Success rate"
+    },
+    "commandsReference": {
+      "title": "Довідник команд",
+      "description": "Нижче наведено перелік усіх команд та їхніх параметрів для довідки. Наразі на цій сторінці наведено ті самі описи, які ви бачите в Discord під час виконання команди, але згодом їх можуть доповнити додатковою інформацією та прикладами.",
+      "commandType": "Тип",
+      "commandTypeNames": {
+        "1": "команда із косою рискою (/)",
+        "2": "user context menu command",
+        "3": "message context menu command"
+      },
+      "totalExecutions": "Загальна кількість виконань (від початку підрахунку)",
+      "shortDescription": "Короткий опис",
+      "commandOptions": "Параметри",
+      "requiredOption": "Обов'язкове",
+      "removedOption": "Видалено",
+      "optionType": "Тип",
+      "optionTypes": {
+        "1": "Sub-command",
+        "2": "Sub-command Group",
+        "3": "String",
+        "4": "Integer",
+        "5": "Boolean",
+        "6": "User",
+        "7": "Channel",
+        "8": "Role",
+        "9": "Mentionable",
+        "10": "Номер",
+        "11": "Attachment"
+      },
+      "totalUses": "Загальна кількість використань (від початку підрахунку)",
+      "values": "Значення",
+      "valuesBetween": "<t0></t0>–<t2></t2>",
+      "minValue": "Мінімальне значення",
+      "maxValue": "Maximum value",
+      "length": "Довжина",
+      "lengthBetween": "<t0></t0>–<t2></t2>",
+      "minLength": "Мінімальна довжина",
+      "maxLength": "Maximum length",
+      "choices": "Допустимі значення:",
+      "usageGraphNoData": "Не знайдено останніх даних про використання",
+      "usageSources": {
+        "discord-bot": "Discord app",
+        "api": "API",
+        "mcp": "MCP"
+      },
+      "additionalDescription": {
+        "commands": {
+          "in": "Щоб внести зміни, необхідно вказати принаймні одну часову складову",
+          "ago": "Щоб внести зміни, необхідно вказати принаймні одну часову складову",
+          "add": "Щоб внести зміни, необхідно вказати принаймні одну часову складову",
+          "subtract": "Щоб внести зміни, необхідно вказати принаймні одну часову складову",
+          "Message Sent": "Визначає синтаксис позначки часу для моменту відправлення повідомлення",
+          "Message Last Edited": "Забезпечує синтаксис позначки часу для моменту останнього редагування повідомлення",
+          "Extract Timestamps": "Надає перелік усіх динамічних часових міток, виявлених у конкретному повідомленні"
+        }
+      }
+    }
+  },
+  "botSettings": {
+    "title": "Налаштування",
+    "description": "Нижче ви можете побачити поточні налаштування у застосунку HammerTime для кожного долученого профілю",
+    "learnMore": "Not sure what the app is or curious about what it can do? Visit the <t1>Discord App</t1> link to learn more.",
+    "advancedSettings": {
+      "toggleText": "Додаткові налаштування"
+    },
+    "defaultOption": "За замовчуванням",
+    "fields": {
+      "timezone": {
+        "displayName": "Часовий пояс"
+      },
+      "format": {
+        "displayName": "Формат"
+      },
+      "formatMinimalReply": {
+        "displayName": "Тільки для перегляду відповідь при використанні налаштувань формату"
+      },
+      "columns": {
+        "displayName": "Колонки"
+      },
+      "ephemeral": {
+        "displayName": "Тимчасовий"
+      },
+      "header": {
+        "displayName": "Заголовок"
+      },
+      "boldPreview": {
+        "displayName": "Попередній перегляд формату жирним шрифтом"
+      },
+      "defaultAtHour": {
+        "displayName": "Параметр \"{hourOptionName}\" для команди /{atCommandName}"
+      },
+      "defaultAtMinute": {
+        "displayName": "Параметр \"{minuteOptionName}\" для команди /{atCommandName}"
+      },
+      "defaultAtSecond": {
+        "displayName": "Параметр \"{secondOptionName}\" для команди /{atCommandName}"
+      },
+      "telemetry": {
+        "displayName": "Дозволити збір телеметричних даних",
+        "explanation": "Це повністю необов’язково і ніяк не впливає на вашу можливість користуватися ботом. Детальнішу інформацію дивіться на сторінці <t1></t1>."
+      },
+      "defaultAt12Hour": {
+        "displayName": "Параметр за замовчуванням «{hourOptionName}» для команди /{at12CommandName}"
+      }
+    },
+    "saveSuccess": "Ваші налаштування успішно збережено"
+  },
+  "design": {
+    "title": "Мова дизайну"
+  },
+  "global": {
+    "seoDescription": "Створення індикаторів часових позначок для повідомлень чату Discord",
+    "changeLanguage": "Змінити мову",
+    "notFound": {
+      "heading": "Сторінку не знайдено",
+      "content": "Тут нічого не видно.",
+      "suggestions": {
+        "heading": "Шукаєте щось?",
+        "description": "Ось декілька сторінок, які можуть допомогти:",
+        "picker": "Вибірник часових міток",
+        "botInfoDescription": "Інформація про застосунок Discord та доступні команди",
+        "discordCta": "Вам здається, що чогось не вистачає? Приєднуйтесь до сервера Discord і повідомте нам про це.",
+        "discordButton": "Приєднатися до сервера Discord"
+      }
+    },
+    "maintenanceMode": {
+      "heading": "Режим тех. обслуговування",
+      "content": {
+        "pleaseWait": "Додаток зараз оновлюється, будь ласка, спробуйте ще раз через кілька секунд.",
+        "joinSupportServer": "Якщо проблема не зникає більше кількох хвилин, будь ласка, приєднайтеся до сервера підтримки Discord і повідомте нам про це.",
+        "contactDeveloper": "Якщо проблема не вирішується протягом кількох хвилин, будь ласка, зверніться до розробника та повідомте йому про це."
+      },
+      "autoReload": "Сторінка оновиться автоматично <t1></t1>",
+      "reloadButton": "Оновити вручну",
+      "supportServerButton": "Сервер підтримки",
+      "contactDeveloperButton": "Звʼязатися із розробником",
+      "statusPageButton": "Статус серверів"
+    },
+    "incompleteTranslations": "Переклади неповні",
+    "contributeTranslations": "Зробити внесок",
+    "timezoneBadge": {
+      "currently": "Observed currently",
+      "atPickedDate": "Observed at picked time",
+      "currentlyAndAtPickedDate": "Observed currently & at picked time"
+    },
+    "copyToClipboard": "Копіювати в буфер обміну",
+    "copiedToClipboard": "Скопійовано!",
+    "jsDisabled": {
+      "title": "JavaScript необхідний",
+      "body": "Ваш браузер або не підтримує JavaScript, або він наразі вимкнений. Деякі браузери вимикають JavaScript за умовчанням з міркувань безпеки, але це необхідно для цієї програми. Увімкніть його та оновіть сторінку або скористайтеся іншим браузером."
+    },
+    "privacyUpdated": {
+      "title": "Privacy Policy updated.",
+      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+    },
+    "requestFailed": {
+      "title": "Щось пішло не так.",
+      "body": "Якщо це продовжуватиметься, вкажіть це посилання під час повідомлення про проблему:"
+    },
+    "readOnly": {
+      "title": "Режим «тільки для читання».",
+      "body": "Наразі можна переглядати всю інформацію, але такі дії, як збереження налаштувань або вхід у систему, наразі неможливі."
+    },
+    "nav": {
+      "menu": "Меню",
+      "botSettings": "Налаштування",
+      "profile": "Профіль",
+      "api": "API",
+      "legal": "Юридична інформація",
+      "analytics": "Аналітика"
+    },
+    "sidebar": {
+      "inputSettings": {
+        "title": "Налаштування введення",
+        "naturalLanguageInput": {
+          "label": "Поле введення @time",
+          "description": "Дозволити керувати вибраним часовим позначенням за допомогою природної мови (наприклад, «через 5 годин») через додаткове поле для введення вільного тексту. Аналогічно до нового тегу @time у Discord. Підтримується лише обмежена кількість мов."
+        },
+        "customDateInput": {
+          "label": "Custom date input",
+          "description": "Replace the browser default date input with a custom one."
+        },
+        "customTimeInput": {
+          "label": "Custom time input",
+          "description": "Замініть час за замовчуванням у браузері на власний. Це особливо корисно, якщо у вас виникають проблеми з вибором часу в мобільних браузерах."
+        },
+        "separateInputs": {
+          "label": "Окремі введення",
+          "description": "Відображення двох різних введень для дати та часу замість комбінованого (це не підтримується в деяких браузерах)"
+        },
+        "flatUi": {
+          "label": "Flatten interface",
+          "description": "Вимкнути ефекти тіні та висоти для полів введення та кнопок"
+        },
+        "timezoneStickyHeaders": {
+          "label": "Заголовки груп часових поясів",
+          "description": "Show sticky group headers (e.g. America, Europe) in the timezone selector dropdown."
+        },
+        "hourCycle": {
+          "label": "Формат часу",
+          "description": "Змінити спосіб відображення часу в усьому додатку, включаючи поле введення часу за власним форматом та попередній перегляд.",
+          "options": {
+            "default": "Мова за замовчуванням",
+            "h12": "12-hour",
+            "h24": "24-hour"
+          }
+        },
+        "firstDayOfWeek": {
+          "label": "Перший день тижня",
+          "description": "Змінити день, який слід вважати першим днем тижня в календарі для введення власного формату дати.",
+          "options": {
+            "default": "Мова за замовчуванням"
+          }
+        },
+        "advancedSettings": "Розширені налаштування введення"
+      },
+      "timeSync": {
+        "title": "Синхронізація часу",
+        "status": {
+          "syncing": "Зараз відбувається синхронізація системного годинника з нашими серверами. Будь ласка, зачекайте.",
+          "accurate": "Системний годинник працює точно.",
+          "potentiallyWrong": "Можливо, системний годинник налаштований неправильно.",
+          "value": "Різниця між місцевим часом і часом сервера становить {offset}."
+        },
+        "details": "Подробиці",
+        "syncButtonLabel": "Синхронізувати",
+        "roundTripDuration": "Round-trip duration",
+        "t0": "Часовий штамп передачі запиту клієнтом",
+        "t1": "Часовий штамп сервера, що фіксує момент отримання запиту",
+        "t2": "Часовий штамп сервера, зафіксований під час передачі відповіді",
+        "t3": "Часовий штамп отримання відповіді, вказаний клієнтом",
+        "timestampValue": "{value} s",
+        "offsetAmount": "{offset} мс",
+        "networkOffsetCell": "Виявлене зміщення (через мережу)"
+      },
+      "localSettings": {
+        "title": "Локальні налаштування"
+      },
+      "credits": {
+        "title": "Автори",
+        "developedBy": "Розробивши <t1></t1>",
+        "using": "Використовувати <t1></t1>",
+        "fontAwesomeFree": "Font Awesome Free",
+        "laravel": "Laravel",
+        "vueJs": "Vue.js",
+        "dateFns": "date-fns",
+        "vueTippy": "VueTippy",
+        "chrono": "chrono",
+        "hammerTimeCss": "HammerTimeCSS",
+        "translatedBy": "Перекладено <t1></t1>",
+        "openSourceSoftware": "Програмне забезпечення з відкритим кодом",
+        "viewSourceCode": "Переглянути початковий код",
+        "notAffiliated": "Цей проєкт не пов’язаний з Discord.",
+        "status": "Статус серверів"
+      },
+      "themeButton": {
+        "dark": "Темна тема",
+        "light": "Світла тема",
+        "system": "Використовувати системну тему"
+      }
+    },
+    "designEditor": {
+      "title": "Редактор дизайну",
+      "description": "Ви можете налаштувати багато аспектів зовнішнього вигляду веб-сайту за допомогою полів у таблиці нижче. Назви змінних базуються на ідентифікаторах у коді, тому їх неможливо перекласти. При оновленні сторінки значення будуть скинуті.",
+      "designPageLink": "Сторінка дизайну",
+      "exportInfo": "Ви можете експортувати свої зміни у файл UserStyle, який можна використовувати разом із розширенням, наприклад <t1>Stylus</t1>, щоб назавжди налаштувати зовнішній вигляд програми. Однак зверніть увагу, що ці змінні можуть змінитися в будь-який момент, що вимагатиме від вас ручного оновлення власних стилів.",
+      "export": "Експортувати як UserStyle",
+      "variableColumnHeader": "Змінна CSS",
+      "valueColumnHeader": "Значення"
+    }
+  },
+  "legal": {
+    "translations": {
+      "title": "Translated Content",
+      "text": "This project contains translations by volunteer translators and other members of the community. These translations are provided for users' convenience, and may not always be fully up-to-date. In all matters, the <t1>original language version</t1> of this page is considered effective."
+    },
+    "lastUpdated": "Last updated: <t1></t1>",
+    "privacy": {
+      "heading": "Privacy Policy",
+      "operator": "<t0></t0> (\"us\", \"we\", \"our\", or \"Developer\") operates the HammerTime website (the \"Site\"), and HammerTimeBot (the \"Bot\", or \"App\"), collectively the HammerTime Project (the \"Project\"). This page informs you of our policies regarding the collection, use and disclosure of Personal Information we receive from users of the Project (\"you\", \"User\", or collectively \"Users\").",
+      "notAffiliated": "Although the \"HammerTime\" name (\"Project Name\") is derived from the former name \"Hammer & Chisel\" of Discord, Inc. (\"Discord\")<t1></t1> the Project is not affiliated in any way, shape, or form, with Discord, nor M.C. Hammer, whose song<t3></t3> features this phrase prominently. The Developer holds no trademark or copyright over the Project Name.",
+      "infoCollection": {
+        "heading": "Information Collection And Use",
+        "pii": "While using the Project we do not ask nor encourage you to provide us with any Personally Identifiable Information (\"PII\", \"Personal Information\") that can be used to identify you as an individual. PII may include, but is not limited to: your name, birth date, national identification numbers, location, phone number.",
+        "auth": "Sign in is provided using Discord's OAuth 2 API (\"API\") which is also secured using HTTPS. During the OAuth authentication process our Site does not receive the username or password, only a token that can be used to verify the user's identity using this API. For performance reasons we store the basic information provided by the API (user ID, current username, display name, avatar link) locally.",
+        "removal": "This information is not removed from our database automatically if you deactivate your Discord account, so be sure to reach out to us if you would like your data removed."
+      },
+      "logData": {
+        "heading": "Log Data",
+        "browserInfo": "We collect information that your browser sends whenever you visit our Site (\"Log Data\"). This Log Data may include information such as your computer's IP address, operating system, browser type, browser version, the pages of our Site that you visit, the time and date of your visit.",
+        "thirdParty": "This Log Data is stored only within our server and is not shared with any third party. Log Data is used for diagnostic purposes, and shared with law enforcement agencies if explicitly requested. It is kept for up to 14 days and discarded afterwards.",
+        "debugging": "The Bot can receive interactions from Users via the Discord client, which includes slash commands and context menu commands (\"Action\", \"Command\", or collectively \"Commands\"). Slash commands can additionally be executed with User-supplied structured key-value pairs (\"Options\"). The Bot records Command executions for debugging purposes, namely: the Discord username and Snowflake identifier (\"ID\") of the User that executed the Command, the name of the Command (including all Options) and the ID of the Server the Command was executed in. This data is stored on the Project server for up to 30 days, and is only accessible by the Developer.",
+        "noPii": "When executing Commands you should avoid including any Personal Information. Some information may still be retained in our Application Log, so please contact us using the methods described at the end of this document to notify us if our intervention is needed."
+      },
+      "performance": {
+        "heading": "Performance Monitoring",
+        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
+        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
+        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
+        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
+        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+      },
+      "optOut": {
+        "heading": "Opt Out of Performance Monitoring",
+        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
+        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
+        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
+        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
+        "label": "Do not record performance traces of my visits",
+        "statusOptedOut": "You are currently opted out on this device.",
+        "statusNotOptedOut": "You are currently not opted out on this device.",
+        "saved": "Your choice was saved."
+      },
+      "telemetry": {
+        "heading": "Telemetry & Statistics",
+        "statsCollection": "In order to assess the Bot's usage and thereby drive development decisions (e.g. the addition/removal of features) a specific set of data about Commands and their usage may be collected (\"Telemetry\"). Telemetry information is limited to which command and options were used, and when they were used, without any identifying information (therefore it never includes server or user IDs, nor any user-supplied values, and is fully anonymous). Telemetry is stored indefinitely and statistics derived from it are intended to be displayed and shared publicly in aggregate form.",
+        "telemetryOptOut": "By using the Project, Users agree to the collection of Telemetry by default. If a User wishes to opt out of Telemetry collection, they may indicate their preference via the appropriate option on the <t1></t1> page."
+      },
+      "cookies": {
+        "heading": "Cookies",
+        "intro": "Cookies are files with small amount of data. Cookies are sent to your browser from a web site and stored on your computer's hard drive.",
+        "disable": "We use \"cookies\" to retain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our Site.",
+        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+        "session": "For logged in users a persistent cookie is used to remember the logged in status across browser sessions for 30 days. If you want to stop being remembered you can either sign out or clear the cookies set by our Site."
+      },
+      "rights": {
+        "heading": "Your Rights",
+        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
+        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+      },
+      "objection": {
+        "heading": "Right to Object",
+        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+      },
+      "security": {
+        "heading": "Security",
+        "noGuarantee": "The security of your Personal Information is important to us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While we strive to use commercially acceptable means to protect your Personal Information, we cannot guarantee its absolute security.",
+        "httpsCloudFlare": "The Site makes use of HTTPS using modern TLS encryption suites to protect the integrity and secure transport of data between the browser and our Site. However, we make use of CloudFlare's Reverse Proxy service, meaning some portion of the data sent to our Site passes through their servers. CloudFlare operates under their own <t1>privacy policy</t1>.",
+        "breachNotify": "In the event of a security breach all users will be notified within 24 hours of discovery through a notice posted on this website, in replies posted by the Bot and via an announcement in the Bot's Discord support server."
+      }
+    },
+    "terms": {
+      "heading": "Terms & Conditions",
+      "license": "All of the Project's source code is provided on GitHub as-is, without any warranty or liability. For the full license terms, please see the <t1>MIT license</t1>, a copy of which can be found in each repository. The terms outlined below apply to the version of the Project hosted by the Developer (\"Instance\") and the limitations imposed within are not to be treated as  restrictions on the usage of the Project source code.",
+      "noAbuse": "You must not set up automations to run Commands via the Instance repeatedly. This Bot is not meant to be used by automated tools, such as other bots, or any other software designed to mimic legitimate user activity. Instead of relying on our Bot's output for automation purposes, please refer to the documentation of the programming language used by your bot on how to generate and manipulate UNIX timestamps.",
+      "fuckWeb3": "This Instance shall not be used to aid in the process of training generative AI models, nor to help facilitate any events and/or transactions related to non-fungible tokens (\"NFTs\") or any form of cryptocurrency (e.g. Ethereum, Bitcoin).",
+      "accessRevocation": "Your access to the Instance may be revoked for any reason (including no reason) at the Developer's discretion. Reasons can include, but are not limited to: violation of these terms, intentional abuse of the Instance's features, threats of violence towards the Developer or any of the Project's contributors, use of the Instance for malicious purposes."
+    },
+    "changes": {
+      "heading": "Changes & Revisions",
+      "effectiveFrom": "The Terms & Conditions and Privacy Policy, collectively \"Documents\", are effective as of their last update date and will remain in effect except with respect to any changes in its provisions in the future, which will be in effect immediately after being posted on this page.",
+      "rightToChange": "We reserve the right to update or change these Documents at any time and you should check this page periodically. Your continued use of the Project after we post any modifications to the Documents on this page will constitute your acknowledgment of the modifications and your consent to abide and be bound by the modified Documents.",
+      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+    },
+    "contact": {
+      "heading": "Contact Us",
+      "whereToContact": "If you have any questions about these Documents or want to ask for the removal of any PII we store please contact us via <t1>the Bot's Discord server</t1> or using any of the methods listed on the <t3>Developer's website</t3>."
+    }
+  },
+  "profile": {
+    "title": "Профіль",
+    "intro": "The profile page allows you to manage your account information specifically related to the website. If you are looking for where to change defaults and other settings for the Discord app, visit the <t1>App Settings</t1> page.",
+    "information": {
+      "heading": "Profile Information",
+      "description": "Update your account's profile information.",
+      "displayName": "Display Name",
+      "hiddenFormats": "Formats hidden from picker table",
+      "saveSuccess": "Your profile has been updated successfully."
+    },
+    "accounts": {
+      "heading": "Connected Accounts",
+      "description": "You can link multiple accounts to your HammerTime account to be able to manage them in one place. The basic user information displayed here is automatically updated at most once an hour when you load this page.",
+      "discord": "Discord Accounts",
+      "crowdin": "Crowdin Accounts",
+      "noConnectedAccounts": "You do not have any accounts connected at the moment",
+      "linkAdditional": {
+        "heading": "Link Additional Accounts",
+        "description": "Use the buttons below to connect additional accounts to your current HammerTime account.",
+        "discord": {
+          "description": "If your profile picture or display name changed, you can also use this to update that information for any Discord account which is already linked.",
+          "authorize": "Authorize Discord account"
+        },
+        "crowdin": {
+          "description": "If you are a translator for the project, linking your Crowdin account lets you customize how your name appears in the translation credits, and also serves as an extra level of verification that these accounts belong to you in case you join the project's Discord server.",
+          "authorize": "Authorize Crowdin account"
+        }
+      }
+    },
+    "apiKeys": {
+      "heading": "API Keys",
+      "description": "API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account's settings, the same way the app commands do.",
+      "none": "You have not created any API keys yet.",
+      "limitReached": "You can have at most {max} API keys, revoke one to create another.",
+      "newKey": {
+        "heading": "Your new API key \"{name}\"",
+        "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
+      },
+      "create": {
+        "heading": "Create an API key",
+        "name": "Name",
+        "namePlaceholder": "What will it be used for?",
+        "account": "Acts as Discord account",
+        "scopes": "Permissions",
+        "expiry": "Expires",
+        "neverExpires": "Never",
+        "expiresInDays": "{count, plural, one {# день} few {# дні} many {# днів} other {# днів}}",
+        "submit": "Create key"
+      },
+      "scopes": {
+        "timestamps:create": "Generate timestamps",
+        "settings:read": "Read the app settings",
+        "settings:write": "Change the app settings"
+      },
+      "list": {
+        "actsAs": "Acts as: {accountName}",
+        "createdAt": "Created: {createdAt}",
+        "lastUsedAt": "Last used: {lastUsedAt}",
+        "neverUsed": "Never used",
+        "expiresAt": "Expires: {expiresAt}",
+        "expired": "Expired",
+        "rotate": "Rotate",
+        "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
+        "revoke": "Revoke",
+        "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
+      }
+    },
+    "creditOverrides": {
+      "heading": "Translation Credits",
+      "description": "Customize how you appear in the translation credits for each language where you are a contributor.",
+      "updateMethodLabel": "Update method",
+      "updateMethodDescription": "Copying from another language does not require manual review",
+      "updateMethodCopyLabel": "Copy from another language",
+      "updateMethodEditLabel": "Specify individual values",
+      "creditSourceLanguage": "Language to copy from",
+      "displayName": "Display Name",
+      "avatarProvider": "Avatar",
+      "avatarProviders": {
+        "discord": "Discord",
+        "gravatar": "Gravatar",
+        "libravatar": "Libravatar",
+        "crowdin": "Crowdin"
+      },
+      "gravatarEmail": "Email address",
+      "gravatarDescription": "<t1>Gravatar</t1> allows you to use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+      "avatarAccount": "Account",
+      "url": "Link",
+      "visibility": "Visibility",
+      "submit": "Submit for approval",
+      "saveSuccess": "Submitted for approval",
+      "saveHideSuccess": "Visibility updated",
+      "copySuccess": "Credits copied",
+      "cancel": "Cancel changes",
+      "statusPrefix": "Status",
+      "status": {
+        "approved": "Approved",
+        "inReview": "In review",
+        "rejected": "Rejected"
+      },
+      "currentlyApproved": "Currently approved values",
+      "reApprovalWarning": "Changing anything besides visibility will require a manual review. You can cancel the review request at any time from this page.",
+      "deleteOverride": "Remove override",
+      "deleteOverrideConfirm": "Are you sure you want to remove your translation credit override? Your entry will revert to the default information from Crowdin.",
+      "approvedValues": {
+        "displayName": "Name",
+        "avatarProvider": "Аватар з",
+        "avatarId": "Avatar ID",
+        "url": "Profile URL",
+        "visible": "Visible",
+        "hidden": "Hidden"
+      }
+    },
+    "deletion": {
+      "heading": "Account Deletion",
+      "description": "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.",
+      "deleteButton": "Delete Account",
+      "confirmDialog": {
+        "header": "Are you sure you want to delete your account?",
+        "body": "Once your account is deleted, all of its resources and data will be permanently deleted."
+      }
+    }
+  },
+  "timestampPicker": {
+    "howTo": "Виберіть дату, скопіюйте потрібну позначку часу зі стовпця {syntaxColName}, а потім вставте її будь-де в повідомлення чату. Результатом буде динамічна позначка часу, яка відображається по-різному для кожного залежно від власного часового поясу.",
+    "picker": {
+      "label": {
+        "date": "Дата",
+        "time": "Час",
+        "dateAndTime": "Дата і час",
+        "timezone": "Часовий пояс",
+        "naturalLanguageInput": "@time input",
+        "modeOffset": "Absolute Offset",
+        "modeZoneName": "Zone Name"
+      },
+      "button": {
+        "jumpToToday": "Jump to current month",
+        "contextRange": "<t0></t0>–<t2></t2>"
+      },
+      "tooltip": {
+        "setToCurrent": "Встановити поточний час",
+        "lock": "Заблокувати мітку часу через URL",
+        "unlock": "Розблокувати мітку часу",
+        "previousYear": "Попередній рік",
+        "previousMonth": "Попередній місяць",
+        "previousDecade": "Попереднє десятиліття",
+        "nextMonth": "Наступний місяць",
+        "nextYear": "Наступний рік",
+        "nextDecade": "Наступне десятиріччя"
+      },
+      "validation": {
+        "naturalLanguageParseError": "Could not parse natural language input"
+      }
+    },
+    "table": {
+      "syntaxColumn": "Синтаксис чату",
+      "resultColumn": "Приклад результату",
+      "editFormats": "Customize formats",
+      "resetFormats": "Reset to defaults",
+      "hideFormat": "Hide this format",
+      "showFormat": "Show this format",
+      "unhideInProfile": "Unhide in profile settings"
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "description": "This section is English-only for now, and it's heavily based on content from <t1>our Discord server</t1>. Some links might not work as expected unless you are a member."
+    },
+    "usefulLinks": {
+      "lead": "Вам також можуть бути корисними:",
+      "server": {
+        "header": "Офіційний сервер HammerTime",
+        "p": "Обговоріть сайт, перевірте синтаксис і запропонуйте функції"
+      },
+      "bot": {
+        "header": "Програма HammerTime",
+        "p": "Створюйте індикатори часових позначок прямо з Discord, використовуючи слеш-команди"
+      },
+      "oldSite": {
+        "header": "HammerTime Old Website",
+        "p": "The old website of the project, still available until further notice"
+      },
+      "textColor": {
+        "header": "Генератор <t1>Кольорового</t1> тексту від Rebane",
+        "p": "Проста програма, яка створює кольорові повідомлення Discord, використовуючи коди кольорів ANSI"
+      },
+      "subreddit": {
+        "p": "The community hosting weekly challenges for an underrated racing game that inspired the creation of this project"
+      },
+      "competitors": {
+        "lead": {
+          "p1": "Did you know that HammerTime is not the only tool for generating timestamps?",
+          "p2": "You may want to check out these other Discord timestamp generators to find one that works best for you:"
+        }
+      }
+    }
+  }
+}

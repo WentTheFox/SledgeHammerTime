@@ -1,0 +1,658 @@
+{
+  "addApp": {
+    "title": "Uygulamayı eklemek istediğin yeri seç",
+    "user": {
+      "title": "Uygulamalarıma Ekle",
+      "description": "Bu uygulamayı her yerde kullan!"
+    },
+    "guild": {
+      "title": "Sunucuya ekle",
+      "description": "Bu uygulamayı ekleyerek sunucunu özelleştir."
+    }
+  },
+  "analytics": {
+    "heading": "Sayfa Görüntüleme Analitiği",
+    "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
+    "collectionMethod": "Veriler, sınırlı sayıdaki sayfaya gönderilen yanıtlara dayanarak sunucu tarafında toplanır. Sayfa görüntülemeleri bireysel olarak kaydedilir, ancak bir arka plan işlemi tarafından günlük olarak birleştirilir.",
+    "lastUpdated": "Sunucu yükünü azaltmak amacıyla, bu sayfadaki bilgiler kısa süreliğine önbelleğe alınmaktadır. Gördüğünüz veriler en son <t1></t1> güncellendi.",
+    "charts": {
+      "dailyTotal": "Günlük Toplam Sayfa Görüntüleme",
+      "breakdown": "Sayfa Görüntüleme Dağılımı",
+      "byPage": "Sayfalara Göre",
+      "byLanguage": "Dile Göre"
+    },
+    "values": {
+      "unknown": "Bilinmeyen"
+    }
+  },
+  "api": {
+    "heading": "API Erişimi",
+    "description": "Kendi programlarınız üzerinden zaman damgaları oluşturun ve uygulama ayarlarınızı değiştirin. Her uç noktası bir uygulama komutuna karşılık gelir ve istekler, anahtarın oluşturulduğu Discord hesabının ayarlarına göre işlenir.",
+    "overview": {
+      "baseUrl": "Ana URL",
+      "reference": "Etkileşimli dokümantasyon",
+      "spec": "OpenAPI spesifikasyonu"
+    },
+    "keys": {
+      "loginPrompt": "API anahtarları oluşturmak için giriş yapın. Bu anahtarlar, profilinize bağlı Discord hesaplarından biri adına işlem yapar."
+    },
+    "usage": {
+      "heading": "API Kullanımı",
+      "authentication": "Her isteğin Authorization başlığında anahtarınızı Bearer token olarak gönderin.",
+      "example": "Bu örnek, kayıtlı saat diliminize göre bugün saat 18.30 için bir zaman damgası döndürür. Örneklerdeki anahtar gerçek değildir, kendi anahtarınızı kullanın:",
+      "limits": "İstekler, her anahtar için ayrı ayrı hız sınırına tabidir. Her yanıtın RateLimit başlıkları, mevcut hız sınırı durumunuzu gösterir. 429 durum koduyla dönen yanıtlarda ise ne kadar süre beklemeniz gerektiğini belirten bir Retry-After başlığı bulunur.",
+      "statistics": "Çalıştırmalar, uygulama komutları gibi sayılır ve uygulama ayarlarınızdan telemetriyi devre dışı bırakmadığınız sürece yanıtta bunun kaçıncı çalıştırma olduğu belirtilir."
+    },
+    "permissions": {
+      "heading": "İzinler",
+      "description": "Her anahtar, oluşturulurken verilen izinlere sahiptir. Bu sayfanın geri kalanında bu izinler aşağıdaki kodlarla belirtilir.",
+      "me": "Her anahtar, izinlerinden bağımsız olarak sahip olduğu izinleri öğrenmek için <t1></t1> uç noktasını kullanabilir.",
+      "columns": {
+        "permission": "İzin",
+        "allows": "Sağladığı Yetki"
+      },
+      "scopes": {
+        "timestamps:create": "Anahtarın işlem yaptığı Discord hesabı adına, zaman damgası uç noktaları ve MCP araçları aracılığıyla zaman damgaları oluşturma.",
+        "settings:read": "İlgili hesabın uygulama ayarlarını görüntüleme.",
+        "settings:write": "İlgili hesabın uygulama ayarlarını değiştirme. Yalnızca istekte gönderilen alanlar değiştirilir."
+      }
+    },
+    "reference": {
+      "heading": "Uç nokta referansı",
+      "description": "Her uç noktanın kabul ettiği alanlar ve döndürdüğü yanıtlar burada listelenir. Bu bilgiler doğrudan API sunucusunun OpenAPI spesifikasyonundan alındığı için her zaman çalışan sürümle uyumludur.",
+      "errors": "Hatalar",
+      "errorsDescription": "Her hata yanıtı bu yapıya sahiptir. Durum kodu hatanın türünü, error.code ise tam nedenini belirtir.",
+      "optional": "isteğe bağlı",
+      "unavailable": "Referans bilgileri şu anda yüklenemiyor. Aynı bilgilere etkileşimli dokümantasyondan ulaşabilirsiniz.",
+      "permission": "İzin",
+      "anyKey": "Herhangi bir geçerli anahtar",
+      "noKey": "Anahtar gerekmez",
+      "requestBody": "İstek gövdesi (JSON)",
+      "responses": "Yanıtlar",
+      "nullable": "Can be null"
+    },
+    "mcp": {
+      "heading": "MCP sunucusunu kullanma",
+      "description": "MCP sunucusu, Streamable HTTP iletişim yöntemini ve aynı anahtarları kullanır. Her komut ve ayarlar için ayrı bir araç sunar. Yalnızca anahtarınızın izin verdiği araçlara erişebilirsiniz.",
+      "url": "Sunucu Adresi",
+      "placeholderKey": "Aşağıdaki örneklerde kullanılan anahtar gerçek değildir ve çalışmayacaktır. Bu anahtarı kendi anahtarlarınızdan biriyle değiştirin.",
+      "claudeCode": "Claude Code'a şu komutla ekleyin:",
+      "otherClients": "Diğer istemciler de URL ve Authorization başlığını içeren benzer bir yapılandırma kullanır:"
+    }
+  },
+  "botInfo": {
+    "heading": "Discord Uygulaması",
+    "description": "HammerTime Uygulaması, slash ve bağlam menüsü komutlarını kullanarak Discord kullanıcı arayüzü içerisinden kolayca kopyalanabilir zaman damgası kodları almanızı sağlar.",
+    "customizeSettingsGuest": "Bazı işlevleri, <t1>giriş yapıp</t1> ardından <t3>Uygulama Ayarları</t3> sayfasına gidilerek de özelleştirilebilir (bu sayfaya kenar çubuğundaki kullanıcı adınıza tıklayarak da ulaşabilirsiniz).",
+    "customizeSettingsAuthenticated": "Bazı işlevleri, <t1>Uygulama Ayarları</t1> sayfası ziyaret edilerek de özelleştirilebilir (bu sayfaya kenar çubuğundaki kullanıcı adınıza tıklayarak da erişilebilir).",
+    "addAppLead": "Uygulamayı sunucunuza veya hesabınıza ekleyin ve tarayıcıyı açmakla uğraşmak istemeyip bir zaman damgasına ihtiyaç duyduğunuzda kullanın.",
+    "appDiscoveryLead": "Uygulamayı, buradan göz atabileceğiniz Discord Uygulama Dizini sayfasında bulabilirsiniz:",
+    "appDiscoveryCta": "Uygulama Dizininde Görüntüle",
+    "shareableLink": "Ayrıca, başkalarının uygulamayı herhangi bir ek dikkat dağıtıcı unsur olmadan eklemesini sağlayan aşağıdaki bağlantıyı paylaşabilirsiniz:",
+    "webhookDeliveryStats": {
+      "title": "Webhook İletim Süreleri",
+      "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
+      "noData": "Henüz herhangi bir iletim verisi kaydedilmedi.",
+      "latencyChartTitle": "Yanıt süresi",
+      "latencyAvgLabel": "Ortalama",
+      "latencyP95Label": "95. yüzdelik",
+      "latencyMedianLabel": "Medyan",
+      "latencyLimitLabel": "Discord yanıt süresi sınırı",
+      "healthChartTitle": "Uygulama durumu",
+      "successRateLabel": "Başarı oranı"
+    },
+    "commandsReference": {
+      "title": "Komut Kılavuzu",
+      "description": "Aşağıda, incelemeniz için tüm komutların ve seçeneklerinin bir listesini bulabilirsiniz. Bu sayfa şu anda, komutu çalıştırırken Discord'da göreceğiniz açıklamaların aynısını sunmaktadır; ancak ilerleyen zamanlarda ek bilgiler ve örneklerle genişletilebilir.",
+      "commandType": "Tür",
+      "commandTypeNames": {
+        "1": "slash komutu",
+        "2": "user context menu command",
+        "3": "mesaj bağlam menüsü komutu"
+      },
+      "totalExecutions": "Toplam çalıştırılma sayısı (saymaya başladığımızdan beri)",
+      "shortDescription": "Kısa Açıklama",
+      "commandOptions": "Seçenekler",
+      "requiredOption": "Gerekli",
+      "removedOption": "Kaldırıldı",
+      "optionType": "Tür",
+      "optionTypes": {
+        "1": "Sub-command",
+        "2": "Sub-command Group",
+        "3": "Metin",
+        "4": "Tam Sayı",
+        "5": "Evet/Hayır",
+        "6": "User",
+        "7": "Channel",
+        "8": "Role",
+        "9": "Mentionable",
+        "10": "Sayı",
+        "11": "Attachment"
+      },
+      "totalUses": "Toplam kullanım sayısı (saymaya başladığımızdan beri)",
+      "values": "Değerler",
+      "valuesBetween": "<t0></t0>–<t2></t2>",
+      "minValue": "Minimum değer",
+      "maxValue": "Maximum value",
+      "length": "Uzunluk",
+      "lengthBetween": "<t0></t0>–<t2></t2>",
+      "minLength": "Minimum uzunluk",
+      "maxLength": "Maximum length",
+      "choices": "Olası değerler:",
+      "usageGraphNoData": "Son zamanlara ait kullanım verisi yok",
+      "usageSources": {
+        "discord-bot": "Discord uygulaması",
+        "api": "API",
+        "mcp": "MCP"
+      },
+      "additionalDescription": {
+        "commands": {
+          "in": "Değiştirmek için en az bir zaman bileşeni belirtmelisiniz",
+          "ago": "Değiştirmek için en az bir zaman bileşeni belirtmelisiniz",
+          "add": "Değiştirmek için en az bir zaman bileşeni belirtmelisiniz",
+          "subtract": "Değiştirmek için en az bir zaman bileşeni belirtmelisiniz",
+          "Message Sent": "Bir mesajın gönderildiği zamana ait zaman damgası kodunu sağlar",
+          "Message Last Edited": "Bir mesajın düzenlendiği zamana ait zaman damgası kodunu sağlar",
+          "Extract Timestamps": "Belirli bir mesajda bulunan tüm dinamik zaman damgalarının bir listesini sağlar"
+        }
+      }
+    }
+  },
+  "botSettings": {
+    "title": "Uygulama Ayarları",
+    "description": "Aşağıda, HammerTime Uygulaması'na bağlı her bir hesabınız için mevcut ayarlarınızı görebilirsiniz.",
+    "learnMore": "Uygulamanın ne olduğunu veya neler yapabildiğini merak ediyorsanız, daha fazla bilgi için <t1>Discord Uygulaması</t1> bağlantısını ziyaret edebilirsiniz.",
+    "advancedSettings": {
+      "toggleText": "Gelişmiş ayarlar"
+    },
+    "defaultOption": "Varsayılan",
+    "fields": {
+      "timezone": {
+        "displayName": "Zaman dilimi"
+      },
+      "format": {
+        "displayName": "Biçim"
+      },
+      "formatMinimalReply": {
+        "displayName": "Biçim seçeneği kullanıldığında yalnızca önizleme olarak yanıtla"
+      },
+      "columns": {
+        "displayName": "Sütunlar"
+      },
+      "ephemeral": {
+        "displayName": "Geçici"
+      },
+      "header": {
+        "displayName": "Başlık"
+      },
+      "boldPreview": {
+        "displayName": "Biçim önizlemesini kalın yap"
+      },
+      "defaultAtHour": {
+        "displayName": "/{atCommandName} komutu için varsayılan \"{hourOptionName}\" seçeneği"
+      },
+      "defaultAtMinute": {
+        "displayName": "/{atCommandName} komutu için varsayılan \"{minuteOptionName}\" seçeneği"
+      },
+      "defaultAtSecond": {
+        "displayName": "/{atCommandName} komutu için varsayılan \"{secondOptionName}\" seçeneği"
+      },
+      "telemetry": {
+        "displayName": "Telemetri toplanmasına izin ver",
+        "explanation": "Bu tamamen isteğe bağlı olup botu kullanmanızı hiçbir şekilde etkilemez. Detaylar için <t1></t1> sayfasına göz atabilirsiniz."
+      },
+      "defaultAt12Hour": {
+        "displayName": "/{at12CommandName} komutu için varsayılan \"{hourOptionName}\" seçeneği"
+      }
+    },
+    "saveSuccess": "Ayarlarınız başarıyla kaydedildi."
+  },
+  "design": {
+    "title": "Tasarım Dili"
+  },
+  "global": {
+    "seoDescription": "Discord mesajları için zaman damgaları oluştur",
+    "changeLanguage": "Dili değiştir",
+    "notFound": {
+      "heading": "Sayfa bulunamadı",
+      "content": "Burada görülecek bir şey yok.",
+      "suggestions": {
+        "heading": "Bir şey mi arıyorsunuz?",
+        "description": "Yardımcı olabilecek bazı sayfalar şunlardır:",
+        "picker": "Zaman Damgası Seçici",
+        "botInfoDescription": "Discord uygulaması ve mevcut komutlar hakkında bilgi",
+        "discordCta": "Bir şeylerin eksik olduğunu mu düşünüyorsunuz? Discord sunucusuna katılın ve bize bildirin.",
+        "discordButton": "Discord Sunucusuna Katıl"
+      }
+    },
+    "maintenanceMode": {
+      "heading": "Bakım Modu",
+      "content": {
+        "pleaseWait": "Uygulama şu anda güncelleniyor, lütfen birkaç saniye sonra tekrar deneyin.",
+        "joinSupportServer": "Sorun birkaç dakikadan fazla devam ederse, lütfen Discord destek sunucumuza katılın ve bize bildirin.",
+        "contactDeveloper": "Sorun birkaç dakikadan fazla devam ederse, lütfen geliştiriciyle iletişime geçin ve durumu bildirin."
+      },
+      "autoReload": "Sayfa otomatik olarak <t1></t1> yeniden yüklenecek",
+      "reloadButton": "Manuel olarak yeniden yükle",
+      "supportServerButton": "Destek Sunucusu",
+      "contactDeveloperButton": "Geliştiriciyle İletişime Geç",
+      "statusPageButton": "Durum Sayfası"
+    },
+    "incompleteTranslations": "Çeviriler tamamlanmadı",
+    "contributeTranslations": "Katkıda Bulun",
+    "timezoneBadge": {
+      "currently": "Şu anda geçerli",
+      "atPickedDate": "Seçilen zamanda geçerli",
+      "currentlyAndAtPickedDate": "Şu anda ve seçilen zamanda geçerli"
+    },
+    "copyToClipboard": "Panoya kopyala",
+    "copiedToClipboard": "Panoya kopyalandı!",
+    "jsDisabled": {
+      "title": "JavaScript gerekli",
+      "body": "Tarayıcınız JavaScript'i desteklemiyor veya şu anda devre dışı. Bazı tarayıcılar güvenlik için JavaScript'i devre dışı bırakır, ancak bu siteyi kullanabilmek için JavaScript'i etkinleştirmeniz gerekmekte. Lütfen etkinleştirin ve sayfayı yenileyin veya farklı bir tarayıcı kullanın."
+    },
+    "privacyUpdated": {
+      "title": "Privacy Policy updated.",
+      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+    },
+    "requestFailed": {
+      "title": "Something went wrong.",
+      "body": "If it keeps happening, include this reference when you report the problem:"
+    },
+    "readOnly": {
+      "title": "Read-only mode.",
+      "body": "Her şey hala görüntülenebilir, fakat giriş yapma veya ayar kaydetme seçenekleri anlık olarak olası değil."
+    },
+    "nav": {
+      "menu": "Menü",
+      "botSettings": "Uygulama Ayarları",
+      "profile": "Profil",
+      "api": "API",
+      "legal": "Yasal Bilgiler",
+      "analytics": "Analitikler"
+    },
+    "sidebar": {
+      "inputSettings": {
+        "title": "Girdi ayarları",
+        "naturalLanguageInput": {
+          "label": "@time giriş alanı",
+          "description": "Seçili zaman damgasının, ek bir serbest metin alanı üzerinden doğal dil kullanılarak (örn. “5 saat içinde”) değiştirilmesine izin verir. Yeni Discord @time etiketine benzer bir yapıdadır. Yalnızca sınırlı sayıda dil desteklenmektedir."
+        },
+        "customDateInput": {
+          "label": "Özel tarih girişi",
+          "description": "Tarayıcının varsayılan tarih girişini özel bir girişle değiştirin."
+        },
+        "customTimeInput": {
+          "label": "Özel zaman girişi",
+          "description": "Tarayıcının varsayılan zaman girişini özel bir girişle değiştirin. Bu, özellikle mobil tarayıcılarda zaman seçmekte zorlanıyorsanız faydalıdır."
+        },
+        "separateInputs": {
+          "label": "Girdileri ayır",
+          "description": "Tarih ve saat için birleşik girdi yerine iki farklı ayrı girdi görüntüleyin (bazı tarayıcılarda desteklenmez)"
+        },
+        "flatUi": {
+          "label": "Düzleştirilmiş arayüz",
+          "description": "Girişler ve butonlardaki gölge ve yükseklik efektlerini devre dışı bırakın"
+        },
+        "timezoneStickyHeaders": {
+          "label": "Zaman dilimi grup başlıkları",
+          "description": "Zaman dilimi seçici açılır menüsünde yapışkan grup başlıklarını (ör. America, Europe) göster."
+        },
+        "hourCycle": {
+          "label": "Zaman biçimi",
+          "description": "Özel saat girişi ve önizlemeler dahil olmak üzere, uygulama genelinde saatin görüntülenme şeklini değiştirin.",
+          "options": {
+            "default": "Dil varsayılanı",
+            "h12": "12 saat",
+            "h24": "24 saat"
+          }
+        },
+        "firstDayOfWeek": {
+          "label": "Haftanın ilk günü",
+          "description": "Özel tarih girişi takviminde hangi günün haftanın ilk günü olarak kabul edileceğini değiştirin.",
+          "options": {
+            "default": "Dil varsayılanı"
+          }
+        },
+        "advancedSettings": "Gelişmiş giriş ayarları"
+      },
+      "timeSync": {
+        "title": "Zaman Senkronizasyonu",
+        "status": {
+          "syncing": "Sistem saatiniz şu anda sunucularımızla senkronize ediliyor, lütfen bekleyin.",
+          "accurate": "Sistem saatiniz doğru.",
+          "potentiallyWrong": "Sistem saatiniz yanlış olabilir.",
+          "value": "Yerel ile sunucu saati arasındaki fark {offset}'dir."
+        },
+        "details": "Ayrıntılar",
+        "syncButtonLabel": "Senkronize et",
+        "roundTripDuration": "Gidiş-dönüş süresi",
+        "t0": "İsteğin, istemci tarafından gönderildiği ana ait zaman damgası.",
+        "t1": "İsteğin sunucu tarafındaki alınma zaman damgası",
+        "t2": "Yanıtın, sunucu tarafından gönderildiği ana ait zaman damgası.",
+        "t3": "Yanıtın istemci tarafından alındığı zaman damgası",
+        "timestampValue": "{value} s",
+        "offsetAmount": "{offset} ms",
+        "networkOffsetCell": "Algılanan Ofset (Ağ üzerinden)"
+      },
+      "localSettings": {
+        "title": "Yerel Ayarlar"
+      },
+      "credits": {
+        "title": "Katkıda Bulunanlar",
+        "developedBy": "<t1></t1> Tarafından geliştirdi",
+        "using": "Kullanılanlar <t1></t1>",
+        "fontAwesomeFree": "Font Awesome Free",
+        "laravel": "Laravel",
+        "vueJs": "Vue.js",
+        "dateFns": "date-fns",
+        "vueTippy": "VueTippy",
+        "chrono": "chrono",
+        "hammerTimeCss": "HammerTimeCSS",
+        "translatedBy": "Çevirenler <t1></t1>",
+        "openSourceSoftware": "Açık kaynak kodlu yazılım",
+        "viewSourceCode": "Kaynak kodunu görüntüle",
+        "notAffiliated": "Bu proje Discord ile bağlantılı değildir.",
+        "status": "Hizmet durumu"
+      },
+      "themeButton": {
+        "dark": "Koyu Tema",
+        "light": "Açık Tema",
+        "system": "Sistem temasını kullan"
+      }
+    },
+    "designEditor": {
+      "title": "Tasarım Editörü",
+      "description": "Aşağıdaki tabloda yer alan girdileri kullanarak web sitesinin görünümünün birçok yönünü ayarlayabilirsiniz. Değişken adları koddaki tanımlayıcılara dayanmaktadır ve bu nedenle çevrilemez. Sayfa yenilendiğinde değerler sıfırlanacaktır.",
+      "designPageLink": "Tasarım Sayfası",
+      "exportInfo": "Değişikliklerinizi, uygulamanın görünümünü kalıcı olarak özelleştirmek için <t1>Stylus</t1> gibi bir uzantıyla kullanılabilecek bir UserStyle dosyasına aktarabilirsiniz. Ancak, bu değişkenlerin herhangi bir noktada değişebileceğini ve özel stillerinizi manuel olarak güncellemenizi gerektirebileceğini unutmayın.",
+      "export": "UserStyle olarak dışa aktar",
+      "variableColumnHeader": "CSS Değişkeni",
+      "valueColumnHeader": "Değer"
+    }
+  },
+  "legal": {
+    "translations": {
+      "title": "Çevrilmiş İçerik",
+      "text": "Bu proje, gönüllü çevirmenler ve topluluğun diğer üyeleri tarafından yapılan çevirileri içerir. Bu çeviriler kullanıcılara kolaylık olması amacıyla sunulmaktadır ve her zaman tamamen güncel olmayabilir. Her türlü durumda, bu sayfanın <t1>orijinal dil sürümü</t1> esas alınır."
+    },
+    "lastUpdated": "Son güncelleme: <t1></t1>",
+    "privacy": {
+      "heading": "Gizlilik Politikası",
+      "operator": "<t0></t0> (\"biz\", \"bizim\" veya \"Geliştirici\"); topluca HammerTime Projesi (\"Proje\") olarak anılan HammerTime web sitesini (\"Site\") ve HammerTimeBot'u (\"Bot\" veya \"Uygulama\") işletmektedir. Bu sayfa, Proje kullanıcılarından (\"siz\", \"Kullanıcı\" veya topluca \"Kullanıcılar\") aldığımız Kişisel Bilgilerin toplanması, kullanımı ve ifşasına ilişkin politikalarımız hakkında sizi bilgilendirir.",
+      "notAffiliated": "\"HammerTime\" adı (\"Proje Adı\"), Discord, Inc.'in (\"Discord\") eski adı olan \"Hammer & Chisel\"dan türetilmiş olsa da<t1></t1>; Proje'nin Discord veya şarkısında<t3></t3> bu ifadenin belirgin bir şekilde geçtiği M.C. Hammer ile hiçbir şekilde bağlantısı yoktur. Geliştirici, Proje Adı üzerinde herhangi bir ticari marka veya telif hakkına sahip değildir.",
+      "infoCollection": {
+        "heading": "Bilgi Toplama ve Kullanma",
+        "pii": "Projeyi kullanırken; sizi bir birey olarak tanımlamak için kullanılabilecek herhangi bir Kişisel Olarak Tanımlanabilir Bilgiyi (\"PII\", \"Kişisel Bilgiler\") bize sağlamanızı talep etmiyor ve sizi bu konuda teşvik etmiyoruz. Kişisel Bilgiler; adınızı, doğum tarihinizi, ulusal kimlik numaralarınızı, konumunuzu ve telefon numaranızı içerebilir ancak bunlarla sınırlı değildir.",
+        "auth": "Oturum açma işlemi, güvenliği aynı zamanda HTTPS ile sağlanan Discord'un OAuth 2 API'si (\"API\") kullanılarak gerçekleştirilir. OAuth kimlik doğrulama süreci sırasında Sitemiz kullanıcı adını veya şifreyi almaz; bunun yerine yalnızca bu API kullanılarak kullanıcının kimliğini doğrulamak için kullanılabilecek bir belirteç (token) alır. Performans nedenleriyle; API tarafından sağlanan temel bilgileri (kullanıcı kimliği, mevcut kullanıcı adı, görünen ad, avatar bağlantısı) yerel olarak saklamaktayız.",
+        "removal": "Discord hesabınızı devre dışı bırakmanız durumunda bu bilgiler veri tabanımızdan otomatik olarak silinmez; bu nedenle verilerinizin silinmesini istiyorsanız bizimle iletişime geçtiğinizden emin olun."
+      },
+      "logData": {
+        "heading": "Günlük Verileri",
+        "browserInfo": "Sitemizi her ziyaret ettiğinizde tarayıcınızın gönderdiği bilgileri (\"Günlük Verileri\") topluyoruz. Bu Günlük Verileri; bilgisayarınızın IP adresi, işletim sistemi, tarayıcı türü, tarayıcı sürümü, Sitemizde ziyaret ettiğiniz sayfalar ile ziyaretinizin saati ve tarihi gibi bilgileri içerebilir.",
+        "thirdParty": "Bu Günlük Verileri yalnızca sunucumuzda saklanmakta olup herhangi bir üçüncü tarafla paylaşılmamaktadır. Günlük Verileri tanılama amaçlı kullanılmakta ve açıkça talep edilmesi halinde kolluk kuvvetleriyle paylaşılmaktadır. Bu veriler 14 güne kadar saklanmakta ve sonrasında silinmektedir.",
+        "debugging": "Bot; Discord istemcisi aracılığıyla Kullanıcılardan, eğik çizgi komutları ve bağlam menüsü komutlarını (\"Eylem\", \"Komut\" veya topluca \"Komutlar\") içeren etkileşimler alabilir. Eğik çizgi komutları ek olarak Kullanıcı tarafından sağlanan yapılandırılmış anahtar-değer çiftleri (\"Seçenekler\") ile çalıştırılabilir. Bot; hata ayıklama amacıyla Komut çalıştırma işlemlerini, yani Komutu çalıştıran Kullanıcının Discord kullanıcı adını ve Snowflake tanımlayıcısını (\"ID\"), (tüm Seçenekler dahil olmak üzere) Komut adını ve Komutun çalıştırıldığı Sunucunun ID'sini kaydeder. Bu veriler Proje sunucusunda 30 güne kadar saklanır ve yalnızca Geliştirici tarafından erişilebilir.",
+        "noPii": "Komutları çalıştırırken herhangi bir Kişisel Bilgiyi dahil etmekten kaçınmalısınız. Bazı bilgiler Uygulama Günlüğümüzde yine de saklanabilir; bu nedenle müdahalemize ihtiyaç duyulması halinde bizi bilgilendirmek için lütfen bu belgenin sonunda açıklanan yöntemleri kullanarak bizimle iletişime geçin."
+      },
+      "performance": {
+        "heading": "Performance Monitoring",
+        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
+        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
+        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
+        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
+        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+      },
+      "optOut": {
+        "heading": "Opt Out of Performance Monitoring",
+        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
+        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
+        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
+        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
+        "label": "Do not record performance traces of my visits",
+        "statusOptedOut": "You are currently opted out on this device.",
+        "statusNotOptedOut": "You are currently not opted out on this device.",
+        "saved": "Your choice was saved."
+      },
+      "telemetry": {
+        "heading": "Telemetri ve İstatistikler",
+        "statsCollection": "Bot'un kullanımını değerlendirmek ve böylece geliştirme kararlarına (ör. özelliklerin eklenmesi/kaldırılması) yön vermek amacıyla; Komutlar ve bunların kullanımına ilişkin belirli bir veri kümesi toplanabilir (\"Telemetri\"). Telemetri bilgileri; herhangi bir tanımlayıcı bilgi içermeksizin (dolayısıyla asla sunucu veya kullanıcı kimliklerini ya da kullanıcı tarafından sağlanan değerleri içermez ve tamamen anonimdir), hangi komutun ve seçeneklerin kullanıldığı ve bunların ne zaman kullanıldığı ile sınırlıdır. Telemetri süresiz olarak saklanır ve bundan türetilen istatistiklerin, toplu biçimde kamuya açık olarak görüntülenmesi ve paylaşılması amaçlanmaktadır.",
+        "telemetryOptOut": "Kullanıcılar, Projeyi kullanarak Telemetri toplanmasını varsayılan olarak kabul eder. Bir Kullanıcı Telemetri toplanmasını devre dışı bırakmak isterse, <t1></t1> sayfasındaki uygun seçenek aracılığıyla tercihini belirtebilir."
+      },
+      "cookies": {
+        "heading": "Çerezler",
+        "intro": "Çerezler, az miktarda veri içeren dosyalardır. Çerezler, bir web sitesinden tarayıcınıza gönderilir ve bilgisayarınızın sabit diskinizde saklanır.",
+        "disable": "Bilgileri saklamak için \"çerezler\" kullanıyoruz. Tarayıcınıza tüm çerezleri reddetmesi veya bir çerez gönderildiğinde bunu belirtmesi talimatını verebilirsiniz. Ancak, çerezleri kabul etmezseniz, sitemizin bazı bölümlerini kullanamayabilirsiniz.",
+        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+        "session": "Oturum açan kullanıcılar için, oturum durumunu tarayıcı oturumları arasında 30 gün boyunca hatırlamak için kalıcı bir çerez kullanılır. Hatırlanmayı durdurmak istiyorsanız, çıkış yapabilir veya sitemiz tarafından ayarlanan çerezleri temizleyebilirsiniz."
+      },
+      "rights": {
+        "heading": "Your Rights",
+        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
+        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+      },
+      "objection": {
+        "heading": "Right to Object",
+        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+      },
+      "security": {
+        "heading": "Güvenlik",
+        "noGuarantee": "Kişisel Bilgilerinizin güvenliği bizim için önemlidir, ancak internet üzerinden veri aktarımının veya elektronik depolamanın hiçbir yolunun %100 güvenli olmadığını unutmayın. Kişisel Bilgilerinizi korumak için ticari olarak kabul edilebilir araçlar kullanmak için çaba göstersek de, mutlak güvenliğini garanti edemeyiz.",
+        "httpsCloudFlare": "Site, tarayıcı ile Sitemiz arasında verilerin bütünlüğünü korumak ve güvenli bir şekilde taşınmasını sağlamak için modern TLS şifrelemesini içeren HTTPS'den yararlanmaktadır. Bununla birlikte, CloudFlare'ın Reverse Proxy hizmetinden yararlanıyoruz, yani Sitemize gönderilen verilerin bir kısmı onların sunucularından geçiyor. CloudFlare kendi <t1>gizlilik politikası</t1> altında çalışır.",
+        "breachNotify": "Bir güvenlik ihlali durumunda tüm kullanıcılar keşfedildikten sonraki 24 saat içinde bu web sitesinde yayınlanan bir bildirim, Bot tarafından gönderilen yanıtlar ve Bot'un Discord destek sunucusundaki bir duyuru yoluyla bilgilendirilecektir."
+      }
+    },
+    "terms": {
+      "heading": "Şartlar & Koşullar",
+      "license": "Projenin tüm kaynak kodu GitHub'da herhangi bir garanti veya yükümlülük olmaksızın olduğu gibi sağlanmaktadır. Lisans koşullarının tamamı için lütfen bir kopyasını her repository'de bulabileceğiniz <t1>MIT lisans</t1>ına bakın. Aşağıda özetlenen koşullar, Geliştirici tarafından barındırılan Proje sürümü (\"Örnek\") için geçerlidir ve burada getirilen sınırlamalar, Proje kaynak kodunun kullanımına ilişkin kısıtlamalar olarak değerlendirilmemelidir.",
+      "noAbuse": "Komutları Örnek (Instance) üzerinden tekrar tekrar çalıştırmak için otomasyonlar kurmamalısınız. Bu Bot; diğer botlar gibi otomatik araçlar veya meşru kullanıcı etkinliğini taklit etmek üzere tasarlanmış herhangi bir başka yazılım tarafından kullanılmak üzere tasarlanmamıştır. Otomasyon amaçları doğrultusunda Botumuzun çıktısına bel bağlamak yerine; lütfen UNIX zaman damgalarının nasıl oluşturulacağı ve işleneceği konusunda, botunuzun kullandığı programlama dilinin dokümantasyonuna başvurun.",
+      "fuckWeb3": "Bu Örnek; üretken yapay zeka modellerinin eğitilmesi sürecine katkıda bulunmak veya değiştirilemez tokenlar (\"NFT'ler\") ya da herhangi bir kripto para birimi (ör. Ethereum, Bitcoin) ile ilgili herhangi bir etkinliğe ve/veya işleme aracılık etmek amacıyla kullanılmamalıdır.",
+      "accessRevocation": "Örneğe erişiminiz, Geliştirici'nin takdirine bağlı olarak herhangi bir nedenle (herhangi bir neden olmaksızın da dahil) geri alınabilir. Nedenler; bu şartların ihlali, Örnek özelliklerinin kasıtlı olarak kötüye kullanılması, Geliştiriciye veya Projeye katkıda bulunan herhangi birine yönelik şiddet tehditleri ve Örneğin kötü niyetli amaçlarla kullanılmasını içerebilir ancak bunlarla sınırlı değildir."
+    },
+    "changes": {
+      "heading": "Değişiklikler ve Revizyonlar",
+      "effectiveFrom": "Topluca \"Belgeler\" olarak anılan Şartlar ve Koşullar ile Gizlilik Politikası, son güncelleme tarihi itibarıyla yürürlüktedir ve gelecekte hükümlerinde yapılacak herhangi bir değişiklik haricinde yürürlükte kalmaya devam edecektir; söz konusu değişiklikler bu sayfada yayınlandıktan hemen sonra yürürlüğe girecektir.",
+      "rightToChange": "Bu Belgeleri herhangi bir zamanda güncelleme veya değiştirme hakkını saklı tutuyoruz; bu nedenle bu sayfayı periyodik olarak kontrol etmelisiniz. Belgeler üzerinde yaptığımız değişiklikleri bu sayfada yayınlamamızın ardından Projeyi kullanmaya devam etmeniz; değişiklikleri kabul ettiğiniz ve değiştirilmiş Belgelere uymayı ve bunlarla bağlı kalmayı onayladığınız anlamına gelecektir.",
+      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+    },
+    "contact": {
+      "heading": "Bize Ulaşın",
+      "whereToContact": "Bu Belgeler hakkında herhangi bir sorunuz varsa veya sakladığımız herhangi bir Kişisel Bilginin (PII) silinmesini talep etmek istiyorsanız; lütfen <t1>Botun Discord sunucusu</t1> aracılığıyla veya <t3>Geliştiricinin web sitesinde</t3> listelenen yöntemlerden herhangi birini kullanarak bizimle iletişime geçin."
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "intro": "Profil sayfası, özellikle web sitesiyle ilgili hesap bilgilerinizi yönetmenizi sağlar. Discord uygulamasına ait varsayılanları ve diğer ayarları değiştirmek istiyorsanız, <t1>Uygulama Ayarları</t1> sayfasını ziyaret edin.",
+    "information": {
+      "heading": "Profil Bilgileri",
+      "description": "Hesabınızın profil bilgilerini güncelleyin.",
+      "displayName": "Görünen Ad",
+      "hiddenFormats": "Seçici tablosundan gizlenen biçimler",
+      "saveSuccess": "Profiliniz başarıyla güncellendi."
+    },
+    "accounts": {
+      "heading": "Bağlı Hesaplar",
+      "description": "Tek bir yerden yönetebilmek için HammerTime hesabınıza birden fazla hesap bağlayabilirsiniz. Burada görüntülenen temel kullanıcı bilgileri, bu sayfayı yüklediğinizde saatte en fazla bir kez otomatik olarak güncellenir.",
+      "discord": "Discord Hesapları",
+      "crowdin": "Crowdin Hesapları",
+      "noConnectedAccounts": "Şu anda bağlı bir hesabınız yok",
+      "linkAdditional": {
+        "heading": "Ek Hesaplar Bağlayın",
+        "description": "Mevcut HammerTime hesabınıza ek hesaplar bağlamak için aşağıdaki düğmeleri kullanın.",
+        "discord": {
+          "description": "Profil resminiz veya görünen adınız değiştiyse, halihazırda bağlı olan herhangi bir Discord hesabındaki bu bilgileri güncellemek için de bunu kullanabilirsiniz.",
+          "authorize": "Discord hesabını yetkilendir"
+        },
+        "crowdin": {
+          "description": "Projenin çevirmenlerinden biriyseniz, Crowdin hesabınızı bağlamak, çeviri katkılarında adınızın nasıl görüneceğini özelleştirmenizi sağlar ve projenin Discord sunucusuna katılmanız durumunda bu hesapların size ait olduğuna dair ekstra bir doğrulama katmanı sunar.",
+          "authorize": "Crowdin hesabını yetkilendir"
+        }
+      }
+    },
+    "apiKeys": {
+      "heading": "API Anahtarları",
+      "description": "API anahtarları, programların zaman damgaları oluşturmasına ve bağlı Discord hesaplarınızdan birinin uygulama ayarlarını değiştirmesine olanak tanır. Bu anahtarlar, tıpkı uygulama komutları gibi ilgili hesabın ayarlarına göre çalışır.",
+      "none": "Henüz herhangi bir API anahtarı oluşturmadınız.",
+      "limitReached": "En fazla {max} API anahtarına sahip olabilirsiniz. Yeni bir anahtar oluşturmak için anahtarlardan birini iptal etmelisiniz.",
+      "newKey": {
+        "heading": "Yeni API anahtarınız \"{name}\"",
+        "warning": "Anahtarı şimdi kopyalayın, çünkü bir daha gösterilmeyecektir. Bu anahtara sahip olan herkes, verdiğiniz izinler kapsamında anahtarın oluşturulduğu Discord hesabı adına işlem yapabilir."
+      },
+      "create": {
+        "heading": "API Anahtarı Oluştur",
+        "name": "İsim",
+        "namePlaceholder": "Ne amaçla kullanılacak?",
+        "account": "İşlem yapılacak Discord hesabı",
+        "scopes": "İzinler",
+        "expiry": "Geçerlilik Süresi",
+        "neverExpires": "Süresiz",
+        "expiresInDays": "{count} gün",
+        "submit": "Anahtar oluştur"
+      },
+      "scopes": {
+        "timestamps:create": "Zaman damgaları oluştur",
+        "settings:read": "Uygulama ayarlarını görüntüle",
+        "settings:write": "Uygulama ayarlarını değiştir"
+      },
+      "list": {
+        "actsAs": "İşlem yapılan hesap: {accountName}",
+        "createdAt": "Oluşturulma tarihi: {createdAt}",
+        "lastUsedAt": "Son kullanılma tarihi: {lastUsedAt}",
+        "neverUsed": "Hiç kullanılmadı",
+        "expiresAt": "Son geçerlilik tarihi: {expiresAt}",
+        "expired": "Süresi doldu",
+        "rotate": "Yenile",
+        "rotateConfirm": "\"{name}\" adlı API anahtarı yenilensin mi? Aynı ayarlarla yeni bir anahtar oluşturulacak ve mevcut anahtar hemen geçersiz hale gelecektir.",
+        "revoke": "İptal Et",
+        "revokeConfirm": "\"{name}\" adlı API anahtarı iptal edilsin mi? Bu anahtarı kullanan programlar hemen çalışmayı durduracaktır."
+      }
+    },
+    "creditOverrides": {
+      "heading": "Çeviri Katkıları",
+      "description": "Katkıda bulunduğunuz her dil için çeviri katkılarında nasıl görüneceğinizi özelleştirin.",
+      "updateMethodLabel": "Güncelleme yöntemi",
+      "updateMethodDescription": "Başka bir dilden kopyalamak manuel inceleme gerektirmez",
+      "updateMethodCopyLabel": "Başka bir dilden kopyala",
+      "updateMethodEditLabel": "Bireysel değerleri belirtin",
+      "creditSourceLanguage": "Kopyalanacak dil",
+      "displayName": "Görünen Ad",
+      "avatarProvider": "Avatar",
+      "avatarProviders": {
+        "discord": "Discord",
+        "gravatar": "Gravatar",
+        "libravatar": "Libravatar",
+        "crowdin": "Crowdin"
+      },
+      "gravatarEmail": "E-posta adresi",
+      "gravatarDescription": "<t1>Gravatar</t1>, destekleyen birden fazla web sitesinde tek bir avatar kullanmanıza olanak tanır. E-posta adresiniz bir MD5 karması (hash) olarak kaydedilecektir.",
+      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+      "avatarAccount": "Hesap",
+      "url": "Bağlantı",
+      "visibility": "Görünürlük",
+      "submit": "Onaya gönder",
+      "saveSuccess": "Onaya gönderildi",
+      "saveHideSuccess": "Görünürlük güncellendi",
+      "copySuccess": "Katkılar kopyalandı",
+      "cancel": "Değişiklikleri iptal et",
+      "statusPrefix": "Durum",
+      "status": {
+        "approved": "Onaylandı",
+        "inReview": "İncelemede",
+        "rejected": "Reddedildi"
+      },
+      "currentlyApproved": "Şu anda onaylanmış değerler",
+      "reApprovalWarning": "Görünürlük dışında herhangi bir şeyi değiştirmek manuel bir inceleme gerektirecektir. İnceleme isteğini bu sayfadan istediğiniz zaman iptal edebilirsiniz.",
+      "deleteOverride": "Özel ayarı kaldır",
+      "deleteOverrideConfirm": "Çeviri katkısı özel ayarınızı kaldırmak istediğinizden emin misiniz? Girişiniz Crowdin'deki varsayılan bilgilere geri dönecektir.",
+      "approvedValues": {
+        "displayName": "Ad",
+        "avatarProvider": "Avatar sağlayıcısı",
+        "avatarId": "Avatar ID",
+        "url": "Profil URL'si",
+        "visible": "Görünür",
+        "hidden": "Gizli"
+      }
+    },
+    "deletion": {
+      "heading": "Hesap Silme",
+      "description": "Hesabınız silindiğinde, tüm kaynakları ve verileri kalıcı olarak silinecektir. Hesabınızı silmeden önce, lütfen saklamak istediğiniz tüm veri veya bilgileri indirin.",
+      "deleteButton": "Hesabı Sil",
+      "confirmDialog": {
+        "header": "Hesabınızı silmek istediğinizden emin misiniz?",
+        "body": "Hesabınız silindiğinde, tüm kaynakları ve verileri kalıcı olarak silinecektir."
+      }
+    }
+  },
+  "timestampPicker": {
+    "howTo": "Bir tarih seçin, \"{syntaxColName}\" sütunundan istediğiniz zaman damgasını kopyalayın ve ardından bunu mesajın herhangi bir yerine yapıştırın. Sonuç, herkes için kendi saat dilimine göre farklı görüntülenen dinamik bir zaman damgası olacaktır.",
+    "picker": {
+      "label": {
+        "date": "Tarih",
+        "time": "Zaman",
+        "dateAndTime": "Tarih ve zaman",
+        "timezone": "Zaman dilimi",
+        "naturalLanguageInput": "@time girişi",
+        "modeOffset": "Mutlak Ofset",
+        "modeZoneName": "Bölge Adı"
+      },
+      "button": {
+        "jumpToToday": "Geçerli aya git",
+        "contextRange": "<t0></t0>–<t2></t2>"
+      },
+      "tooltip": {
+        "setToCurrent": "Geçerli zamana ayarla",
+        "lock": "URL aracılığıyla zaman damgasını kilitle",
+        "unlock": "Zaman damgasının kilidini aç",
+        "previousYear": "Geçen yıl",
+        "previousMonth": "Geçen ay",
+        "previousDecade": "Geçmiş on yıl",
+        "nextMonth": "Sonraki ay",
+        "nextYear": "Gelecek yıl",
+        "nextDecade": "Gelecek on yıl"
+      },
+      "validation": {
+        "naturalLanguageParseError": "Doğal dil girişi çözümlenemedi"
+      }
+    },
+    "table": {
+      "syntaxColumn": "Sohbet Görünümü",
+      "resultColumn": "Örnek sonuç",
+      "editFormats": "Biçimleri özelleştir",
+      "resetFormats": "Varsayılanlara sıfırla",
+      "hideFormat": "Bu biçimi gizle",
+      "showFormat": "Bu biçimi göster",
+      "unhideInProfile": "Profil ayarlarında gizliliği kaldır"
+    },
+    "faq": {
+      "title": "Sıkça Sorulan Sorular",
+      "description": "Bu bölüm şimdilik yalnızca İngilizcedir ve büyük ölçüde <t1>Discord sunucumuzdaki</t1> içeriklere dayanmaktadır. Üye olmadığınız sürece bazı bağlantılar beklendiği gibi çalışmayabilir."
+    },
+    "usefulLinks": {
+      "lead": "Bunları da faydalı bulabilirsiniz:",
+      "server": {
+        "header": "Resmi HammerTime Sunucusu",
+        "p": "Siteyi tartışın, zaman damgalarını test edin ve özellikler önerin"
+      },
+      "bot": {
+        "header": "HammerTime Uygulaması",
+        "p": "Slash komutlarını kullanarak Discord üzerinden zaman damgaları oluşturun"
+      },
+      "oldSite": {
+        "header": "Eski HammerTime Sitesi",
+        "p": "Projenin, bir sonraki duyuruya kadar hâlâ yayında olan eski sitesi"
+      },
+      "textColor": {
+        "header": "Rebane'in <t1>Renkli</t1> Metin Oluşturucusu",
+        "p": "ANSI renk kodlarını kullanarak renkli Discord mesajları oluşturan basit bir uygulama"
+      },
+      "subreddit": {
+        "p": "Bu projenin oluşturulmasına ilham veren, yeterince takdir edilmemiş bir yarış oyunu için haftalık meydan okumalara ev sahipliği yapan topluluk"
+      },
+      "competitors": {
+        "lead": {
+          "p1": "Zaman damgası oluşturmak için HammerTime'ın tek araç olmadığını biliyor muydunuz?",
+          "p2": "Size en uygun olanı bulmak için bu diğer Discord zaman damgası oluşturucularına göz atmak isteyebilirsiniz:"
+        }
+      }
+    }
+  }
+}

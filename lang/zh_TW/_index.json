@@ -1,0 +1,658 @@
+{
+  "addApp": {
+    "title": "選擇要新增應用程式的位置",
+    "user": {
+      "title": "新增至我的應用程式",
+      "description": "隨處都可使用這個應用程式！"
+    },
+    "guild": {
+      "title": "新增到伺服器",
+      "description": "新增此應用程式，來自訂您的伺服器"
+    }
+  },
+  "analytics": {
+    "heading": "頁面瀏覽分析",
+    "description": "本頁面包含過去 {count} 天內應用程式中總頁面瀏覽量的基本分析數據（無論是儲存或顯示的數據，均不含任何可識別個人身分的詳細資訊）。",
+    "collectionMethod": "資料是在伺服器端收集的，依據傳送至特定頁面集的回應進行。頁面瀏覽次數會逐一記錄，但會由背景程序每日進行彙總。",
+    "lastUpdated": "本頁面的資訊會暫存一段短時間，以減輕伺服器負載。您所看到的資料最後更新於 <t1></t1>。",
+    "charts": {
+      "dailyTotal": "每日總瀏覽量",
+      "breakdown": "頁面瀏覽量明細",
+      "byPage": "按頁數",
+      "byLanguage": "按語言分類"
+    },
+    "values": {
+      "unknown": "未知"
+    }
+  },
+  "api": {
+    "heading": "API Access",
+    "description": "Generate timestamps and change your app settings from your own programs. Every endpoint matches an app command, and requests follow the settings of the Discord account the key was created for.",
+    "overview": {
+      "baseUrl": "Base URL",
+      "reference": "Interactive reference",
+      "spec": "OpenAPI specification"
+    },
+    "keys": {
+      "loginPrompt": "Log in to create API keys. The keys act as one of the Discord accounts linked to your profile."
+    },
+    "usage": {
+      "heading": "Using the API",
+      "authentication": "Send your key as a bearer token in the Authorization header of every request.",
+      "example": "This returns the timestamp for 18:30 today in your saved time zone. The key in the examples is made up, use your own:",
+      "limits": "Requests are rate limited per key. The RateLimit headers of every response tell you where you stand, and a 429 response comes with a Retry-After header.",
+      "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
+    },
+    "permissions": {
+      "heading": "Permissions",
+      "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
+      "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
+      "columns": {
+        "permission": "Permission",
+        "allows": "Allows"
+      },
+      "scopes": {
+        "timestamps:create": "Generating timestamps with the timestamp endpoints and MCP tools, as the Discord account the key acts as.",
+        "settings:read": "Reading the app settings of that account.",
+        "settings:write": "Changing the app settings of that account, only the fields that are sent."
+      }
+    },
+    "reference": {
+      "heading": "Endpoint reference",
+      "description": "Every endpoint with the fields it takes and the responses it gives. This is read from the OpenAPI specification of the API server, so it always matches the version that is running.",
+      "errors": "Errors",
+      "errorsDescription": "Every error response has this body. The status code tells what kind of error it is, and error.code the exact reason.",
+      "optional": "optional",
+      "unavailable": "The reference could not be loaded right now. The interactive reference has the same information.",
+      "permission": "Permission",
+      "anyKey": "Any valid key",
+      "noKey": "No key needed",
+      "requestBody": "Request body (JSON)",
+      "responses": "Responses",
+      "nullable": "Can be null"
+    },
+    "mcp": {
+      "heading": "Using the MCP server",
+      "description": "The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key's permissions allow.",
+      "url": "Server URL",
+      "placeholderKey": "The key in the examples below is made up, it will not work. Replace it with one of your own keys.",
+      "claudeCode": "Add it to Claude Code with:",
+      "otherClients": "Other clients take a similar configuration, with the URL and an Authorization header:"
+    }
+  },
+  "botInfo": {
+    "heading": "Discord 應用程式",
+    "description": "透過 HammerTime 應用程式，您可以利用斜槓指令和右鍵選單指令，直接在 Discord 使用者介面中取得易於複製的時間戳碼。",
+    "customizeSettingsGuest": "您亦可透過 <t1>登入</t1> ，然後前往 <t3>應用程式設定</t3> 頁面（亦可點擊側邊欄中的使用者名稱進入），來自訂部分功能。",
+    "customizeSettingsAuthenticated": "您亦可透過瀏覽 <t1>應用程式設定</t1> 頁面（亦可點擊側邊欄中的使用者名稱進入），自訂部分功能。",
+    "addAppLead": "將此應用程式新增至您的伺服器或帳戶，當您需要時間戳記卻不想開啟瀏覽器時，即可隨時使用。",
+    "appDiscoveryLead": "您可以在 Discord 的「應用程式探索」頁面找到這款應用程式，請點此查看：",
+    "appDiscoveryCta": "在「App Discovery」上查看",
+    "shareableLink": "您也可以將以下連結分享給其他人，讓他們能在不受任何干擾的情況下安裝這款應用程式：",
+    "webhookDeliveryStats": {
+      "title": "Webhook Delivery Times",
+      "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
+      "noData": "No delivery data has been recorded yet.",
+      "latencyChartTitle": "Response time",
+      "latencyAvgLabel": "Average",
+      "latencyP95Label": "95th percentile",
+      "latencyMedianLabel": "Median",
+      "latencyLimitLabel": "Discord response limit",
+      "healthChartTitle": "App health",
+      "successRateLabel": "Success rate"
+    },
+    "commandsReference": {
+      "title": "指令參考",
+      "description": "以下列出了所有指令及其選項，供您參考。本頁面目前顯示的內容與您在 Discord 中執行該指令時所見的說明相同，但日後可能會新增更多資訊與範例。",
+      "commandType": "類型",
+      "commandTypeNames": {
+        "1": "斜線指令",
+        "2": "user context menu command",
+        "3": "訊息右鍵選單指令"
+      },
+      "totalExecutions": "總執行次數（自開始計數以來）",
+      "shortDescription": "簡要說明",
+      "commandOptions": "選項",
+      "requiredOption": "必填",
+      "removedOption": "已刪除",
+      "optionType": "類型",
+      "optionTypes": {
+        "1": "Sub-command",
+        "2": "Sub-command Group",
+        "3": "字串",
+        "4": "整數",
+        "5": "布林值",
+        "6": "User",
+        "7": "Channel",
+        "8": "Role",
+        "9": "Mentionable",
+        "10": "數字",
+        "11": "Attachment"
+      },
+      "totalUses": "總使用次數（自開始統計以來）",
+      "values": "價值觀",
+      "valuesBetween": "<t0></t0>–<t2></t2>",
+      "minValue": "最小值",
+      "maxValue": "Maximum value",
+      "length": "長度",
+      "lengthBetween": "<t0></t0>–<t2></t2>",
+      "minLength": "最小長度",
+      "maxLength": "Maximum length",
+      "choices": "可能的值：",
+      "usageGraphNoData": "未找到近期使用資料",
+      "usageSources": {
+        "discord-bot": "Discord app",
+        "api": "API",
+        "mcp": "MCP"
+      },
+      "additionalDescription": {
+        "commands": {
+          "in": "您必須指定至少一個要變更的時間組件",
+          "ago": "您必須指定至少一個要變更的時間組件",
+          "add": "您必須指定至少一個要變更的時間組件",
+          "subtract": "您必須指定至少一個要變更的時間組件",
+          "Message Sent": "提供訊息發送時間的時間戳記語法",
+          "Message Last Edited": "提供訊息最後一次編輯時間的時間戳記語法",
+          "Extract Timestamps": "提供一份列出特定訊息中所有動態時間戳記的清單"
+        }
+      }
+    }
+  },
+  "botSettings": {
+    "title": "程式設定",
+    "description": "以下您可以在 HammerTime App 中看到每個連接帳戶的目前設定。",
+    "learnMore": "不確定該應用程式是什麼或好奇它能做什麼？請造訪<t1>Discord App</t1>連結瞭解更多資訊。",
+    "advancedSettings": {
+      "toggleText": "進階設定"
+    },
+    "defaultOption": "預設",
+    "fields": {
+      "timezone": {
+        "displayName": "時區"
+      },
+      "format": {
+        "displayName": "格式"
+      },
+      "formatMinimalReply": {
+        "displayName": "使用格式選項時，僅顯示預覽回覆"
+      },
+      "columns": {
+        "displayName": "欄位"
+      },
+      "ephemeral": {
+        "displayName": "短暫的"
+      },
+      "header": {
+        "displayName": "標題"
+      },
+      "boldPreview": {
+        "displayName": "預覽格式為粗體"
+      },
+      "defaultAtHour": {
+        "displayName": "「/{atCommandName} 指令的預設「{hourOptionName}」選項」"
+      },
+      "defaultAtMinute": {
+        "displayName": "「/{atCommandName} 指令的預設「{minuteOptionName}」選項」"
+      },
+      "defaultAtSecond": {
+        "displayName": "/{atCommandName} 指令的預設「{secondOptionName}」選項"
+      },
+      "telemetry": {
+        "displayName": "允許遙測資料收集",
+        "explanation": "這完全是可選的，不會影響您使用機器人的能力。詳情請參閱<t1></t1> 頁面。"
+      },
+      "defaultAt12Hour": {
+        "displayName": "/{at12CommandName} 指令的預設「{hourOptionName}」選項"
+      }
+    },
+    "saveSuccess": "您的設定已成功變更。"
+  },
+  "design": {
+    "title": "設計語言"
+  },
+  "global": {
+    "seoDescription": "為 Discord 聊天訊息生成時間戳指示符",
+    "changeLanguage": "變更語言",
+    "notFound": {
+      "heading": "頁面不存在",
+      "content": "這裡沒什麼好看的。",
+      "suggestions": {
+        "heading": "正在找東西嗎？",
+        "description": "以下是一些可能對你有幫助的頁面：",
+        "picker": "時間戳選擇器",
+        "botInfoDescription": "關於 Discord 應用程式及其可用命令的信息",
+        "discordCta": "覺得缺了什麼？加入我們的Discord伺服器告訴我們吧。",
+        "discordButton": "加入 Discord 伺服器"
+      }
+    },
+    "maintenanceMode": {
+      "heading": "維護模式",
+      "content": {
+        "pleaseWait": "應用程式正在更新，請稍後再試。",
+        "joinSupportServer": "如果問題持續超過幾分鐘，請加入 Discord 支援伺服器並告知我們。",
+        "contactDeveloper": "如果問題持續超過幾分鐘，請聯絡開發者並告知他們。"
+      },
+      "autoReload": "頁面將自動重新載入 <t1></t1>",
+      "reloadButton": "手動重新加載",
+      "supportServerButton": "支援伺服器",
+      "contactDeveloperButton": "Contact Developer",
+      "statusPageButton": "Status Page"
+    },
+    "incompleteTranslations": "翻譯內容不完整",
+    "contributeTranslations": "貢獻",
+    "timezoneBadge": {
+      "currently": "目前觀察到",
+      "atPickedDate": "在選定的時間進行觀察",
+      "currentlyAndAtPickedDate": "目前及選定時間均已觀察到"
+    },
+    "copyToClipboard": "複製到剪貼簿",
+    "copiedToClipboard": "已複製到剪貼簿！",
+    "jsDisabled": {
+      "title": "必須啟用 JavaScript",
+      "body": "您的瀏覽器不支援 JavaScript，或是目前已停用 JavaScript。部分瀏覽器基於安全考量，預設會停用 JavaScript，但此應用程式需要啟用 JavaScript 才能運作。請啟用 JavaScript 並重新整理頁面，或改用其他瀏覽器。"
+    },
+    "privacyUpdated": {
+      "title": "Privacy Policy updated.",
+      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+    },
+    "requestFailed": {
+      "title": "Something went wrong.",
+      "body": "If it keeps happening, include this reference when you report the problem:"
+    },
+    "readOnly": {
+      "title": "Read-only mode.",
+      "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
+    },
+    "nav": {
+      "menu": "Menu",
+      "botSettings": "應用程式設定",
+      "profile": "輪廓",
+      "api": "API",
+      "legal": "法律資訊",
+      "analytics": "分析"
+    },
+    "sidebar": {
+      "inputSettings": {
+        "title": "輸入設定",
+        "naturalLanguageInput": {
+          "label": "@時間輸入字段",
+          "description": "允許透過額外的自由文字輸入框，使用自然語言（例如「5 小時後」）來操作選定的時間戳記。類似於 Discord 的新 @time 標籤。目前僅支援有限數量的語言。"
+        },
+        "customDateInput": {
+          "label": "自訂日期輸入",
+          "description": "將瀏覽器預設日期輸入框替換為自訂日期輸入框。"
+        },
+        "customTimeInput": {
+          "label": "自訂時間輸入",
+          "description": "將瀏覽器預設時間輸入框替換為自訂時間輸入框。如果您在使用行動瀏覽器選擇時間時遇到問題，這將特別有用。"
+        },
+        "separateInputs": {
+          "label": "獨立輸入",
+          "description": "顯示兩個分別用於日期和時間的輸入欄位，而非合併為一個（因為某些瀏覽器不支援此功能）"
+        },
+        "flatUi": {
+          "label": "扁平化介面",
+          "description": "停用輸入框和按鈕的陰影和高度效果"
+        },
+        "timezoneStickyHeaders": {
+          "label": "時區組標題",
+          "description": "在時區選擇器下拉式選單中顯示固定組標題（例如：美洲、歐洲）。"
+        },
+        "hourCycle": {
+          "label": "時間格式",
+          "description": "變更應用程式中時間的顯示方式，包括自訂時間輸入和預覽。",
+          "options": {
+            "default": "語言預設",
+            "h12": "12小時",
+            "h24": "24小時"
+          }
+        },
+        "firstDayOfWeek": {
+          "label": "一週的第一天",
+          "description": "變更自訂日期輸入日曆中一週的第一天。",
+          "options": {
+            "default": "語言預設"
+          }
+        },
+        "advancedSettings": "進階輸入設定"
+      },
+      "timeSync": {
+        "title": "時間同步",
+        "status": {
+          "syncing": "您的系統時鐘正在與我們的伺服器同步，請稍候。",
+          "accurate": "您的系統時鐘準確無誤。",
+          "potentiallyWrong": "您的系統時鐘可能不準確。",
+          "value": "本地時間和伺服器時間之差為:offset。"
+        },
+        "details": "詳細資訊",
+        "syncButtonLabel": "同步",
+        "roundTripDuration": "往返時長",
+        "t0": "客戶端請求傳輸的時間戳",
+        "t1": "伺服器接收請求的時間戳",
+        "t2": "伺服器回應傳輸的時間戳",
+        "t3": "伺服器接收請求的時間戳",
+        "timestampValue": "{value} s",
+        "offsetAmount": "{offset} ms",
+        "networkOffsetCell": "偵測到的偏移量（透過網路）"
+      },
+      "localSettings": {
+        "title": "地區設定"
+      },
+      "credits": {
+        "title": "製作人員名單",
+        "developedBy": "由 <t1> 開發</t1>",
+        "using": "使用 <t1></t1>",
+        "fontAwesomeFree": "Font Awesome 免費版",
+        "laravel": "Laravel",
+        "vueJs": "Vue.js",
+        "dateFns": "date-fns",
+        "vueTippy": "VueTippy",
+        "chrono": "chrono",
+        "hammerTimeCss": "HammerTimeCSS",
+        "translatedBy": "譯者：<t1></t1>",
+        "openSourceSoftware": "開源軟體",
+        "viewSourceCode": "檢視原始碼",
+        "notAffiliated": "本專案與 Discord 並無任何關聯。",
+        "status": "Service status"
+      },
+      "themeButton": {
+        "dark": "深色主題",
+        "light": "淺色主題",
+        "system": "使用系統主題"
+      }
+    },
+    "designEditor": {
+      "title": "設計編輯",
+      "description": "您可以使用下表中的輸入項目調整網站外觀的多個方面。變數名稱基於程式碼中的標識符，因此無法翻譯。頁面刷新後，所有值都將被重設。",
+      "designPageLink": "設計頁面",
+      "exportInfo": "您可以將變更內容匯出至 UserStyle 檔案，並搭配 <t1>Stylus</t1> 等擴充功能使用，以永久自訂應用程式的外觀。但請注意，這些變數隨時可能變更，屆時您將需要手動更新自訂樣式。",
+      "export": "匯出為 UserStyle",
+      "variableColumnHeader": "CSS 變數",
+      "valueColumnHeader": "價值"
+    }
+  },
+  "legal": {
+    "translations": {
+      "title": "翻譯內容",
+      "text": "本專案包含由志願譯者及社群其他成員所提供的翻譯內容。這些翻譯旨在方便使用者，但未必總是完全最新。在任何情況下，本頁面的 <t1>原始語言版本</t1> 均被視為有效版本。"
+    },
+    "lastUpdated": "最後更新時間：<t1></t1>",
+    "privacy": {
+      "heading": "隱私權政策",
+      "operator": "<t0></t0>（以下統稱「我們」、「本公司」或「開發者」）營運 HammerTime 網站（以下稱「本網站」）及 HammerTimeBot（以下稱「Bot」或「應用程式」），統稱為 HammerTime 專案（以下稱「本專案」）。 本頁面旨在向您說明我們針對從本專案使用者（「您」、「使用者」或統稱「使用者」）所接收之個人資料之蒐集、使用及揭露所訂定的相關政策。",
+      "notAffiliated": "儘管「HammerTime」這個名稱（「專案名稱」）源自 Discord, Inc. （「Discord」）<t1></t1>，但本專案與 Discord 及 M.C. Hammer 均無任何形式上的關聯；後者的歌曲<t3></t3>中雖顯著使用了此詞組，開發者對該專案名稱並不持有任何商標權或著作權。",
+      "infoCollection": {
+        "heading": "資訊的蒐集與使用",
+        "pii": "在使用本專案時，我們不會要求或鼓勵您向我們提供任何可用於識別您個人身分的個人可識別資訊（「PII」、「個人資訊」）。PII 可能包括但不限於：您的姓名、出生日期、國民身分證號碼、所在地及電話號碼。",
+        "auth": "登入功能是透過 Discord 的 OAuth 2 API（以下簡稱「API」）提供，該 API 亦採用 HTTPS 進行加密傳輸。在 OAuth 驗證過程中，本網站不會接收使用者名稱或密碼，僅會取得一個可用於透過此 API 驗證使用者身分的憑證。 基於效能考量，我們會將 API 提供的基本資訊（使用者 ID、當前使用者名稱、顯示名稱、頭像連結）儲存於本地端。",
+        "removal": "即使您停用 Discord 帳號，這些資料也不會自動從我們的資料庫中刪除，因此若您希望刪除您的資料，請務必與我們聯繫。"
+      },
+      "logData": {
+        "heading": "日誌資料",
+        "browserInfo": "當您造訪本網站時，我們會收集您的瀏覽器所傳送的資訊（「日誌資料」）。此類日誌資料可能包含您的電腦 IP 位址、作業系統、瀏覽器類型、瀏覽器版本、您造訪的本網站頁面，以及造訪的時間與日期等資訊。",
+        "thirdParty": "此日誌資料僅儲存於我們的伺服器內，不會與任何第三方分享。日誌資料用於診斷目的，若接獲明確要求，則會與執法機關分享。該資料最長保存 14 天，之後將予以刪除。",
+        "debugging": "該機器人可透過 Discord 客戶端接收來自使用者的互動，其中包括斜槓指令與右鍵選單指令（「動作」、「指令」或統稱為「指令」）。此外，斜槓指令亦可透過使用者提供的結構化鍵值對（「選項」）來執行。 該機器人會記錄指令的執行紀錄以供除錯之用，具體包含：執行該指令的使用者的 Discord 用戶名與 Snowflake 識別碼（「ID」）、指令名稱（包含所有選項），以及執行該指令的伺服器 ID。 此資料將儲存於專案伺服器上，最長保存 30 天，且僅限開發者存取。",
+        "noPii": "執行指令時，請避免包含任何個人資料。部分資訊仍可能保留在我們的應用程式日誌中，因此若需我們介入處理，請透過本文件末尾所述的方式與我們聯絡。"
+      },
+      "performance": {
+        "heading": "Performance Monitoring",
+        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
+        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
+        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
+        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
+        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+      },
+      "optOut": {
+        "heading": "Opt Out of Performance Monitoring",
+        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
+        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
+        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
+        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
+        "label": "Do not record performance traces of my visits",
+        "statusOptedOut": "You are currently opted out on this device.",
+        "statusNotOptedOut": "You are currently not opted out on this device.",
+        "saved": "Your choice was saved."
+      },
+      "telemetry": {
+        "heading": "遙測與統計",
+        "statsCollection": "為了評估該機器人的使用情況，並據此制定開發決策（例如新增或移除功能），可能會蒐集一組關於指令及其使用情況的特定資料（「遠程監測資料」）。 遙測資訊僅限於所使用的指令與選項，以及使用時間，不包含任何可識別身分的資訊（因此絕不包含伺服器或使用者 ID，亦不包含任何使用者提供的數值，且完全匿名）。遙測資料將無限期儲存，而據此衍生的統計數據將以彙總形式公開展示及分享。",
+        "telemetryOptOut": "使用者透過使用本專案，即表示同意預設情況下進行遙測資料的蒐集。若使用者希望選擇不參與遙測資料的蒐集，可透過 <t1></t1> 頁面上的相關選項表明其偏好。"
+      },
+      "cookies": {
+        "heading": "Cookies",
+        "intro": "Cookie 是一組包含少量資料的檔案。Cookie 由網站傳送至您的瀏覽器，並儲存於您的電腦硬碟中。",
+        "disable": "我們使用「Cookie」來儲存資訊。您可以設定瀏覽器拒絕所有 Cookie，或設定在傳送 Cookie 時收到通知。然而，若您不接受 Cookie，可能無法使用本網站的部分功能。",
+        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+        "session": "對於已登入的使用者，系統會使用一個持久性 Cookie，以在 30 天內跨瀏覽器會話記住您的登入狀態。若您希望停止被系統記住，您可以選擇登出，或清除本網站所設定的 Cookie。"
+      },
+      "rights": {
+        "heading": "Your Rights",
+        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
+        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+      },
+      "objection": {
+        "heading": "Right to Object",
+        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+      },
+      "security": {
+        "heading": "安全",
+        "noGuarantee": "您的個人資料安全對我們至關重要，但請注意，無論是透過網際網路傳輸，還是電子儲存的方式，均無法達到百分之百的安全。雖然我們致力於採用商業上可接受的手段來保護您的個人資料，但無法保證其絕對安全。",
+        "httpsCloudFlare": "本網站採用 HTTPS 並使用現代 TLS 加密套件，以確保瀏覽器與本網站之間資料的完整性及傳輸安全性。然而，我們使用 CloudFlare 的反向代理服務，這意味著傳送至本網站的部分資料會經過其伺服器。CloudFlare 依據其自身的 <t1>隱私權政策</t1> 運作。",
+        "breachNotify": "若發生資安外洩事件，我們將於發現後 24 小時內，透過在本網站發布通知、由機器人發布的回覆，以及在機器人的 Discord 支援伺服器中發布公告，通知所有使用者。"
+      }
+    },
+    "terms": {
+      "heading": "條款與細則",
+      "license": "本專案的所有原始碼均以「現狀」形式提供於 GitHub 上，不附帶任何保證或責任。 如欲查閱完整的授權條款，請參閱 <t1>MIT 授權條款</t1> ，各儲存庫中均附有該授權條款的副本。以下所述條款適用於由開發者託管的本專案版本（「實例」），其中所載之限制不得視為對本專案原始碼使用之限制。",
+      "noAbuse": "您不得設定自動化流程，透過「實例」反覆執行指令。此聊天機器人並非供自動化工具（例如其他聊天機器人）或任何旨在模擬合法使用者行為的軟體使用。 請勿依賴本聊天機器人的輸出結果來進行自動化操作，而是應參閱您所使用聊天機器人所採用之程式語言的文件，了解如何產生及處理 UNIX 時間戳記。",
+      "fuckWeb3": "本實例不得用於協助訓練生成式人工智慧模型，亦不得用於協助促成任何與非同質化代幣（「NFT」）或任何形式的加密貨幣（例如以太坊、比特幣）相關的活動及／或交易。",
+      "accessRevocation": "開發者有權基於任何理由（包括無需理由）自行決定撤銷您對該實例的存取權限。 理由包括但不限於：違反本條款、蓄意濫用該實例的功能、對開發者或本專案任何貢獻者發出暴力威脅，以及將該實例用於惡意目的。"
+    },
+    "changes": {
+      "heading": "變更與修訂",
+      "effectiveFrom": "《條款與細則》及《隱私權政策》（統稱「文件」）自其最後更新日期起生效，並將持續有效；惟未來若對其條款進行任何變更，該等變更將於本頁面發布後立即生效。",
+      "rightToChange": "我們保留隨時更新或修改本文件的權利，您應定期查閱本頁面。當我們在本頁面發布任何文件修改內容後，您若繼續使用本專案，即視為您已知悉該等修改，並同意遵守及受修改後之文件約束。",
+      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+    },
+    "contact": {
+      "heading": "聯絡我們",
+      "whereToContact": "若您對這些文件有任何疑問，或希望要求我們刪除所儲存的任何個人識別資訊，請透過 <t1>該聊天機器人的 Discord 伺服器</t1> 與我們聯繫，或使用 <t3>開發者網站</t3> 上列出的任何方式與我們聯繫。"
+    }
+  },
+  "profile": {
+    "title": "個人簡介",
+    "intro": "個人資料頁面可讓您管理與本網站直接相關的帳戶資訊。若您想了解如何變更 Discord 應用程式的預設值及其他設定，請造訪 <t1>應用程式設定</t1> 頁面。",
+    "information": {
+      "heading": "個人資料",
+      "description": "請更新您的帳戶個人資料。",
+      "displayName": "顯示名稱",
+      "hiddenFormats": "在選取器表格中隱藏的格式",
+      "saveSuccess": "您的個人資料已成功更新。"
+    },
+    "accounts": {
+      "heading": "已連結的帳戶",
+      "description": "您可以將多個帳戶連結至您的 HammerTime 帳戶，以便在同一個地方進行管理。此處顯示的基本使用者資訊，會在您載入此頁面時自動更新，更新頻率最多每小時一次。",
+      "discord": "Discord 帳號",
+      "crowdin": "Crowdin 帳戶",
+      "noConnectedAccounts": "您目前尚未連結任何帳戶",
+      "linkAdditional": {
+        "heading": "連結其他帳戶",
+        "description": "請使用下方的按鈕，將其他帳戶連結至您目前的 HammerTime 帳戶。",
+        "discord": {
+          "description": "若您的個人頭像或顯示名稱有所變更，您亦可藉此更新任何已連結的 Discord 帳號中的相關資訊。",
+          "authorize": "授權 Discord 帳戶"
+        },
+        "crowdin": {
+          "description": "如果您是本專案的譯者，連結您的 Crowdin 帳戶不僅能讓您自訂姓名在翻譯致謝名單中的顯示方式，若您加入專案的 Discord 伺服器，這也將作為額外的驗證層級，以確認這些帳戶確實屬於您。",
+          "authorize": "授權 Crowdin 帳戶"
+        }
+      }
+    },
+    "apiKeys": {
+      "heading": "API Keys",
+      "description": "API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account's settings, the same way the app commands do.",
+      "none": "You have not created any API keys yet.",
+      "limitReached": "You can have at most {max} API keys, revoke one to create another.",
+      "newKey": {
+        "heading": "Your new API key \"{name}\"",
+        "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
+      },
+      "create": {
+        "heading": "Create an API key",
+        "name": "Name",
+        "namePlaceholder": "What will it be used for?",
+        "account": "Acts as Discord account",
+        "scopes": "Permissions",
+        "expiry": "Expires",
+        "neverExpires": "Never",
+        "expiresInDays": "{count} 天",
+        "submit": "Create key"
+      },
+      "scopes": {
+        "timestamps:create": "Generate timestamps",
+        "settings:read": "Read the app settings",
+        "settings:write": "Change the app settings"
+      },
+      "list": {
+        "actsAs": "Acts as: {accountName}",
+        "createdAt": "Created: {createdAt}",
+        "lastUsedAt": "Last used: {lastUsedAt}",
+        "neverUsed": "Never used",
+        "expiresAt": "Expires: {expiresAt}",
+        "expired": "Expired",
+        "rotate": "Rotate",
+        "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
+        "revoke": "Revoke",
+        "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
+      }
+    },
+    "creditOverrides": {
+      "heading": "翻譯致謝",
+      "description": "自訂您在每個您擔任貢獻者的語言版本中，於翻譯致謝名單中的顯示方式。",
+      "updateMethodLabel": "更新方法",
+      "updateMethodDescription": "從其他語言複製內容時，無需進行人工審核",
+      "updateMethodCopyLabel": "從另一種語言複製",
+      "updateMethodEditLabel": "指定個別數值",
+      "creditSourceLanguage": "要複製的語言為",
+      "displayName": "顯示名稱",
+      "avatarProvider": "頭像",
+      "avatarProviders": {
+        "discord": "Discord",
+        "gravatar": "Gravatar 頭像",
+        "libravatar": "Libravatar",
+        "crowdin": "Crowdin 翻譯"
+      },
+      "gravatarEmail": "電子郵件地址",
+      "gravatarDescription": "<t1>Gravatar</t1> 讓您能在多個支援此功能的網站上使用同一個頭像。您的電子郵件地址將以 MD5 雜湊值的形式儲存。",
+      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+      "avatarAccount": "帳戶",
+      "url": "連結",
+      "visibility": "可見度",
+      "submit": "提交審批",
+      "saveSuccess": "已提交審批",
+      "saveHideSuccess": "可見性已更新",
+      "copySuccess": "片尾名單已複製",
+      "cancel": "取消變更",
+      "statusPrefix": "狀態",
+      "status": {
+        "approved": "已核准",
+        "inReview": "回顧",
+        "rejected": "遭駁回"
+      },
+      "currentlyApproved": "目前核准的數值",
+      "reApprovalWarning": "若要變更「可見性」以外的任何設定，將需要進行人工審核。您可隨時從此頁面取消審核請求。",
+      "deleteOverride": "移除覆寫",
+      "deleteOverrideConfirm": "您確定要移除您的翻譯署名覆寫設定嗎？您的條目將恢復為 Crowdin 的預設資訊。",
+      "approvedValues": {
+        "displayName": "姓名",
+        "avatarProvider": "虛擬形象供應商",
+        "avatarId": "頭像 ID",
+        "url": "個人檔案網址",
+        "visible": "可見",
+        "hidden": "隱藏"
+      }
+    },
+    "deletion": {
+      "heading": "刪除帳戶",
+      "description": "一旦您的帳戶被刪除，其中的所有資源和資料都將被永久刪除。在刪除帳戶之前，請先下載您希望保留的任何資料或資訊。",
+      "deleteButton": "刪除帳戶",
+      "confirmDialog": {
+        "header": "您確定要刪除您的帳號嗎？",
+        "body": "一旦您的帳戶被刪除，其中的所有資源和資料都將被永久刪除。"
+      }
+    }
+  },
+  "timestampPicker": {
+    "howTo": "選擇一個日期，從 {syntaxColName} 欄位複製所需的時間戳記，然後將其貼到聊天訊息的任何位置。結果將是一個動態時間戳記，會根據每位使用者的時區以不同的形式顯示。",
+    "picker": {
+      "label": {
+        "date": "日期",
+        "time": "時間",
+        "dateAndTime": "日期和時間",
+        "timezone": "時區",
+        "naturalLanguageInput": "@時間輸入",
+        "modeOffset": "絕對位移",
+        "modeZoneName": "區域名稱"
+      },
+      "button": {
+        "jumpToToday": "跳至目前月份",
+        "contextRange": "<t0></t0>–<t2></t2>"
+      },
+      "tooltip": {
+        "setToCurrent": "設定為目前時間",
+        "lock": "通過 url 鎖定時間戳。",
+        "unlock": "解鎖時間戳",
+        "previousYear": "去年",
+        "previousMonth": "上個月",
+        "previousDecade": "前十年",
+        "nextMonth": "下個月",
+        "nextYear": "明年",
+        "nextDecade": "下一個十年"
+      },
+      "validation": {
+        "naturalLanguageParseError": "無法解析自然語言輸入"
+      }
+    },
+    "table": {
+      "syntaxColumn": "聊天語法",
+      "resultColumn": "結果範例",
+      "editFormats": "自訂格式",
+      "resetFormats": "還原為預設值",
+      "hideFormat": "隱藏此格式",
+      "showFormat": "顯示此格式",
+      "unhideInProfile": "在個人檔案設定中取消隱藏"
+    },
+    "faq": {
+      "title": "常見問題",
+      "description": "本節目前僅提供英文版本，內容主要參考自 <t1>我們的 Discord 伺服器</t1> 。除非您是該伺服器的成員，否則部分連結可能無法正常運作。"
+    },
+    "usefulLinks": {
+      "lead": "您可能也會發現這些資訊很有用：",
+      "server": {
+        "header": "官方 HammerTime 服務器",
+        "p": "討論網站、測試語法並建議功能"
+      },
+      "bot": {
+        "header": "HammerTime 機器人",
+        "p": "在 Discord 中使用斜線指令生成時間戳記"
+      },
+      "oldSite": {
+        "header": "HammerTime 測試版網站",
+        "p": "該專案的舊版網站，在另行通知前仍可繼續使用"
+      },
+      "textColor": {
+        "header": "Rebane 的<t1>彩色</t1>文字產生器",
+        "p": "使用 ANSI 顏色代碼建立彩色 Discord 訊息的簡單應用程式"
+      },
+      "subreddit": {
+        "p": "這個專案的靈感來源，是一個社群為一款被低估的賽車遊戲每週舉辦挑戰賽"
+      },
+      "competitors": {
+        "lead": {
+          "p1": "您知道 HammerTime 不是產生時間戳記的唯一工具嗎？",
+          "p2": "您不妨參考以下其他 Discord 時間戳記產生器，找出最適合您的那一個："
+        }
+      }
+    }
+  }
+}

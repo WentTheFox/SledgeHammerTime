@@ -1,0 +1,658 @@
+{
+  "addApp": {
+    "title": "Pilih tempat Anda ingin menambahkan aplikasi",
+    "user": {
+      "title": "Tambahkan ke Aplikasi Saya",
+      "description": "Gunakan aplikasi ini di mana-mana!"
+    },
+    "guild": {
+      "title": "Tambahkan ke Server",
+      "description": "Sesuaikan server Anda dengan menambahkan aplikasi ini"
+    }
+  },
+  "analytics": {
+    "heading": "Analisis Tayangan Halaman",
+    "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
+    "collectionMethod": "Data dikumpulkan di sisi server, berdasarkan respons yang dikirim ke sejumlah halaman terbatas. Tampilan halaman dicatat secara individual tetapi diagregasikan setiap hari oleh proses latar belakang.",
+    "lastUpdated": "Informasi di halaman ini disimpan sementara untuk mengurangi beban server. Data yang Anda lihat terakhir diperbarui <t1></t1>.",
+    "charts": {
+      "dailyTotal": "Jumlah Tayangan Halaman Harian",
+      "breakdown": "Rincian Tayangan Halaman",
+      "byPage": "Berdasarkan Halaman",
+      "byLanguage": "Berdasarkan Bahasa"
+    },
+    "values": {
+      "unknown": "Tidak Diketahui"
+    }
+  },
+  "api": {
+    "heading": "API Access",
+    "description": "Generate timestamps and change your app settings from your own programs. Every endpoint matches an app command, and requests follow the settings of the Discord account the key was created for.",
+    "overview": {
+      "baseUrl": "Base URL",
+      "reference": "Interactive reference",
+      "spec": "OpenAPI specification"
+    },
+    "keys": {
+      "loginPrompt": "Log in to create API keys. The keys act as one of the Discord accounts linked to your profile."
+    },
+    "usage": {
+      "heading": "Using the API",
+      "authentication": "Send your key as a bearer token in the Authorization header of every request.",
+      "example": "This returns the timestamp for 18:30 today in your saved time zone. The key in the examples is made up, use your own:",
+      "limits": "Requests are rate limited per key. The RateLimit headers of every response tell you where you stand, and a 429 response comes with a Retry-After header.",
+      "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
+    },
+    "permissions": {
+      "heading": "Permissions",
+      "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
+      "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
+      "columns": {
+        "permission": "Permission",
+        "allows": "Allows"
+      },
+      "scopes": {
+        "timestamps:create": "Generating timestamps with the timestamp endpoints and MCP tools, as the Discord account the key acts as.",
+        "settings:read": "Reading the app settings of that account.",
+        "settings:write": "Changing the app settings of that account, only the fields that are sent."
+      }
+    },
+    "reference": {
+      "heading": "Endpoint reference",
+      "description": "Every endpoint with the fields it takes and the responses it gives. This is read from the OpenAPI specification of the API server, so it always matches the version that is running.",
+      "errors": "Errors",
+      "errorsDescription": "Every error response has this body. The status code tells what kind of error it is, and error.code the exact reason.",
+      "optional": "optional",
+      "unavailable": "The reference could not be loaded right now. The interactive reference has the same information.",
+      "permission": "Permission",
+      "anyKey": "Any valid key",
+      "noKey": "No key needed",
+      "requestBody": "Request body (JSON)",
+      "responses": "Responses",
+      "nullable": "Can be null"
+    },
+    "mcp": {
+      "heading": "Using the MCP server",
+      "description": "The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key's permissions allow.",
+      "url": "Server URL",
+      "placeholderKey": "The key in the examples below is made up, it will not work. Replace it with one of your own keys.",
+      "claudeCode": "Add it to Claude Code with:",
+      "otherClients": "Other clients take a similar configuration, with the URL and an Authorization header:"
+    }
+  },
+  "botInfo": {
+    "heading": "Aplikasi Discord",
+    "description": "Aplikasi HammerTime memungkinkan Anda mendapatkan kode stempel waktu yang mudah disalin dari dalam antarmuka pengguna Discord menggunakan perintah slash dan menu konteks.",
+    "customizeSettingsGuest": "Beberapa fungsinya juga dapat disesuaikan dengan <t1>masuk</t1>, lalu mengunjungi halaman <t3>Pengaturan Aplikasi</t3> (juga tersedia dengan mengklik nama pengguna Anda di bilah sisi)",
+    "customizeSettingsAuthenticated": "Beberapa fungsinya juga dapat disesuaikan dengan mengunjungi halaman <t1>Pengaturan Aplikasi</t1> (juga tersedia dengan mengklik nama pengguna Anda di bilah sisi).",
+    "addAppLead": "Tambahkan aplikasi ini ke server atau akun Anda dan gunakan kapan pun Anda membutuhkan stempel waktu tetapi tidak ingin membuka browser.",
+    "appDiscoveryLead": "Aplikasi ini dapat ditemukan di halaman Penemuan Aplikasi Discord, yang dapat Anda lihat di sini:",
+    "appDiscoveryCta": "Lihat di Penemuan Aplikasi",
+    "shareableLink": "Anda juga dapat membagikan tautan di bawah ini kepada orang lain sehingga mereka dapat menambahkan aplikasi tanpa gangguan tambahan:",
+    "webhookDeliveryStats": {
+      "title": "Webhook Delivery Times",
+      "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
+      "noData": "No delivery data has been recorded yet.",
+      "latencyChartTitle": "Response time",
+      "latencyAvgLabel": "Average",
+      "latencyP95Label": "95th percentile",
+      "latencyMedianLabel": "Median",
+      "latencyLimitLabel": "Discord response limit",
+      "healthChartTitle": "App health",
+      "successRateLabel": "Success rate"
+    },
+    "commandsReference": {
+      "title": "Referensi Perintah",
+      "description": "Di bawah ini Anda akan menemukan daftar semua perintah dan opsinya untuk referensi Anda. Halaman ini saat ini menampilkan deskripsi yang sama seperti yang akan Anda lihat di Discord saat menjalankan perintah, tetapi mungkin akan diperluas dengan informasi dan contoh tambahan di kemudian hari.",
+      "commandType": "Jenis",
+      "commandTypeNames": {
+        "1": "perintah garis miring",
+        "2": "user context menu command",
+        "3": "perintah menu konteks pesan"
+      },
+      "totalExecutions": "Jumlah total eksekusi (sejak kami mulai menghitung)",
+      "shortDescription": "Deskripsi Singkat",
+      "commandOptions": "Opsi",
+      "requiredOption": "Wajib",
+      "removedOption": "Dihapus",
+      "optionType": "Jenis",
+      "optionTypes": {
+        "1": "Sub-command",
+        "2": "Sub-command Group",
+        "3": "String",
+        "4": "Integer",
+        "5": "Boolean",
+        "6": "User",
+        "7": "Channel",
+        "8": "Role",
+        "9": "Mentionable",
+        "10": "Nomor",
+        "11": "Attachment"
+      },
+      "totalUses": "Jumlah total penggunaan (sejak kami mulai menghitung)",
+      "values": "Nilai",
+      "valuesBetween": "<t0></t0>-<t2></t2>",
+      "minValue": "Nilai minimum",
+      "maxValue": "Maximum value",
+      "length": "Panjang",
+      "lengthBetween": "<t0></t0>-<t2></t2>",
+      "minLength": "Panjang minimum",
+      "maxLength": "Maximum length",
+      "choices": "Nilai yang mungkin",
+      "usageGraphNoData": "Tidak ditemukan data penggunaan terbaru.",
+      "usageSources": {
+        "discord-bot": "Discord app",
+        "api": "API",
+        "mcp": "MCP"
+      },
+      "additionalDescription": {
+        "commands": {
+          "in": "Anda harus menentukan setidaknya satu komponen waktu untuk diubah",
+          "ago": "Anda harus menentukan setidaknya satu komponen waktu untuk diubah",
+          "add": "Anda harus menentukan setidaknya satu komponen waktu untuk diubah.",
+          "subtract": "Anda harus menentukan setidaknya satu komponen waktu untuk diubah.",
+          "Message Sent": "Menyediakan sintaks stempel waktu untuk waktu pengiriman pesan",
+          "Message Last Edited": "Menyediakan sintaks stempel waktu untuk waktu terakhir kali pesan diedit.",
+          "Extract Timestamps": "Menyediakan daftar semua stempel waktu dinamis yang ditemukan dalam pesan tertentu"
+        }
+      }
+    }
+  },
+  "botSettings": {
+    "title": "Pengaturan Aplikasi",
+    "description": "Di bawah ini Anda dapat melihat pengaturan Anda saat ini di Aplikasi HammerTime untuk setiap akun yang terhubung.",
+    "learnMore": "Tidak yakin apa itu aplikasi Discord atau penasaran dengan kemampuannya? Kunjungi tautan <t1>Aplikasi Discord</t1> untuk mempelajari lebih lanjut.",
+    "advancedSettings": {
+      "toggleText": "Pengaturan lanjutan"
+    },
+    "defaultOption": "Bawaan",
+    "fields": {
+      "timezone": {
+        "displayName": "Zona waktu"
+      },
+      "format": {
+        "displayName": "Format"
+      },
+      "formatMinimalReply": {
+        "displayName": "Balasan pratinjau saja saat menggunakan opsi format"
+      },
+      "columns": {
+        "displayName": "Kolom"
+      },
+      "ephemeral": {
+        "displayName": "Sementara"
+      },
+      "header": {
+        "displayName": "Header"
+      },
+      "boldPreview": {
+        "displayName": "Pratinjau format sebagai huruf tebal"
+      },
+      "defaultAtHour": {
+        "displayName": "Opsi bawaan \"{hourOptionName}\" untuk perintah /{atCommandName}"
+      },
+      "defaultAtMinute": {
+        "displayName": "Opsi bawaan \"{minuteOptionName}\" untuk perintah /{atCommandName}"
+      },
+      "defaultAtSecond": {
+        "displayName": "Opsi bawaan \"{secondOptionName}\" untuk perintah /{atCommandName}"
+      },
+      "telemetry": {
+        "displayName": "Izinkan pengumpulan data telemetri",
+        "explanation": "Ini sepenuhnya opsional dan tidak memengaruhi kemampuan Anda untuk menggunakan bot. Lihat halaman <t1></t1> untuk detailnya."
+      },
+      "defaultAt12Hour": {
+        "displayName": "Opsi bawaan \"{hourOptionName}\" untuk perintah /{at12CommandName}"
+      }
+    },
+    "saveSuccess": "Pengaturan Anda telah berhasil disimpan."
+  },
+  "design": {
+    "title": "Bahasa Desain"
+  },
+  "global": {
+    "seoDescription": "Hasilkan indikator stempel waktu untuk pesan obrolan Discord",
+    "changeLanguage": "Ganti bahasa",
+    "notFound": {
+      "heading": "Halaman Tidak Ditemukan",
+      "content": "Tidak ada yang bisa dilihat di sini.",
+      "suggestions": {
+        "heading": "Mencari sesuatu?",
+        "description": "Berikut adalah beberapa halaman yang mungkin dapat membantu.",
+        "picker": "Pemilih Stempel Waktu",
+        "botInfoDescription": "Informasi tentang aplikasi Discord dan perintah yang tersedia.",
+        "discordCta": "Merasa ada yang kurang? Bergabunglah dengan server Discord dan beri tahu kami.",
+        "discordButton": "Gabung ke Server Discord"
+      }
+    },
+    "maintenanceMode": {
+      "heading": "Mode Pemeliharaan",
+      "content": {
+        "pleaseWait": "Aplikasi sedang diperbarui, silakan coba lagi dalam beberapa detik.",
+        "joinSupportServer": "Jika masalah berlanjut selama lebih dari beberapa menit, silakan bergabung dengan server dukungan Discord dan beri tahu kami.",
+        "contactDeveloper": "Jika masalah berlanjut selama lebih dari beberapa menit, silakan hubungi pengembang dan beri tahu mereka."
+      },
+      "autoReload": "Halaman akan dimuat ulang secara otomatis <t1></t1>",
+      "reloadButton": "Muat ulang secara manual",
+      "supportServerButton": "Server Dukungan",
+      "contactDeveloperButton": "Hubungi Pengembang",
+      "statusPageButton": "Halaman Status"
+    },
+    "incompleteTranslations": "Terjemahannya belum lengkap",
+    "contributeTranslations": "Kontribusi",
+    "timezoneBadge": {
+      "currently": "Diamati saat ini",
+      "atPickedDate": "Diamati pada waktu yang dipilih",
+      "currentlyAndAtPickedDate": "Diamati saat ini & pada waktu yang dipilih"
+    },
+    "copyToClipboard": "Menyalin ke clipboard",
+    "copiedToClipboard": "Disalin ke papan klip!",
+    "jsDisabled": {
+      "title": "JavaScript diperlukan",
+      "body": "Browser Anda tidak mendukung JavaScript atau sedang dinonaktifkan. Beberapa browser menonaktifkan JavaScript secara bawaan untuk alasan keamanan, tetapi itu diperlukan untuk aplikasi ini. Harap aktifkan dan segarkan halaman, atau gunakan browser lain."
+    },
+    "privacyUpdated": {
+      "title": "Privacy Policy updated.",
+      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+    },
+    "requestFailed": {
+      "title": "Something went wrong.",
+      "body": "If it keeps happening, include this reference when you report the problem:"
+    },
+    "readOnly": {
+      "title": "Read-only mode.",
+      "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
+    },
+    "nav": {
+      "menu": "Menu",
+      "botSettings": "Pengaturan Aplikasi",
+      "profile": "Profil",
+      "api": "API",
+      "legal": "Informasi Legal",
+      "analytics": "Analisis"
+    },
+    "sidebar": {
+      "inputSettings": {
+        "title": "Pengaturan Input",
+        "naturalLanguageInput": {
+          "label": "kolom input @waktu",
+          "description": "Memungkinkan manipulasi stempel waktu yang dipilih dengan bahasa alami (misalnya, \"dalam 5 jam\") melalui input teks bebas tambahan. Mirip dengan tag @time Discord yang baru. Hanya sejumlah bahasa terbatas yang didukung."
+        },
+        "customDateInput": {
+          "label": "Input tanggal khusus",
+          "description": "Ganti input tanggal bawaan browser dengan input tanggal kustom."
+        },
+        "customTimeInput": {
+          "label": "Input waktu khusus",
+          "description": "Mengganti input waktu default browser dengan input waktu kustom. Ini sangat berguna jika Anda kesulitan memilih waktu di browser seluler."
+        },
+        "separateInputs": {
+          "label": "Input terpisah",
+          "description": "Tampilkan dua input berbeda untuk tanggal dan waktu alih-alih input gabungan (yang tidak didukung di beberapa browser)"
+        },
+        "flatUi": {
+          "label": "Ratakan antarmuka",
+          "description": "Nonaktifkan efek bayangan dan ketinggian pada input dan tombol."
+        },
+        "timezoneStickyHeaders": {
+          "label": "Header grup zona waktu",
+          "description": "Tampilkan header grup yang tetap (misalnya Amerika, Eropa) di menu tarik-turun pemilih zona waktu."
+        },
+        "hourCycle": {
+          "label": "Format waktu",
+          "description": "Ubah cara waktu ditampilkan di seluruh aplikasi, termasuk input waktu kustom dan pratinjau.",
+          "options": {
+            "default": "Bahasa bawaan",
+            "h12": "12 jam",
+            "h24": "24 jam"
+          }
+        },
+        "firstDayOfWeek": {
+          "label": "Hari pertama dalam seminggu",
+          "description": "Ubah hari mana yang dianggap sebagai hari pertama dalam seminggu di kalender dari input tanggal kustom.",
+          "options": {
+            "default": "Bahasa bawaan"
+          }
+        },
+        "advancedSettings": "Pengaturan input lanjutan"
+      },
+      "timeSync": {
+        "title": "Sinkronisasi Waktu",
+        "status": {
+          "syncing": "Jam sistem Anda saat ini sedang disinkronkan dengan server kami, mohon tunggu.",
+          "accurate": "Jam sistem Anda akurat.",
+          "potentiallyWrong": "Jam sistem Anda mungkin salah.",
+          "value": "Perbedaan antara waktu lokal dan waktu server adalah {offset}."
+        },
+        "details": "Detail",
+        "syncButtonLabel": "Sinkronkan",
+        "roundTripDuration": "Durasi perjalanan pulang pergi",
+        "t0": "Stempel waktu klien pada saat pengiriman permintaan",
+        "t1": "Stempel waktu penerimaan permintaan oleh server.",
+        "t2": "Stempel waktu server pada transmisi respons.",
+        "t3": "Stampel waktu penerimaan respons dari klien",
+        "timestampValue": "{value} s",
+        "offsetAmount": "{offset} ms",
+        "networkOffsetCell": "Offset Terdeteksi (melalui Jaringan)"
+      },
+      "localSettings": {
+        "title": "Pengaturan Lokal"
+      },
+      "credits": {
+        "title": "Kredit",
+        "developedBy": "Dikembangkan oleh <t1></t1>",
+        "using": "Menggunakan <t1></t1>",
+        "fontAwesomeFree": "Font Awesome Free",
+        "laravel": "Laravel",
+        "vueJs": "Vue.js",
+        "dateFns": "date-fns",
+        "vueTippy": "VueTippy",
+        "chrono": "chrono",
+        "hammerTimeCss": "HammerTimeCSS",
+        "translatedBy": "Terjemahan oleh <t1></t1>",
+        "openSourceSoftware": "Perangkat lunak sumber terbuka",
+        "viewSourceCode": "Lihat kode sumber",
+        "notAffiliated": "Proyek ini tidak berafiliasi dengan Discord.",
+        "status": "Status layanan"
+      },
+      "themeButton": {
+        "dark": "Tema Gelap",
+        "light": "Tema Terang",
+        "system": "Gunakan Tema Sistem"
+      }
+    },
+    "designEditor": {
+      "title": "Editor Desain",
+      "description": "Anda dapat menyesuaikan banyak aspek tampilan situs web menggunakan input pada tabel di bawah ini. Nama variabel didasarkan pada pengidentifikasi dalam kode dan oleh karena itu tidak dapat diterjemahkan. Nilai akan diatur ulang saat menyegarkan halaman.",
+      "designPageLink": "Halaman Desain",
+      "exportInfo": "Anda dapat mengekspor perubahan Anda ke file UserStyle, yang dapat digunakan dengan ekstensi seperti <t1>Stylus</t1> untuk menyesuaikan tampilan aplikasi secara permanen. Namun, perlu diingat bahwa variabel-variabel ini dapat berubah sewaktu-waktu, sehingga Anda perlu memperbarui gaya kustom Anda secara manual.",
+      "export": "Ekspor sebagai UserStyle",
+      "variableColumnHeader": "Variabel CSS",
+      "valueColumnHeader": "Nilai"
+    }
+  },
+  "legal": {
+    "translations": {
+      "title": "Konten Terjemahan",
+      "text": "Proyek ini berisi terjemahan oleh penerjemah sukarelawan dan anggota komunitas lainnya. Terjemahan ini disediakan untuk kenyamanan pengguna, dan mungkin tidak selalu sepenuhnya mutakhir. Dalam segala hal, <t1>versi bahasa asli</t1> halaman ini dianggap berlaku."
+    },
+    "lastUpdated": "Terakhir Diperbarui: <t1></t1>",
+    "privacy": {
+      "heading": "Kebijakan Privasi",
+      "operator": "<t0></t0> (\"kami\", \"kita\", \"milik kami\", atau \"Pengembang\") mengoperasikan situs web HammerTime (\"Situs\"), dan HammerTimeBot (\"Bot\", atau \"Aplikasi\"), secara kolektif disebut Proyek HammerTime (\"Proyek\"). Halaman ini memberi tahu Anda tentang kebijakan kami mengenai pengumpulan, penggunaan, dan pengungkapan Informasi Pribadi yang kami terima dari pengguna Proyek (\"Anda\", \"Pengguna\", atau secara kolektif \"Pengguna\").",
+      "notAffiliated": "Meskipun nama \"HammerTime\" (\"Nama Proyek\") berasal dari nama sebelumnya \"Hammer & Chisel\" dari Discord, Inc. (\"Discord\")<t1></t1> Proyek ini tidak berafiliasi dengan Discord, atau MC Hammer, yang lagunya<t3></t3> menampilkan frasa ini secara menonjol. Pengembang tidak memegang merek dagang atau hak cipta atas Nama Proyek.",
+      "infoCollection": {
+        "heading": "Pengumpulan dan Penggunaan Informasi",
+        "pii": "Saat menggunakan Proyek ini, kami tidak meminta atau mendorong Anda untuk memberikan Informasi Identifikasi Pribadi (\"PII\", \"Informasi Pribadi\") apa pun yang dapat digunakan untuk mengidentifikasi Anda sebagai individu. PII dapat mencakup, tetapi tidak terbatas pada: nama Anda, tanggal lahir, nomor identifikasi nasional, lokasi, nomor telepon.",
+        "auth": "Proses masuk disediakan menggunakan API OAuth 2 Discord (\"API\") yang juga diamankan menggunakan HTTPS. Selama proses autentikasi OAuth, Situs kami tidak menerima nama pengguna atau kata sandi, hanya token yang dapat digunakan untuk memverifikasi identitas pengguna menggunakan API ini. Untuk alasan kinerja, kami menyimpan informasi dasar yang diberikan oleh API (ID pengguna, nama pengguna saat ini, nama tampilan, tautan avatar) secara lokal.",
+        "removal": "Informasi ini tidak dihapus dari basis data kami secara otomatis jika Anda menonaktifkan akun Discord Anda, jadi pastikan untuk menghubungi kami jika Anda ingin data Anda dihapus."
+      },
+      "logData": {
+        "heading": "Data Log",
+        "browserInfo": "Kami mengumpulkan informasi yang dikirimkan oleh peramban Anda setiap kali Anda mengunjungi Situs kami (\"Data Log\"). Data Log ini dapat mencakup informasi seperti alamat IP komputer Anda, sistem operasi, jenis browser, versi browser, halaman Situs kami yang Anda kunjungi, waktu dan tanggal kunjungan Anda.",
+        "thirdParty": "Data Log ini hanya disimpan di dalam server kami dan tidak dibagikan kepada pihak ketiga mana pun. Data Log digunakan untuk tujuan diagnostik, dan dibagikan kepada lembaga penegak hukum jika diminta secara eksplisit. Data tersebut disimpan hingga 14 hari dan akan dihapus setelahnya.",
+        "debugging": "Bot dapat menerima interaksi dari Pengguna melalui klien Discord, yang mencakup perintah slash dan perintah menu konteks (\"Aksi\", \"Perintah\", atau secara kolektif \"Perintah\"). Perintah slash juga dapat dieksekusi dengan pasangan kunci-nilai terstruktur yang diberikan Pengguna (\"Opsi\"). Bot merekam eksekusi Perintah untuk tujuan debugging, yaitu: nama pengguna Discord dan pengidentifikasi Snowflake (\"ID\") dari Pengguna yang mengeksekusi Perintah, nama Perintah (termasuk semua Opsi) dan ID Server tempat Perintah dieksekusi. Data ini disimpan di server Proyek hingga 30 hari, dan hanya dapat diakses oleh Pengembang.",
+        "noPii": "Saat menjalankan Perintah, Anda harus menghindari menyertakan Informasi Pribadi apa pun. Beberapa informasi mungkin masih tersimpan dalam Log Aplikasi kami, jadi harap hubungi kami menggunakan metode yang dijelaskan di akhir dokumen ini untuk memberi tahu kami jika intervensi kami diperlukan."
+      },
+      "performance": {
+        "heading": "Performance Monitoring",
+        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
+        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
+        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
+        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
+        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+      },
+      "optOut": {
+        "heading": "Opt Out of Performance Monitoring",
+        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
+        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
+        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
+        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
+        "label": "Do not record performance traces of my visits",
+        "statusOptedOut": "You are currently opted out on this device.",
+        "statusNotOptedOut": "You are currently not opted out on this device.",
+        "saved": "Your choice was saved."
+      },
+      "telemetry": {
+        "heading": "Telemetri & Statistik",
+        "statsCollection": "Untuk menilai penggunaan Bot dan dengan demikian mendorong keputusan pengembangan (misalnya, penambahan/penghapusan fitur), serangkaian data spesifik tentang Perintah dan penggunaannya dapat dikumpulkan (\"Telemetri\"). Informasi telemetri terbatas pada perintah dan opsi mana yang digunakan, dan kapan digunakan, tanpa informasi pengenal apa pun (oleh karena itu, informasi tersebut tidak pernah mencakup ID server atau pengguna, maupun nilai yang diberikan pengguna, dan sepenuhnya anonim). Telemetri disimpan tanpa batas waktu dan statistik yang diperoleh darinya dimaksudkan untuk ditampilkan dan dibagikan secara publik dalam bentuk agregat.",
+        "telemetryOptOut": "Dengan menggunakan Proyek ini, Pengguna menyetujui pengumpulan Telemetri secara default. Jika Pengguna ingin menolak pengumpulan Telemetri, mereka dapat menunjukkan preferensi mereka melalui opsi yang sesuai di halaman <t1></t1>."
+      },
+      "cookies": {
+        "heading": "Cookie",
+        "intro": "Cookie adalah berkas berisi sejumlah kecil data. Cookie dikirim ke browser Anda dari situs web dan disimpan di hard drive komputer Anda.",
+        "disable": "Kami menggunakan \"cookie\" untuk menyimpan informasi. Anda dapat menginstruksikan browser Anda untuk menolak semua cookie atau untuk memberi tahu saat cookie dikirim. Namun, jika Anda tidak menerima cookie, Anda mungkin tidak dapat menggunakan beberapa bagian dari Situs kami.",
+        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+        "session": "Bagi pengguna yang sudah masuk, cookie persisten digunakan untuk mengingat status masuk di seluruh sesi browser selama 30 hari. Jika Anda ingin berhenti diingat, Anda dapat keluar atau menghapus cookie yang ditetapkan oleh Situs kami."
+      },
+      "rights": {
+        "heading": "Your Rights",
+        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
+        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+      },
+      "objection": {
+        "heading": "Right to Object",
+        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+      },
+      "security": {
+        "heading": "Keamanan",
+        "noGuarantee": "Keamanan Informasi Pribadi Anda penting bagi kami, tetapi ingatlah bahwa tidak ada metode transmisi melalui Internet, atau metode penyimpanan elektronik, yang 100% aman. Meskipun kami berupaya menggunakan cara-cara yang dapat diterima secara komersial untuk melindungi Informasi Pribadi Anda, kami tidak dapat menjamin keamanan absolutnya.",
+        "httpsCloudFlare": "Situs ini menggunakan HTTPS dengan menggunakan rangkaian enkripsi TLS modern untuk melindungi integritas dan pengiriman data yang aman antara browser dan Situs kami. Namun, kami menggunakan layanan Cloudflare's Reverse Proxy, yang berarti sebagian data yang dikirim ke Situs kami melewati server mereka. CloudFlare beroperasi di bawah <t1>kebijakan privasi</t1>.",
+        "breachNotify": "Jika terjadi pelanggaran keamanan, semua pengguna akan diberi tahu dalam waktu 24 jam setelah ditemukan melalui pemberitahuan yang diposting di situs web ini, dalam balasan yang diposting oleh Bot, dan melalui pengumuman di server dukungan Discord Bot."
+      }
+    },
+    "terms": {
+      "heading": "Syarat & Ketentuan",
+      "license": "Seluruh kode sumber Proyek disediakan di GitHub apa adanya, tanpa jaminan atau tanggung jawab apa pun. Untuk ketentuan lisensi lengkap, silakan lihat <t1>Lisensi MIT</t1>, salinannya dapat ditemukan di setiap repositori. Ketentuan yang diuraikan di bawah ini berlaku untuk versi Proyek yang dihosting oleh Pengembang (\"Instansi\") dan batasan yang diberlakukan di dalamnya tidak boleh dianggap sebagai pembatasan penggunaan kode sumber Proyek.",
+      "noAbuse": "Anda tidak boleh mengatur otomatisasi untuk menjalankan Perintah melalui Instance secara berulang. Bot ini tidak dimaksudkan untuk digunakan oleh alat otomatis, seperti bot lain, atau perangkat lunak lain yang dirancang untuk meniru aktivitas pengguna yang sah. Alih-alih mengandalkan output Bot kami untuk tujuan otomatisasi, silakan merujuk ke dokumentasi bahasa pemrograman yang digunakan oleh bot Anda tentang cara menghasilkan dan memanipulasi stempel waktu UNIX.",
+      "fuckWeb3": "Instans ini tidak boleh digunakan untuk membantu proses pelatihan model AI generatif, maupun untuk membantu memfasilitasi peristiwa dan/atau transaksi apa pun yang terkait dengan token non-fungible (\"NFT\") atau bentuk mata uang kripto apa pun (misalnya Ethereum, Bitcoin).",
+      "accessRevocation": "Akses Anda ke Instance dapat dicabut karena alasan apa pun (termasuk tanpa alasan) atas kebijakan Pengembang. Alasan tersebut dapat mencakup, tetapi tidak terbatas pada: pelanggaran terhadap ketentuan ini, penyalahgunaan fitur Instance secara sengaja, ancaman kekerasan terhadap Pengembang atau kontributor Proyek mana pun, penggunaan Instance untuk tujuan jahat."
+    },
+    "changes": {
+      "heading": "Perubahan & Revisi",
+      "effectiveFrom": "Syarat & Ketentuan dan Kebijakan Privasi, secara kolektif disebut \"Dokumen\", berlaku sejak tanggal pembaruan terakhirnya dan akan tetap berlaku kecuali terdapat perubahan pada ketentuannya di masa mendatang, yang akan berlaku segera setelah diposting di halaman ini.",
+      "rightToChange": "Kami berhak untuk memperbarui atau mengubah Dokumen ini kapan saja dan Anda harus memeriksa halaman ini secara berkala. Penggunaan Proyek secara berkelanjutan setelah kami memposting modifikasi apa pun pada Dokumen di halaman ini akan dianggap sebagai pengakuan Anda atas modifikasi tersebut dan persetujuan Anda untuk mematuhi dan terikat oleh Dokumen yang telah dimodifikasi.",
+      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+    },
+    "contact": {
+      "heading": "Hubungi Kami",
+      "whereToContact": "Jika Anda memiliki pertanyaan tentang Dokumen ini atau ingin meminta penghapusan PII (Informasi Identitas Pribadi) yang kami simpan, silakan hubungi kami melalui <t1>server Discord Bot</t1> atau menggunakan salah satu metode yang tercantum di <t3>situs web Pengembang</t3>."
+    }
+  },
+  "profile": {
+    "title": "Profil",
+    "intro": "Halaman profil memungkinkan Anda mengelola informasi akun Anda yang khusus terkait dengan situs web. Jika Anda mencari tempat untuk mengubah pengaturan default dan pengaturan lainnya untuk aplikasi Discord, kunjungi halaman <t1>Pengaturan Aplikasi</t1>.",
+    "information": {
+      "heading": "Informasi Profil",
+      "description": "Perbarui informasi profil akun Anda",
+      "displayName": "Nama Tampilan",
+      "hiddenFormats": "Format yang disembunyikan dari tabel pemilih",
+      "saveSuccess": "Profil Anda telah berhasil diperbarui."
+    },
+    "accounts": {
+      "heading": "Akun Terhubung",
+      "description": "Anda dapat menautkan beberapa akun ke akun HammerTime Anda agar dapat mengelolanya di satu tempat. Informasi pengguna dasar yang ditampilkan di sini diperbarui secara otomatis paling lambat satu kali per jam saat Anda memuat halaman ini.",
+      "discord": "Akun Discord",
+      "crowdin": "Akun Crowdin",
+      "noConnectedAccounts": "Anda tidak memiliki akun yang terhubung saat ini",
+      "linkAdditional": {
+        "heading": "Tautkan Akun Tambahan",
+        "description": "Gunakan tombol di bawah ini untuk menghubungkan akun tambahan ke akun HammerTime Anda saat ini.",
+        "discord": {
+          "description": "Jika gambar profil atau nama tampilan Anda berubah, Anda juga dapat menggunakan fitur ini untuk memperbarui informasi tersebut untuk akun Discord mana pun yang sudah terhubung.",
+          "authorize": "Otorisasi akun Discord"
+        },
+        "crowdin": {
+          "description": "Jika Anda adalah penerjemah untuk proyek ini, menautkan akun Crowdin Anda memungkinkan Anda untuk menyesuaikan bagaimana nama Anda muncul dalam kredit terjemahan, dan juga berfungsi sebagai tingkat verifikasi tambahan bahwa akun-akun ini milik Anda jika Anda bergabung dengan server Discord proyek ini.",
+          "authorize": "Otorisasi akun Crowdin"
+        }
+      }
+    },
+    "apiKeys": {
+      "heading": "Kunci API",
+      "description": "Kunci API memungkinkan program untuk membuat stempel waktu serta mengubah pengaturan aplikasi pada salah satu akun Discord Anda yang telah ditautkan. Kunci ini mengikuti pengaturan akun tersebut, sama seperti yang dilakukan oleh perintah aplikasi.",
+      "none": "You have not created any API keys yet.",
+      "limitReached": "You can have at most {max} API keys, revoke one to create another.",
+      "newKey": {
+        "heading": "Your new API key \"{name}\"",
+        "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
+      },
+      "create": {
+        "heading": "Create an API key",
+        "name": "Name",
+        "namePlaceholder": "What will it be used for?",
+        "account": "Acts as Discord account",
+        "scopes": "Permissions",
+        "expiry": "Expires",
+        "neverExpires": "Never",
+        "expiresInDays": "{count} hari",
+        "submit": "Create key"
+      },
+      "scopes": {
+        "timestamps:create": "Generate timestamps",
+        "settings:read": "Read the app settings",
+        "settings:write": "Change the app settings"
+      },
+      "list": {
+        "actsAs": "Acts as: {accountName}",
+        "createdAt": "Created: {createdAt}",
+        "lastUsedAt": "Last used: {lastUsedAt}",
+        "neverUsed": "Never used",
+        "expiresAt": "Expires: {expiresAt}",
+        "expired": "Expired",
+        "rotate": "Rotate",
+        "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
+        "revoke": "Revoke",
+        "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
+      }
+    },
+    "creditOverrides": {
+      "heading": "Kredit Penerjemahan",
+      "description": "Sesuaikan tampilan Anda dalam daftar penerjemah untuk setiap bahasa tempat Anda berkontribusi.",
+      "updateMethodLabel": "Metode pembaruan",
+      "updateMethodDescription": "Menyalin dari bahasa lain tidak memerlukan peninjauan manual.",
+      "updateMethodCopyLabel": "Salin dari bahasa lain",
+      "updateMethodEditLabel": "Tentukan nilai individual.",
+      "creditSourceLanguage": "Bahasa untuk disalin",
+      "displayName": "Nama Tampilan",
+      "avatarProvider": "Avatar",
+      "avatarProviders": {
+        "discord": "Discord",
+        "gravatar": "Gravatar",
+        "libravatar": "Libravatar",
+        "crowdin": "Crowdin"
+      },
+      "gravatarEmail": "Alamat email",
+      "gravatarDescription": "<t1>Gravatar</t1> memungkinkan Anda menggunakan satu avatar di berbagai situs web yang mendukungnya. Alamat email Anda akan disimpan sebagai hash MD5.",
+      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+      "avatarAccount": "Akun",
+      "url": "Tautan",
+      "visibility": "Visibilitas",
+      "submit": "Ajukan untuk persetujuan",
+      "saveSuccess": "Diajukan untuk persetujuan",
+      "saveHideSuccess": "Visibilitas diperbarui",
+      "copySuccess": "Kredit disalin",
+      "cancel": "Batalkan perubahan",
+      "statusPrefix": "Status",
+      "status": {
+        "approved": "Disetujui",
+        "inReview": "Sedang Ditinjau",
+        "rejected": "Ditolak"
+      },
+      "currentlyApproved": "Nilai yang disetujui saat ini",
+      "reApprovalWarning": "Mengubah apa pun selain visibilitas akan memerlukan peninjauan manual. Anda dapat membatalkan permintaan peninjauan kapan saja dari halaman ini.",
+      "deleteOverride": "Hapus penggantian",
+      "deleteOverrideConfirm": "Apakah Anda yakin ingin menghapus penggantian kredit terjemahan Anda? Entri Anda akan kembali ke informasi default dari Crowdin.",
+      "approvedValues": {
+        "displayName": "Nama",
+        "avatarProvider": "Penyedia avatar",
+        "avatarId": "Avatar ID",
+        "url": "URL Profil",
+        "visible": "Terlihat",
+        "hidden": "Tersembunyi"
+      }
+    },
+    "deletion": {
+      "heading": "Penghapusan Akun",
+      "description": "Setelah akun Anda dihapus, semua sumber daya dan data di dalamnya akan dihapus secara permanen. Sebelum menghapus akun Anda, harap unduh data atau informasi apa pun yang ingin Anda simpan.",
+      "deleteButton": "Hapus Akun",
+      "confirmDialog": {
+        "header": "Apakah Anda yakin ingin menghapus akun Anda?",
+        "body": "Setelah akun Anda dihapus, semua sumber daya dan data di dalamnya akan dihapus secara permanen."
+      }
+    }
+  },
+  "timestampPicker": {
+    "howTo": "Pilih tanggal, salin stempel waktu yang diinginkan dari kolom {syntaxColName}, lalu tempel di mana saja dalam pesan obrolan. Hasilnya akan menjadi stempel waktu yang ditampilkan secara berbeda untuk semua orang berdasarkan zona waktu mereka sendiri.",
+    "picker": {
+      "label": {
+        "date": "Tanggal",
+        "time": "Waktu",
+        "dateAndTime": "Tanggal dan waktu",
+        "timezone": "Zona waktu",
+        "naturalLanguageInput": "input @time",
+        "modeOffset": "Offset Absolut",
+        "modeZoneName": "Nama Zona"
+      },
+      "button": {
+        "jumpToToday": "Lompat ke bulan saat ini",
+        "contextRange": "<t0></t0>-<t2></t2>"
+      },
+      "tooltip": {
+        "setToCurrent": "Setel ke waktu saat ini",
+        "lock": "Mengunci stempel waktu melalui URL",
+        "unlock": "Buka kunci stempel waktu",
+        "previousYear": "Tahun lalu",
+        "previousMonth": "Bulan lalu",
+        "previousDecade": "Dekade sebelumnya",
+        "nextMonth": "Bulan depan",
+        "nextYear": "Tahun depan",
+        "nextDecade": "Dekade berikutnya"
+      },
+      "validation": {
+        "naturalLanguageParseError": "Tidak dapat menguraikan input bahasa alami."
+      }
+    },
+    "table": {
+      "syntaxColumn": "Sintaks obrolan",
+      "resultColumn": "Contoh hasil",
+      "editFormats": "Sesuaikan format",
+      "resetFormats": "Kembalikan ke pengaturan bawaan",
+      "hideFormat": "Sembunyikan format ini",
+      "showFormat": "Tampilkan format ini",
+      "unhideInProfile": "Tampilkan di pengaturan profil"
+    },
+    "faq": {
+      "title": "Pertanyaan Umum",
+      "description": "Bagian ini untuk sementara hanya tersedia dalam bahasa Inggris, dan sebagian besar isinya berasal dari <t1>server Discord kami</t1>. Beberapa tautan mungkin tidak berfungsi sebagaimana mestinya kecuali Anda adalah anggota."
+    },
+    "usefulLinks": {
+      "lead": "Anda mungkin juga menemukan ini berguna:",
+      "server": {
+        "header": "Server HammerTime Resmi",
+        "p": "Diskusikan situs web, uji sintaks dan sarankan fitur"
+      },
+      "bot": {
+        "header": "Aplikasi HammerTime",
+        "p": "Hasilkan stempel waktu dari dalam Discord menggunakan perintah garis miring"
+      },
+      "oldSite": {
+        "header": "Situs Web Lama HammerTime",
+        "p": "Situs web lama proyek tersebut masih tersedia hingga pemberitahuan lebih lanjut."
+      },
+      "textColor": {
+        "header": "Generator Teks <t1>Berwarna</t1> Rebane",
+        "p": "Aplikasi sederhana yang membuat pesan Discord berwarna menggunakan kode warna ANSI"
+      },
+      "subreddit": {
+        "p": "Komunitas yang menyelenggarakan tantangan mingguan untuk game balap yang kurang dikenal yang menginspirasi terciptanya proyek ini"
+      },
+      "competitors": {
+        "lead": {
+          "p1": "Tahukah Anda bahwa HammerTime bukanlah satu-satunya alat untuk menghasilkan stempel waktu?",
+          "p2": "Anda mungkin ingin melihat generator stempel waktu Discord lainnya untuk menemukan yang paling sesuai untuk Anda."
+        }
+      }
+    }
+  }
+}
