@@ -35,3 +35,23 @@ pub struct WebhookDelivery {
     pub avg_duration_ms: f64,
     pub p95_duration_ms: f64,
 }
+
+#[model(table = "telemetry_command_executions")]
+pub struct TelemetryCommandExecution {
+    #[key]
+    pub id: Uuid,
+    pub bot_command_id: i64,
+    #[default]
+    pub source: String,
+    pub created_at: Timestamp,
+}
+
+#[model(table = "telemetry_command_option_uses")]
+pub struct TelemetryCommandOptionUse {
+    #[key]
+    pub id: Uuid,
+    pub bot_command_option_id: Uuid,
+    #[default]
+    pub source: String,
+    pub created_at: Timestamp,
+}

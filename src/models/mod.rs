@@ -15,5 +15,5 @@ pub use crowdin::{
 pub use discord_user::{DiscordUser, DiscordUserFactory};
 pub use faq_entry::{FaqEntry, FaqEntryFactory};
 pub use setting::Setting;
-pub use telemetry::{TelemetryUsage, WebhookDelivery};
+pub use telemetry::{TelemetryCommandExecution, TelemetryCommandOptionUse, TelemetryUsage, WebhookDelivery};
 pub use user::{User, UserFactory};

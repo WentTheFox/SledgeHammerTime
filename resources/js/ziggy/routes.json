@@ -110,6 +110,14 @@
         "HEAD"
       ]
     },
+    "command_telemetry.store": {
+      "uris": [
+        "/api/command-telemetry"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
     "credit_override_reviews.store": {
       "uris": [
         "/api/credit-overrides/{proposal}/review"
@@ -167,6 +175,14 @@
       "methods": [
         "GET",
         "HEAD"
+      ]
+    },
+    "faq_entries.update": {
+      "uris": [
+        "/api/faq-entries"
+      ],
+      "methods": [
+        "PUT"
       ]
     },
     "frontend.user_info": {

@@ -16,6 +16,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'bot_info_usage.show': Record<never, never>;
             'bot_login_links.store': { 'discord_user_id': string | number; 'locale': string | number };
             'bot_logins.show': { 'discord_user_id': string | number; 'locale': string | number };
+            'command_telemetry.store': Record<never, never>;
             'credit_override_reviews.store': { 'proposal': string | number };
             'credit_overrides.cancel_proposal': { 'crowdin_user': string | number; 'language_code': string | number };
             'credit_overrides.copy': { 'crowdin_user': string | number; 'language_code': string | number };
@@ -23,6 +24,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'credit_overrides.upsert': { 'crowdin_user': string | number; 'language_code': string | number };
             'discord.show': Record<never, never> | { 'language': string | number };
             'discord_user_settings.show': { 'discord_user_id': string | number };
+            'faq_entries.update': Record<never, never>;
             'frontend.user_info': Record<never, never>;
             'local_settings.show': Record<never, never>;
             'local_settings.store': Record<never, never>;

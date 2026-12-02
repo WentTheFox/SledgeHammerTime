@@ -3929,6 +3929,7 @@ dependencies = [
  "laravel-rust-i18n",
  "laravel-rust-ziggy",
  "mimalloc",
+ "regex",
  "serde",
  "serde_json",
  "sha2",
