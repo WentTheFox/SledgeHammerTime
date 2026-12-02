@@ -77,6 +77,9 @@ jobs:
       # Includes lang.test.ts, which parses every translation string as ICU MessageFormat
       - name: Tests
         run: pnpm run test
+        env:
+          # The tests load vite.config.ts in serve mode, where laravel-vite-plugin refuses to run when CI is set
+          LARAVEL_BYPASS_ENV_CHECK: 1
 
       - name: Build
         run: pnpm run build
@@ -88,7 +91,15 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Known vulnerabilities in the crates in Cargo.lock (deny.toml); a new advisory can fail an unrelated change
-      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
+      # cargo-deny runs the toolchain's own cargo: the cargo-deny-action image bundles an older one that cannot read .cargo/config.toml
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
-          command: check advisories
+          toolchain: stable
+
+      - uses: taiki-e/install-action@43dc658ea8a4fa76c68a84c0acd17c34169b6e2a # v2
+        with:
+          tool: cargo-deny
+
+      # Known vulnerabilities in the crates in Cargo.lock (deny.toml); a new advisory can fail an unrelated change
+      - name: Advisories
+        run: cargo deny check advisories
