@@ -26,7 +26,7 @@ describe('useCheatCode', () => {
     it('turns on once the whole code was typed', () => {
         const { active, wrapper } = mountWithCode();
 
-        [...'iddq'].forEach((key) => press(key));
+        'iddq'.split('').forEach((key) => press(key));
         expect(active.value).toBe(false);
 
         press('d');
@@ -39,7 +39,7 @@ describe('useCheatCode', () => {
     it('ignores a code that is typed out of order', async () => {
         const { active, wrapper } = mountWithCode();
 
-        [...'iddsd'].forEach((key) => press(key));
+        'iddsd'.split('').forEach((key) => press(key));
         await Promise.resolve();
 
         expect(active.value).toBe(false);
@@ -51,7 +51,7 @@ describe('useCheatCode', () => {
         const input = document.createElement('input');
         document.body.appendChild(input);
 
-        [...'iddqd'].forEach((key) => press(key, input));
+        'iddqd'.split('').forEach((key) => press(key, input));
         await Promise.resolve();
 
         expect(active.value).toBe(false);
@@ -62,7 +62,7 @@ describe('useCheatCode', () => {
     it('keeps listening after a wrong key, so the code works after a false start', async () => {
         const { active, wrapper } = mountWithCode();
 
-        [...'xiddqd'].forEach((key) => press(key));
+        'xiddqd'.split('').forEach((key) => press(key));
         await Promise.resolve();
 
         expect(active.value).toBe(true);
@@ -71,7 +71,7 @@ describe('useCheatCode', () => {
 
     it('stops listening once it has turned on', async () => {
         const { active, wrapper } = mountWithCode();
-        [...'iddqd'].forEach((key) => press(key));
+        'iddqd'.split('').forEach((key) => press(key));
         await Promise.resolve();
         expect(active.value).toBe(true);
 
