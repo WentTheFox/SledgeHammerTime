@@ -79,3 +79,17 @@ async fn fixed_paths_win_over_the_language_placeholder(app: Application) {
         .await
         .assert_ok();
 }
+
+#[laravel::test]
+async fn the_design_gallery_is_a_page_in_every_language(app: Application) {
+    app.get("/en/design")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Design/IndexComponent");
+    app.get("/design")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Design/IndexComponent");
+}

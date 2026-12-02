@@ -22,3 +22,13 @@ pub async fn add_bot(request: Request) -> Page {
         props! { translations => translator().namespaces(locale, &["global", "addApp", "timestampPicker"]) },
     )
 }
+
+/// The gallery of the design system's elements, as the frontend shows them
+pub async fn design(request: Request) -> Page {
+    let locale = locales::for_request(&request);
+
+    inertia::render(
+        "Design/IndexComponent",
+        props! { translations => translator().namespaces(locale, &["global", "actions", "design", "botInfo", "timestampPicker"]) },
+    )
+}

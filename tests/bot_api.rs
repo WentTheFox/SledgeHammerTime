@@ -197,3 +197,76 @@ async fn the_bot_reports_its_time_zones_once(app: Application) {
         .await
         .assert_status(422);
 }
+
+#[laravel::test]
+async fn the_credits_of_every_language_are_indexed_for_the_bot(app: Application) {
+    use app::models::{CrowdinUser, TranslationCreditOverride, TranslationProgress, Translator};
+
+    let console = create!(User { name: "Console" }).await.unwrap();
+    for (id, username, full_name) in [(7, "ada", Some("Ada L")), (8, "REMOVED_USER", None), (9, "bob", None)] {
+        create!(CrowdinUser {
+            id,
+            username,
+            full_name,
+            avatar_url: None::<&str>,
+            user_id: None::<i64>
+        })
+        .await
+        .unwrap();
+    }
+    for user in [7, 8] {
+        create!(Translator {
+            project_id: 0,
+            crowdin_user_id: user,
+            language_code: "de",
+            translated: 3,
+            approved: 0,
+            voted: 0
+        })
+        .await
+        .unwrap();
+    }
+    create!(TranslationProgress {
+        project_id: 0,
+        language_code: "de",
+        translation: 80,
+        approval: 40
+    })
+    .await
+    .unwrap();
+    create!(TranslationCreditOverride {
+        crowdin_user_id: 9,
+        language_code: "fr",
+        created_by: console.id,
+        approved_by: console.id,
+        hide: true
+    })
+    .await
+    .unwrap();
+
+    let authorization = bot_token().await;
+    let body = app
+        .get("/api/crowdin-translator-credits")
+        .header("authorization", authorization)
+        .await
+        .assert_ok()
+        .json();
+
+    assert_eq!(
+        body["users"]["7"],
+        json!({ "username": "ada", "avatarUrl": null, "fullName": "Ada L" })
+    );
+    assert!(body["users"]["8"].is_null() && body["users"].as_object().unwrap().contains_key("8"));
+    assert_eq!(body["languages"]["de"]["translatorIds"], json!(["7", "8"]));
+    assert_eq!(
+        body["languages"]["de"]["progress"],
+        json!({ "approval": 40, "translation": 80 })
+    );
+    assert_eq!(body["languages"]["fr"]["translatorIds"], json!([]));
+    assert!(body["languages"]["fr"]["overrides"]["9"].is_null());
+}
+
+#[laravel::test]
+async fn the_credits_need_the_bots_token(app: Application) {
+    app.get("/api/crowdin-translator-credits").await.assert_status(401);
+}

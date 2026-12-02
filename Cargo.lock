@@ -3924,11 +3924,14 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 name = "sledgehammertime-rust"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "hex",
  "laravel-rust",
  "laravel-rust-i18n",
  "laravel-rust-ziggy",
  "mimalloc",
+ "opentelemetry",
+ "opentelemetry_sdk",
  "regex",
  "serde",
  "serde_json",
@@ -3936,6 +3939,7 @@ dependencies = [
  "thiserror",
  "tokio",
  "tracing",
+ "tracing-opentelemetry",
 ]
 
 [[package]]
@@ -4541,8 +4545,10 @@ checksum = "0a904802a1b902f43638b677ff2a650847e3b4404101b6c586d648e8c1e3e8fe"
 dependencies = [
  "js-sys",
  "opentelemetry",
+ "smallvec",
  "tracing",
  "tracing-core",
+ "tracing-log",
  "tracing-subscriber",
  "web-time",
 ]

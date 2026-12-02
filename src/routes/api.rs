@@ -13,6 +13,7 @@ pub fn routes(route: &mut Router) {
 
     route.middleware(Authenticate::via::<BotTokens>()).group(|route| {
         route.get("/user", api::user);
+        route.get("/crowdin-translator-credits", api::crowdin_translator_credits);
         route.put("/bot-commands", bot_commands::update);
         route.put("/bot-timezones", bot_timezones::update);
         route.post("/import-crowdin-translators", api::import_crowdin_translators);

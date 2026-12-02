@@ -7,7 +7,7 @@ use crate::http::handlers::{
 };
 use crate::http::middleware::{redirect_to_detected_language, require_language_in_url};
 
-pub fn routes(route: &mut Router) {
+pub fn routes(route: &mut Router, login_enabled: bool) {
     route.middleware(redirect_to_detected_language).group(|route| {
         route.get("/", picker::show);
     });
@@ -18,6 +18,7 @@ pub fn routes(route: &mut Router) {
     route.get("/status", status::show);
     route.get("/discord", discord::show);
     route.get("/legal", static_pages::legal);
+    route.get("/design", static_pages::design);
     route.get("/app", bot_info::show);
     route.get("/api", api_info::show);
     route.get("/analytics", analytics::show);
@@ -32,16 +33,19 @@ pub fn routes(route: &mut Router) {
     route.get("/frontend/ntp", api::ntp);
     route.get("/frontend/local-settings", local_settings::show);
     route.post("/frontend/local-settings", local_settings::store);
-    // The framework sends the provider back to /auth/{provider}/callback unless DISCORD_REDIRECT_URI says otherwise, and
-    // the PHP app registered /oauth/callback/{provider} with Discord, so both work
-    route.get("/auth/{provider}/redirect", auth::redirect);
-    route.get("/auth/{provider}/callback", auth::callback);
-    route.get("/oauth/redirect/{provider}", auth::redirect);
-    route.get("/oauth/callback/{provider}", auth::callback);
-    // Where Discord sends someone who is logged in and adds another account (DISCORD_AUTH_REDIRECT_URI)
-    route.get("/oauth/callback-auth/{provider}", auth::callback_authenticated);
+    if login_enabled {
+        route.get("/login", auth::login);
+        // The framework sends the provider back to /auth/{provider}/callback unless DISCORD_REDIRECT_URI says otherwise, and
+        // the PHP app registered /oauth/callback/{provider} with Discord, so both work
+        route.get("/auth/{provider}/redirect", auth::redirect);
+        route.get("/auth/{provider}/callback", auth::callback);
+        route.get("/oauth/redirect/{provider}", auth::redirect);
+        route.get("/oauth/callback/{provider}", auth::callback);
+        // Where Discord sends someone who is logged in and adds another account (DISCORD_AUTH_REDIRECT_URI)
+        route.get("/oauth/callback-auth/{provider}", auth::callback_authenticated);
+        route.get("/bot-login/{discord_user_id}/{locale}", bot_logins::show);
+    }
     route.post("/logout", auth::logout);
-    route.get("/bot-login/{discord_user_id}/{locale}", bot_logins::show);
     route.get("/settings", settings::edit);
     route.put("/settings/{discord_user_id}", settings::update);
     route.get("/profile", profile::edit);
@@ -74,7 +78,11 @@ pub fn routes(route: &mut Router) {
     route.middleware(require_language_in_url).group(|route| {
         route.get("/{language}", picker::show);
         route.get("/{language}/discord", discord::show);
+        if login_enabled {
+            route.get("/{language}/login", auth::login);
+        }
         route.get("/{language}/legal", static_pages::legal);
+        route.get("/{language}/design", static_pages::design);
         route.get("/{language}/app", bot_info::show);
         route.get("/{language}/api", api_info::show);
         route.get("/{language}/analytics", analytics::show);

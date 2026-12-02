@@ -23,6 +23,11 @@ pub async fn user(auth: Auth<User>) -> laravel::Result<Json<Value>> {
     Ok(Json(auth.user().await?.map_or(Value::Null, |user| user.for_display())))
 }
 
+/// Who translated what in every language, for the bot's credits
+pub async fn crowdin_translator_credits() -> laravel::Result<Json<Value>> {
+    Ok(Json(crowdin::indexed_report_data().await?))
+}
+
 /// Has the translators and the progress of every language fetched from Crowdin again
 pub async fn import_crowdin_translators(config: Section<Crowdin>) -> laravel::Result<Json<Value>> {
     let result = crowdin::import(&config).await?;

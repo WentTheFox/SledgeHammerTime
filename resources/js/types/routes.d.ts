@@ -7,6 +7,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'add_bot.show': { 'install_type': string | number } | { 'language': string | number; 'install_type': string | number };
             'analytics.data': Record<never, never>;
             'analytics.show': Record<never, never> | { 'language': string | number };
+            'api.crowdin_translator_credits': Record<never, never>;
             'api.import_crowdin_translators': Record<never, never>;
             'api.ntp': Record<never, never>;
             'api.user': Record<never, never>;
@@ -17,6 +18,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'api_keys.store': Record<never, never>;
             'auth.callback': { 'provider': string | number };
             'auth.callback_authenticated': { 'provider': string | number };
+            'auth.login': Record<never, never> | { 'language': string | number };
             'auth.logout': Record<never, never>;
             'auth.redirect': { 'provider': string | number };
             'bot_commands.update': Record<never, never>;
@@ -52,6 +54,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'settings.update': { 'discord_user_id': string | number };
             'sitemap.show': Record<never, never>;
             'static_pages.add_bot': Record<never, never> | { 'language': string | number };
+            'static_pages.design': Record<never, never> | { 'language': string | number };
             'static_pages.legal': Record<never, never> | { 'language': string | number };
             'status.show': Record<never, never>;
             'translation_progress.show': { 'language': string | number };

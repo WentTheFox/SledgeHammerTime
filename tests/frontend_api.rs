@@ -60,21 +60,21 @@ async fn linked_accounts_can_be_looked_up_by_their_owner(app: Application) {
     .await
     .unwrap();
 
-    app.get("/frontend/local-user-info/discord/111")
+    app.get("/frontend/local-user-info/discord/111?stale_at=2020-01-01T00:00:00Z")
         .with_cookies_from(&login)
         .await
         .assert_ok()
         .assert_json_path("id", "111");
-    app.get("/frontend/local-user-info/crowdin/7")
+    app.get("/frontend/local-user-info/crowdin/7?stale_at=2020-01-01T00:00:00Z")
         .with_cookies_from(&login)
         .await
         .assert_ok()
         .assert_json_path("username", "ada");
-    app.get("/frontend/local-user-info/github/7")
+    app.get("/frontend/local-user-info/github/7?stale_at=2020-01-01T00:00:00Z")
         .with_cookies_from(&login)
         .await
         .assert_status(404);
-    app.get("/frontend/local-user-info/crowdin/8")
+    app.get("/frontend/local-user-info/crowdin/8?stale_at=2020-01-01T00:00:00Z")
         .with_cookies_from(&login)
         .await
         .assert_status(404);
@@ -88,11 +88,11 @@ async fn accounts_of_other_people_stay_private(app: Application) {
     let other_login = app.get("/oauth/callback/discord").await;
     drop(owner_login);
 
-    app.get("/frontend/local-user-info/discord/111")
+    app.get("/frontend/local-user-info/discord/111?stale_at=2020-01-01T00:00:00Z")
         .with_cookies_from(&other_login)
         .await
         .assert_status(403);
-    app.get("/frontend/local-user-info/discord/111")
+    app.get("/frontend/local-user-info/discord/111?stale_at=2020-01-01T00:00:00Z")
         .await
         .assert_status(401);
 }

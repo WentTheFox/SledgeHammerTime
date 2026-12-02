@@ -29,6 +29,15 @@
         "HEAD"
       ]
     },
+    "api.crowdin_translator_credits": {
+      "uris": [
+        "/api/crowdin-translator-credits"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
     "api.import_crowdin_translators": {
       "uris": [
         "/api/import-crowdin-translators"
@@ -112,6 +121,16 @@
     "auth.callback_authenticated": {
       "uris": [
         "/oauth/callback-auth/{provider}"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "auth.login": {
+      "uris": [
+        "/login",
+        "/{language}/login"
       ],
       "methods": [
         "GET",
@@ -417,6 +436,16 @@
       "uris": [
         "/add-bot",
         "/{language}/add-bot"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "static_pages.design": {
+      "uris": [
+        "/design",
+        "/{language}/design"
       ],
       "methods": [
         "GET",

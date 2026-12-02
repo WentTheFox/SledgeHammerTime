@@ -7,7 +7,7 @@ use crate::support::api_keys::ACT_AS_DISCORD_USER;
 
 const CONSOLE_USER_NAME: &str = "Console";
 
-async fn console_user() -> laravel::Result<User> {
+pub(super) async fn console_user() -> laravel::Result<User> {
     match User::first_where(User::name.eq(CONSOLE_USER_NAME) & User::email.is_null()).await? {
         Some(user) => Ok(user),
         None => {

@@ -1,4 +1,5 @@
 use laravel::prelude::*;
+use laravel::time::Timestamp;
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -10,17 +11,32 @@ pub struct LocalUserInfoParams {
     id: i64,
 }
 
-/// An account linked to the logged-in person, as the profile shows it
-pub async fn show(Params(params): Params<LocalUserInfoParams>, request: Request) -> laravel::Result<Response> {
+#[laravel::query]
+pub struct StaleQuery {
+    stale_at: Option<String>,
+}
+
+/// An account linked to the logged-in person, as the profile shows it, once it was refreshed after `stale_at`
+pub async fn show(
+    Params(params): Params<LocalUserInfoParams>,
+    Query(query): Query<StaleQuery>,
+    request: Request,
+) -> laravel::Result<Response> {
     let Some(user) = request.user::<User>().await? else {
         return Ok(error(401, "You must be logged in to use this endpoint"));
     };
+    let Some(stale_at) = query.stale_at else {
+        return Ok(error(422, "stale_at query parameter is required"));
+    };
+    let Ok(stale_at) = stale_at.parse::<Timestamp>() else {
+        return Ok(error(422, "stale_at query parameter must be set to a valid date"));
+    };
 
     let account = match params.provider.as_str() {
-        "discord" => DiscordUser::first_where(DiscordUser::id.eq(params.id))
+        "discord" => DiscordUser::first_where(DiscordUser::id.eq(params.id) & DiscordUser::updated_at.ge(stale_at))
             .await?
             .map(|account| (account.user_id, account.for_display())),
-        "crowdin" => CrowdinUser::first_where(CrowdinUser::id.eq(params.id))
+        "crowdin" => CrowdinUser::first_where(CrowdinUser::id.eq(params.id) & CrowdinUser::updated_at.ge(stale_at))
             .await?
             .map(|account| (account.user_id, account.for_display())),
         provider => return Ok(error(404, &format!("Unsupported provider {provider}"))),

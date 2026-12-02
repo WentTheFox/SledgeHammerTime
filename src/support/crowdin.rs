@@ -146,6 +146,14 @@ pub async fn profile_accounts(user: &User) -> laravel::Result<Vec<Value>> {
         }
 
         let mut info = account.for_display();
+        if laravel::now().timestamp().as_second() - account.updated_at.as_second() > 3600 {
+            info["staleAt"] = json!(laravel::now().timestamp().to_string());
+            crate::jobs::refresh_user_info::RefreshCrowdinUserInfo {
+                crowdin_user_id: account.id,
+            }
+            .dispatch()
+            .await?;
+        }
         info["translators"] = Value::Array(entries);
         accounts.push(info);
     }
@@ -188,8 +196,93 @@ fn proposal_info(row: &TranslationCreditOverrideProposal) -> Value {
     })
 }
 
+const INDEXED_CACHE_KEY: &str = "crowdin-credits-data-v1";
+
+/// Every contributor once, and for each language who contributed to it, how far along it is and the approved overrides
+pub async fn indexed_report_data() -> laravel::Result<Value> {
+    cache::remember(INDEXED_CACHE_KEY, 1.hour(), build_indexed_report_data).await
+}
+
+async fn build_indexed_report_data() -> laravel::Result<Value> {
+    let project_id = laravel::config().section::<Crowdin>().project_id.unwrap_or_default();
+    let translators = Translator::query()
+        .filter(Translator::translated.gt(0) | Translator::voted.gt(0))
+        .get()
+        .await?;
+    let user_ids: Vec<i64> = translators
+        .iter()
+        .map(|translator| translator.crowdin_user_id)
+        .collect();
+    let users = CrowdinUser::query()
+        .filter(CrowdinUser::id.is_in(&user_ids))
+        .get()
+        .await?;
+
+    let mut data = json!({ "users": {}, "languages": {} });
+    for user in &users {
+        data["users"][user.id.to_string()] = if user.username == REMOVED_USER {
+            Value::Null
+        } else {
+            let mut info = json!({ "username": user.username, "avatarUrl": user.avatar_url });
+            if let Some(name) = user.full_name.as_deref().filter(|name| !name.is_empty()) {
+                info["fullName"] = json!(name);
+            }
+            info
+        };
+    }
+
+    for translator in translators
+        .iter()
+        .filter(|translator| users.iter().any(|user| user.id == translator.crowdin_user_id))
+    {
+        let ids = &mut data["languages"][&translator.language_code]["translatorIds"];
+        if ids.is_null() {
+            *ids = json!([]);
+        }
+        let id = json!(translator.crowdin_user_id.to_string());
+        if !ids.as_array().is_some_and(|ids| ids.contains(&id)) {
+            ids.as_array_mut().expect("a list").push(id);
+        }
+    }
+
+    for progress in TranslationProgress::query()
+        .filter(TranslationProgress::project_id.eq(project_id))
+        .get()
+        .await?
+    {
+        let language = &mut data["languages"][&progress.language_code];
+        if language["translatorIds"].is_null() {
+            language["translatorIds"] = json!([]);
+        }
+        language["progress"] = json!({ "approval": progress.approval, "translation": progress.translation });
+    }
+
+    for row in TranslationCreditOverride::query()
+        .filter(TranslationCreditOverride::approved_by.is_not_null())
+        .get()
+        .await?
+    {
+        let language = &mut data["languages"][&row.language_code];
+        if language["translatorIds"].is_null() {
+            language["translatorIds"] = json!([]);
+        }
+        if language["overrides"].is_null() {
+            language["overrides"] = json!({});
+        }
+        language["overrides"][row.crowdin_user_id.to_string()] = if row.hide {
+            Value::Null
+        } else {
+            override_info(&row).await?
+        };
+    }
+
+    Ok(data)
+}
+
 /// Drops every language's cached credits, after something that changes them
 pub async fn invalidate_cache() -> laravel::Result<()> {
+    cache::forget(INDEXED_CACHE_KEY).await?;
+
     for (_, route) in locales::routes() {
         cache::forget(&cache_key(locales::crowdin_code(route))).await?;
     }
@@ -360,4 +453,35 @@ async fn persist_progress(api: &PendingRequest, project_id: i64) -> laravel::Res
             return Ok(stored);
         }
     }
+}
+
+/// Asks Crowdin who a project member is and stores the answer, which also marks the row as freshly checked
+pub async fn refresh_user_info(id: i64) -> laravel::Result<CrowdinUser> {
+    let config = laravel::config();
+    let crowdin_config = config.section::<Crowdin>();
+    let project_id = crowdin_config
+        .project_id
+        .ok_or_else(|| laravel::Error::msg("CROWDIN_PROJECT_ID is not set"))?;
+    let response: Value = crowdin(crowdin_config)
+        .get(format!("/projects/{project_id}/members/{id}"))
+        .await?
+        .json()?;
+    let member = &response["data"];
+    let username = member["username"].as_str().unwrap_or_default();
+
+    let account = CrowdinUser::update_or_create(
+        CrowdinUser::id.eq(id),
+        create!(CrowdinUser {
+            username,
+            full_name: member["fullName"].as_str(),
+            avatar_url: member["avatarUrl"].as_str(),
+            ..
+        }),
+    )
+    .await?;
+    laravel::db::query!("UPDATE crowdin_users SET updated_at = now() WHERE id = {id}")
+        .update()
+        .await?;
+
+    Ok(account)
 }

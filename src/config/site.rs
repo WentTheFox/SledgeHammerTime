@@ -32,6 +32,33 @@ pub struct Site {
     #[env("APP_STATUS_PAGE_URL")]
     pub status_page_url: Option<String>,
 
+    #[env("DEVELOPER_CONTACT_URL", default = "https://went.tf/#contact")]
+    pub developer_contact_url: String,
+
+    /// Reads are served and writes get a 503 for as long as it is set, e.g. while cutting over to a new server
+    #[env("APP_READ_ONLY", default = false)]
+    pub read_only: bool,
+
+    /// Where browsers report what the content security policy would have blocked; no policy is sent when it is empty
+    #[env("CSP_REPORT_URI", default = "")]
+    pub csp_report_uri: String,
+
+    /// Enforce the policy instead of only reporting
+    #[env("CSP_ENFORCE", default = false)]
+    pub csp_enforce: bool,
+
+    /// When off, every route that starts or completes a login is left out, so it is a 404 and the links to it disappear
+    #[env("AUTH_LOGIN_ENABLED", default = true)]
+    pub login_enabled: bool,
+
+    /// The cookie visitors set on the privacy page to opt out of performance monitoring
+    #[env("TRACE_OPT_OUT_COOKIE", default = "ht_trace_optout")]
+    pub trace_opt_out_cookie: String,
+
+    /// Where the deploy-window flag lives, which the `readonly` command writes; storage/framework/readonly by default
+    #[env("APP_READ_ONLY_FLAG")]
+    pub read_only_flag: Option<String>,
+
     /// The API server, whose OpenAPI document the API page shows
     #[env("PUBLIC_API_URL", default = "https://api.hammertime.cyou")]
     pub public_api_url: String,

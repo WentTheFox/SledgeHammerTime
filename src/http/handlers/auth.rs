@@ -7,6 +7,11 @@ use laravel::prelude::*;
 use crate::models::{CrowdinUser, DiscordUser, User};
 use crate::support::discord::DISCORD_LINK;
 
+/// The old login address, which sends people on to Discord
+pub async fn login() -> Redirect {
+    Redirect::to("/auth/discord/redirect")
+}
+
 pub async fn redirect(Params(provider): Params<Provider>) -> laravel::Result<Redirect> {
     social::redirect(provider)
 }

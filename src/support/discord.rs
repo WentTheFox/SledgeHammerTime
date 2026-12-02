@@ -78,3 +78,39 @@ impl Driver for Crowdin {
         })
     }
 }
+
+/// Asks Discord who an account is and stores the answer, which also marks the row as freshly checked
+pub async fn refresh_user_info(id: i64) -> laravel::Result<crate::models::DiscordUser> {
+    use crate::config::services::DiscordBot;
+    use crate::models::DiscordUser;
+    use laravel::model::create;
+
+    let config = laravel::config();
+    let bot = config.section::<DiscordBot>();
+    let user: Value = client::get(format!("{}/users/{id}", bot.base_url))
+        .header(
+            "authorization",
+            format!("Bot {}", bot.token.as_deref().unwrap_or_default()),
+        )
+        .accept_json()
+        .ensure_successful()
+        .await?
+        .json()?;
+
+    let account = DiscordUser::update_or_create(
+        DiscordUser::id.eq(id),
+        create!(DiscordUser {
+            name: user["username"].as_str().unwrap_or_default(),
+            display_name: user["global_name"].as_str(),
+            discriminator: user["discriminator"].as_str().unwrap_or("0"),
+            avatar: user["avatar"].as_str(),
+            ..
+        }),
+    )
+    .await?;
+    laravel::db::query!("UPDATE discord_users SET updated_at = now() WHERE id = {id}")
+        .update()
+        .await?;
+
+    Ok(account)
+}

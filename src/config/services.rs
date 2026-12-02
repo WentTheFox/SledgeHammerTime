@@ -27,3 +27,30 @@ pub struct CreditsReview {
     #[env("DISCORD_CREDITS_REVIEWER_ROLE_ID")]
     pub reviewer_role_id: Option<String>,
 }
+
+/// What the bot-list reports need to ask Discord for the server count
+#[derive(Debug, Clone, Section)]
+pub struct DiscordBot {
+    #[env("DISCORD_BOT_TOKEN")]
+    pub token: Option<String>,
+    #[env("DISCORD_API_BASE_URL", default = "https://discord.com/api/v10")]
+    pub base_url: String,
+}
+
+#[derive(Debug, Clone, Section)]
+pub struct TopGg {
+    #[env("TOP_GG_TOKEN")]
+    pub token: Option<String>,
+    #[env("TOP_GG_BASE_URL", default = "https://top.gg/api")]
+    pub base_url: String,
+}
+
+#[derive(Debug, Clone, Section)]
+pub struct DiscordBotList {
+    #[env("DISCORD_BOT_LIST_TOKEN")]
+    pub token: Option<String>,
+    #[env("DISCORD_BOT_LIST_BOT_ID")]
+    pub bot_id: Option<String>,
+    #[env("DISCORD_BOT_LIST_BASE_URL", default = "https://discordbotlist.com/api/v1")]
+    pub base_url: String,
+}

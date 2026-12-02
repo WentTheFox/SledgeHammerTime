@@ -6,21 +6,35 @@ use laravel_rust_i18n::laravel::translator;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
-use crate::models::{DiscordUser, User};
+use laravel::time::Timestamp;
+
+use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
+use crate::models::User;
 use crate::support::{crowdin, locales};
+
+/// Accounts are checked again when the profile is opened an hour after the last time
+fn stale(updated_at: &Timestamp) -> bool {
+    laravel::now().timestamp().as_second() - updated_at.as_second() > 3600
+}
 
 pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Response> {
     let Some(user) = auth.user().await? else {
         return Ok(Redirect::to("/auth/discord/redirect").into_response());
     };
 
-    let discord_users: Vec<_> = user
-        .discord_users()
-        .get()
-        .await?
-        .iter()
-        .map(DiscordUser::for_display)
-        .collect();
+    let mut discord_users = Vec::new();
+    for account in user.discord_users().get().await? {
+        let mut info = account.for_display();
+        if stale(&account.updated_at) {
+            info["staleAt"] = json!(laravel::now().timestamp().to_string());
+            RefreshDiscordUserInfo {
+                discord_user_id: account.id,
+            }
+            .dispatch()
+            .await?;
+        }
+        discord_users.push(info);
+    }
     let crowdin_users = crowdin::profile_accounts(&user).await?;
     let locale = locales::for_request(&request);
 
