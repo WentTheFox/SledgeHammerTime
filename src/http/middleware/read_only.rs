@@ -86,9 +86,7 @@ fn maintenance_page(request: &Request) -> String {
             t("contactDeveloperButton"),
         ),
     };
-    let status_button = site
-        .status_page_url
-        .as_deref()
+    let status_button = Some(site.status_page_url.as_str())
         .filter(|url| !url.is_empty())
         .map(|url| {
             format!(

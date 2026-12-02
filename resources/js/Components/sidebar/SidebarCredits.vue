@@ -1,18 +1,29 @@
 <script setup lang="ts">
-import { usePage } from '@inertiajs/vue3';
+import { Link, usePage } from '@inertiajs/vue3';
 import { useCrowdinData } from '@/composables/useCrowdinData';
+import { useLanguageParams } from '@/composables/useLanguageParams';
 import DeveloperCredit from '@/Components/sidebar/DeveloperCredit.vue';
 import TranslationCredits from '@/Components/sidebar/TranslationCredits.vue';
 import HtExternalLink from '@/Reusable/HtExternalLink.vue';
 import { GITHUB_REPO_URL } from '@/utils/app';
+import { route } from '@/utils/route';
 import { faGithub, faOsi } from '@fortawesome/free-brands-svg-icons';
-import { faBan, faCode, faHeartPulse, faInfo, faLanguage, faUser } from '@fortawesome/free-solid-svg-icons';
+import {
+    faBan,
+    faCode,
+    faFileContract,
+    faHeartPulse,
+    faInfo,
+    faLanguage,
+    faUser,
+} from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { Trans, useTranslation } from '@went.tf/laravel-rust-i18n/inertia/vue';
 import { computed } from 'vue';
 
 const page = usePage();
 const crowdinData = useCrowdinData();
+const languageParams = useLanguageParams();
 const { tag } = useTranslation();
 
 const translationCredits = computed(() => {
@@ -102,6 +113,12 @@ const libraries = [
                 <FontAwesomeIcon :icon="faHeartPulse" class="me-1" />
                 {{ $t('global.sidebar.credits.status') }}
             </HtExternalLink>
+        </p>
+        <p>
+            <Link :href="route('static_pages.legal', languageParams())">
+                <FontAwesomeIcon :icon="faFileContract" class="me-1" />
+                {{ $t('global.nav.legal') }}
+            </Link>
         </p>
     </section>
 </template>

@@ -29,8 +29,9 @@ pub struct Site {
     #[env("SETTINGS_COOKIE_NAME", default = "hammertime_settings")]
     pub settings_cookie_name: String,
 
-    #[env("APP_STATUS_PAGE_URL")]
-    pub status_page_url: Option<String>,
+    /// The public status page the sidebar links to; set it to an empty value to hide the link
+    #[env("APP_STATUS_PAGE_URL", default = "https://status.hammertime.cyou")]
+    pub status_page_url: String,
 
     #[env("DEVELOPER_CONTACT_URL", default = "https://went.tf/#contact")]
     pub developer_contact_url: String,
