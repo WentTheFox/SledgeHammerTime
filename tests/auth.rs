@@ -58,3 +58,27 @@ async fn the_frameworks_default_callback_path_logs_in_too(app: Application) {
     let info = app.get("/frontend/user-info").with_cookies_from(&login).await;
     assert_eq!(info.json()["name"], "The Fox");
 }
+
+#[laravel::test]
+async fn a_logged_in_user_adds_another_discord_account(app: Application) {
+    let first = social::fake().with(
+        Provider::new("discord"),
+        social::User::fake("111").raw(json!({ "username": "fox", "discriminator": "0" })),
+    );
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+
+    let _second = social::fake().with(
+        Provider::new("discord"),
+        social::User::fake("222").raw(json!({ "username": "kit", "discriminator": "0" })),
+    );
+    app.get("/oauth/callback-auth/discord")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect();
+
+    assert_eq!(User::query().count().await.unwrap(), 1);
+    let accounts = DiscordUser::query().get().await.unwrap();
+    assert_eq!(accounts.len(), 2);
+    assert_eq!(accounts[0].user_id, accounts[1].user_id);
+}

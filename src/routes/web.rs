@@ -25,6 +25,8 @@ pub fn routes(route: &mut Router) {
     route.get("/auth/{provider}/callback", auth::callback);
     route.get("/oauth/redirect/{provider}", auth::redirect);
     route.get("/oauth/callback/{provider}", auth::callback);
+    // The PHP app used this path to add another account to someone who is logged in
+    route.get("/oauth/callback-auth/{provider}", auth::callback);
     route.post("/logout", auth::logout);
     route.get("/settings", settings::edit);
     route.put("/settings/{discord_user_id}", settings::update);

@@ -22,6 +22,15 @@ pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> l
     };
 
     let discord_user = save_discord_user(&profile).await?;
+
+    // Someone who is already logged in is adding another Discord account to theirs
+    if let Some(user) = auth.user().await? {
+        let mut discord_user = discord_user;
+        update!(discord_user { user_id: user.id }).await?;
+
+        return Ok(Redirect::to("/settings"));
+    }
+
     let user = user_for(&discord_user).await?;
 
     auth.login(&user).remember(true).await?;
