@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Navbar from '@/Components/CustomNavbar.vue';
+import PrivacyUpdateNotice from '@/Components/PrivacyUpdateNotice.vue';
 import ToastHost from '@/Components/ToastHost.vue';
 import { useLayout } from '@/composables/useLayout';
 import { defaultLayoutProps, LayoutProps } from '@/injection-keys';
@@ -49,6 +50,8 @@ const readOnly = computed(() => page.props.app?.readOnly === true);
                 {{ $t('global.readOnly.body') }}
             </template>
         </HtAlert>
+
+        <PrivacyUpdateNotice />
 
         <slot />
 
