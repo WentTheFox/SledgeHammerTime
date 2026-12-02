@@ -7,7 +7,7 @@ use laravel::validation::{Field, RuleError, ValidationRule};
 use laravel_rust_i18n::laravel::translator;
 use serde_json::{Value, json};
 
-use crate::models::{DiscordUser, User};
+use crate::models::{BotTimezone, DiscordUser, User};
 use crate::support::{bot_settings, locales};
 
 pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Response> {
@@ -52,10 +52,17 @@ struct Timezone;
 
 impl ValidationRule for Timezone {
     async fn validate(&self, field: &Field<'_>) -> Result<(), RuleError> {
-        let valid = field
-            .value
-            .and_then(|value| value.as_str())
-            .is_some_and(|name| is_utc_offset(name) || laravel::now().in_tz(name).is_ok());
+        let name = field.value.and_then(|value| value.as_str());
+        let known_to_the_bot = match name {
+            Some(name) => BotTimezone::first_where(BotTimezone::name.eq(name))
+                .await
+                .ok()
+                .flatten()
+                .is_some(),
+            None => false,
+        };
+        let valid =
+            known_to_the_bot || name.is_some_and(|name| is_utc_offset(name) || laravel::now().in_tz(name).is_ok());
 
         if valid {
             Ok(())

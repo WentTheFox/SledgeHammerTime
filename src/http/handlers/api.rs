@@ -1,5 +1,11 @@
+use laravel::auth::Auth;
+use laravel::config::Section;
 use laravel::prelude::*;
-use serde_json::json;
+use serde_json::{Value, json};
+
+use crate::config::services::Crowdin;
+use crate::models::User;
+use crate::support::crowdin;
 
 pub async fn version() -> Json<serde_json::Value> {
     Json(json!({ "laravel": laravel::VERSION }))
@@ -10,4 +16,18 @@ pub async fn ntp() -> Json<serde_json::Value> {
     let request_ts = laravel::now().timestamp().as_millisecond();
 
     Json(json!({ "requestTs": request_ts, "responseTs": laravel::now().timestamp().as_millisecond() }))
+}
+
+/// Who the token belongs to
+pub async fn user(auth: Auth<User>) -> laravel::Result<Json<Value>> {
+    Ok(Json(auth.user().await?.map_or(Value::Null, |user| user.for_display())))
+}
+
+/// Has the translators and the progress of every language fetched from Crowdin again
+pub async fn import_crowdin_translators(config: Section<Crowdin>) -> laravel::Result<Json<Value>> {
+    let result = crowdin::import(&config).await?;
+
+    Ok(Json(
+        json!({ "translators": result.translators, "languages": result.languages }),
+    ))
 }

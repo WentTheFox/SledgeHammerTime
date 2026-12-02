@@ -65,3 +65,11 @@ pub struct BotCommandTranslation {
     pub field: String,
     pub value: String,
 }
+
+/// A time zone name the bot accepts, beyond the ones the system knows
+#[model(table = "bot_timezones")]
+pub struct BotTimezone {
+    #[key]
+    pub id: Uuid,
+    pub name: String,
+}

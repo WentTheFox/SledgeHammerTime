@@ -7,7 +7,7 @@ use laravel::testing::prelude::*;
 use serde_json::json;
 
 async fn bot_token() -> String {
-    let console = User::factory().create().await.unwrap();
+    let console = create!(User { name: "Console" }).await.unwrap();
     let token = create!(ApiToken {
         user_id: console.id,
         name: "Bot token",
@@ -164,4 +164,36 @@ async fn reported_commands_are_checked(app: Application) {
     put_commands(&app, &authorization, invalid, 422).await;
     put_commands(&app, &authorization, json!([]), 422).await;
     put_commands(&app, "Bearer 1|wrong", registered_commands(), 401).await;
+}
+
+#[laravel::test]
+async fn a_token_says_whose_it_is(app: Application) {
+    let authorization = bot_token().await;
+
+    app.get("/api/user")
+        .header("authorization", authorization)
+        .await
+        .assert_ok()
+        .assert_json_path("name", "Console");
+    app.get("/api/user").await.assert_status(401);
+}
+
+#[laravel::test]
+async fn the_bot_reports_its_time_zones_once(app: Application) {
+    let authorization = bot_token().await;
+
+    for _ in 0..2 {
+        app.put("/api/bot-timezones")
+            .header("authorization", authorization.clone())
+            .json(json!({ "timezones": ["Mars/Base", "Europe/Budapest"] }))
+            .await
+            .assert_status(204);
+    }
+    assert_eq!(app::models::BotTimezone::query().count().await.unwrap(), 2);
+
+    app.put("/api/bot-timezones")
+        .header("authorization", authorization)
+        .json(json!({ "timezones": [] }))
+        .await
+        .assert_status(422);
 }
