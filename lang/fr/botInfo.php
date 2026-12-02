@@ -42,7 +42,7 @@ return [
       3 => 'Chaîne de caractères',
       4 => 'Nombre entier',
       5 => 'Booléen',
-      6 => 'User',
+      6 => 'Utilisateur',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',

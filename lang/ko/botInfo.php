@@ -24,7 +24,7 @@ return [
   'commandsReference' => [
     'title' => '명령어 안내',
     'description' => '아래에는 참고를 위해 모든 명령어와 옵션 목록이 표시됩니다. 이 페이지에는 Discord에서 명령어 실행 시 보이는 설명과 동일한 내용이 제공되며, 추후 추가 정보와 예시가 포함될 수 있습니다.',
-    'commandType' => 'Type',
+    'commandType' => '유형',
     'commandTypeNames' => [
       1 => 'slash command',
       2 => 'user context menu command',
@@ -42,7 +42,7 @@ return [
       3 => 'String',
       4 => 'Integer',
       5 => 'Boolean',
-      6 => 'User',
+      6 => '사용자',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',
@@ -55,7 +55,7 @@ return [
     'minValue' => '최소 값',
     'maxValue' => 'Maximum value',
     'length' => '길이',
-    'lengthBetween' => '<0/>–<2/>',
+    'lengthBetween' => '<0/> ~ <2/>',
     'minLength' => 'Minimum length',
     'maxLength' => 'Maximum length',
     'choices' => 'Possible values:',

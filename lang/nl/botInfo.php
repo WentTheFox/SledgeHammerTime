@@ -42,7 +42,7 @@ return [
       3 => 'Tekst',
       4 => 'Heel getal',
       5 => 'Waar of niet waar',
-      6 => 'User',
+      6 => 'Gebruiker',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',
