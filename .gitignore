@@ -1,33 +1,33 @@
-/.phpunit.cache
-/bootstrap/ssr
+# Rust
+/target
+
+# Node and Vite
 /node_modules
+/.vite
 /public/build
 /public/builds/
 /public/hot
-/public/storage
-/storage/*.key
-/vendor
+/bootstrap/ssr
+
+# Local environment
 .env
 .env.backup
 .env.production
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-auth.json
-npm-debug.log
-yarn-error.log
+/.cargo/config.local.toml
+.infisical.yaml
+
+# Editors
 /.fleet
 /.idea
 !/.idea/runConfigurations
 /.vscode
 
+# Logs
+npm-debug.log
+yarn-error.log
+
 # generated files
-.phpstorm.meta.php
-_ide_helper*.php
 lang/php_*.json
 crowdin_report*.json5
 /coverage/
 /smoke-artifacts/
-
-
-.infisical.yaml

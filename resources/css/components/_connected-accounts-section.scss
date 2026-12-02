@@ -1,7 +1,0 @@
-@use "../design";
-
-.connected-accounts-section {
-  &:not(:last-child) {
-    margin-bottom: 1rem;
-  }
-}
