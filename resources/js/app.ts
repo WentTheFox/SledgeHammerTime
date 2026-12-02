@@ -1,4 +1,6 @@
 import '@fontsource-variable/montserrat/wght.css';
+// Part of the page's CSS so that server-rendered icons are sized before the app boots; first, so ours can override it
+import '@fortawesome/fontawesome-svg-core/styles.css';
 import '../css/app.css';
 import '../css/app.scss';
 import 'tippy.js/dist/tippy.css';
@@ -7,10 +9,13 @@ import { getDateFnsNormalizedLocaleName, preloadDateFnsLocale } from '@/classes/
 import { withReadOnlyRetry } from '@/utils/read-only-retry';
 import { withRequestFailedToast } from '@/utils/request-failed-toast';
 import { renewTraceOptOut } from '@/utils/trace-opt-out';
+import { config as fontAwesomeConfig } from '@fortawesome/fontawesome-svg-core';
 import { xhrHttpClient } from '@inertiajs/core';
 import { createInertiaApp, router } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
+
+fontAwesomeConfig.autoAddCss = false;
 
 void createInertiaApp({
     serverHead: true,
