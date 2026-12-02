@@ -2,12 +2,10 @@
 import { BotCommandOptionChoice } from '@/model/discord';
 import BotCommandOptionChoiceInfo from '@/pages/BotInfo/BotCommandOptionChoiceInfo.vue';
 
-export type BotCommandOptionChoiceList = BotCommandOptionChoice[];
-
 defineProps<{
     commandId: string;
     optionId: string;
-    choices: BotCommandOptionChoiceList;
+    choices: BotCommandOptionChoice[];
     translations: Record<string, string>;
 }>();
 </script>

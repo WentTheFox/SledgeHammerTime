@@ -1,5 +1,3 @@
-import { BotCommandOptionChoiceList } from '@/pages/BotInfo/BotCommandOptionChoices.vue';
-
 export enum DiscordBotCommandType {
     /**
      * Slash commands
@@ -36,7 +34,7 @@ export interface BotCommandOption {
     max_value: number | null;
     min_length: number | null;
     max_length: number | null;
-    choices?: BotCommandOptionChoiceList;
+    choices?: BotCommandOptionChoice[];
     total_uses: number | null;
     deleted_at: string | null;
 }
