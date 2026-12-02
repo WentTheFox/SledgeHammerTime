@@ -171,6 +171,28 @@ async fn webhook_deliveries_show_up_in_the_latency_stats(app: Application) {
 }
 
 #[laravel::test]
+async fn finished_buckets_of_deliveries_are_collapsed_into_one_row(app: Application) {
+    for (minutes_ago, errors, duration) in [(60, 0, 100.0), (60, 1, 300.0), (60, 0, 200.0), (0, 0, 50.0)] {
+        laravel::db::query!(
+            "INSERT INTO webhook_deliveries (id, occurred_at, error_count, avg_duration_ms, p95_duration_ms)
+             VALUES (gen_random_uuid(), date_bin('5 minutes', now(), timestamptz '2000-01-01') - make_interval(mins => {minutes_ago}) + interval '1 minute', {errors}, {duration}, {duration})"
+        )
+        .insert()
+        .await
+        .unwrap();
+    }
+
+    app.command("webhooks:compress-deliveries").await.assert_successful();
+
+    let mut rows = WebhookDelivery::query().get().await.unwrap();
+    rows.sort_by_key(|row| row.request_count);
+    assert_eq!(rows.len(), 2);
+    assert_eq!((rows[0].request_count, rows[0].avg_duration_ms), (1, 50.0));
+    assert_eq!((rows[1].request_count, rows[1].error_count), (3, 1));
+    assert_eq!((rows[1].avg_duration_ms, rows[1].p95_duration_ms), (200.0, 290.0));
+}
+
+#[laravel::test]
 async fn deliveries_need_the_bots_token(app: Application) {
     app.post("/api/webhook-deliveries")
         .json(json!({ "status_code": 200, "duration_ms": 1, "occurred_at": laravel::now().timestamp().to_string() }))
