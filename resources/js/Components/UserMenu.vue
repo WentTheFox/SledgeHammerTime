@@ -6,14 +6,7 @@ import HtButton from '@/Reusable/HtButton.vue';
 import HtLinkButton from '@/Reusable/HtLinkButton.vue';
 import { PageName } from '@/utils/pages';
 import { route } from '@/utils/route';
-import {
-    faArrowRightFromBracket,
-    faBars,
-    faCaretDown,
-    faCaretUp,
-    faCompass,
-    faUser,
-} from '@fortawesome/free-solid-svg-icons';
+import { faArrowRightFromBracket, faCaretDown, faCaretUp, faCompass, faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { Link, usePage } from '@inertiajs/vue3';
 import { Tippy } from 'vue-tippy';
@@ -28,8 +21,8 @@ const page = usePage();
         <Tippy :interactive="true" trigger="click" :arrow="false">
             <template #default="{ state }">
                 <HtButton
-                    color="primary"
-                    :icon-start="user ? faUser : faBars"
+                    :color="user ? 'primary' : undefined"
+                    :icon-start="user ? faUser : faCompass"
                     :icon-end="state.isVisible ? faCaretDown : faCaretUp"
                     :pressed="state.isVisible"
                 >
@@ -89,7 +82,6 @@ const page = usePage();
         <HtLinkButton
             v-if="!user"
             color="primary"
-            :icon-start="faCompass"
             :href="route('auth.redirect', { provider: 'discord' })"
             :external="true"
             :target-blank="false"
