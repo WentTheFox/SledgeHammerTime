@@ -1,21 +1,35 @@
 use laravel::auth::{Authenticatable, RememberToken};
 use laravel::hash::PasswordHash;
-use laravel::model::{Faker, IntoCreate, create, factory, model};
+use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
+
+use crate::models::DiscordUser;
 
 #[model]
 #[derive(Authenticatable)]
 pub struct User {
     pub id: i64,
     pub name: String,
-    pub email: String,
+    pub email: Option<String>,
     pub email_verified_at: Option<Timestamp>,
     #[serde(skip)]
-    pub password: PasswordHash,
+    pub password: Option<PasswordHash>,
     #[serde(skip)]
     pub remember_token: Option<RememberToken>,
+    /// The timestamp formats this person hides in the picker
+    pub hidden_formats: Option<serde_json::Value>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+
+    #[has_many]
+    pub discord_users: HasMany<DiscordUser>,
+}
+
+impl User {
+    /// What the frontend knows about the person who is logged in
+    pub fn for_display(&self) -> serde_json::Value {
+        serde_json::json!({ "id": self.id, "name": self.name, "hiddenFormats": self.hidden_formats })
+    }
 }
 
 #[factory(User)]

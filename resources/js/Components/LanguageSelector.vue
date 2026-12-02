@@ -4,6 +4,9 @@ import CustomFlag from '@/Components/CustomFlag.vue';
 import { currentLanguageInject } from '@/injection-keys';
 import HtButton from '@/Reusable/HtButton.vue';
 import HtLinkButton from '@/Reusable/HtLinkButton.vue';
+import HtProgress from '@/Reusable/HtProgress.vue';
+import type { ProgressBarProps } from '@/Reusable/HtProgressBar.vue';
+import { fallbackTranslationCompletionData } from '@/utils/crowdin';
 import { AvailableLanguage, LANGUAGES, LatestLanguageConfigType } from '@/utils/language-settings';
 import { faCaretDown, faCaretUp, faLanguage, faLifeRing } from '@fortawesome/free-solid-svg-icons';
 import { router, usePage } from '@inertiajs/vue3';
@@ -26,6 +29,23 @@ const sortedLanguages = computed(() =>
 );
 
 const displayContributionHints = computed(() => !noTranslationsNeededLanguages.has(tag()));
+
+const progress = computed(() => page.props.crowdinData?.progress ?? fallbackTranslationCompletionData);
+
+const progressBars = computed<ProgressBarProps[]>(() => {
+    if (!displayContributionHints.value || progress.value.approval === 100) {
+        return [];
+    }
+
+    if (progress.value.approval === progress.value.translation) {
+        return [{ progress: progress.value.approval, color: 'approval' }];
+    }
+
+    return [
+        { progress: progress.value.translation, color: 'translation' },
+        { progress: progress.value.approval, color: 'approval' },
+    ];
+});
 
 const languageHref = (language: AvailableLanguage) => {
     const segment = page.props.languageRoutes?.[language];
@@ -64,6 +84,12 @@ onMounted(() => {
             <div class="language-name">
                 {{ currentLanguage.languageConfig.nativeName }}
             </div>
+        </div>
+        <div v-if="displayContributionHints && progress.approval < 100" class="language-progress mb-2">
+            <p class="mb-1">
+                {{ $t('global.incompleteTranslations') }}
+            </p>
+            <HtProgress :bars="progressBars" />
         </div>
         <div class="language-controls">
             <div class="change-language-button-wrap">

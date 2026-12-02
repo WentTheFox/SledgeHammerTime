@@ -1,3 +1,5 @@
+import type { LocaleReportData } from '@/utils/crowdin';
+
 export interface User {
     id: number;
     name: string;
@@ -15,6 +17,8 @@ export type PageProps<T extends Record<string, unknown> = Record<string, unknown
     appUrl?: string;
     /** The URL segment of every language, keyed by its language tag, e.g. `zh-CN` is served under `zh` */
     languageRoutes?: Record<string, string>;
+    /** Who translated the current language and how far along it is */
+    crowdinData?: LocaleReportData | null;
     developerUrl?: string;
     developerAvatarUrl?: string;
     app?: {

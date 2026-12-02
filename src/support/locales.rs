@@ -75,6 +75,20 @@ pub fn route_for_locale(locale: &str) -> Option<&'static str> {
         .map(|(route, _)| *route)
 }
 
+/// The language's code on Crowdin, where a few languages carry a region the URL leaves out
+pub fn crowdin_code(route: &str) -> &str {
+    match route {
+        "es" => "es-ES",
+        "nb" => "no",
+        "pt" => "pt-PT",
+        "sr" => "sr-CS",
+        "sv" => "sv-SE",
+        "ur" => "ur-PK",
+        "zh" => "zh-CN",
+        other => other,
+    }
+}
+
 pub fn routes() -> impl Iterator<Item = (&'static str, &'static str)> {
     ROUTES.into_iter()
 }

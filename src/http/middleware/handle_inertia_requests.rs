@@ -8,7 +8,7 @@ use laravel_rust_i18n::Translator;
 use laravel_rust_i18n::laravel::translator;
 
 use crate::config::site::Site;
-use crate::support::locales;
+use crate::support::{crowdin, locales};
 
 pub struct HandleInertiaRequests;
 
@@ -24,6 +24,12 @@ impl inertia::Middleware for HandleInertiaRequests {
             .map(|(route, locale)| (Translator::language_tag(locale), route))
             .collect();
 
+        // The credits and progress are extras: a failing lookup must not take the page down with it
+        let crowdin_data = crowdin::locale_data(home_route)
+            .await
+            .inspect_err(|error| tracing::warn!(%error, "could not load the Crowdin credits"))
+            .ok();
+
         Ok(props! {
             name => laravel::config().app.name.clone(),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
@@ -37,6 +43,7 @@ impl inertia::Middleware for HandleInertiaRequests {
             developerUrl => site.developer_url.clone(),
             developerAvatarUrl => site.developer_avatar_url.clone(),
             app => json!({ "crowdinProjectId": site.crowdin_project_identifier, "statusPageUrl": site.status_page_url, "readOnly": false }),
+            crowdinData => crowdin_data,
             translations => i18n.namespaces(locale, &["global"]),
         })
     }
