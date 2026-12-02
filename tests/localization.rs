@@ -44,6 +44,19 @@ async fn the_locale_is_chosen_from_accept_language(_app: Application) {
 }
 
 #[laravel::test]
+async fn converted_locales_are_served(_app: Application) {
+    let i18n = translator();
+
+    assert_eq!(i18n.resolve_locale(Some("pt-BR,en;q=0.5")), "pt_BR");
+    assert_eq!(i18n.resolve_locale(Some("uk")), "uk");
+    assert_eq!(i18n.trans("uk", "global.nav.menu", &[]), "Меню");
+    assert_eq!(
+        i18n.trans("ru", "profile.apiKeys.create.expiresInDays", &[("count", "3")]),
+        "3 дня"
+    );
+}
+
+#[laravel::test]
 async fn the_localization_page_shares_translations(app: Application) {
     app.get("/localization")
         .header("accept-language", "en")
