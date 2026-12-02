@@ -108,11 +108,16 @@ for string_id, key, context in changes:
 for key, note in unmatched:
     print(f"\nNO COUNTERPART: {key}\n  {note}")
 
-def inside_image(position):
-    """The API rejects a box that starts above or left of the image, which the editor allows: cut it at the edge."""
+def inside_image(position, size):
+    """The API rejects a box that reaches outside the image, which the editor allows: cut it at the edges. None: nothing is left."""
     x, y, width, height = (position[key] for key in ("x", "y", "width", "height"))
+    width, height = width + min(x, 0), height + min(y, 0)
+    x, y = max(x, 0), max(y, 0)
 
-    return {"x": max(x, 0), "y": max(y, 0), "width": width + min(x, 0), "height": height + min(y, 0)}
+    if size:
+        width, height = min(width, size["width"] - x), min(height, size["height"] - y)
+
+    return {"x": x, "y": y, "width": width, "height": height} if width >= 1 and height >= 1 else None
 
 
 def check_screenshots():
@@ -124,6 +129,7 @@ def check_screenshots():
         old["id"]: json_strings[key]["id"] for key, old in php.items() if key in json_strings
     }
     plans = []
+    sizes = {screenshot["id"]: screenshot.get("size") for screenshot in screenshots}
     total = movable = already = 0
 
     print(f"{len(screenshots)} screenshots")
@@ -152,10 +158,15 @@ def check_screenshots():
     # Writing replaces the tags of a screenshot, so the existing ones are sent along with the new ones. Smallest first, and
     # every screenshot is read back: a surprise in how the API behaves then shows on one tiny screenshot, and the run stops.
     for screenshot_id, tags, missing in sorted(plans, key=lambda plan: len(plan[1])):
-        wanted = [{"stringId": tag["stringId"], "position": inside_image(tag["position"])} for tag in tags]
-        wanted += [
-            {"stringId": counterpart[tag["stringId"]], "position": inside_image(tag["position"])} for tag in missing
-        ]
+        size = sizes.get(screenshot_id)
+        existing = [(tag["stringId"], inside_image(tag["position"], size)) for tag in tags]
+
+        if any(position is None for _, position in existing):
+            print(f"  [{screenshot_id}] skipped: it has a tag outside the image, which the API cannot store again")
+            continue
+
+        added = [(counterpart[tag["stringId"]], inside_image(tag["position"], size)) for tag in missing]
+        wanted = [{"stringId": string_id, "position": position} for string_id, position in existing + added if position]
         print(f"  [{screenshot_id}] before: {json.dumps([{'stringId': t['stringId'], 'position': t['position']} for t in tags])}")
         request("PUT", f"/projects/{PROJECT}/screenshots/{screenshot_id}/tags", wanted)
 
