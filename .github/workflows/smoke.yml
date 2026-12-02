@@ -1,4 +1,5 @@
-# Smoke test for a live SledgeHammerTime environment (production https://hammertime.cyou, beta https://beta.hammertime.cyou): fails when
+# Smoke test for a live SledgeHammerTime environment (production https://hammertime.cyou, beta https://beta.hammertime.cyou, the Rust app
+# https://new.hammertime.cyou): fails when
 # the live site is broken.
 #
 # Triggered by the GitHub *deployment status* that Argo CD Notifications writes for every sync (webhook-triggered, manual or beta's
@@ -49,7 +50,7 @@ jobs:
           EXPECTED_SHA: ${{ github.event.deployment.sha || inputs.sha }}
         run: |
           # The URL ends up in a browser run by this job, so only our own sites are accepted
-          if ! [[ "$SITE_URL" =~ ^https://(beta\.)?hammertime\.cyou/?$ ]]; then
+          if ! [[ "$SITE_URL" =~ ^https://((beta|new)\.)?hammertime\.cyou/?$ ]]; then
             echo "::error::Refusing to test unexpected URL '$SITE_URL'"
             exit 1
           fi
