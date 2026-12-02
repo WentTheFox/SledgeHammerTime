@@ -58,3 +58,48 @@ pub struct TranslationProgress {
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 }
+
+/// What a translator wants shown in the credits of one language instead of their Crowdin profile
+#[model(table = "translation_credit_overrides")]
+pub struct TranslationCreditOverride {
+    pub id: i64,
+    pub crowdin_user_id: i64,
+    pub language_code: String,
+    pub created_by: i64,
+    pub approved_by: Option<i64>,
+    pub approved_at: Option<Timestamp>,
+    pub display_name: Option<String>,
+    pub avatar_url: Option<String>,
+    pub url: Option<String>,
+    #[default]
+    pub hide: bool,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+}
+
+impl TranslationCreditOverride {
+    /// Nothing is overridden, so the override has no reason to exist
+    pub fn is_blank(&self) -> bool {
+        self.display_name.as_deref().is_none_or(str::is_empty)
+            && self.avatar_url.as_deref().is_none_or(str::is_empty)
+            && self.url.as_deref().is_none_or(str::is_empty)
+            && !self.hide
+    }
+}
+
+/// A change to the credits of one language that waits for a reviewer
+#[model(table = "translation_credit_override_proposals")]
+pub struct TranslationCreditOverrideProposal {
+    #[key]
+    pub id: laravel::str::Uuid,
+    pub crowdin_user_id: i64,
+    pub language_code: String,
+    pub proposed_by: i64,
+    pub rejected_by: Option<i64>,
+    pub rejected_at: Option<Timestamp>,
+    pub display_name: Option<String>,
+    pub avatar_url: Option<String>,
+    pub url: Option<String>,
+    pub created_at: Timestamp,
+    pub updated_at: Timestamp,
+}

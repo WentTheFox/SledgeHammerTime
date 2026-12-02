@@ -4,7 +4,9 @@ mod faq_entry;
 mod setting;
 mod user;
 
-pub use crowdin::{CrowdinUser, TranslationProgress, Translator};
+pub use crowdin::{
+    CrowdinUser, TranslationCreditOverride, TranslationCreditOverrideProposal, TranslationProgress, Translator,
+};
 pub use discord_user::{DiscordUser, DiscordUserFactory};
 pub use faq_entry::{FaqEntry, FaqEntryFactory};
 pub use setting::Setting;

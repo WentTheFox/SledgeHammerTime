@@ -1,6 +1,7 @@
 pub mod add_bot;
 pub mod api;
 pub mod auth;
+pub mod credit_overrides;
 pub mod discord;
 pub mod frontend;
 pub mod localization;

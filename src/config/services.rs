@@ -18,3 +18,12 @@ pub struct Crowdin {
     #[env("CROWDIN_DEVELOPER_ID")]
     pub developer_id: Option<i64>,
 }
+
+#[derive(Debug, Clone, Section)]
+pub struct CreditsReview {
+    /// Where a proposed change to the credits is posted for the reviewers
+    #[env("DISCORD_CREDITS_WEBHOOK_URL")]
+    pub webhook_url: Option<String>,
+    #[env("DISCORD_CREDITS_REVIEWER_ROLE_ID")]
+    pub reviewer_role_id: Option<String>,
+}

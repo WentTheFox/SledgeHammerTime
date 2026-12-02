@@ -1,8 +1,8 @@
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    add_bot, auth, discord, frontend, localization, not_found, picker, profile, public_files, settings, static_pages,
-    status, welcome,
+    add_bot, auth, credit_overrides, discord, frontend, localization, not_found, picker, profile, public_files,
+    settings, static_pages, status, welcome,
 };
 use crate::http::middleware::{redirect_to_detected_language, require_language_in_url};
 
@@ -33,6 +33,22 @@ pub fn routes(route: &mut Router) {
     route.get("/profile", profile::edit);
     route.patch("/profile", profile::update);
     route.delete("/profile", profile::destroy);
+    route.put(
+        "/credit-overrides/{crowdin_user}/{language_code}",
+        credit_overrides::upsert,
+    );
+    route.put(
+        "/credit-overrides/{crowdin_user}/{language_code}/copy",
+        credit_overrides::copy,
+    );
+    route.delete(
+        "/credit-overrides/{crowdin_user}/{language_code}",
+        credit_overrides::destroy,
+    );
+    route.delete(
+        "/credit-overrides/{crowdin_user}/{language_code}/proposal",
+        credit_overrides::cancel_proposal,
+    );
     route.get("/welcome", welcome::show);
     route.get("/localization", localization::show);
 

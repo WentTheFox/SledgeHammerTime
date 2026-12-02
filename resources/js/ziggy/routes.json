@@ -65,6 +65,38 @@
         "HEAD"
       ]
     },
+    "credit_overrides.cancel_proposal": {
+      "uris": [
+        "/credit-overrides/{crowdin_user}/{language_code}/proposal"
+      ],
+      "methods": [
+        "DELETE"
+      ]
+    },
+    "credit_overrides.copy": {
+      "uris": [
+        "/credit-overrides/{crowdin_user}/{language_code}/copy"
+      ],
+      "methods": [
+        "PUT"
+      ]
+    },
+    "credit_overrides.destroy": {
+      "uris": [
+        "/credit-overrides/{crowdin_user}/{language_code}"
+      ],
+      "methods": [
+        "DELETE"
+      ]
+    },
+    "credit_overrides.upsert": {
+      "uris": [
+        "/credit-overrides/{crowdin_user}/{language_code}"
+      ],
+      "methods": [
+        "PUT"
+      ]
+    },
     "discord.show": {
       "uris": [
         "/discord",

@@ -8,8 +8,10 @@ use laravel::prelude::*;
 use serde_json::{Value, json};
 
 use crate::config::services::Crowdin;
-use crate::models::{CrowdinUser, TranslationProgress, Translator};
-use crate::support::locales;
+use crate::models::{
+    CrowdinUser, TranslationCreditOverride, TranslationCreditOverrideProposal, TranslationProgress, Translator, User,
+};
+use crate::support::{avatars, locales};
 
 const REMOVED_USER: &str = "REMOVED_USER";
 
@@ -46,17 +48,34 @@ async fn build_locale_data(code: &str) -> laravel::Result<Value> {
     let ids: Vec<i64> = by_user.keys().copied().collect();
     let users = CrowdinUser::query().filter(CrowdinUser::id.is_in(&ids)).get().await?;
 
-    let credits: Vec<Value> = users
-        .iter()
-        .filter(|user| user.username != REMOVED_USER)
-        .map(|user| {
-            json!({
-                "displayName": user.full_name.as_deref().unwrap_or(&user.username),
-                "url": user.profile_url(),
-                "avatarUrl": user.avatar_url,
-            })
-        })
-        .collect();
+    let overrides = TranslationCreditOverride::query()
+        .filter(
+            TranslationCreditOverride::language_code.eq(code) & TranslationCreditOverride::crowdin_user_id.is_in(&ids),
+        )
+        .get()
+        .await?;
+
+    let mut credits: Vec<Value> = Vec::new();
+    for user in users.iter().filter(|user| user.username != REMOVED_USER) {
+        let credit = overrides.iter().find(|row| row.crowdin_user_id == user.id);
+        if credit.is_some_and(|row| row.hide) {
+            continue;
+        }
+
+        let avatar_url = match credit.and_then(|row| row.avatar_url.as_deref()) {
+            Some(uri) => avatars::resolve_uri(uri).await?,
+            None => user.avatar_url.clone(),
+        };
+
+        credits.push(json!({
+            "displayName": credit
+                .and_then(|row| row.display_name.as_deref())
+                .or(user.full_name.as_deref())
+                .unwrap_or(&user.username),
+            "url": credit.and_then(|row| row.url.clone()).unwrap_or_else(|| user.profile_url()),
+            "avatarUrl": avatar_url,
+        }));
+    }
 
     let progress = TranslationProgress::first_where(
         TranslationProgress::project_id.eq(project_id) & TranslationProgress::language_code.eq(code),
@@ -72,6 +91,110 @@ fn crowdin(config: &Crowdin) -> PendingRequest {
         .token(config.api_key.as_deref().unwrap_or_default())
         .accept_json()
         .ensure_successful()
+}
+
+/// The Crowdin accounts of a person with what each contributed per language and the credit they chose for it
+pub async fn profile_accounts(user: &User) -> laravel::Result<Vec<Value>> {
+    let project_id = laravel::config().section::<Crowdin>().project_id.unwrap_or_default();
+    let mut accounts = Vec::new();
+
+    for account in user.crowdin_users().get().await? {
+        let translators = Translator::query()
+            .filter(Translator::crowdin_user_id.eq(account.id))
+            .get()
+            .await?;
+        let overrides = TranslationCreditOverride::query()
+            .filter(TranslationCreditOverride::crowdin_user_id.eq(account.id))
+            .get()
+            .await?;
+        let proposals = TranslationCreditOverrideProposal::query()
+            .filter(TranslationCreditOverrideProposal::crowdin_user_id.eq(account.id))
+            .get()
+            .await?;
+
+        // One entry per language, preferring the main project's numbers
+        let mut by_language: BTreeMap<&str, &Translator> = BTreeMap::new();
+        for translator in &translators {
+            let keep = by_language
+                .get(translator.language_code.as_str())
+                .is_none_or(|_| translator.project_id == project_id);
+            if keep {
+                by_language.insert(&translator.language_code, translator);
+            }
+        }
+
+        let mut entries = Vec::new();
+        for (code, translator) in by_language {
+            let credit = match overrides.iter().find(|row| row.language_code == code) {
+                Some(row) => Some(override_info(row).await?),
+                None => None,
+            };
+            let proposal = proposals
+                .iter()
+                .find(|row| row.language_code == code)
+                .map(proposal_info);
+
+            entries.push(json!({
+                "id": translator.id.to_string(),
+                "languageCode": code,
+                "translated": translator.translated,
+                "approved": translator.approved,
+                "voted": translator.voted,
+                "override": credit,
+                "proposal": proposal,
+            }));
+        }
+
+        let mut info = account.for_display();
+        info["translators"] = Value::Array(entries);
+        accounts.push(info);
+    }
+
+    Ok(accounts)
+}
+
+fn avatar_parts(uri: &Option<String>) -> (Option<&str>, Option<&str>) {
+    uri.as_deref()
+        .and_then(avatars::parse_uri)
+        .map_or((None, None), |(provider, id)| (Some(provider), Some(id)))
+}
+
+async fn override_info(row: &TranslationCreditOverride) -> laravel::Result<Value> {
+    let (provider, id) = avatar_parts(&row.avatar_url);
+    let avatar_url = match &row.avatar_url {
+        Some(uri) => avatars::resolve_uri(uri).await?,
+        None => None,
+    };
+
+    Ok(json!({
+        "displayName": row.display_name,
+        "avatarProvider": provider,
+        "avatarId": id,
+        "avatarUrl": avatar_url,
+        "url": row.url,
+        "hide": row.hide,
+    }))
+}
+
+fn proposal_info(row: &TranslationCreditOverrideProposal) -> Value {
+    let (provider, id) = avatar_parts(&row.avatar_url);
+
+    json!({
+        "displayName": row.display_name,
+        "avatarProvider": provider,
+        "avatarId": id,
+        "url": row.url,
+        "rejectedAt": row.rejected_at.map(|at| at.to_string()),
+    })
+}
+
+/// Drops every language's cached credits, after something that changes them
+pub async fn invalidate_cache() -> laravel::Result<()> {
+    for (_, route) in locales::routes() {
+        cache::forget(&cache_key(locales::crowdin_code(route))).await?;
+    }
+
+    Ok(())
 }
 
 pub struct ImportResult {
@@ -91,9 +214,7 @@ pub async fn import(config: &Crowdin) -> laravel::Result<ImportResult> {
 
     let languages = persist_progress(&api, project_id).await?;
 
-    for (_, route) in locales::routes() {
-        cache::forget(&cache_key(locales::crowdin_code(route))).await?;
-    }
+    invalidate_cache().await?;
 
     Ok(ImportResult { translators, languages })
 }
@@ -135,6 +256,13 @@ async fn top_members_report(api: &PendingRequest, project_id: i64) -> laravel::R
 
 async fn persist_translators(report: &Value, project_id: i64, developer_id: Option<i64>) -> laravel::Result<usize> {
     let mut kept = Vec::new();
+    let hidden: std::collections::HashSet<(i64, String)> = TranslationCreditOverride::query()
+        .filter(TranslationCreditOverride::hide.eq(true))
+        .get()
+        .await?
+        .into_iter()
+        .map(|row| (row.crowdin_user_id, row.language_code))
+        .collect();
 
     for entry in report["data"].as_array().into_iter().flatten() {
         let user = &entry["user"];
@@ -167,6 +295,10 @@ async fn persist_translators(report: &Value, project_id: i64, developer_id: Opti
 
         for language in entry["languages"].as_array().into_iter().flatten() {
             let Some(code) = language["id"].as_str() else { continue };
+            // Someone who asked to be left out of a language's credits is not stored for it at all
+            if hidden.contains(&(id, code.to_owned())) {
+                continue;
+            }
 
             let translator = Translator::update_or_create(
                 Translator::project_id.eq(project_id)

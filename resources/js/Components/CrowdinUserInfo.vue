@@ -2,12 +2,40 @@
 import UserInfo from '@/Components/UserInfo.vue';
 import { computed } from 'vue';
 
+export interface TranslatorCreditOverride {
+    displayName: string | null;
+    avatarProvider: string | null;
+    avatarId: string | null;
+    avatarUrl: string | null;
+    url: string | null;
+    hide: boolean;
+}
+
+export interface TranslatorCreditOverrideProposal {
+    displayName: string | null;
+    avatarProvider: string | null;
+    avatarId: string | null;
+    url: string | null;
+    rejectedAt: string | null;
+}
+
+export interface Translator {
+    id: string;
+    languageCode: string;
+    translated: number;
+    approved: number;
+    voted: number;
+    override: TranslatorCreditOverride | null;
+    proposal: TranslatorCreditOverrideProposal | null;
+}
+
 export interface CrowdinUser {
     id: number;
     fullName?: string | null;
     username: string;
     avatarUrl: string | null;
     url: string;
+    translators?: Translator[];
 }
 
 export interface CrowdinUserInfoProps extends CrowdinUser {

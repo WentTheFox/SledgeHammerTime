@@ -6,8 +6,8 @@ use laravel_rust_i18n::laravel::translator;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
-use crate::models::{CrowdinUser, DiscordUser, User};
-use crate::support::locales;
+use crate::models::{DiscordUser, User};
+use crate::support::{crowdin, locales};
 
 pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Response> {
     let Some(user) = auth.user().await? else {
@@ -21,13 +21,7 @@ pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Respons
         .iter()
         .map(DiscordUser::for_display)
         .collect();
-    let crowdin_users: Vec<_> = user
-        .crowdin_users()
-        .get()
-        .await?
-        .iter()
-        .map(CrowdinUser::for_display)
-        .collect();
+    let crowdin_users = crowdin::profile_accounts(&user).await?;
     let locale = locales::for_request(&request);
 
     Ok(inertia::render(
