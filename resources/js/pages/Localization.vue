@@ -1,6 +1,5 @@
 <script setup lang="ts">
-import Trans from '../components/Trans';
-import { useTranslation } from '../i18n';
+import { Trans, useTranslation } from '@went.tf/laravel-rust-i18n/inertia/vue';
 
 const { t, locale } = useTranslation();
 

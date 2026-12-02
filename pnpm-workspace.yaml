@@ -4,6 +4,7 @@ minimumReleaseAge: 20160
 minimumReleaseAgeExclude:
   - '@wentthefox-forks/*'
   - '@went.tf/hammertime-css'
+  - '@went.tf/laravel-rust-i18n'
 
   # Vite+ toolchain required by the Laravel Rust scaffold, pinned to exact versions that are still inside the release-age window.
   # Remove these once they have aged out (around 2026-12-08).

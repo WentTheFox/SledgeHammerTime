@@ -2567,6 +2567,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "laravel-rust-i18n"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "26194cf8cb1b1b5d57e5f976bbe6b03b98d6c60a79d20c9a79bc3cb1423dad8f"
+dependencies = [
+ "fixed_decimal",
+ "icu_locale",
+ "icu_plurals",
+ "laravel-rust",
+ "serde_json",
+ "tracing",
+]
+
+[[package]]
 name = "laravel-rust-macro-support"
 version = "0.1.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3778,10 +3792,8 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 name = "sledgehammertime-rust"
 version = "0.1.0"
 dependencies = [
- "fixed_decimal",
- "icu_locale",
- "icu_plurals",
  "laravel-rust",
+ "laravel-rust-i18n",
  "mimalloc",
  "serde",
  "serde_json",
