@@ -2,8 +2,9 @@
 import MinimalLayout from '@/Layouts/MinimalLayout.vue';
 import AddAppLinks from '@/pages/AddApp/AddAppLinks.vue';
 import { Head, usePage } from '@inertiajs/vue3';
-import logo from '@public/logos/logo.png';
 
+// A public file, served as it is: a literal `src` in the template would be treated as a module to bundle
+const logo = '/logos/logo.png';
 const appName = usePage().props.name;
 </script>
 
