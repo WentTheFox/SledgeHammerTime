@@ -1,9 +1,12 @@
 pub mod add_bot;
 pub mod api;
 pub mod auth;
+pub mod bot_login_links;
+pub mod bot_logins;
 pub mod credit_override_reviews;
 pub mod credit_overrides;
 pub mod discord;
+pub mod discord_user_settings;
 pub mod frontend;
 pub mod localization;
 pub mod not_found;

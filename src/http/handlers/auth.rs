@@ -97,7 +97,7 @@ async fn save_discord_user(profile: &social::User) -> laravel::Result<DiscordUse
 }
 
 /// The account a Discord user belongs to, which the first login creates
-async fn user_for(discord_user: &DiscordUser) -> laravel::Result<User> {
+pub(super) async fn user_for(discord_user: &DiscordUser) -> laravel::Result<User> {
     if let Some(user_id) = discord_user.user_id
         && let Some(user) = User::first_where(User::id.eq(user_id)).await?
     {

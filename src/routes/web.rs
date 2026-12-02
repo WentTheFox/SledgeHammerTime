@@ -1,8 +1,8 @@
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    add_bot, auth, credit_overrides, discord, frontend, localization, not_found, picker, profile, public_files,
-    settings, static_pages, status, welcome,
+    add_bot, auth, bot_logins, credit_overrides, discord, frontend, localization, not_found, picker, profile,
+    public_files, settings, static_pages, status, welcome,
 };
 use crate::http::middleware::{redirect_to_detected_language, require_language_in_url};
 
@@ -28,6 +28,7 @@ pub fn routes(route: &mut Router) {
     // Where Discord sends someone who is logged in and adds another account (DISCORD_AUTH_REDIRECT_URI)
     route.get("/oauth/callback-auth/{provider}", auth::callback_authenticated);
     route.post("/logout", auth::logout);
+    route.get("/bot-login/{discord_user_id}/{locale}", bot_logins::show);
     route.get("/settings", settings::edit);
     route.put("/settings/{discord_user_id}", settings::update);
     route.get("/profile", profile::edit);

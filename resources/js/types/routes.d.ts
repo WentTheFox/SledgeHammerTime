@@ -11,12 +11,15 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'auth.callback_authenticated': { 'provider': string | number };
             'auth.logout': Record<never, never>;
             'auth.redirect': { 'provider': string | number };
+            'bot_login_links.store': { 'discord_user_id': string | number; 'locale': string | number };
+            'bot_logins.show': { 'discord_user_id': string | number; 'locale': string | number };
             'credit_override_reviews.store': { 'proposal': string | number };
             'credit_overrides.cancel_proposal': { 'crowdin_user': string | number; 'language_code': string | number };
             'credit_overrides.copy': { 'crowdin_user': string | number; 'language_code': string | number };
             'credit_overrides.destroy': { 'crowdin_user': string | number; 'language_code': string | number };
             'credit_overrides.upsert': { 'crowdin_user': string | number; 'language_code': string | number };
             'discord.show': Record<never, never> | { 'language': string | number };
+            'discord_user_settings.show': { 'discord_user_id': string | number };
             'frontend.user_info': Record<never, never>;
             'localization.show': Record<never, never>;
             'picker.show': Record<never, never> | { 'language': string | number };

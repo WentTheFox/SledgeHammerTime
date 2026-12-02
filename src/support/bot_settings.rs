@@ -44,6 +44,18 @@ pub fn defaults() -> Value {
         .into()
 }
 
+/// What the bot acts on: the account's own settings over the defaults. An account the bot has never seen has none of its own.
+pub async fn with_defaults(discord_user_id: i64) -> laravel::Result<Value> {
+    let mut settings = defaults();
+    if let Some(discord_user) = DiscordUser::first_where(DiscordUser::id.eq(discord_user_id)).await? {
+        for (name, value) in stored(&discord_user).await? {
+            settings[name] = value;
+        }
+    }
+
+    Ok(settings)
+}
+
 /// Stored settings by name, for one Discord user
 pub async fn stored(discord_user: &DiscordUser) -> laravel::Result<BTreeMap<String, Value>> {
     let rows = Setting::query()

@@ -65,6 +65,23 @@
         "HEAD"
       ]
     },
+    "bot_login_links.store": {
+      "uris": [
+        "/api/login-link/{discord_user_id}/{locale}"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
+    "bot_logins.show": {
+      "uris": [
+        "/bot-login/{discord_user_id}/{locale}"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
     "credit_override_reviews.store": {
       "uris": [
         "/api/credit-overrides/{proposal}/review"
@@ -109,6 +126,15 @@
       "uris": [
         "/discord",
         "/{language}/discord"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "discord_user_settings.show": {
+      "uris": [
+        "/api/settings/{discord_user_id}"
       ],
       "methods": [
         "GET",
