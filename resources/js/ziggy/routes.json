@@ -31,7 +31,15 @@
     "auth.callback": {
       "uris": [
         "/auth/{provider}/callback",
-        "/oauth/callback/{provider}",
+        "/oauth/callback/{provider}"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "auth.callback_authenticated": {
+      "uris": [
         "/oauth/callback-auth/{provider}"
       ],
       "methods": [

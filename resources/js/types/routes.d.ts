@@ -8,6 +8,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'api.ntp': Record<never, never>;
             'api.version': Record<never, never>;
             'auth.callback': { 'provider': string | number };
+            'auth.callback_authenticated': { 'provider': string | number };
             'auth.logout': Record<never, never>;
             'auth.redirect': { 'provider': string | number };
             'discord.show': Record<never, never> | { 'language': string | number };

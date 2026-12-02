@@ -2,6 +2,9 @@ use laravel::auth::social::{self, Driver, Email, Profile, Tokens};
 use laravel::http::client;
 use serde_json::Value;
 
+/// The provider name for adding a Discord account to the person who is logged in, which has its own redirect URI
+pub const DISCORD_LINK: &str = "discord-auth";
+
 /// Signs people in with their Discord account, which is also what the bot's settings belong to
 pub struct Discord;
 

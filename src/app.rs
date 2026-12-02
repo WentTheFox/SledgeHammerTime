@@ -4,7 +4,7 @@ use laravel::{Application, inertia, model};
 use crate::http::middleware::{HandleInertiaRequests, cache_page, example_middleware};
 use crate::models::User;
 use crate::routes;
-use crate::support::discord::Discord;
+use crate::support::discord::{DISCORD_LINK, Discord};
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
@@ -12,6 +12,8 @@ pub fn configure() -> ApplicationBuilder {
         .with_schema(laravel::db::schema!("database/schema"))
         .with_services(|app| {
             app.social().extend("discord", |_| Discord);
+            // The same Discord application again, with its own redirect URI for people who are already logged in
+            app.social().extend(DISCORD_LINK, |_| Discord);
         })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();

@@ -5,6 +5,7 @@ use laravel::model::{create, update};
 use laravel::prelude::*;
 
 use crate::models::{DiscordUser, User};
+use crate::support::discord::DISCORD_LINK;
 
 pub async fn redirect(Params(provider): Params<Provider>) -> laravel::Result<Redirect> {
     social::redirect(provider)
@@ -36,6 +37,28 @@ pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> l
     auth.login(&user).remember(true).await?;
 
     Ok(Redirect::to("/"))
+}
+
+/// The return of an already logged-in person who added a Discord account from their profile
+pub async fn callback_authenticated(Params(provider): Params<Provider>, auth: Auth<User>) -> laravel::Result<Redirect> {
+    if provider != Provider::new("discord") {
+        laravel::abort!(404);
+    }
+
+    let Some(user) = auth.user().await? else {
+        laravel::abort!(403);
+    };
+
+    let profile = match social::user(Provider::new(DISCORD_LINK)).await {
+        Ok(profile) => profile,
+        Err(social::Error::Denied) => return Ok(Redirect::to("/profile")),
+        Err(error) => return Err(error.into()),
+    };
+
+    let mut discord_user = save_discord_user(&profile).await?;
+    update!(discord_user { user_id: user.id }).await?;
+
+    Ok(Redirect::to("/profile"))
 }
 
 pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redirect> {

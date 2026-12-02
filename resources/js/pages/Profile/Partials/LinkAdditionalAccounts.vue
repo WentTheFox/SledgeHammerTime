@@ -27,7 +27,7 @@ import { faDiscord } from '@fortawesome/free-brands-svg-icons';
                 <HtLinkButton
                     color="primary"
                     :icon-start="faDiscord"
-                    :href="route('auth.redirect', { provider: 'discord' })"
+                    :href="route('auth.redirect', { provider: 'discord-auth' })"
                     :external="true"
                 >
                     {{ $t('profile.accounts.linkAdditional.discord.authorize') }}
