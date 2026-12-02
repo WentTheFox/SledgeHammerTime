@@ -1,6 +1,7 @@
 name: Publish container images
 
-# Publishes the Rust app as one multi-arch image, ghcr.io/wentthefox/sledgehammertime-app, for every push to laravel-rust.
+# Publishes the Rust app as two multi-arch images, ghcr.io/wentthefox/sledgehammertime-app and sledgehammertime-ssr-rusted (the
+# Inertia server-rendering process, which runs next to the app), for every push to laravel-rust.
 # There are no version tags: the commit is the version. The tag Argo CD Image Updater follows, sha-<sha7>-rusted (the Rathalos
 # `sledgehammertime-rusted` application, new.hammertime.cyou), is only ever pushed from this branch. No build inputs: the VITE_*
 # values the frontend reads are non-secret defaults in docker/Dockerfile.
@@ -92,16 +93,23 @@ jobs:
 
       - name: Merge the per-arch images into one multi-arch manifest
         run: |
-          repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/sledgehammertime-app"
           sha="${GITHUB_SHA:0:7}"
-          docker buildx imagetools create -t "$repo:$sha" "$repo:$sha-amd64" "$repo:$sha-arm64"
+          for image in sledgehammertime-app sledgehammertime-ssr-rusted; do
+            repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image"
+            docker buildx imagetools create -t "$repo:$sha" "$repo:$sha-amd64" "$repo:$sha-arm64"
+          done
 
       # Last registry step: the tag Image Updater follows is only added once the manifest list exists (re-pointing it, no
       # rebuild), so it never refers to a partial image.
       - name: Add the sha-<sha7>-rusted tag
         run: |
-          repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/sledgehammertime-app"
           sha="${GITHUB_SHA:0:7}"
           [ "$GITHUB_REF_NAME" = laravel-rust ] || { echo "::error::The -rusted tag is only published from laravel-rust"; exit 1; }
-          docker buildx imagetools inspect "$repo:$sha" > /dev/null
-          docker buildx imagetools create -t "$repo:sha-$sha-rusted" "$repo:$sha"
+          # Both manifests are checked before either is tagged, so the two images always move to a commit together
+          for image in sledgehammertime-app sledgehammertime-ssr-rusted; do
+            docker buildx imagetools inspect "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image:$sha" > /dev/null
+          done
+          for image in sledgehammertime-app sledgehammertime-ssr-rusted; do
+            repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image"
+            docker buildx imagetools create -t "$repo:sha-$sha-rusted" "$repo:$sha"
+          done

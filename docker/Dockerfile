@@ -1,10 +1,12 @@
-# SledgeHammerTime (Laravel Rust): one build, one runtime image (target: app).
+# SledgeHammerTime (Laravel Rust): one build, two runtime images (targets: app, ssr).
 #   docker buildx bake -f docker/docker-bake.hcl            (see docker-bake.hcl; context is the repository root)
 # Environment differences are runtime configuration only: APP_KEY, DATABASE_URL and the rest come from the
 # environment. The one process is the server; the same image runs the other commands by passing arguments:
 #   docker run IMAGE                    serves on 0.0.0.0:8000 (health check: GET /up)
 #   docker run IMAGE migrate --force    applies the migrations (the schema is compiled into the binary)
 #   docker run IMAGE queue:work         runs a queue worker
+# The ssr image is the Inertia server-rendering process (node bootstrap/ssr/app.js, port 13714, GET /health). The app finds it
+# at 127.0.0.1:13714, so it runs next to the app (a sidecar container in the same pod) with INERTIA_SSR=true on the app.
 ARG NODE_IMAGE=node:24-trixie-slim
 ARG RUST_IMAGE=rust:1.100-trixie
 ARG RUNTIME_IMAGE=debian:trixie-slim
@@ -27,7 +29,7 @@ ARG GIT_COMMIT_HASH
 ARG GIT_COMMIT_DATE
 ENV GIT_COMMIT_HASH=${GIT_COMMIT_HASH} \
     GIT_COMMIT_DATE=${GIT_COMMIT_DATE}
-RUN pnpm run build
+RUN pnpm run build:ssr
 
 # ---------------------------------------------------------------------------------------------------------
 FROM ${RUST_IMAGE} AS backend
@@ -71,9 +73,33 @@ RUN apt-get update \
 WORKDIR /app
 COPY --from=backend /out/app ./sledgehammertime
 COPY --from=frontend /app/public ./public
+# The app only sends pages to the SSR server while this bundle exists; the ssr image is what runs it
+COPY --from=frontend /app/bootstrap/ssr ./bootstrap/ssr
 COPY resources/views ./resources/views
 COPY lang ./lang
 RUN mkdir -p storage/app storage/logs && chown -R app:app storage
 USER app
 EXPOSE 8000
 ENTRYPOINT ["/app/sledgehammertime"]
+
+# ---------------------------------------------------------------------------------------------------------
+# The server-rendering process: the SSR bundle plus the production dependencies it imports (pure JavaScript, so no build scripts)
+FROM ${NODE_IMAGE} AS ssr
+ARG PNPM_VERSION
+ARG GIT_COMMIT_HASH=unknown
+ARG GIT_COMMIT_DATE=unknown
+LABEL org.opencontainers.image.revision=${GIT_COMMIT_HASH} \
+      org.opencontainers.image.created=${GIT_COMMIT_DATE} \
+      org.opencontainers.image.source=https://github.com/WentTheFox/SledgeHammerTime
+ENV CI=true \
+    NODE_ENV=production
+WORKDIR /app
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN npm install -g pnpm@${PNPM_VERSION} \
+ && pnpm install --frozen-lockfile --prod --ignore-scripts \
+ && npm uninstall -g pnpm \
+ && rm -rf /root/.npm /root/.cache
+COPY --from=frontend /app/bootstrap/ssr ./bootstrap/ssr
+USER node
+EXPOSE 13714
+CMD ["node", "bootstrap/ssr/app.js"]
