@@ -60,6 +60,7 @@ LABEL org.opencontainers.image.revision=${GIT_COMMIT_HASH} \
       org.opencontainers.image.created=${GIT_COMMIT_DATE} \
       org.opencontainers.image.source=https://github.com/WentTheFox/SledgeHammerTime
 ENV GIT_COMMIT_HASH=${GIT_COMMIT_HASH} \
+    APP_NAME=HammerTime \
     APP_ENV=production \
     APP_DEBUG=false \
     SERVER_HOST=0.0.0.0 \
