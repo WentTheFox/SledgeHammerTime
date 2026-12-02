@@ -10,7 +10,7 @@ publish = false
 name = "app"
 
 [dependencies]
-laravel-rust = { version = "0.1", features = ["database-postgres", "redis", "sqs"] }
+laravel-rust = { version = "0.1", features = ["database-postgres", "redis", "sqs", "opentelemetry"] }
 laravel-rust-i18n = { version = "0.5", features = ["laravel"] }
 mimalloc = "0.1"
 serde = { version = "1", features = ["derive"] }
