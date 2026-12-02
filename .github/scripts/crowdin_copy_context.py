@@ -31,9 +31,12 @@ def request(method, path, body=None):
         method=method,
         headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json"},
     )
-    with urllib.request.urlopen(req) as response:
-        payload = response.read()
-        return json.loads(payload) if payload else None
+    try:
+        with urllib.request.urlopen(req) as response:
+            payload = response.read()
+            return json.loads(payload) if payload else None
+    except urllib.error.HTTPError as error:
+        sys.exit(f"{method} {path}: HTTP {error.code} {error.read().decode()[:600]}")
 
 
 def paged(path):
@@ -105,14 +108,17 @@ for string_id, key, context in changes:
 for key, note in unmatched:
     print(f"\nNO COUNTERPART: {key}\n  {note}")
 
+def inside_image(position):
+    """The API rejects a box that starts above or left of the image, which the editor allows: cut it at the edge."""
+    x, y, width, height = (position[key] for key in ("x", "y", "width", "height"))
+
+    return {"x": max(x, 0), "y": max(y, 0), "width": width + min(x, 0), "height": height + min(y, 0)}
+
+
 def check_screenshots():
     """Do the screenshot tags (the highlighted strings) of the PHP strings have a JSON counterpart? With apply, adds them."""
     print("\n--- Screenshots")
-    try:
-        screenshots = list(paged(f"/projects/{PROJECT}/screenshots"))
-    except urllib.error.HTTPError as error:
-        print(f"Cannot list screenshots: HTTP {error.code} {error.read().decode()[:300]}")
-        return
+    screenshots = list(paged(f"/projects/{PROJECT}/screenshots"))
 
     counterpart = {
         old["id"]: json_strings[key]["id"] for key, old in php.items() if key in json_strings
@@ -122,11 +128,7 @@ def check_screenshots():
 
     print(f"{len(screenshots)} screenshots")
     for screenshot in screenshots:
-        try:
-            tags = list(paged(f"/projects/{PROJECT}/screenshots/{screenshot['id']}/tags"))
-        except urllib.error.HTTPError as error:
-            print(f"Cannot list the tags of screenshot {screenshot['id']}: HTTP {error.code}")
-            return
+        tags = list(paged(f"/projects/{PROJECT}/screenshots/{screenshot['id']}/tags"))
 
         tagged = {tag["stringId"] for tag in tags}
         on_php = [tag for tag in tags if tag["stringId"] in counterpart]
@@ -150,9 +152,9 @@ def check_screenshots():
     # Writing replaces the tags of a screenshot, so the existing ones are sent along with the new ones. Smallest first, and
     # every screenshot is read back: a surprise in how the API behaves then shows on one tiny screenshot, and the run stops.
     for screenshot_id, tags, missing in sorted(plans, key=lambda plan: len(plan[1])):
-        wanted = [{"stringId": tag["stringId"], "position": tag["position"]} for tag in tags]
+        wanted = [{"stringId": tag["stringId"], "position": inside_image(tag["position"])} for tag in tags]
         wanted += [
-            {"stringId": counterpart[tag["stringId"]], "position": tag["position"]} for tag in missing
+            {"stringId": counterpart[tag["stringId"]], "position": inside_image(tag["position"])} for tag in missing
         ]
         print(f"  [{screenshot_id}] before: {json.dumps([{'stringId': t['stringId'], 'position': t['position']} for t in tags])}")
         request("PUT", f"/projects/{PROJECT}/screenshots/{screenshot_id}/tags", wanted)
