@@ -42,7 +42,7 @@ return [
       3 => 'Text',
       4 => 'Ganzzahl',
       5 => 'Boolean',
-      6 => 'User',
+      6 => 'Benutzer',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',

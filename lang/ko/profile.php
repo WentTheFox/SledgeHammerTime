@@ -42,7 +42,7 @@ return [
     ],
     'create' => [
       'heading' => 'Create an API key',
-      'name' => 'Name',
+      'name' => '이름',
       'namePlaceholder' => 'What will it be used for?',
       'account' => 'Acts as Discord account',
       'scopes' => 'Permissions',

@@ -42,7 +42,7 @@ return [
       3 => 'Metin',
       4 => 'Tam Sayı',
       5 => 'Evet/Hayır',
-      6 => 'User',
+      6 => 'Kullanıcı',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',

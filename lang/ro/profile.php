@@ -75,7 +75,7 @@ return [
     'updateMethodCopyLabel' => 'Copy from another language',
     'updateMethodEditLabel' => 'Specify individual values',
     'creditSourceLanguage' => 'Language to copy from',
-    'displayName' => 'Display Name',
+    'displayName' => 'Numele afișat',
     'avatarProvider' => 'Avatar',
     'avatarProviders' => [
         'discord' => 'Discord',

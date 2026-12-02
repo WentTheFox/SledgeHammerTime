@@ -42,7 +42,7 @@ return [
       3 => 'Řetězec',
       4 => 'Celé číslo',
       5 => 'Logická hodnota',
-      6 => 'User',
+      6 => 'Uživatel',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',

@@ -42,7 +42,7 @@ return [
       3 => 'String',
       4 => 'Integer',
       5 => 'Boolean',
-      6 => 'User',
+      6 => 'Vartotojas',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',

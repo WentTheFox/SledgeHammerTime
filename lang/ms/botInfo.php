@@ -42,7 +42,7 @@ return [
       3 => 'Rentetan',
       4 => 'Integer',
       5 => 'Boolean',
-      6 => 'User',
+      6 => 'pengguna',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',

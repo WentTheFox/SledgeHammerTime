@@ -19,7 +19,7 @@ return [
     'statistics' => 'Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings.',
   ],
   'permissions' => [
-    'heading' => 'Permissions',
+    'heading' => 'Permissões',
     'description' => 'A key has the permissions it was created with, and the rest of this page refers to them by these codes.',
     'me' => 'Every key can call <1/>, whatever its permissions, to find out which ones it has.',
     'columns' => [

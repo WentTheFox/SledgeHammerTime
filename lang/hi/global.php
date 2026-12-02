@@ -16,7 +16,7 @@ return [
     ],
   ],
   "maintenanceMode" => [
-    "heading" => "Maintenance Mode",
+    "heading" => "रखरखाव मोड",
     "content" => [
       'pleaseWait' => "The application is currently being updated, please try again in a few seconds.",
       'joinSupportServer' => "If the issue persists for more than a few minutes, please join the Discord support server and let us know.",
