@@ -11,6 +11,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'auth.callback_authenticated': { 'provider': string | number };
             'auth.logout': Record<never, never>;
             'auth.redirect': { 'provider': string | number };
+            'bot_commands.update': Record<never, never>;
             'bot_login_links.store': { 'discord_user_id': string | number; 'locale': string | number };
             'bot_logins.show': { 'discord_user_id': string | number; 'locale': string | number };
             'credit_override_reviews.store': { 'proposal': string | number };

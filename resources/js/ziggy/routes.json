@@ -65,6 +65,14 @@
         "HEAD"
       ]
     },
+    "bot_commands.update": {
+      "uris": [
+        "/api/bot-commands"
+      ],
+      "methods": [
+        "PUT"
+      ]
+    },
     "bot_login_links.store": {
       "uris": [
         "/api/login-link/{discord_user_id}/{locale}"
