@@ -92,3 +92,39 @@ async fn adding_an_account_needs_a_login(app: Application) {
 
     app.get("/oauth/callback-auth/discord").await.assert_status(403);
 }
+
+#[laravel::test]
+async fn a_logged_in_user_links_a_crowdin_account(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+
+    let _crowdin = social::fake().with(
+        Provider::new("crowdin"),
+        social::User::fake("55").name("ada").raw(json!({})),
+    );
+    app.get("/oauth/callback-auth/crowdin")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    let page = app
+        .get("/profile")
+        .with_cookies_from(&login)
+        .await
+        .assert_ok()
+        .assert_inertia();
+    page.has_count("crowdinUsers", 1)
+        .equals("crowdinUsers.0.username", "ada");
+}
+
+#[laravel::test]
+async fn unknown_providers_cannot_be_added(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+
+    app.get("/oauth/callback-auth/github")
+        .with_cookies_from(&login)
+        .await
+        .assert_status(404);
+}

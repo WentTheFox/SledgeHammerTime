@@ -33,6 +33,17 @@ import { faDiscord } from '@fortawesome/free-brands-svg-icons';
                     {{ $t('profile.accounts.linkAdditional.discord.authorize') }}
                 </HtLinkButton>
             </section>
+
+            <section>
+                <ConnectedAccountsHeading service="crowdin" />
+                <p class="mb-3">
+                    {{ $t('profile.accounts.linkAdditional.crowdin.description') }}
+                </p>
+
+                <HtLinkButton color="success" :href="route('auth.redirect', { provider: 'crowdin' })" :external="true">
+                    {{ $t('profile.accounts.linkAdditional.crowdin.authorize') }}
+                </HtLinkButton>
+            </section>
         </template>
     </HtCard>
 </template>

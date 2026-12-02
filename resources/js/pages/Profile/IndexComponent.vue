@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import type { CrowdinUserInfoProps } from '@/Components/CrowdinUserInfo.vue';
 import type { DiscordUserInfoProps } from '@/Components/DiscordUserInfo.vue';
 import DefaultLayout from '@/Layouts/DefaultLayout.vue';
 import ConnectedAccounts from '@/pages/Profile/Partials/ConnectedAccounts.vue';
@@ -10,6 +11,7 @@ import { Head } from '@inertiajs/vue3';
 
 defineProps<{
     discordUsers: DiscordUserInfoProps[];
+    crowdinUsers: CrowdinUserInfoProps[];
 }>();
 </script>
 
@@ -21,7 +23,7 @@ defineProps<{
 
         <UpdateProfileInformationForm />
 
-        <ConnectedAccounts :discord-users="discordUsers" />
+        <ConnectedAccounts :discord-users="discordUsers" :crowdin-users="crowdinUsers" />
 
         <LinkAdditionalAccounts />
 

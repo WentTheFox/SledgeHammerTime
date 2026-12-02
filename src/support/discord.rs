@@ -42,3 +42,39 @@ impl Driver for Discord {
         })
     }
 }
+
+/// Links a Crowdin account to the person who is logged in, so their translations can be credited
+pub struct Crowdin;
+
+impl Driver for Crowdin {
+    fn authorize_url(&self) -> String {
+        "https://accounts.crowdin.com/oauth/authorize".to_owned()
+    }
+
+    fn token_url(&self) -> String {
+        "https://accounts.crowdin.com/oauth/token".to_owned()
+    }
+
+    fn scopes(&self) -> &[&str] {
+        &["project.status"]
+    }
+
+    async fn user(&self, tokens: &Tokens<'_>) -> Result<Profile, social::Error> {
+        let response: Value = client::get("https://crowdin.com/api/v2/user")
+            .token(tokens.access_token())
+            .ensure_successful()
+            .await
+            .and_then(|response| response.json())
+            .map_err(|error| social::Error::Provider(error.to_string()))?;
+        let user = &response["data"];
+
+        Ok(Profile {
+            id: user["id"].as_i64().map(|id| id.to_string()).unwrap_or_default(),
+            name: user["username"].as_str().map(str::to_owned),
+            nickname: user["fullName"].as_str().map(str::to_owned),
+            email: None,
+            avatar: user["avatarUrl"].as_str().map(str::to_owned),
+            raw: user.clone(),
+        })
+    }
+}

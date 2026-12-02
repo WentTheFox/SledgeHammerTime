@@ -6,7 +6,7 @@ use laravel_rust_i18n::laravel::translator;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
-use crate::models::{DiscordUser, User};
+use crate::models::{CrowdinUser, DiscordUser, User};
 use crate::support::locales;
 
 pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Response> {
@@ -21,6 +21,13 @@ pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Respons
         .iter()
         .map(DiscordUser::for_display)
         .collect();
+    let crowdin_users: Vec<_> = user
+        .crowdin_users()
+        .get()
+        .await?
+        .iter()
+        .map(CrowdinUser::for_display)
+        .collect();
     let locale = locales::for_request(&request);
 
     Ok(inertia::render(
@@ -28,7 +35,7 @@ pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Respons
         props! {
             translations => translator().namespaces(locale, &["global", "actions", "profile", "timestampPicker"]),
             discordUsers => discord_users,
-            crowdinUsers => json!([]),
+            crowdinUsers => crowdin_users,
         },
     )
     .into_response())

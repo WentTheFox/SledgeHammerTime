@@ -18,6 +18,16 @@ impl CrowdinUser {
     pub fn profile_url(&self) -> String {
         format!("https://crowdin.com/profile/{}", self.username)
     }
+
+    pub fn for_display(&self) -> serde_json::Value {
+        serde_json::json!({
+            "id": self.id,
+            "username": self.username,
+            "fullName": self.full_name,
+            "url": self.profile_url(),
+            "avatarUrl": self.avatar_url,
+        })
+    }
 }
 
 /// What one person contributed to one language of one Crowdin project

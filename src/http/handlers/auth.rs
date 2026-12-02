@@ -4,7 +4,7 @@ use laravel::inertia::Inertia;
 use laravel::model::{create, update};
 use laravel::prelude::*;
 
-use crate::models::{DiscordUser, User};
+use crate::models::{CrowdinUser, DiscordUser, User};
 use crate::support::discord::DISCORD_LINK;
 
 pub async fn redirect(Params(provider): Params<Provider>) -> laravel::Result<Redirect> {
@@ -39,24 +39,32 @@ pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> l
     Ok(Redirect::to("/"))
 }
 
-/// The return of an already logged-in person who added a Discord account from their profile
+/// The return of an already logged-in person who added a Discord or Crowdin account from their profile
 pub async fn callback_authenticated(Params(provider): Params<Provider>, auth: Auth<User>) -> laravel::Result<Redirect> {
-    if provider != Provider::new("discord") {
-        laravel::abort!(404);
-    }
-
     let Some(user) = auth.user().await? else {
         laravel::abort!(403);
     };
 
-    let profile = match social::user(Provider::new(DISCORD_LINK)).await {
-        Ok(profile) => profile,
-        Err(social::Error::Denied) => return Ok(Redirect::to("/profile")),
-        Err(error) => return Err(error.into()),
-    };
+    if provider == Provider::new("discord") {
+        let profile = match social::user(Provider::new(DISCORD_LINK)).await {
+            Ok(profile) => profile,
+            Err(social::Error::Denied) => return Ok(Redirect::to("/profile")),
+            Err(error) => return Err(error.into()),
+        };
 
-    let mut discord_user = save_discord_user(&profile).await?;
-    update!(discord_user { user_id: user.id }).await?;
+        let mut discord_user = save_discord_user(&profile).await?;
+        update!(discord_user { user_id: user.id }).await?;
+    } else if provider == Provider::new("crowdin") {
+        let profile = match social::user(provider).await {
+            Ok(profile) => profile,
+            Err(social::Error::Denied) => return Ok(Redirect::to("/profile")),
+            Err(error) => return Err(error.into()),
+        };
+
+        save_crowdin_user(&profile, &user).await?;
+    } else {
+        laravel::abort!(404);
+    }
 
     Ok(Redirect::to("/profile"))
 }
@@ -104,4 +112,26 @@ async fn user_for(discord_user: &DiscordUser) -> laravel::Result<User> {
     update!(discord_user { user_id: user.id }).await?;
 
     Ok(user)
+}
+
+async fn save_crowdin_user(profile: &social::User, user: &User) -> laravel::Result<CrowdinUser> {
+    let id: i64 = profile
+        .id
+        .parse()
+        .map_err(|_| laravel::Error::msg("Crowdin sent an ID that is not a number"))?;
+    let username = profile.name.as_deref().unwrap_or_default();
+    // Crowdin repeats the username as the full name when the person has not set one
+    let full_name = profile.nickname.as_deref().filter(|name| *name != username);
+
+    CrowdinUser::update_or_create(
+        CrowdinUser::id.eq(id),
+        create!(CrowdinUser {
+            username,
+            full_name,
+            avatar_url: profile.avatar.as_deref(),
+            user_id: user.id,
+            ..
+        }),
+    )
+    .await
 }
