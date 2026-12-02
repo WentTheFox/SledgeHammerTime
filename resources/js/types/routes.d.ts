@@ -21,6 +21,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'discord.show': Record<never, never> | { 'language': string | number };
             'discord_user_settings.show': { 'discord_user_id': string | number };
             'frontend.user_info': Record<never, never>;
+            'local_user_infos.show': { 'provider': string | number; 'id': string | number };
             'localization.show': Record<never, never>;
             'picker.show': Record<never, never> | { 'language': string | number };
             'profile.destroy': Record<never, never>;
@@ -33,6 +34,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'static_pages.add_bot': Record<never, never> | { 'language': string | number };
             'static_pages.legal': Record<never, never> | { 'language': string | number };
             'status.show': Record<never, never>;
+            'translation_progress.show': { 'language': string | number };
             'welcome.show': Record<never, never>;
         };
     }

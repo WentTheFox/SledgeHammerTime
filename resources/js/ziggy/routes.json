@@ -150,6 +150,15 @@
         "HEAD"
       ]
     },
+    "local_user_infos.show": {
+      "uris": [
+        "/frontend/local-user-info/{provider}/{id}"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
     "localization.show": {
       "uris": [
         "/localization"
@@ -254,6 +263,15 @@
     "status.show": {
       "uris": [
         "/status"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "translation_progress.show": {
+      "uris": [
+        "/frontend/translation-progress/{language}"
       ],
       "methods": [
         "GET",

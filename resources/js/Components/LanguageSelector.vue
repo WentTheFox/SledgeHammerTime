@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useCrowdinData } from '@/composables/useCrowdinData';
 import { route } from '@/utils/route';
 import CustomFlag from '@/Components/CustomFlag.vue';
 import { currentLanguageInject } from '@/injection-keys';
@@ -30,7 +31,8 @@ const sortedLanguages = computed(() =>
 
 const displayContributionHints = computed(() => !noTranslationsNeededLanguages.has(tag()));
 
-const progress = computed(() => page.props.crowdinData?.progress ?? fallbackTranslationCompletionData);
+const crowdinData = useCrowdinData();
+const progress = computed(() => crowdinData.value?.progress ?? fallbackTranslationCompletionData);
 
 const progressBars = computed<ProgressBarProps[]>(() => {
     if (!displayContributionHints.value || progress.value.approval === 100) {

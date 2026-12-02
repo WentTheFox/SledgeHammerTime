@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { usePage } from '@inertiajs/vue3';
+import { useCrowdinData } from '@/composables/useCrowdinData';
 import DeveloperCredit from '@/Components/sidebar/DeveloperCredit.vue';
 import TranslationCredits from '@/Components/sidebar/TranslationCredits.vue';
 import HtExternalLink from '@/Reusable/HtExternalLink.vue';
@@ -6,15 +8,15 @@ import { GITHUB_REPO_URL } from '@/utils/app';
 import { faGithub, faOsi } from '@fortawesome/free-brands-svg-icons';
 import { faBan, faCode, faHeartPulse, faInfo, faLanguage, faUser } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { usePage } from '@inertiajs/vue3';
 import { Trans, useTranslation } from '@went.tf/laravel-rust-i18n/inertia/vue';
 import { computed } from 'vue';
 
 const page = usePage();
+const crowdinData = useCrowdinData();
 const { tag } = useTranslation();
 
 const translationCredits = computed(() => {
-    const credits = page.props.crowdinData?.credits;
+    const credits = crowdinData.value?.credits;
     if (!credits || credits.length === 0) {
         return null;
     }

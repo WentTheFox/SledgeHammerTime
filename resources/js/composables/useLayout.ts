@@ -1,4 +1,5 @@
 import { useChrono } from '@/composables/useChrono';
+import { provideCrowdinData } from '@/composables/useCrowdinData';
 import { useDateTimeLibrary } from '@/composables/useDateTimeLibrary';
 import { useInputMethod } from '@/composables/useInputMethod';
 import { useLocalSettings } from '@/composables/useLocalSettings';
@@ -33,6 +34,7 @@ export const useLayout = (layoutProps: LayoutProps) => {
         supportedLanguages: new Set(Object.keys(LANGUAGES)),
     }));
     provide(currentLanguageInject, currentLanguage);
+    provideCrowdinData();
 
     const chrono = useChrono(currentLanguage);
     const localSettings = useLocalSettings(currentLanguage, chrono);
