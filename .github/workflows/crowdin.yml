@@ -15,58 +15,58 @@ name: Crowdin Sync
 # auto_approve marks every imported translation as approved, including ones with an open issue in the review queue, so the
 # default is to import them unapproved; run it per language (-f language=<crowdin code>) to treat languages differently.
 on:
-    workflow_dispatch:
-        inputs:
-            import_translations:
-                description: 'Import the existing translations from lang/<locale>/*.json before syncing (first run on a new branch)'
-                type: boolean
-                default: false
-            auto_approve:
-                description: 'Mark imported translations as approved (only with import_translations)'
-                type: boolean
-                default: false
-            language:
-                description: 'Import only this Crowdin language code, e.g. uk or pt-BR (empty: all languages)'
-                type: string
-                default: ''
+  workflow_dispatch:
+    inputs:
+      import_translations:
+        description: 'Import the existing translations from lang/<locale>/*.json before syncing (first run on a new branch)'
+        type: boolean
+        default: false
+      auto_approve:
+        description: 'Mark imported translations as approved (only with import_translations)'
+        type: boolean
+        default: false
+      language:
+        description: 'Import only this Crowdin language code, e.g. uk or pt-BR (empty: all languages)'
+        type: string
+        default: ''
 
 jobs:
-    synchronize-with-crowdin:
-        name: Synchronize with Crowdin
-        runs-on: ubuntu-24.04
-        timeout-minutes: 15
-        permissions:
-            contents: write
-            pull-requests: write
-        steps:
-            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+  synchronize-with-crowdin:
+    name: Synchronize with Crowdin
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-            - name: Import the existing translations
-              if: inputs.import_translations
-              uses: crowdin/github-action@c056ce8775da27bb0648edc1b2164349b2a25cc0 # v3.6.1
-              with:
-                  upload_sources: true
-                  upload_translations: true
-                  upload_language: ${{ inputs.language }}
-                  auto_approve_imported: ${{ inputs.auto_approve }}
-                  import_eq_suggestions: false
-                  download_translations: false
-                  crowdin_branch_name: main
-              env:
-                  CROWDIN_PROJECT_ID: ${{ vars.CROWDIN_PROJECT_ID }}
-                  CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+      - name: Import the existing translations
+        if: inputs.import_translations
+        uses: crowdin/github-action@c056ce8775da27bb0648edc1b2164349b2a25cc0 # v3.6.1
+        with:
+          upload_sources: true
+          upload_translations: true
+          upload_language: ${{ inputs.language }}
+          auto_approve_imported: ${{ inputs.auto_approve }}
+          import_eq_suggestions: false
+          download_translations: false
+          crowdin_branch_name: main
+        env:
+          CROWDIN_PROJECT_ID: ${{ vars.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
 
-            - uses: crowdin/github-action@c056ce8775da27bb0648edc1b2164349b2a25cc0 # v3.6.1
-              with:
-                  upload_sources: true
-                  download_translations: true
-                  localization_branch_name: i18n_laravel_rust
-                  crowdin_branch_name: main
-                  create_pull_request: true
-                  pull_request_title: 'chore(i18n): new Crowdin updates (laravel-rust)'
-                  pull_request_base_branch_name: laravel-rust
-                  commit_message: 'chore(i18n): new Crowdin translations'
-              env:
-                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-                  CROWDIN_PROJECT_ID: ${{ vars.CROWDIN_PROJECT_ID }}
-                  CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+      - uses: crowdin/github-action@c056ce8775da27bb0648edc1b2164349b2a25cc0 # v3.6.1
+        with:
+          upload_sources: true
+          download_translations: true
+          localization_branch_name: i18n_laravel_rust
+          crowdin_branch_name: main
+          create_pull_request: true
+          pull_request_title: "chore(i18n): new Crowdin updates (laravel-rust)"
+          pull_request_base_branch_name: laravel-rust
+          commit_message: "chore(i18n): new Crowdin translations"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CROWDIN_PROJECT_ID: ${{ vars.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}

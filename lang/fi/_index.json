@@ -1,658 +1,658 @@
 {
-    "addApp": {
-        "title": "Valitse minne haluaisit lisätä sovelluksen",
-        "user": {
-            "title": "Lisää omiin sovelluksiin",
-            "description": "Käytä tätä sovellusta kaikkialla!"
-        },
-        "guild": {
-            "title": "Lisää palvelimelle",
-            "description": "Muokkaa palvelintasi lisäämällä tämä sovellus"
-        }
+  "addApp": {
+    "title": "Valitse minne haluaisit lisätä sovelluksen",
+    "user": {
+      "title": "Lisää omiin sovelluksiin",
+      "description": "Käytä tätä sovellusta kaikkialla!"
     },
-    "analytics": {
-        "heading": "Sivun näyttökertojen analytiikka",
-        "description": "{count, plural, one {Tämä sivu kokoaa perusanalytiikkaa (sekä tallennettu että näytetty ilman henkilökohtaisesti tunnistettavia tietoja) eli sivun katselukertojen kokonaismäärän viimeisen päivän aikana.} other {Tämä sivu kokoaa perusanalytiikkaa (sekä tallennettu että näytetty ilman henkilökohtaisesti tunnistettavia tietoja) eli sivun katselukertojen kokonaismäärän viimeisen # päivän aikana.}}",
-        "collectionMethod": "Data kerätään palvelimen puolella, perustuen rajoitettuun määrään sivuja lähetettyjä vastauksia. Sivun näyttökerrat tallennetaan erikseen, mutta kootaan päivittäin taustaprosessin toimesta.",
-        "lastUpdated": "Tämän sivun tiedot tallennetaan välimuistiin palvelimen kuormituksen vähentämiseksi. Data joka täällä näkyy, on viimeksi päivitetty <t1></t1>.",
-        "charts": {
-            "dailyTotal": "Päivittäiset sivun näyttökerrat",
-            "breakdown": "Sivun näyttökertojen jakautuminen",
-            "byPage": "Sivujen mukaan",
-            "byLanguage": "Kielen mukaan"
-        },
-        "values": {
-            "unknown": "Tuntematon"
-        }
-    },
-    "api": {
-        "heading": "API-yhteys",
-        "description": "Luo aikaleimoja ja vaihda apin asetuksia omista ohjelmistasi. Jokainen päätepiste vastaa apin komentoa, ja pyynnöt seuraavat sen Discord-tilin asetuksia, jolle avain luotiin.",
-        "overview": {
-            "baseUrl": "Juuriosoite",
-            "reference": "Interaktiivinen viite",
-            "spec": "OpenAPI-spesifikaatio"
-        },
-        "keys": {
-            "loginPrompt": "Kirjaudu sisään luodaksesi API-avaimia. Avaimet toimivat kuin yhtenä profiiliisi linkitetyistä Discord-tileistä."
-        },
-        "usage": {
-            "heading": "API:n käyttö",
-            "authentication": "Lähetä avaimesi bearer-tunnisteena jokaisen pyynnös Authorization-otsikossa.",
-            "example": "Tämä palauttaa aikaleiman, joka vastaa kello 18.30 tänään tallennetussa aikavyöhykkeessäsi. Avain esimerkeissä on keksitty, käytä omaasi:",
-            "limits": "Pyynntöjen määrää rajoitetaan avainkohtaisesti. Jokaisen vastauksen RateLimit-otsikot kertovat missä vaiheessa olet, ja HTTP-virhe 429 tulee Retry-After-otsikon mukana.",
-            "statistics": "Suoritukset lasketaan kuin appikomennot, ja vastaus ilmoittaa monesko suoritus se oli, ellet ole poistanut telemetriatietojen keräämistä käytöstä."
-        },
-        "permissions": {
-            "heading": "Käyttöoikeudet",
-            "description": "Avaimella on ne käyttöoikeudet, joilla se oli luotu, ja loput tästä sivusta viittaa niihin näillä koodeilla.",
-            "me": "Jokainen avain voi kutsua <t1></t1>-funktiota, riippumatta sen käyttöoikeuksista, selvittääkseen mitkä sillä on.",
-            "columns": {
-                "permission": "Käyttöoikeus",
-                "allows": "Sallii"
-            },
-            "scopes": {
-                "timestamps:create": "Aikaleimojen luominen aikaleima-päätepisteillä ja MCP-työkaluilla, Discord-tilinä jona avain toimii.",
-                "settings:read": "Lukee käyttäjän apin asetuksia.",
-                "settings:write": "Vaihtaa käyttäjän apin asetuksia, vain kentät jotka lähetettiin."
-            }
-        },
-        "reference": {
-            "heading": "Päätepisteen viite",
-            "description": "Jokainen päätepiste sekä sen kentät ja antamat vastaukset. Tämä luetaan OpenAPI-spesifikaatiosta API-palvelimesta, eli se täsmää aina käytössä olevaa versiota.",
-            "errors": "Virheet",
-            "errorsDescription": "Jokaisella virhevasteella on tämä runko. Tilakoodi kertoo minkälainen virhe se on, ja error.code kertoo tarkan syyn.",
-            "optional": "valinnainen",
-            "unavailable": "Viitettä ei voitu juuri nyt ladata. Interaktiivisella viitteellä on sama tieto.",
-            "permission": "Käyttöoikeus",
-            "anyKey": "Mikä tahansa kelvollinen avain",
-            "noKey": "Avainta ei tarvita",
-            "requestBody": "Pyynnön runko (JSON)",
-            "responses": "Vastaukset",
-            "nullable": "Voi olla tyhjä"
-        },
-        "mcp": {
-            "heading": "Käyttää MCP-palvelinta",
-            "description": "MCP-palvelin käyttää Streamable HTTP -siirtotapaa ja samoja avaimia. Se tarjoaa yhden työkalun kutakin komentoia kohti sekä asetukset, ja vain niitä työkaluja joita avaimesi asetukset sallivat.",
-            "url": "Palvelimen URL-osoite",
-            "placeholderKey": "Avain seuraavissa esimerkeissä on keksitty, se ei toimi. Korvaa se yhdellä omista avaimistasi.",
-            "claudeCode": "Lisää se Claude Codeen seuraavasti:",
-            "otherClients": "Toiset asiakasohjelmat ottavat samanlaisia konfiguraatioita, URL-osoitteen ja Authorization-otsikon kanssa:"
-        }
-    },
-    "botInfo": {
-        "heading": "Discord-sovellus",
-        "description": "HammerTime-appi antaa sinulle helposti kopioitavan aikaleimakoodin Discordin käyttöliittymästä käyttämällä kauttaviiva ja kontekstivalikon komentoja.",
-        "customizeSettingsGuest": "Osia sen toiminnalisuudesta voi muokata <t1>kirjautumalla sisään</t1>, sitten vierailemalla <t3>sovelluksen asetuksissa</t3> (myös käytettävissä napsauttamalla käyttäjätunnustasi sivupalkissa).",
-        "customizeSettingsAuthenticated": "Osia sen toiminnalisuudesta voi myös muokata vierailemalla <t1>apin asetukset</t1> sivulla (myös käytettävissä napsauttamalla käyttäjänimeäsi sivupalkissa).",
-        "addAppLead": "Lisää appi palvelimellesi tai käyttäjällesi kun haluat aikaleiman mutta et halua avata selainta.",
-        "appDiscoveryLead": "Apin voit löytää Discordin App-hakemisto sivulla, jonka voit tarkistaa täällä:",
-        "appDiscoveryCta": "Näytä App-hakemistossa",
-        "shareableLink": "Voit myös jakaa alhaalta löytyvän linkin joka antaa heidän lisätä apin ilman mitään häiriötekijöitä:",
-        "webhookDeliveryStats": {
-            "title": "Webhook-toimitusajat",
-            "description": "{count, plural, one {Appi toimii Discordin HTTP-interaktiopäätepisteen kautta, joka tarkoittaa että jokainen vastaus on lähetettävä takaisin tiukassa aikarajassa. Alla näkyy kuinka nopeasti appi on vastannut, ja kuinka usein vastaukset ovat epäonnistuneet, viimeisen tunnin sisään.} other {Appi toimii Discordin HTTP-interaktiopäätepisteen kautta, joka tarkoittaa että jokainen vastaus on lähetettävä takaisin tiukassa aikarajassa. Alla näkyy kuinka nopeasti appi on vastannut, ja kuinka usein vastaukset ovat epäonnistuneet, viimeisen # tunnin sisään.}}",
-            "noData": "Toimitustietoja ei ole vielä tallennettu.",
-            "latencyChartTitle": "Vasteaika",
-            "latencyAvgLabel": "Keskimääräinen",
-            "latencyP95Label": "95. persentiili",
-            "latencyMedianLabel": "Mediaani",
-            "latencyLimitLabel": "Discordin vastausaikarajoitus",
-            "healthChartTitle": "Apin kunto",
-            "successRateLabel": "Onnistumisprosentti"
-        },
-        "commandsReference": {
-            "title": "Komentojen viite",
-            "description": "Alla löydät listan komennoista ja niiden asetuksista viitteeksesi. Tämä sivu näyttää tällä hetkellä samat kuvaukset jotka näkisit Discordissa kun suoritat komentoa, mutta siihen saatetaan lisätä lisää tietoa ja esimerkkejä myöhemmin.",
-            "commandType": "Tyyppi",
-            "commandTypeNames": {
-                "1": "kauttaviivakomento",
-                "2": "user context menu command",
-                "3": "viestin kontekstivalikon komento"
-            },
-            "totalExecutions": "Suorituskertojen kokonaismäärä (siitä lähtien kun aloimme laskemaan)",
-            "shortDescription": "Lyhyt kuvaus",
-            "commandOptions": "Asetukset",
-            "requiredOption": "Vaadittu",
-            "removedOption": "Poistettu",
-            "optionType": "Tyyppi",
-            "optionTypes": {
-                "1": "Sub-command",
-                "2": "Sub-command Group",
-                "3": "Merkkijono",
-                "4": "Kokonaisluku",
-                "5": "Totuusarvo",
-                "6": "User",
-                "7": "Channel",
-                "8": "Role",
-                "9": "Mentionable",
-                "10": "Numero",
-                "11": "Attachment"
-            },
-            "totalUses": "Käyttökertojen kokonaismäärä (siitä lähtien kun aloimme laskemaan)",
-            "values": "Arvot",
-            "valuesBetween": "<t0></t0>–<t2></t2>",
-            "minValue": "Minimiarvo",
-            "maxValue": "Maximum value",
-            "length": "Pituus",
-            "lengthBetween": "<t0></t0>–<t2></t2>",
-            "minLength": "Minimipituus",
-            "maxLength": "Maximum length",
-            "choices": "Mahdolliset arvot:",
-            "usageGraphNoData": "Viimeaikaisia käyttötietoja ei löytynyt",
-            "usageSources": {
-                "discord-bot": "Discord-sovellus",
-                "api": "API",
-                "mcp": "MCP"
-            },
-            "additionalDescription": {
-                "commands": {
-                    "in": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
-                    "ago": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
-                    "add": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
-                    "subtract": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
-                    "Message Sent": "Antaa aikaleima syntaksin ajalle jolloinka viesti oli lähetetty",
-                    "Message Last Edited": "Antaa ajankohtaleima syntaksin ajalle milloin viestiä oli viimeksi muokattua",
-                    "Extract Timestamps": "Antaa listan kaikista dynaamisista aikaleimoista tietyssä viestissä"
-                }
-            }
-        }
-    },
-    "botSettings": {
-        "title": "Asetukset",
-        "description": "Alla näet tämänhetkiset asetukset HammerTime apissa jokaiselle yhdistetylle käyttäjälle.",
-        "learnMore": "Et ole varma mikä appi on tai kiinnostunut siitä mitä se voi tehdä? Vieraile <t1>Discord apin</t1> linkissä oppiaksesi lisää.",
-        "advancedSettings": {
-            "toggleText": "Edistyneet asetukset"
-        },
-        "defaultOption": "Oletus",
-        "fields": {
-            "timezone": {
-                "displayName": "Aikavyöhyke"
-            },
-            "format": {
-                "displayName": "Muoto"
-            },
-            "formatMinimalReply": {
-                "displayName": "Vain esikatselu vastaus kun muoto vaihtoehto on käytössä"
-            },
-            "columns": {
-                "displayName": "Sarakkeet"
-            },
-            "ephemeral": {
-                "displayName": "Katoava"
-            },
-            "header": {
-                "displayName": "Otsikko"
-            },
-            "boldPreview": {
-                "displayName": "Esikatsele muoto lihavoituna"
-            },
-            "defaultAtHour": {
-                "displayName": "Oletuksena \"{hourOptionName}\" vaihtoehto /{atCommandName} komentoa varten"
-            },
-            "defaultAtMinute": {
-                "displayName": "Oletuksena \"{minuteOptionName}\" vaihtoehto /{atCommandName} komentoa varten"
-            },
-            "defaultAtSecond": {
-                "displayName": "Oletuksena \"{secondOptionName}\" vaihtoehto /{atCommandName} komentoa varten"
-            },
-            "telemetry": {
-                "displayName": "Salli telemetrian keräys",
-                "explanation": "Tämä on täysin vaihtoehtoista eikä sillä ole vaikutusta apin käyttöön. Katso <t1></t1> sivu saadaksesi lisätietoa."
-            },
-            "defaultAt12Hour": {
-                "displayName": "Oletuksena \"{hourOptionName}\" vaihtoehto /{at12CommandName} komentoa varten"
-            }
-        },
-        "saveSuccess": "Asetuksesi tallennettiin onnistuneesti."
-    },
-    "design": {
-        "title": "Muotoilun kieli"
-    },
-    "global": {
-        "seoDescription": "Luo aikaleimailmaisimet Discord-chat-viesteille",
-        "changeLanguage": "Vaihda kieltä",
-        "notFound": {
-            "heading": "Sivua ei löydy",
-            "content": "Täällä ei ole mitään nähtävää.",
-            "suggestions": {
-                "heading": "Etsitkö jotakin?",
-                "description": "Nämä sivut saattavat auttaa:",
-                "picker": "Aikaleiman valitsin",
-                "botInfoDescription": "Tietoa Discord apista ja saatavilla olevia komentoja",
-                "discordCta": "Luuletko että jotakin puuttuu? Liity Discord-palvelimellemme ja kerro meille.",
-                "discordButton": "Liity Discord-palvelimelle"
-            }
-        },
-        "maintenanceMode": {
-            "heading": "Huoltotila",
-            "content": {
-                "pleaseWait": "Sovellusta päivitetään parhaillaan, ole hyvä ja yritä uudelleen muutaman sekunnin päästä.",
-                "joinSupportServer": "Jos ongelma jatkuu yli muutaman minuutin, liity Discord-palvelimelle ja ilmoita asiasta.",
-                "contactDeveloper": "Jos ongelma jatkuu yli muutaman minuutin, ota yhteyttä kehittäjään ja ilmoita asiasta."
-            },
-            "autoReload": "Tämä sivu päivittyy automaattisesti <t1></t1>",
-            "reloadButton": "Päivitä manuaalisesti",
-            "supportServerButton": "Palvelin",
-            "contactDeveloperButton": "Ota yhteyttä kehittäjään",
-            "statusPageButton": "Tilasivu"
-        },
-        "incompleteTranslations": "Käännökset eivät ole täydellisiä",
-        "contributeTranslations": "Avusta",
-        "timezoneBadge": {
-            "currently": "Noudatettu tällä hetkellä",
-            "atPickedDate": "Noudatettu valittuun aikaan",
-            "currentlyAndAtPickedDate": "Noudatettu tällä hetkellä ja valittuun aikaan"
-        },
-        "copyToClipboard": "Kopioi leikepöydälle",
-        "copiedToClipboard": "Kopioitu leikepöydälle!",
-        "jsDisabled": {
-            "title": "JavaScript on tarpeellinen",
-            "body": "Sinun selaimesi joko ei tue JavaScriptiä, tai se on pois käytöstä. Jotkut selaimet poistaa JavaScriptin käytöstä oletuksena turvallisuussyistä, mutta se on tarpeellinen tälle sovellukselle. Ole hyvä ja ota se käyttöön ja päivitä sivu, tai käytä eri selainta."
-        },
-        "privacyUpdated": {
-            "title": "Tietosuojakäytäntö päivitetty.",
-            "body": "Mittaamme nyt suorituskykyä löytääksemme virheitä ja hitaita sivuja. Voit jättäytyä pois <t1>tietosuojakäytännössä</t1>."
-        },
-        "requestFailed": {
-            "title": "Jokin meni vikaan.",
-            "body": "Jos ongelma toistuu, mainitse tämä viite ilmoittaessa ongelmasta:"
-        },
-        "readOnly": {
-            "title": "Vain luku -tila.",
-            "body": "Kaikki on silti nähtävissä, mutta muutokset, kuten asetusten tallentaminen ja sisäänkirjautuminen eivät ole tällä hetkellä mahdollista."
-        },
-        "nav": {
-            "menu": "Valikko",
-            "botSettings": "Asetukset",
-            "profile": "Profiili",
-            "api": "API",
-            "legal": "Lailliset tiedot",
-            "analytics": "Analytiikka"
-        },
-        "sidebar": {
-            "inputSettings": {
-                "title": "Syöttöasetukset",
-                "naturalLanguageInput": {
-                    "label": "@time syötekenttä",
-                    "description": "Salli valitun aikaleiman muokkaamista luonnollisen kielen kanssa (esim. \"5 tunnin kuluttua\") vapaan tekstin syötteen kautta. Samanlailla kuin uusi Discord @time tägi. Vain rajoitettu määrä kieliä on tuettu."
-                },
-                "customDateInput": {
-                    "label": "Mukautettu päivämäärän syöte",
-                    "description": "Vaihda selaimen oletuspäivämäärän syöte mukautetulla päivämäärällä."
-                },
-                "customTimeInput": {
-                    "label": "Mukautettu ajan syöte",
-                    "description": "Vaihda selaimen oletusajan syöte mukautetulla ajalla. Tämä on varsinkin hyödyllinen jos sinulla on ongelmia ajan valitsemisen kanssa mobiiliselaimessa."
-                },
-                "separateInputs": {
-                    "label": "Erilliset tulot",
-                    "description": "Näytä kaksi eri päivämäärän ja kellonajan syötettä yhdistetyn syötteen sijaan (mitä ei tueta joissakin selaimissa)"
-                },
-                "flatUi": {
-                    "label": "Tasoita käyttöliittymä",
-                    "description": "Poista varjo- ja korkeusefektit syötteissä ja napeissa"
-                },
-                "timezoneStickyHeaders": {
-                    "label": "Aikavyöhykkeiden ryhmien otsikot",
-                    "description": "Näyttää aikavyöhykkeen ryhmän (esim. America, Europe) aikavyöhykkeen valikossa."
-                },
-                "hourCycle": {
-                    "label": "Aikamuoto",
-                    "description": "Vaihda miten aika näytetään läpi sovelluksen, sisältäen mukautetun aikasyötön ja esikatselun.",
-                    "options": {
-                        "default": "Oletuskieli",
-                        "h12": "12 tunnin kello",
-                        "h24": "24 tunnin kello"
-                    }
-                },
-                "firstDayOfWeek": {
-                    "label": "Ensimmäinen viikonpäivä",
-                    "description": "Vaihda minkä päivän pitäisi olla viikon ensimmäinen päivä mukautetun aikasyötteen kalenterissa.",
-                    "options": {
-                        "default": "Oletuskieli"
-                    }
-                },
-                "advancedSettings": "Edistyneet syötteen asetukset"
-            },
-            "timeSync": {
-                "title": "Ajan synkronointi",
-                "status": {
-                    "syncing": "Sinun järjestelmäkelloa synkronoidaan palvelimemme kanssa, ole hyvä ja odota.",
-                    "accurate": "Järjestelmäsi kello on oikeassa.",
-                    "potentiallyWrong": "Järjestelmäsi kello saattaa olla väärässä.",
-                    "value": "Ero paikallis- ja palvelinajan kanssa on {offset}."
-                },
-                "details": "Lisätiedot",
-                "syncButtonLabel": "Synkronoi",
-                "roundTripDuration": "Meno-paluu matkan kesto",
-                "t0": "Asiakkaan aikaleima pyynnön lähettämisestä",
-                "t1": "Palvelimen aikaleima pyynnön vastaanotosta",
-                "t2": "Palvelimen aikaleima vastauksen lähettämiselle",
-                "t3": "Asiakkaan aikaleima vastauksen vastaanotosta",
-                "timestampValue": "{value} s",
-                "offsetAmount": "{offset} ms",
-                "networkOffsetCell": "Havaittu offset (verkon kautta)"
-            },
-            "localSettings": {
-                "title": "Paikalliset asetukset"
-            },
-            "credits": {
-                "title": "Tekijät",
-                "developedBy": "Kehittänyt <t1></t1>",
-                "using": "Käyttämällä <t1></t1>",
-                "fontAwesomeFree": "Font Awesome Free",
-                "laravel": "Laravel",
-                "vueJs": "Vue.js",
-                "dateFns": "date-fns",
-                "vueTippy": "VueTippy",
-                "chrono": "chrono",
-                "hammerTimeCss": "HammerTimeCSS",
-                "translatedBy": "Käännökset <t1></t1>",
-                "openSourceSoftware": "avoimen lähdekoodin ohjelmisto",
-                "viewSourceCode": "Vilkaise lähdekoodia",
-                "notAffiliated": "Tämä projekti ei ole sidoksissa Discordin kanssa.",
-                "status": "Palvelun tila"
-            },
-            "themeButton": {
-                "dark": "Tumma teema",
-                "light": "Vaalea teema",
-                "system": "Käytä järjestelmänteemaa"
-            }
-        },
-        "designEditor": {
-            "title": "Muotoiluneditori",
-            "description": "Voit muuttaa montaa sivun ulkonäön näkökohtaa käyttämällä alla olevan taulukon syötteitä. Muuttujien nimet perustuvat koodin tunnisteisiin, ja siksi niitä ei voi kääntää. Arvot nollataan kun sivu päivitetään.",
-            "designPageLink": "Muotoilunsivu",
-            "exportInfo": "Voit viedä muutoksesi UserStyle-tiedostoon, jota voidaan käyttää <t1>Stylus</t1> kaltaisen laajennuksen kanssa muuttaakseen sovelluksen ulkoasua pysyvästi. Huomaa, että muuttujat voivat muuttua milloin vaan, joka vaatii sinua päivittämään mukautetut tyylit manuaalisesti.",
-            "export": "Vie UserStyle-tyylinä",
-            "variableColumnHeader": "CSS-muuttuja",
-            "valueColumnHeader": "Arvo"
-        }
-    },
-    "legal": {
-        "translations": {
-            "title": "Käännetty sisältö",
-            "text": "Projekti sisältää vapaaehtoisten kääntäjien ja muiden yhteisön jäsenien käännöksiä. Nämä käännökset ovat tarkoitettu käyttäjien mukavuudelle, eivätkä saata aina olla ajan tasalla. Kaikilta osin tämän sivun <t1>alkuperäinen kieliversio</t1> voi olla parempi vaihtoehto."
-        },
-        "lastUpdated": "Viimeksi päivitetty: <t1></t1>",
-        "privacy": {
-            "heading": "Tietosuojakäytäntö",
-            "operator": "<t0></t0> (\"me\", \"meidän\" tai \"kehittäjä\") ylläpitää Hammertime sivustoa (\"sivu\"), ja HammertimeBottia (\"botti\" tai \"appi\") kokonaisuudessaan HammerTime projekti (\"projekti\"). Tämä sivu tiedottaa sinua käytännöistämme koskien henkilötietojen keräämistä, käyttöä ja luovuttamista, joita saamme projektin käyttäjältä (\"sinä\", \"käyttäjä\" tai kokonaisuudessaan \"käyttäjät\").",
-            "notAffiliated": "Vaikka \"HammerTime\" nimi (\"Projektin nimi\") on peräisin Discord, Inc.{n} (\"Discord\")<t1></t1> vanhasta nimestä \"Hammer & Chisel\", projekti ei ole sidoksissa millään tavalla Discordin, tai M.C. Hammerin, jonka kappale<t3></t3> luo tämän lauseen näkyvästi esiin. Kehittäjä ei omista projektin nimeä tavaramerkin tai tekijänoikeuden alla.",
-            "infoCollection": {
-                "heading": "Tietojen keruu ja käyttö",
-                "pii": "Projektia käyttäessä, emme kysy emmekä kannusta sinua antamaan meille mitään henkilötietoja joita voi käyttää sinun tunnistamiseen yksilönä. Henkilötiedot voivat sisältää, mutta eivät rajoitu sinun: syntymäpäivän, henkilötunnuksen, sijainnin, puhelinnumeron.",
-                "auth": "Sisään kirjautumisen tarjoaa Discordin OAuth 2 API (ohjelmointirajapinta) joka on myös turvattu käyttäen HTTPS-protokollaa. OAuth todennuksen aikana, sivumme ei saa käyttäjänimeäsi eikä salasanaasi, vain tokenin henkilöllisyytesi todistamiseen tätä ohjelmointirajapintaa käyttäen. Suorituskykysyistä, tallennamme ohjelmointirajapinnan antamat perustiedot (käyttäjätunnus, nykyinen käyttäjänimi, näyttönimi, avatarin linkki) paikallisesti.",
-                "removal": "Näitä tietoja ei poisteta tietokannastamme automaattisesti jos deaktivoit Discord käyttäjäsi, joten ota meihin yhteyttä jos haluat tietosi poistettua."
-            },
-            "logData": {
-                "heading": "Lokitiedot",
-                "browserInfo": "Keräämme tietoja joita selaimesi lähettää kun vierailet sivustollamme (\"lokitiedot\"). Nämä lokitiedot saattavat sisältää tietoja kuten tietokoneesi IP-osoite, käyttöjärjestelmä, selaimen tyyppi, selaimen versio, sivustomme sivut joilla vierailet, vierailusi aika ja päivämäärä.",
-                "thirdParty": "Tämä lokidata tallennetaan vain palvelimellemme, eikä sitä jaeta minkään kolmannen osapuolen kanssa. Lokidataa käytetään diagnostiikka varten, ja jaetaan lainvalvontaviranomaisten kanssa jos niin pyydetään. Sitä pidetään 14 päivää, ja poistetaan jälkikäteen.",
-                "debugging": "Botti voi vastaanottaa käyttäjien vuorovaikutuksia Discord asiakkaalta, joka sisältää kauttaviivakomennot ja kontekstivalikon komennot (\"toiminta\", \"komento\" tai kokonaisuudessaan \"komennot\"). Kauttaviivakomentoja voi myös suorittaa käyttäjän toimittamilla rakenteisesti järjestetyillä avain-arvo -pareilla (\"vaihtoehdot\"). Botti tallentaa komentojen suoritukset virheenjäljitystarkoituksiin, nimittäin; komennon suorittaneen käyttäjän Discord käyttäjänimi ja Snowflake tunniste (\"tunnus\"), komennon nimi (sisältäen kaikki vaihtoehdot) ja palvelimen tunnus missä komento suoritettiin. Tätä dataa säilytetään projektin palvelimella enintään 30 päivää, ja on vain kehittäjän saavutettavissa.",
-                "noPii": "Suorittaessa komentoja, sinun pitäisi välttää henkilötietojen jakamista. Osa tiedoista saattaa silti pysyä sovelluslokissa, joten ota meihin yhteyttä asiakirjan lopussa mainituilla metodeilla ilmoittaaksesi että haluat asiaan puuttumista."
-            },
-            "performance": {
-                "heading": "Suorituskyvyn seuranta",
-                "intro": "Löytääksemme virheitä ja hitaita sivuja, tallennamme suorituskykyjälkiä: lyhyitä tallenteita siitä, miten sivustolle lähetetty pyyntö käsiteltiin.",
-                "serverTraces": "Sivustolle lähetetyn pyynnön jälki sisältää pyydetyn sivuston osoitteen (mukaan lukien sen kyselymerkkijonon), selaimen tyypin (käyttäjäagentti), aikatiedot, kyseessä olevien tietokantakyselyjen rakenteen (joka voi sisältää tietueiden tunnisteita), sekä jos pyynnön lähetti käyttäjä joka on kirjautunut sisään (mutta ei sitä, että kuka). Kyselyparametrien arvot, jotka näyttävät tunnistetiedoilta (kuten koodit, tokenit ja avaimet), korvataan ennen tallennusta, eikä IP-osoitteita sisällytetä jälkiin.",
-                "legalBasis": "Teemme tätä perustuen oikeutettuun etuumme pitää sivusto toiminnassa ja nopeana (<t1>GDPR 6 artikla(1)(f)</t1>).",
-                "reporting": "Kun pyyntö epäonnistuu, sen jäljitystiedon viite (jäljitystunnus) näkyy viestissä, jotta voit mainita sen ongelmaa ilmoittaessasi.",
-                "retention": "Jäljet säilytetään 14 päivän ajan, jonka jälkeen ne poistetaan automaattisesti. Ne tallennetaan ainoastaan omalle palvelimellemme, vain kehittäjä voi lukea niitä, eikä niitä jaeta kolmansien osapuolien kanssa. Koska yksittäisiä jälkiä ei voida poistaa ennen kuin ne vanhenevat, pyyntö niiden poistamisesta toteutetaan niiden voimassaolon päättyessä."
-            },
-            "optOut": {
-                "heading": "Kieltäydy suorituskyvyn seurannasta",
-                "intro": "Voit kieltäytyä suorituskyvyn seurannasta milloin tahansa käyttämällä alla olevaa lomaketta. Kun olet kieltäytynyt, käynneistäsi ei tallenneta mitään jälkiä.",
-                "cookie": "Valintasi tallennetaan laitteellesi evästeeseen. Sen voimassaoloaika uusitaan joka kerta, kun avaat sivuston sivun kun olet kieltäytynyt, ja evästeidesi tyhjentäminen poistaa valintasi.",
-                "cookieLongest": "Eväste säilyy tällä laitteella niin kauan, kuin selaimesi sen sallii.",
-                "cookieExpiry": "Eväste säilyy tällä laitteella niin kauan, kuin selaimesi sen sallii, joka tarkoittaa että se vanhenee <t1></t1>.",
-                "label": "Älä tallenna vierailujeni toimintatietoja",
-                "statusOptedOut": "Olet kieltäytynyt seurannasta tällä laitteella.",
-                "statusNotOptedOut": "Et ole kieltäytynyt seurannasta tällä laitteella.",
-                "saved": "Valintasi on tallennettu."
-            },
-            "telemetry": {
-                "heading": "Telemetria ja tilastot",
-                "statsCollection": "Botin käytön arvioitamiseksi, ja siten kehityspäätösten ajamiseksi (esim. ominaisuuksien lisääminen/poistaminen) tietty joukko tietoja saatetaan kerätä (\"telemetria\"). Telemetriatiedot rajoitetaan siihen mitä komentoja ja vaihtoehtoja käytettiin, ja milloin niitä käytettiin, ilman mitään tunnistetietoja (eli se ei ikinä sisällä palvelin- tai käyttäjätunnuksia, tai mitään käyttäjän toimittamia tietoja, ja on täysin anonyymi). Telemetriaa pidetään määräämättömästi ja siitä johdetut tilastot ovat tarkoitettu julkisesti näytettäväksi ja jaettavaksi koostetussa muodossa.",
-                "telemetryOptOut": "Projektia käyttäessä, käyttäjät hyväksyvät telemetrian keräämiseen oletuksena. Jos käyttäjä haluaa kieltäytyä telemetrian keräämisestä, voi hän silloin kertoa mieltymyksestään sopivaa vaihtoehtoa käyttäen <t1></t1> sivulla."
-            },
-            "cookies": {
-                "heading": "Evästeet",
-                "intro": "Evästeet ovat tiedostoja joissa on pieni määrä dataa. Evästeet lähetetään selaimellesi sivustolta ja säilytetään tietokoneesi kiintolevylle.",
-                "disable": "Käytämme evästeitä säilyttääksemme tietoa. Voit kertoa selaimellesi kieltäytyä kaikista evästeistä tai kertoa kun evästettä lähetetään. Mutta, jos et hyväksy evästeitä, et saata voida käyttää osia sivustamme.",
-                "optOut": "Jos kieltäydyt suorituskyvyn seurannasta, laitteellesi tallennetaan eväste, joka muistaa valintasi niin kauan, kuin selaimesi sallii, sillä sen voimassaoloaika uusitaan joka kerta, kun avaat sivuston sivun.",
-                "session": "Kirjautuneille käyttäjille käytetään pysyvää evästettä, joka säilyttää kirjautumisen 30 päivän ajan myös selaimen eri istunnoissa. Jos et halua, että sinut muistetaan, voit joko kirjautua ulos tai poistaa sivustomme evästeet."
-            },
-            "rights": {
-                "heading": "Oikeutesi",
-                "intro": "Sinulla on oikeus pyytää meiltä kopio sinua koskevasta datasta mitä pidämme, saadaksesi sen korjatuksi tai poistetuksi, rajoittaaksesi sen käsittelyä ja saada se siirrettävässä muodossa. Käyttääksesi näitä oikeuksia, ota meihin yhteyttä käyttäen asiakirjan lopussa annettuja tapoja.",
-                "complaint": "Sinulla on myös oikeus tehdä valitus tietosuojavaltuutetun kanssa, esimerkiksi siinä maassa, missä elät tai työskentelet. <t1>Euroopan tietosuojaneuvosto</t1> esittää luettelon EU:n jäsenvaltioiden viranomaisista."
-            },
-            "objection": {
-                "heading": "Oikeus vastustaa",
-                "text": "Kun käsittelemme dataasi oikeutettujen etujemme perusteella, jotka sisältävät suorituskyvyn seurantaa, sinulla on oikeus vastustaa milloin tahansa tilanteeseesi liittyviä asioita. Voit tehdä niin kieltäytymällä suorituskyvyn seurannasta (katso yllä), tai ottamalla meihin yhteyttä."
-            },
-            "security": {
-                "heading": "Suojaus",
-                "noGuarantee": "Tietojesi turvallisuus on meille tärkeää, mutta muista että internetissä minkään tietojen siirtämisen metodi, tai elektroninen tallennus ei ole 100% suojattu. Pyrimme käyttämään kaupallisesti hyväksyttäviä keinoja suojata tietojasi, mutta emme voi takuuta sen ehdotonta turvallisuutta.",
-                "httpsCloudFlare": "Sivusto käyttää HTTPS-protokollaa käyttäen modernia TLS-salausprotokollaa suojatakseen eheyttä ja turvallista tiedonsiirtoa selaimen ja sivustomme kanssa. Me käytämme CloudFlaren käänteistä välityspalvelinta, tarkoittaen että osa datasta menee heidän palvelimien kautta. CloudFlare toimii oman <t1>tietosuojakäytännönsä</t1> mukaan.",
-                "breachNotify": "Tietoturvaloukkauksen sattuessa, kaikille käyttäjille ilmoitetaan 24 tunnin sisällä löydöstä huomautuksessa tällä sivustolla, botin vastauksissa ja ilmoituksessa botin Discord palvelimella."
-            }
-        },
-        "terms": {
-            "heading": "Ehdot",
-            "license": "Koko projektin lähdekoodi tarjotaan GitHubissa sellaisenaan, ilman mitään takuuta tai vastuuta. Näkeäksesi täydet lisenssiehdot, näe <t1>MIT lisenssi</t1>, kopio jonka voi löytää jokaisesta arkistosta. Ehdot alhaalla sovelletaan versioon projektista kehittäjän isännöimänä (\"instanssi\") ja määrättyjä limitaatioita ei saa kohdella projektin lähdekoodin käytön rajoituksena.",
-            "noAbuse": "Et saa luoda automaatioita, jotka suorittavat komentoja instanssin kautta toistuvasti. Tätä bottia ei ole tarkoitettu käytettäväksi automaattisissa työkaluissa, kuten muissa boteissa tai ohjelmistoissa, jotka on suunniteltu jäljittelemään oikean käyttäjän toimintaa. Sen sijaan, että käyttäisit bottimme antamia tulosteita automaatiotarkoituksiin, tutustu bottisi käyttämän ohjelmointikielen dokumentaatioon siitä, miten UNIX-aikaleimoja voidaan tuottaa ja käsitellä.",
-            "fuckWeb3": "Tätä instanssia ei saa käyttää generatiivisien tekoälymallien kouluttamiseen eikä sellaisten tapahtumien tai transaktioiden helpottamiseen, jotka liittyvät non-fungible tokeneihin (“NFT:t”) tai mihinkään kryptovaluuttoihin (esimerkiksi Ethereum tai Bitcoin).",
-            "accessRevocation": "Pääsysi instanssiin voidaan peruuttaa mistä tahansa syystä (tai ilman syytä) kehittäjän harkinnan mukaan. Mahdollisia syitä ovat muun muassa näiden ehtojen rikkominen, instanssin tahallinen väärinkäyttö, väkivallalla uhkailu kehittäjää tai projektin avustajia kohtaan sekä esiintymän käyttäminen haitallisiin tarkoituksiin."
-        },
-        "changes": {
-            "heading": "Muutokset & korjaukset",
-            "effectiveFrom": "Ehdot ja tietosuojakäytäntö (yhdessä ”Asiakirjat”) ovat voimassa niiden viimeisimmästä päivityksestä alkaen ja pysyvät voimassa, lukuun ottamatta mahdollisia tulevia muutoksia niiden määräyksiin. Tällaiset muutokset tulevat voimaan heti, kun ne ovat julkaistu tällä sivulla.",
-            "rightToChange": "Pidätämme oikeuden päivittää tai muuttaa näitä asiakirjoja milloin tahansa, ja sinun pitäisi tarkistaa tämä sivu määräajoin. Sinun jatkuva projektin käyttö sen jälkeen kun muutamme asiakirjoja sivulla muodostaa tunnustuksenne muutoksista ja suostumuksesi noudattaa muutettuja asiakirjoja ja sitoutua niihin.",
-            "willNotify": "Jos teemme näihin asiakirjoihin muutoksia, ilmoitamme siitä sinulle julkaisemalla näkyvän ilmoituksen sivustollamme, jota näytetään kaksi viikkoa päivityksen jälkeen (ellet sulje sitä aikaisemmin), sekä lähettämällä ilmoituksen botin Discord-palvelimella."
-        },
-        "contact": {
-            "heading": "Ole meihin yhteydessä",
-            "whereToContact": "Jos sinulla on kysymyksiä näistä asiakirjoista, tai haluat pyytää minkä vaan henkilökohtaisen tiedon poistamista, ole yhteydessä meihin <t1>botin Discord palvelimella</t1> tai käyttäen mitä vain metodia mainittu <t3>kehittäjän sivulla</t3>."
-        }
-    },
-    "profile": {
-        "title": "Profiili",
-        "intro": "Profiili-sivulla voit hallita käyttäjäsi erityisesti sivuun liittyvia tietoja. Jos etsit missä vaihtaa oletuksia ja muita asetuksia Discord appia varten, vieraile <t1>apin asetukset</t1> sivulla.",
-        "information": {
-            "heading": "Profiilin tiedot",
-            "description": "Päivitä käyttäjäsi profiilitietoja.",
-            "displayName": "Näyttönimi",
-            "hiddenFormats": "Muodot piiloitettu valintataulukosta",
-            "saveSuccess": "Profiilisi on päivitetty onnistuneesti."
-        },
-        "accounts": {
-            "heading": "Yhdistetyt tilit",
-            "description": "Voit yhdistää useita tilejä HammerTime tiliisi jotta voit hallita niitä yhdessä paikassa. Käyttäjän perustiedot päivittyvät automaattisesti enintään kerran tunnissa, kun lataat tämän sivun.",
-            "discord": "Discord tilit",
-            "crowdin": "Crowdin tilit",
-            "noConnectedAccounts": "Sinulla ei tällä hetkellä ole yhdistettyjä tilejä",
-            "linkAdditional": {
-                "heading": "Yhdistä lisätilejä",
-                "description": "Käytä alla olevia nappeja yhdistääksesi lisätilejä nykyiseen HammerTime tiliisi.",
-                "discord": {
-                    "description": "Jos profiilikuvasi tai näyttönimesi on muuttunut, voit myös käyttää tätä päivittäksesi tieto mille vain Discord käyttäjälle, joka on jo linkitetty.",
-                    "authorize": "Valtuuta Discord tili"
-                },
-                "crowdin": {
-                    "description": "Jos olet projektin kääntäjä, Crowdin käyttäjäsi yhdistäminen antaa sinun muokata miten nimesi näkyy krediiteissä, ja myös palvelee ylimääräisenä varmistustapana, että käyttäjät kuuluvat sinulle, siltä varalta että liityt projektin Discord palvelimelle.",
-                    "authorize": "Valtuuta Crowdin tili"
-                }
-            }
-        },
-        "apiKeys": {
-            "heading": "API-avaimet",
-            "description": "API-avainten avulla ohjelmat voivat luoda aikaleimoja ja vaihtaa jonkun sinun linkitetyn Discord-tilin apin asetuksia. Ne noudattavat kyseisen tilin asetuksia, samalla tavalla kuin apin komennot tekee.",
-            "none": "Et ole vielä luonut API-avaimia.",
-            "limitReached": "Sinulla voi olla enintään {max} API-avainta, mitätöi yksi luodaksesi toisen.",
-            "newKey": {
-                "heading": "Uusi API-avaimesi \"{name}\"",
-                "warning": "Kopio se nyt, sitä ei näytetä uudelleen. Kuka tahansa jolla tämä avain on hallussa voi toimia sen Discord-tilin nimissä, jolle avain oli luotu, myöntämiesi käyttöoikeuksien sisällä."
-            },
-            "create": {
-                "heading": "Luo API-avain",
-                "name": "Nimi",
-                "namePlaceholder": "Mihin sitä käytetään?",
-                "account": "Toimii Discord-tilinä",
-                "scopes": "Käyttöoikeudet",
-                "expiry": "Vanhenee",
-                "neverExpires": "Ei koskaan",
-                "expiresInDays": "{count, plural, one {# päivä} other {# päivää}}",
-                "submit": "Luo avain"
-            },
-            "scopes": {
-                "timestamps:create": "Luo aikaleimoja",
-                "settings:read": "Lue apin asetukset",
-                "settings:write": "Vaihda apin asetuksia"
-            },
-            "list": {
-                "actsAs": "Toimii nimellä: {accountName}",
-                "createdAt": "Luotu: {createdAt}",
-                "lastUsedAt": "Käytetty viimeksi: {lastUsedAt}",
-                "neverUsed": "Käyttämätön",
-                "expiresAt": "Vanhenee: {expiresAt}",
-                "expired": "Vanhentunut",
-                "rotate": "Kierrä",
-                "rotateConfirm": "Kierrä \"{name}\"? Saat uuden avaimen samoin asetuksin, ja nykyinen lakkaa toimimasta välittömästi.",
-                "revoke": "Mitätöi",
-                "revokeConfirm": "Mitätöi \"{name}\"? Sitä käyttävät ohjelmat lakkaavat toimimasta välittömästi."
-            }
-        },
-        "creditOverrides": {
-            "heading": "Käännöskrediitit",
-            "description": "Muokkaa miten näyt käännöskrediiteissä jokaiselle kielelle joissa olet avustaja.",
-            "updateMethodLabel": "Päivitysmetodi",
-            "updateMethodDescription": "Toisesta kielestä kopiointi ei edellytä manuaalista tarkistusta",
-            "updateMethodCopyLabel": "Kopio toisesta kielestä",
-            "updateMethodEditLabel": "Täsmennä yksittäisiä arvoja",
-            "creditSourceLanguage": "Kieli josta kopioida",
-            "displayName": "Näyttönimi",
-            "avatarProvider": "Avatari",
-            "avatarProviders": {
-                "discord": "Discord",
-                "gravatar": "Gravatar",
-                "libravatar": "Libravatar",
-                "crowdin": "Crowdin"
-            },
-            "gravatarEmail": "Sähköpostiosoite",
-            "gravatarDescription": "<t1>Gravatar</t1> antaa sinun käyttää tiettyä avataria useilla sivustoilla, jotka sitä sallivat. Sähköpostisi tallennetaan MD5-hashina.",
-            "libravatarDescription": "<t1>Libravatar</t1> on ilmainen ja avoimen lähdekoodin työkalu vaihtoehto Gravatarille, joka sallii sinun käyttävän samaa avatarilla useilla sitä tukevilla sivustoilla. Sähköpostiosoitteesi tallennetaan MD5-tiivisteenä.",
-            "avatarAccount": "Käyttäjä",
-            "url": "Linkki",
-            "visibility": "Näkyvyys",
-            "submit": "Lähetä hyväksyttäväksi",
-            "saveSuccess": "Lähetetty hyväksyttäväksi",
-            "saveHideSuccess": "Näkyvyys päivitetty",
-            "copySuccess": "Krediitit kopioitu",
-            "cancel": "Peruuta muutokset",
-            "statusPrefix": "Tila",
-            "status": {
-                "approved": "Hyväksytty",
-                "inReview": "Tarkasteltavana",
-                "rejected": "Hylätty"
-            },
-            "currentlyApproved": "Tällä hetkellä hyväksytyt arvot",
-            "reApprovalWarning": "Minkä vain, paitsi näkyvyyden muuttaminen vaatii manuaalisen tarkistuksen. Voit peruuttaa tarkistuspyynnön milloin tahansa tältä sivulta.",
-            "deleteOverride": "Poista mukautetut tiedot",
-            "deleteOverrideConfirm": "Oletko varma että haluat poistaa mukautetut tietosi? Merkintäsi palaa takaisin Crowdinin oletusarvoihin.",
-            "approvedValues": {
-                "displayName": "Nimi",
-                "avatarProvider": "Avatarin tarjoaja",
-                "avatarId": "Avatarin tunnus",
-                "url": "Profiilin URL-osoite",
-                "visible": "Näkyvillä",
-                "hidden": "Piiloitettu"
-            }
-        },
-        "deletion": {
-            "heading": "Käyttäjän poistaminen",
-            "description": "Kun tilisi poistetaan, kaikki sen resurssit ja tiedot poistetaan pysyvästi. Ennen kuin poistat tilisi, lataa tiedot mitä haluat säilyttää.",
-            "deleteButton": "Poista käyttäjä",
-            "confirmDialog": {
-                "header": "Oletko varma, että haluat poistaa tilisi?",
-                "body": "Kun tilisi poistetaan, kaikki sen resurssit ja tiedot poistetaan pysyvästi."
-            }
-        }
-    },
-    "timestampPicker": {
-        "howTo": "Valitse päivämäärä, kopioi haluamasi aikaleima {syntaxColName} -sarakkeeseen ja liitä se mihin tahansa chat-viestin kohtaan. Tuloksena on dynaaminen aikaleima, joka näkyy eri tavalla jokaiselle oman aikavyöhykkeensä perusteella.",
-        "picker": {
-            "label": {
-                "date": "Päivämäärä",
-                "time": "Aika",
-                "dateAndTime": "Päivämäärä ja aika",
-                "timezone": "Aikavyöhyke",
-                "naturalLanguageInput": "@time syöte",
-                "modeOffset": "Täydellinen offset",
-                "modeZoneName": "Alueen nimi"
-            },
-            "button": {
-                "jumpToToday": "Siirry kuluvaan kuukauteen",
-                "contextRange": "<t0></t0>–<t2></t2>"
-            },
-            "tooltip": {
-                "setToCurrent": "Aseta nykyiseen aikaan",
-                "lock": "Lukitse aikaleima URL",
-                "unlock": "Avaa aikaleima",
-                "previousYear": "Edellinen vuosi",
-                "previousMonth": "Edellinen kuukausi",
-                "previousDecade": "Edellinen vuosikymmen",
-                "nextMonth": "Seuraava kuukausi",
-                "nextYear": "Ensi vuonna",
-                "nextDecade": "Seuraava vuosikymmen"
-            },
-            "validation": {
-                "naturalLanguageParseError": "Ei voitu jäsentää luonnollisen kielen syötettä"
-            }
-        },
-        "table": {
-            "syntaxColumn": "Chat-syntaksi",
-            "resultColumn": "Esimerkki tuloksesta",
-            "editFormats": "Mukauta muotoja",
-            "resetFormats": "Palauta oletusarvot",
-            "hideFormat": "Piilota tämä muoto",
-            "showFormat": "Näytä tämä muoto",
-            "unhideInProfile": "Poista piilotus profiilin asetuksista"
-        },
-        "faq": {
-            "title": "Usein kysytyt kysymykset",
-            "description": "Tämä osio on vain englanniksi toistaiseksi, ja se pohjautuu vahvasti tietoon <t1>Discord-palvelimeltamme</t1>. Jotkut linkit eivät saata toimia odotetusti ellet ole jäsen."
-        },
-        "usefulLinks": {
-            "lead": "Saatat myös löytää nämä hyödyllisenä:",
-            "server": {
-                "header": "Official HammerTime Server",
-                "p": "Keskustele verkkosivustosta, testaa syntaksia ja ehdota ominaisuuksia"
-            },
-            "bot": {
-                "header": "HammerTime-sovellus",
-                "p": "Luo aikaleimoja Discordissa kauttaviivakomennoilla"
-            },
-            "oldSite": {
-                "header": "HammerTime:n vanha sivu",
-                "p": "Projektin vanha sivu, saatavilla toistaiseksi"
-            },
-            "textColor": {
-                "header": "Rebanen <t1>Värillinen</t1> Tekstigeneraattori",
-                "p": "Yksinkertainen sovellus joka luo värillisiä Discord viestejä käyttäen ANSI-värijärjestelmää"
-            },
-            "subreddit": {
-                "p": "Yhteisön viikottainen aliarvostetun kilpapelin isännöinti inspiroi tämän projektin tekemisen"
-            },
-            "competitors": {
-                "lead": {
-                    "p1": "Tiesitkö, että HammerTime ei ole ainoa työkalu aikaleimojen tekemiseen?",
-                    "p2": "Saatat haluta katsoa nämä muut Discord-aikaleimojen tekijät löytääksesi parhaan juuri sinulle:"
-                }
-            }
-        }
+    "guild": {
+      "title": "Lisää palvelimelle",
+      "description": "Muokkaa palvelintasi lisäämällä tämä sovellus"
     }
+  },
+  "analytics": {
+    "heading": "Sivun näyttökertojen analytiikka",
+    "description": "{count, plural, one {Tämä sivu kokoaa perusanalytiikkaa (sekä tallennettu että näytetty ilman henkilökohtaisesti tunnistettavia tietoja) eli sivun katselukertojen kokonaismäärän viimeisen päivän aikana.} other {Tämä sivu kokoaa perusanalytiikkaa (sekä tallennettu että näytetty ilman henkilökohtaisesti tunnistettavia tietoja) eli sivun katselukertojen kokonaismäärän viimeisen # päivän aikana.}}",
+    "collectionMethod": "Data kerätään palvelimen puolella, perustuen rajoitettuun määrään sivuja lähetettyjä vastauksia. Sivun näyttökerrat tallennetaan erikseen, mutta kootaan päivittäin taustaprosessin toimesta.",
+    "lastUpdated": "Tämän sivun tiedot tallennetaan välimuistiin palvelimen kuormituksen vähentämiseksi. Data joka täällä näkyy, on viimeksi päivitetty <t1></t1>.",
+    "charts": {
+      "dailyTotal": "Päivittäiset sivun näyttökerrat",
+      "breakdown": "Sivun näyttökertojen jakautuminen",
+      "byPage": "Sivujen mukaan",
+      "byLanguage": "Kielen mukaan"
+    },
+    "values": {
+      "unknown": "Tuntematon"
+    }
+  },
+  "api": {
+    "heading": "API-yhteys",
+    "description": "Luo aikaleimoja ja vaihda apin asetuksia omista ohjelmistasi. Jokainen päätepiste vastaa apin komentoa, ja pyynnöt seuraavat sen Discord-tilin asetuksia, jolle avain luotiin.",
+    "overview": {
+      "baseUrl": "Juuriosoite",
+      "reference": "Interaktiivinen viite",
+      "spec": "OpenAPI-spesifikaatio"
+    },
+    "keys": {
+      "loginPrompt": "Kirjaudu sisään luodaksesi API-avaimia. Avaimet toimivat kuin yhtenä profiiliisi linkitetyistä Discord-tileistä."
+    },
+    "usage": {
+      "heading": "API:n käyttö",
+      "authentication": "Lähetä avaimesi bearer-tunnisteena jokaisen pyynnös Authorization-otsikossa.",
+      "example": "Tämä palauttaa aikaleiman, joka vastaa kello 18.30 tänään tallennetussa aikavyöhykkeessäsi. Avain esimerkeissä on keksitty, käytä omaasi:",
+      "limits": "Pyynntöjen määrää rajoitetaan avainkohtaisesti. Jokaisen vastauksen RateLimit-otsikot kertovat missä vaiheessa olet, ja HTTP-virhe 429 tulee Retry-After-otsikon mukana.",
+      "statistics": "Suoritukset lasketaan kuin appikomennot, ja vastaus ilmoittaa monesko suoritus se oli, ellet ole poistanut telemetriatietojen keräämistä käytöstä."
+    },
+    "permissions": {
+      "heading": "Käyttöoikeudet",
+      "description": "Avaimella on ne käyttöoikeudet, joilla se oli luotu, ja loput tästä sivusta viittaa niihin näillä koodeilla.",
+      "me": "Jokainen avain voi kutsua <t1></t1>-funktiota, riippumatta sen käyttöoikeuksista, selvittääkseen mitkä sillä on.",
+      "columns": {
+        "permission": "Käyttöoikeus",
+        "allows": "Sallii"
+      },
+      "scopes": {
+        "timestamps:create": "Aikaleimojen luominen aikaleima-päätepisteillä ja MCP-työkaluilla, Discord-tilinä jona avain toimii.",
+        "settings:read": "Lukee käyttäjän apin asetuksia.",
+        "settings:write": "Vaihtaa käyttäjän apin asetuksia, vain kentät jotka lähetettiin."
+      }
+    },
+    "reference": {
+      "heading": "Päätepisteen viite",
+      "description": "Jokainen päätepiste sekä sen kentät ja antamat vastaukset. Tämä luetaan OpenAPI-spesifikaatiosta API-palvelimesta, eli se täsmää aina käytössä olevaa versiota.",
+      "errors": "Virheet",
+      "errorsDescription": "Jokaisella virhevasteella on tämä runko. Tilakoodi kertoo minkälainen virhe se on, ja error.code kertoo tarkan syyn.",
+      "optional": "valinnainen",
+      "unavailable": "Viitettä ei voitu juuri nyt ladata. Interaktiivisella viitteellä on sama tieto.",
+      "permission": "Käyttöoikeus",
+      "anyKey": "Mikä tahansa kelvollinen avain",
+      "noKey": "Avainta ei tarvita",
+      "requestBody": "Pyynnön runko (JSON)",
+      "responses": "Vastaukset",
+      "nullable": "Voi olla tyhjä"
+    },
+    "mcp": {
+      "heading": "Käyttää MCP-palvelinta",
+      "description": "MCP-palvelin käyttää Streamable HTTP -siirtotapaa ja samoja avaimia. Se tarjoaa yhden työkalun kutakin komentoia kohti sekä asetukset, ja vain niitä työkaluja joita avaimesi asetukset sallivat.",
+      "url": "Palvelimen URL-osoite",
+      "placeholderKey": "Avain seuraavissa esimerkeissä on keksitty, se ei toimi. Korvaa se yhdellä omista avaimistasi.",
+      "claudeCode": "Lisää se Claude Codeen seuraavasti:",
+      "otherClients": "Toiset asiakasohjelmat ottavat samanlaisia konfiguraatioita, URL-osoitteen ja Authorization-otsikon kanssa:"
+    }
+  },
+  "botInfo": {
+    "heading": "Discord-sovellus",
+    "description": "HammerTime-appi antaa sinulle helposti kopioitavan aikaleimakoodin Discordin käyttöliittymästä käyttämällä kauttaviiva ja kontekstivalikon komentoja.",
+    "customizeSettingsGuest": "Osia sen toiminnalisuudesta voi muokata <t1>kirjautumalla sisään</t1>, sitten vierailemalla <t3>sovelluksen asetuksissa</t3> (myös käytettävissä napsauttamalla käyttäjätunnustasi sivupalkissa).",
+    "customizeSettingsAuthenticated": "Osia sen toiminnalisuudesta voi myös muokata vierailemalla <t1>apin asetukset</t1> sivulla (myös käytettävissä napsauttamalla käyttäjänimeäsi sivupalkissa).",
+    "addAppLead": "Lisää appi palvelimellesi tai käyttäjällesi kun haluat aikaleiman mutta et halua avata selainta.",
+    "appDiscoveryLead": "Apin voit löytää Discordin App-hakemisto sivulla, jonka voit tarkistaa täällä:",
+    "appDiscoveryCta": "Näytä App-hakemistossa",
+    "shareableLink": "Voit myös jakaa alhaalta löytyvän linkin joka antaa heidän lisätä apin ilman mitään häiriötekijöitä:",
+    "webhookDeliveryStats": {
+      "title": "Webhook-toimitusajat",
+      "description": "{count, plural, one {Appi toimii Discordin HTTP-interaktiopäätepisteen kautta, joka tarkoittaa että jokainen vastaus on lähetettävä takaisin tiukassa aikarajassa. Alla näkyy kuinka nopeasti appi on vastannut, ja kuinka usein vastaukset ovat epäonnistuneet, viimeisen tunnin sisään.} other {Appi toimii Discordin HTTP-interaktiopäätepisteen kautta, joka tarkoittaa että jokainen vastaus on lähetettävä takaisin tiukassa aikarajassa. Alla näkyy kuinka nopeasti appi on vastannut, ja kuinka usein vastaukset ovat epäonnistuneet, viimeisen # tunnin sisään.}}",
+      "noData": "Toimitustietoja ei ole vielä tallennettu.",
+      "latencyChartTitle": "Vasteaika",
+      "latencyAvgLabel": "Keskimääräinen",
+      "latencyP95Label": "95. persentiili",
+      "latencyMedianLabel": "Mediaani",
+      "latencyLimitLabel": "Discordin vastausaikarajoitus",
+      "healthChartTitle": "Apin kunto",
+      "successRateLabel": "Onnistumisprosentti"
+    },
+    "commandsReference": {
+      "title": "Komentojen viite",
+      "description": "Alla löydät listan komennoista ja niiden asetuksista viitteeksesi. Tämä sivu näyttää tällä hetkellä samat kuvaukset jotka näkisit Discordissa kun suoritat komentoa, mutta siihen saatetaan lisätä lisää tietoa ja esimerkkejä myöhemmin.",
+      "commandType": "Tyyppi",
+      "commandTypeNames": {
+        "1": "kauttaviivakomento",
+        "2": "user context menu command",
+        "3": "viestin kontekstivalikon komento"
+      },
+      "totalExecutions": "Suorituskertojen kokonaismäärä (siitä lähtien kun aloimme laskemaan)",
+      "shortDescription": "Lyhyt kuvaus",
+      "commandOptions": "Asetukset",
+      "requiredOption": "Vaadittu",
+      "removedOption": "Poistettu",
+      "optionType": "Tyyppi",
+      "optionTypes": {
+        "1": "Sub-command",
+        "2": "Sub-command Group",
+        "3": "Merkkijono",
+        "4": "Kokonaisluku",
+        "5": "Totuusarvo",
+        "6": "User",
+        "7": "Channel",
+        "8": "Role",
+        "9": "Mentionable",
+        "10": "Numero",
+        "11": "Attachment"
+      },
+      "totalUses": "Käyttökertojen kokonaismäärä (siitä lähtien kun aloimme laskemaan)",
+      "values": "Arvot",
+      "valuesBetween": "<t0></t0>–<t2></t2>",
+      "minValue": "Minimiarvo",
+      "maxValue": "Maximum value",
+      "length": "Pituus",
+      "lengthBetween": "<t0></t0>–<t2></t2>",
+      "minLength": "Minimipituus",
+      "maxLength": "Maximum length",
+      "choices": "Mahdolliset arvot:",
+      "usageGraphNoData": "Viimeaikaisia käyttötietoja ei löytynyt",
+      "usageSources": {
+        "discord-bot": "Discord-sovellus",
+        "api": "API",
+        "mcp": "MCP"
+      },
+      "additionalDescription": {
+        "commands": {
+          "in": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
+          "ago": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
+          "add": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
+          "subtract": "Sinun on määriteltävä vähintään yksi muutettava aika komponentti",
+          "Message Sent": "Antaa aikaleima syntaksin ajalle jolloinka viesti oli lähetetty",
+          "Message Last Edited": "Antaa ajankohtaleima syntaksin ajalle milloin viestiä oli viimeksi muokattua",
+          "Extract Timestamps": "Antaa listan kaikista dynaamisista aikaleimoista tietyssä viestissä"
+        }
+      }
+    }
+  },
+  "botSettings": {
+    "title": "Asetukset",
+    "description": "Alla näet tämänhetkiset asetukset HammerTime apissa jokaiselle yhdistetylle käyttäjälle.",
+    "learnMore": "Et ole varma mikä appi on tai kiinnostunut siitä mitä se voi tehdä? Vieraile <t1>Discord apin</t1> linkissä oppiaksesi lisää.",
+    "advancedSettings": {
+      "toggleText": "Edistyneet asetukset"
+    },
+    "defaultOption": "Oletus",
+    "fields": {
+      "timezone": {
+        "displayName": "Aikavyöhyke"
+      },
+      "format": {
+        "displayName": "Muoto"
+      },
+      "formatMinimalReply": {
+        "displayName": "Vain esikatselu vastaus kun muoto vaihtoehto on käytössä"
+      },
+      "columns": {
+        "displayName": "Sarakkeet"
+      },
+      "ephemeral": {
+        "displayName": "Katoava"
+      },
+      "header": {
+        "displayName": "Otsikko"
+      },
+      "boldPreview": {
+        "displayName": "Esikatsele muoto lihavoituna"
+      },
+      "defaultAtHour": {
+        "displayName": "Oletuksena \"{hourOptionName}\" vaihtoehto /{atCommandName} komentoa varten"
+      },
+      "defaultAtMinute": {
+        "displayName": "Oletuksena \"{minuteOptionName}\" vaihtoehto /{atCommandName} komentoa varten"
+      },
+      "defaultAtSecond": {
+        "displayName": "Oletuksena \"{secondOptionName}\" vaihtoehto /{atCommandName} komentoa varten"
+      },
+      "telemetry": {
+        "displayName": "Salli telemetrian keräys",
+        "explanation": "Tämä on täysin vaihtoehtoista eikä sillä ole vaikutusta apin käyttöön. Katso <t1></t1> sivu saadaksesi lisätietoa."
+      },
+      "defaultAt12Hour": {
+        "displayName": "Oletuksena \"{hourOptionName}\" vaihtoehto /{at12CommandName} komentoa varten"
+      }
+    },
+    "saveSuccess": "Asetuksesi tallennettiin onnistuneesti."
+  },
+  "design": {
+    "title": "Muotoilun kieli"
+  },
+  "global": {
+    "seoDescription": "Luo aikaleimailmaisimet Discord-chat-viesteille",
+    "changeLanguage": "Vaihda kieltä",
+    "notFound": {
+      "heading": "Sivua ei löydy",
+      "content": "Täällä ei ole mitään nähtävää.",
+      "suggestions": {
+        "heading": "Etsitkö jotakin?",
+        "description": "Nämä sivut saattavat auttaa:",
+        "picker": "Aikaleiman valitsin",
+        "botInfoDescription": "Tietoa Discord apista ja saatavilla olevia komentoja",
+        "discordCta": "Luuletko että jotakin puuttuu? Liity Discord-palvelimellemme ja kerro meille.",
+        "discordButton": "Liity Discord-palvelimelle"
+      }
+    },
+    "maintenanceMode": {
+      "heading": "Huoltotila",
+      "content": {
+        "pleaseWait": "Sovellusta päivitetään parhaillaan, ole hyvä ja yritä uudelleen muutaman sekunnin päästä.",
+        "joinSupportServer": "Jos ongelma jatkuu yli muutaman minuutin, liity Discord-palvelimelle ja ilmoita asiasta.",
+        "contactDeveloper": "Jos ongelma jatkuu yli muutaman minuutin, ota yhteyttä kehittäjään ja ilmoita asiasta."
+      },
+      "autoReload": "Tämä sivu päivittyy automaattisesti <t1></t1>",
+      "reloadButton": "Päivitä manuaalisesti",
+      "supportServerButton": "Palvelin",
+      "contactDeveloperButton": "Ota yhteyttä kehittäjään",
+      "statusPageButton": "Tilasivu"
+    },
+    "incompleteTranslations": "Käännökset eivät ole täydellisiä",
+    "contributeTranslations": "Avusta",
+    "timezoneBadge": {
+      "currently": "Noudatettu tällä hetkellä",
+      "atPickedDate": "Noudatettu valittuun aikaan",
+      "currentlyAndAtPickedDate": "Noudatettu tällä hetkellä ja valittuun aikaan"
+    },
+    "copyToClipboard": "Kopioi leikepöydälle",
+    "copiedToClipboard": "Kopioitu leikepöydälle!",
+    "jsDisabled": {
+      "title": "JavaScript on tarpeellinen",
+      "body": "Sinun selaimesi joko ei tue JavaScriptiä, tai se on pois käytöstä. Jotkut selaimet poistaa JavaScriptin käytöstä oletuksena turvallisuussyistä, mutta se on tarpeellinen tälle sovellukselle. Ole hyvä ja ota se käyttöön ja päivitä sivu, tai käytä eri selainta."
+    },
+    "privacyUpdated": {
+      "title": "Tietosuojakäytäntö päivitetty.",
+      "body": "Mittaamme nyt suorituskykyä löytääksemme virheitä ja hitaita sivuja. Voit jättäytyä pois <t1>tietosuojakäytännössä</t1>."
+    },
+    "requestFailed": {
+      "title": "Jokin meni vikaan.",
+      "body": "Jos ongelma toistuu, mainitse tämä viite ilmoittaessa ongelmasta:"
+    },
+    "readOnly": {
+      "title": "Vain luku -tila.",
+      "body": "Kaikki on silti nähtävissä, mutta muutokset, kuten asetusten tallentaminen ja sisäänkirjautuminen eivät ole tällä hetkellä mahdollista."
+    },
+    "nav": {
+      "menu": "Valikko",
+      "botSettings": "Asetukset",
+      "profile": "Profiili",
+      "api": "API",
+      "legal": "Lailliset tiedot",
+      "analytics": "Analytiikka"
+    },
+    "sidebar": {
+      "inputSettings": {
+        "title": "Syöttöasetukset",
+        "naturalLanguageInput": {
+          "label": "@time syötekenttä",
+          "description": "Salli valitun aikaleiman muokkaamista luonnollisen kielen kanssa (esim. \"5 tunnin kuluttua\") vapaan tekstin syötteen kautta. Samanlailla kuin uusi Discord @time tägi. Vain rajoitettu määrä kieliä on tuettu."
+        },
+        "customDateInput": {
+          "label": "Mukautettu päivämäärän syöte",
+          "description": "Vaihda selaimen oletuspäivämäärän syöte mukautetulla päivämäärällä."
+        },
+        "customTimeInput": {
+          "label": "Mukautettu ajan syöte",
+          "description": "Vaihda selaimen oletusajan syöte mukautetulla ajalla. Tämä on varsinkin hyödyllinen jos sinulla on ongelmia ajan valitsemisen kanssa mobiiliselaimessa."
+        },
+        "separateInputs": {
+          "label": "Erilliset tulot",
+          "description": "Näytä kaksi eri päivämäärän ja kellonajan syötettä yhdistetyn syötteen sijaan (mitä ei tueta joissakin selaimissa)"
+        },
+        "flatUi": {
+          "label": "Tasoita käyttöliittymä",
+          "description": "Poista varjo- ja korkeusefektit syötteissä ja napeissa"
+        },
+        "timezoneStickyHeaders": {
+          "label": "Aikavyöhykkeiden ryhmien otsikot",
+          "description": "Näyttää aikavyöhykkeen ryhmän (esim. America, Europe) aikavyöhykkeen valikossa."
+        },
+        "hourCycle": {
+          "label": "Aikamuoto",
+          "description": "Vaihda miten aika näytetään läpi sovelluksen, sisältäen mukautetun aikasyötön ja esikatselun.",
+          "options": {
+            "default": "Oletuskieli",
+            "h12": "12 tunnin kello",
+            "h24": "24 tunnin kello"
+          }
+        },
+        "firstDayOfWeek": {
+          "label": "Ensimmäinen viikonpäivä",
+          "description": "Vaihda minkä päivän pitäisi olla viikon ensimmäinen päivä mukautetun aikasyötteen kalenterissa.",
+          "options": {
+            "default": "Oletuskieli"
+          }
+        },
+        "advancedSettings": "Edistyneet syötteen asetukset"
+      },
+      "timeSync": {
+        "title": "Ajan synkronointi",
+        "status": {
+          "syncing": "Sinun järjestelmäkelloa synkronoidaan palvelimemme kanssa, ole hyvä ja odota.",
+          "accurate": "Järjestelmäsi kello on oikeassa.",
+          "potentiallyWrong": "Järjestelmäsi kello saattaa olla väärässä.",
+          "value": "Ero paikallis- ja palvelinajan kanssa on {offset}."
+        },
+        "details": "Lisätiedot",
+        "syncButtonLabel": "Synkronoi",
+        "roundTripDuration": "Meno-paluu matkan kesto",
+        "t0": "Asiakkaan aikaleima pyynnön lähettämisestä",
+        "t1": "Palvelimen aikaleima pyynnön vastaanotosta",
+        "t2": "Palvelimen aikaleima vastauksen lähettämiselle",
+        "t3": "Asiakkaan aikaleima vastauksen vastaanotosta",
+        "timestampValue": "{value} s",
+        "offsetAmount": "{offset} ms",
+        "networkOffsetCell": "Havaittu offset (verkon kautta)"
+      },
+      "localSettings": {
+        "title": "Paikalliset asetukset"
+      },
+      "credits": {
+        "title": "Tekijät",
+        "developedBy": "Kehittänyt <t1></t1>",
+        "using": "Käyttämällä <t1></t1>",
+        "fontAwesomeFree": "Font Awesome Free",
+        "laravel": "Laravel",
+        "vueJs": "Vue.js",
+        "dateFns": "date-fns",
+        "vueTippy": "VueTippy",
+        "chrono": "chrono",
+        "hammerTimeCss": "HammerTimeCSS",
+        "translatedBy": "Käännökset <t1></t1>",
+        "openSourceSoftware": "avoimen lähdekoodin ohjelmisto",
+        "viewSourceCode": "Vilkaise lähdekoodia",
+        "notAffiliated": "Tämä projekti ei ole sidoksissa Discordin kanssa.",
+        "status": "Palvelun tila"
+      },
+      "themeButton": {
+        "dark": "Tumma teema",
+        "light": "Vaalea teema",
+        "system": "Käytä järjestelmänteemaa"
+      }
+    },
+    "designEditor": {
+      "title": "Muotoiluneditori",
+      "description": "Voit muuttaa montaa sivun ulkonäön näkökohtaa käyttämällä alla olevan taulukon syötteitä. Muuttujien nimet perustuvat koodin tunnisteisiin, ja siksi niitä ei voi kääntää. Arvot nollataan kun sivu päivitetään.",
+      "designPageLink": "Muotoilunsivu",
+      "exportInfo": "Voit viedä muutoksesi UserStyle-tiedostoon, jota voidaan käyttää <t1>Stylus</t1> kaltaisen laajennuksen kanssa muuttaakseen sovelluksen ulkoasua pysyvästi. Huomaa, että muuttujat voivat muuttua milloin vaan, joka vaatii sinua päivittämään mukautetut tyylit manuaalisesti.",
+      "export": "Vie UserStyle-tyylinä",
+      "variableColumnHeader": "CSS-muuttuja",
+      "valueColumnHeader": "Arvo"
+    }
+  },
+  "legal": {
+    "translations": {
+      "title": "Käännetty sisältö",
+      "text": "Projekti sisältää vapaaehtoisten kääntäjien ja muiden yhteisön jäsenien käännöksiä. Nämä käännökset ovat tarkoitettu käyttäjien mukavuudelle, eivätkä saata aina olla ajan tasalla. Kaikilta osin tämän sivun <t1>alkuperäinen kieliversio</t1> voi olla parempi vaihtoehto."
+    },
+    "lastUpdated": "Viimeksi päivitetty: <t1></t1>",
+    "privacy": {
+      "heading": "Tietosuojakäytäntö",
+      "operator": "<t0></t0> (\"me\", \"meidän\" tai \"kehittäjä\") ylläpitää Hammertime sivustoa (\"sivu\"), ja HammertimeBottia (\"botti\" tai \"appi\") kokonaisuudessaan HammerTime projekti (\"projekti\"). Tämä sivu tiedottaa sinua käytännöistämme koskien henkilötietojen keräämistä, käyttöä ja luovuttamista, joita saamme projektin käyttäjältä (\"sinä\", \"käyttäjä\" tai kokonaisuudessaan \"käyttäjät\").",
+      "notAffiliated": "Vaikka \"HammerTime\" nimi (\"Projektin nimi\") on peräisin Discord, Inc.{n} (\"Discord\")<t1></t1> vanhasta nimestä \"Hammer & Chisel\", projekti ei ole sidoksissa millään tavalla Discordin, tai M.C. Hammerin, jonka kappale<t3></t3> luo tämän lauseen näkyvästi esiin. Kehittäjä ei omista projektin nimeä tavaramerkin tai tekijänoikeuden alla.",
+      "infoCollection": {
+        "heading": "Tietojen keruu ja käyttö",
+        "pii": "Projektia käyttäessä, emme kysy emmekä kannusta sinua antamaan meille mitään henkilötietoja joita voi käyttää sinun tunnistamiseen yksilönä. Henkilötiedot voivat sisältää, mutta eivät rajoitu sinun: syntymäpäivän, henkilötunnuksen, sijainnin, puhelinnumeron.",
+        "auth": "Sisään kirjautumisen tarjoaa Discordin OAuth 2 API (ohjelmointirajapinta) joka on myös turvattu käyttäen HTTPS-protokollaa. OAuth todennuksen aikana, sivumme ei saa käyttäjänimeäsi eikä salasanaasi, vain tokenin henkilöllisyytesi todistamiseen tätä ohjelmointirajapintaa käyttäen. Suorituskykysyistä, tallennamme ohjelmointirajapinnan antamat perustiedot (käyttäjätunnus, nykyinen käyttäjänimi, näyttönimi, avatarin linkki) paikallisesti.",
+        "removal": "Näitä tietoja ei poisteta tietokannastamme automaattisesti jos deaktivoit Discord käyttäjäsi, joten ota meihin yhteyttä jos haluat tietosi poistettua."
+      },
+      "logData": {
+        "heading": "Lokitiedot",
+        "browserInfo": "Keräämme tietoja joita selaimesi lähettää kun vierailet sivustollamme (\"lokitiedot\"). Nämä lokitiedot saattavat sisältää tietoja kuten tietokoneesi IP-osoite, käyttöjärjestelmä, selaimen tyyppi, selaimen versio, sivustomme sivut joilla vierailet, vierailusi aika ja päivämäärä.",
+        "thirdParty": "Tämä lokidata tallennetaan vain palvelimellemme, eikä sitä jaeta minkään kolmannen osapuolen kanssa. Lokidataa käytetään diagnostiikka varten, ja jaetaan lainvalvontaviranomaisten kanssa jos niin pyydetään. Sitä pidetään 14 päivää, ja poistetaan jälkikäteen.",
+        "debugging": "Botti voi vastaanottaa käyttäjien vuorovaikutuksia Discord asiakkaalta, joka sisältää kauttaviivakomennot ja kontekstivalikon komennot (\"toiminta\", \"komento\" tai kokonaisuudessaan \"komennot\"). Kauttaviivakomentoja voi myös suorittaa käyttäjän toimittamilla rakenteisesti järjestetyillä avain-arvo -pareilla (\"vaihtoehdot\"). Botti tallentaa komentojen suoritukset virheenjäljitystarkoituksiin, nimittäin; komennon suorittaneen käyttäjän Discord käyttäjänimi ja Snowflake tunniste (\"tunnus\"), komennon nimi (sisältäen kaikki vaihtoehdot) ja palvelimen tunnus missä komento suoritettiin. Tätä dataa säilytetään projektin palvelimella enintään 30 päivää, ja on vain kehittäjän saavutettavissa.",
+        "noPii": "Suorittaessa komentoja, sinun pitäisi välttää henkilötietojen jakamista. Osa tiedoista saattaa silti pysyä sovelluslokissa, joten ota meihin yhteyttä asiakirjan lopussa mainituilla metodeilla ilmoittaaksesi että haluat asiaan puuttumista."
+      },
+      "performance": {
+        "heading": "Suorituskyvyn seuranta",
+        "intro": "Löytääksemme virheitä ja hitaita sivuja, tallennamme suorituskykyjälkiä: lyhyitä tallenteita siitä, miten sivustolle lähetetty pyyntö käsiteltiin.",
+        "serverTraces": "Sivustolle lähetetyn pyynnön jälki sisältää pyydetyn sivuston osoitteen (mukaan lukien sen kyselymerkkijonon), selaimen tyypin (käyttäjäagentti), aikatiedot, kyseessä olevien tietokantakyselyjen rakenteen (joka voi sisältää tietueiden tunnisteita), sekä jos pyynnön lähetti käyttäjä joka on kirjautunut sisään (mutta ei sitä, että kuka). Kyselyparametrien arvot, jotka näyttävät tunnistetiedoilta (kuten koodit, tokenit ja avaimet), korvataan ennen tallennusta, eikä IP-osoitteita sisällytetä jälkiin.",
+        "legalBasis": "Teemme tätä perustuen oikeutettuun etuumme pitää sivusto toiminnassa ja nopeana (<t1>GDPR 6 artikla(1)(f)</t1>).",
+        "reporting": "Kun pyyntö epäonnistuu, sen jäljitystiedon viite (jäljitystunnus) näkyy viestissä, jotta voit mainita sen ongelmaa ilmoittaessasi.",
+        "retention": "Jäljet säilytetään 14 päivän ajan, jonka jälkeen ne poistetaan automaattisesti. Ne tallennetaan ainoastaan omalle palvelimellemme, vain kehittäjä voi lukea niitä, eikä niitä jaeta kolmansien osapuolien kanssa. Koska yksittäisiä jälkiä ei voida poistaa ennen kuin ne vanhenevat, pyyntö niiden poistamisesta toteutetaan niiden voimassaolon päättyessä."
+      },
+      "optOut": {
+        "heading": "Kieltäydy suorituskyvyn seurannasta",
+        "intro": "Voit kieltäytyä suorituskyvyn seurannasta milloin tahansa käyttämällä alla olevaa lomaketta. Kun olet kieltäytynyt, käynneistäsi ei tallenneta mitään jälkiä.",
+        "cookie": "Valintasi tallennetaan laitteellesi evästeeseen. Sen voimassaoloaika uusitaan joka kerta, kun avaat sivuston sivun kun olet kieltäytynyt, ja evästeidesi tyhjentäminen poistaa valintasi.",
+        "cookieLongest": "Eväste säilyy tällä laitteella niin kauan, kuin selaimesi sen sallii.",
+        "cookieExpiry": "Eväste säilyy tällä laitteella niin kauan, kuin selaimesi sen sallii, joka tarkoittaa että se vanhenee <t1></t1>.",
+        "label": "Älä tallenna vierailujeni toimintatietoja",
+        "statusOptedOut": "Olet kieltäytynyt seurannasta tällä laitteella.",
+        "statusNotOptedOut": "Et ole kieltäytynyt seurannasta tällä laitteella.",
+        "saved": "Valintasi on tallennettu."
+      },
+      "telemetry": {
+        "heading": "Telemetria ja tilastot",
+        "statsCollection": "Botin käytön arvioitamiseksi, ja siten kehityspäätösten ajamiseksi (esim. ominaisuuksien lisääminen/poistaminen) tietty joukko tietoja saatetaan kerätä (\"telemetria\"). Telemetriatiedot rajoitetaan siihen mitä komentoja ja vaihtoehtoja käytettiin, ja milloin niitä käytettiin, ilman mitään tunnistetietoja (eli se ei ikinä sisällä palvelin- tai käyttäjätunnuksia, tai mitään käyttäjän toimittamia tietoja, ja on täysin anonyymi). Telemetriaa pidetään määräämättömästi ja siitä johdetut tilastot ovat tarkoitettu julkisesti näytettäväksi ja jaettavaksi koostetussa muodossa.",
+        "telemetryOptOut": "Projektia käyttäessä, käyttäjät hyväksyvät telemetrian keräämiseen oletuksena. Jos käyttäjä haluaa kieltäytyä telemetrian keräämisestä, voi hän silloin kertoa mieltymyksestään sopivaa vaihtoehtoa käyttäen <t1></t1> sivulla."
+      },
+      "cookies": {
+        "heading": "Evästeet",
+        "intro": "Evästeet ovat tiedostoja joissa on pieni määrä dataa. Evästeet lähetetään selaimellesi sivustolta ja säilytetään tietokoneesi kiintolevylle.",
+        "disable": "Käytämme evästeitä säilyttääksemme tietoa. Voit kertoa selaimellesi kieltäytyä kaikista evästeistä tai kertoa kun evästettä lähetetään. Mutta, jos et hyväksy evästeitä, et saata voida käyttää osia sivustamme.",
+        "optOut": "Jos kieltäydyt suorituskyvyn seurannasta, laitteellesi tallennetaan eväste, joka muistaa valintasi niin kauan, kuin selaimesi sallii, sillä sen voimassaoloaika uusitaan joka kerta, kun avaat sivuston sivun.",
+        "session": "Kirjautuneille käyttäjille käytetään pysyvää evästettä, joka säilyttää kirjautumisen 30 päivän ajan myös selaimen eri istunnoissa. Jos et halua, että sinut muistetaan, voit joko kirjautua ulos tai poistaa sivustomme evästeet."
+      },
+      "rights": {
+        "heading": "Oikeutesi",
+        "intro": "Sinulla on oikeus pyytää meiltä kopio sinua koskevasta datasta mitä pidämme, saadaksesi sen korjatuksi tai poistetuksi, rajoittaaksesi sen käsittelyä ja saada se siirrettävässä muodossa. Käyttääksesi näitä oikeuksia, ota meihin yhteyttä käyttäen asiakirjan lopussa annettuja tapoja.",
+        "complaint": "Sinulla on myös oikeus tehdä valitus tietosuojavaltuutetun kanssa, esimerkiksi siinä maassa, missä elät tai työskentelet. <t1>Euroopan tietosuojaneuvosto</t1> esittää luettelon EU:n jäsenvaltioiden viranomaisista."
+      },
+      "objection": {
+        "heading": "Oikeus vastustaa",
+        "text": "Kun käsittelemme dataasi oikeutettujen etujemme perusteella, jotka sisältävät suorituskyvyn seurantaa, sinulla on oikeus vastustaa milloin tahansa tilanteeseesi liittyviä asioita. Voit tehdä niin kieltäytymällä suorituskyvyn seurannasta (katso yllä), tai ottamalla meihin yhteyttä."
+      },
+      "security": {
+        "heading": "Suojaus",
+        "noGuarantee": "Tietojesi turvallisuus on meille tärkeää, mutta muista että internetissä minkään tietojen siirtämisen metodi, tai elektroninen tallennus ei ole 100% suojattu. Pyrimme käyttämään kaupallisesti hyväksyttäviä keinoja suojata tietojasi, mutta emme voi takuuta sen ehdotonta turvallisuutta.",
+        "httpsCloudFlare": "Sivusto käyttää HTTPS-protokollaa käyttäen modernia TLS-salausprotokollaa suojatakseen eheyttä ja turvallista tiedonsiirtoa selaimen ja sivustomme kanssa. Me käytämme CloudFlaren käänteistä välityspalvelinta, tarkoittaen että osa datasta menee heidän palvelimien kautta. CloudFlare toimii oman <t1>tietosuojakäytännönsä</t1> mukaan.",
+        "breachNotify": "Tietoturvaloukkauksen sattuessa, kaikille käyttäjille ilmoitetaan 24 tunnin sisällä löydöstä huomautuksessa tällä sivustolla, botin vastauksissa ja ilmoituksessa botin Discord palvelimella."
+      }
+    },
+    "terms": {
+      "heading": "Ehdot",
+      "license": "Koko projektin lähdekoodi tarjotaan GitHubissa sellaisenaan, ilman mitään takuuta tai vastuuta. Näkeäksesi täydet lisenssiehdot, näe <t1>MIT lisenssi</t1>, kopio jonka voi löytää jokaisesta arkistosta. Ehdot alhaalla sovelletaan versioon projektista kehittäjän isännöimänä (\"instanssi\") ja määrättyjä limitaatioita ei saa kohdella projektin lähdekoodin käytön rajoituksena.",
+      "noAbuse": "Et saa luoda automaatioita, jotka suorittavat komentoja instanssin kautta toistuvasti. Tätä bottia ei ole tarkoitettu käytettäväksi automaattisissa työkaluissa, kuten muissa boteissa tai ohjelmistoissa, jotka on suunniteltu jäljittelemään oikean käyttäjän toimintaa. Sen sijaan, että käyttäisit bottimme antamia tulosteita automaatiotarkoituksiin, tutustu bottisi käyttämän ohjelmointikielen dokumentaatioon siitä, miten UNIX-aikaleimoja voidaan tuottaa ja käsitellä.",
+      "fuckWeb3": "Tätä instanssia ei saa käyttää generatiivisien tekoälymallien kouluttamiseen eikä sellaisten tapahtumien tai transaktioiden helpottamiseen, jotka liittyvät non-fungible tokeneihin (“NFT:t”) tai mihinkään kryptovaluuttoihin (esimerkiksi Ethereum tai Bitcoin).",
+      "accessRevocation": "Pääsysi instanssiin voidaan peruuttaa mistä tahansa syystä (tai ilman syytä) kehittäjän harkinnan mukaan. Mahdollisia syitä ovat muun muassa näiden ehtojen rikkominen, instanssin tahallinen väärinkäyttö, väkivallalla uhkailu kehittäjää tai projektin avustajia kohtaan sekä esiintymän käyttäminen haitallisiin tarkoituksiin."
+    },
+    "changes": {
+      "heading": "Muutokset & korjaukset",
+      "effectiveFrom": "Ehdot ja tietosuojakäytäntö (yhdessä ”Asiakirjat”) ovat voimassa niiden viimeisimmästä päivityksestä alkaen ja pysyvät voimassa, lukuun ottamatta mahdollisia tulevia muutoksia niiden määräyksiin. Tällaiset muutokset tulevat voimaan heti, kun ne ovat julkaistu tällä sivulla.",
+      "rightToChange": "Pidätämme oikeuden päivittää tai muuttaa näitä asiakirjoja milloin tahansa, ja sinun pitäisi tarkistaa tämä sivu määräajoin. Sinun jatkuva projektin käyttö sen jälkeen kun muutamme asiakirjoja sivulla muodostaa tunnustuksenne muutoksista ja suostumuksesi noudattaa muutettuja asiakirjoja ja sitoutua niihin.",
+      "willNotify": "Jos teemme näihin asiakirjoihin muutoksia, ilmoitamme siitä sinulle julkaisemalla näkyvän ilmoituksen sivustollamme, jota näytetään kaksi viikkoa päivityksen jälkeen (ellet sulje sitä aikaisemmin), sekä lähettämällä ilmoituksen botin Discord-palvelimella."
+    },
+    "contact": {
+      "heading": "Ole meihin yhteydessä",
+      "whereToContact": "Jos sinulla on kysymyksiä näistä asiakirjoista, tai haluat pyytää minkä vaan henkilökohtaisen tiedon poistamista, ole yhteydessä meihin <t1>botin Discord palvelimella</t1> tai käyttäen mitä vain metodia mainittu <t3>kehittäjän sivulla</t3>."
+    }
+  },
+  "profile": {
+    "title": "Profiili",
+    "intro": "Profiili-sivulla voit hallita käyttäjäsi erityisesti sivuun liittyvia tietoja. Jos etsit missä vaihtaa oletuksia ja muita asetuksia Discord appia varten, vieraile <t1>apin asetukset</t1> sivulla.",
+    "information": {
+      "heading": "Profiilin tiedot",
+      "description": "Päivitä käyttäjäsi profiilitietoja.",
+      "displayName": "Näyttönimi",
+      "hiddenFormats": "Muodot piiloitettu valintataulukosta",
+      "saveSuccess": "Profiilisi on päivitetty onnistuneesti."
+    },
+    "accounts": {
+      "heading": "Yhdistetyt tilit",
+      "description": "Voit yhdistää useita tilejä HammerTime tiliisi jotta voit hallita niitä yhdessä paikassa. Käyttäjän perustiedot päivittyvät automaattisesti enintään kerran tunnissa, kun lataat tämän sivun.",
+      "discord": "Discord tilit",
+      "crowdin": "Crowdin tilit",
+      "noConnectedAccounts": "Sinulla ei tällä hetkellä ole yhdistettyjä tilejä",
+      "linkAdditional": {
+        "heading": "Yhdistä lisätilejä",
+        "description": "Käytä alla olevia nappeja yhdistääksesi lisätilejä nykyiseen HammerTime tiliisi.",
+        "discord": {
+          "description": "Jos profiilikuvasi tai näyttönimesi on muuttunut, voit myös käyttää tätä päivittäksesi tieto mille vain Discord käyttäjälle, joka on jo linkitetty.",
+          "authorize": "Valtuuta Discord tili"
+        },
+        "crowdin": {
+          "description": "Jos olet projektin kääntäjä, Crowdin käyttäjäsi yhdistäminen antaa sinun muokata miten nimesi näkyy krediiteissä, ja myös palvelee ylimääräisenä varmistustapana, että käyttäjät kuuluvat sinulle, siltä varalta että liityt projektin Discord palvelimelle.",
+          "authorize": "Valtuuta Crowdin tili"
+        }
+      }
+    },
+    "apiKeys": {
+      "heading": "API-avaimet",
+      "description": "API-avainten avulla ohjelmat voivat luoda aikaleimoja ja vaihtaa jonkun sinun linkitetyn Discord-tilin apin asetuksia. Ne noudattavat kyseisen tilin asetuksia, samalla tavalla kuin apin komennot tekee.",
+      "none": "Et ole vielä luonut API-avaimia.",
+      "limitReached": "Sinulla voi olla enintään {max} API-avainta, mitätöi yksi luodaksesi toisen.",
+      "newKey": {
+        "heading": "Uusi API-avaimesi \"{name}\"",
+        "warning": "Kopio se nyt, sitä ei näytetä uudelleen. Kuka tahansa jolla tämä avain on hallussa voi toimia sen Discord-tilin nimissä, jolle avain oli luotu, myöntämiesi käyttöoikeuksien sisällä."
+      },
+      "create": {
+        "heading": "Luo API-avain",
+        "name": "Nimi",
+        "namePlaceholder": "Mihin sitä käytetään?",
+        "account": "Toimii Discord-tilinä",
+        "scopes": "Käyttöoikeudet",
+        "expiry": "Vanhenee",
+        "neverExpires": "Ei koskaan",
+        "expiresInDays": "{count, plural, one {# päivä} other {# päivää}}",
+        "submit": "Luo avain"
+      },
+      "scopes": {
+        "timestamps:create": "Luo aikaleimoja",
+        "settings:read": "Lue apin asetukset",
+        "settings:write": "Vaihda apin asetuksia"
+      },
+      "list": {
+        "actsAs": "Toimii nimellä: {accountName}",
+        "createdAt": "Luotu: {createdAt}",
+        "lastUsedAt": "Käytetty viimeksi: {lastUsedAt}",
+        "neverUsed": "Käyttämätön",
+        "expiresAt": "Vanhenee: {expiresAt}",
+        "expired": "Vanhentunut",
+        "rotate": "Kierrä",
+        "rotateConfirm": "Kierrä \"{name}\"? Saat uuden avaimen samoin asetuksin, ja nykyinen lakkaa toimimasta välittömästi.",
+        "revoke": "Mitätöi",
+        "revokeConfirm": "Mitätöi \"{name}\"? Sitä käyttävät ohjelmat lakkaavat toimimasta välittömästi."
+      }
+    },
+    "creditOverrides": {
+      "heading": "Käännöskrediitit",
+      "description": "Muokkaa miten näyt käännöskrediiteissä jokaiselle kielelle joissa olet avustaja.",
+      "updateMethodLabel": "Päivitysmetodi",
+      "updateMethodDescription": "Toisesta kielestä kopiointi ei edellytä manuaalista tarkistusta",
+      "updateMethodCopyLabel": "Kopio toisesta kielestä",
+      "updateMethodEditLabel": "Täsmennä yksittäisiä arvoja",
+      "creditSourceLanguage": "Kieli josta kopioida",
+      "displayName": "Näyttönimi",
+      "avatarProvider": "Avatari",
+      "avatarProviders": {
+        "discord": "Discord",
+        "gravatar": "Gravatar",
+        "libravatar": "Libravatar",
+        "crowdin": "Crowdin"
+      },
+      "gravatarEmail": "Sähköpostiosoite",
+      "gravatarDescription": "<t1>Gravatar</t1> antaa sinun käyttää tiettyä avataria useilla sivustoilla, jotka sitä sallivat. Sähköpostisi tallennetaan MD5-hashina.",
+      "libravatarDescription": "<t1>Libravatar</t1> on ilmainen ja avoimen lähdekoodin työkalu vaihtoehto Gravatarille, joka sallii sinun käyttävän samaa avatarilla useilla sitä tukevilla sivustoilla. Sähköpostiosoitteesi tallennetaan MD5-tiivisteenä.",
+      "avatarAccount": "Käyttäjä",
+      "url": "Linkki",
+      "visibility": "Näkyvyys",
+      "submit": "Lähetä hyväksyttäväksi",
+      "saveSuccess": "Lähetetty hyväksyttäväksi",
+      "saveHideSuccess": "Näkyvyys päivitetty",
+      "copySuccess": "Krediitit kopioitu",
+      "cancel": "Peruuta muutokset",
+      "statusPrefix": "Tila",
+      "status": {
+        "approved": "Hyväksytty",
+        "inReview": "Tarkasteltavana",
+        "rejected": "Hylätty"
+      },
+      "currentlyApproved": "Tällä hetkellä hyväksytyt arvot",
+      "reApprovalWarning": "Minkä vain, paitsi näkyvyyden muuttaminen vaatii manuaalisen tarkistuksen. Voit peruuttaa tarkistuspyynnön milloin tahansa tältä sivulta.",
+      "deleteOverride": "Poista mukautetut tiedot",
+      "deleteOverrideConfirm": "Oletko varma että haluat poistaa mukautetut tietosi? Merkintäsi palaa takaisin Crowdinin oletusarvoihin.",
+      "approvedValues": {
+        "displayName": "Nimi",
+        "avatarProvider": "Avatarin tarjoaja",
+        "avatarId": "Avatarin tunnus",
+        "url": "Profiilin URL-osoite",
+        "visible": "Näkyvillä",
+        "hidden": "Piiloitettu"
+      }
+    },
+    "deletion": {
+      "heading": "Käyttäjän poistaminen",
+      "description": "Kun tilisi poistetaan, kaikki sen resurssit ja tiedot poistetaan pysyvästi. Ennen kuin poistat tilisi, lataa tiedot mitä haluat säilyttää.",
+      "deleteButton": "Poista käyttäjä",
+      "confirmDialog": {
+        "header": "Oletko varma, että haluat poistaa tilisi?",
+        "body": "Kun tilisi poistetaan, kaikki sen resurssit ja tiedot poistetaan pysyvästi."
+      }
+    }
+  },
+  "timestampPicker": {
+    "howTo": "Valitse päivämäärä, kopioi haluamasi aikaleima {syntaxColName} -sarakkeeseen ja liitä se mihin tahansa chat-viestin kohtaan. Tuloksena on dynaaminen aikaleima, joka näkyy eri tavalla jokaiselle oman aikavyöhykkeensä perusteella.",
+    "picker": {
+      "label": {
+        "date": "Päivämäärä",
+        "time": "Aika",
+        "dateAndTime": "Päivämäärä ja aika",
+        "timezone": "Aikavyöhyke",
+        "naturalLanguageInput": "@time syöte",
+        "modeOffset": "Täydellinen offset",
+        "modeZoneName": "Alueen nimi"
+      },
+      "button": {
+        "jumpToToday": "Siirry kuluvaan kuukauteen",
+        "contextRange": "<t0></t0>–<t2></t2>"
+      },
+      "tooltip": {
+        "setToCurrent": "Aseta nykyiseen aikaan",
+        "lock": "Lukitse aikaleima URL",
+        "unlock": "Avaa aikaleima",
+        "previousYear": "Edellinen vuosi",
+        "previousMonth": "Edellinen kuukausi",
+        "previousDecade": "Edellinen vuosikymmen",
+        "nextMonth": "Seuraava kuukausi",
+        "nextYear": "Ensi vuonna",
+        "nextDecade": "Seuraava vuosikymmen"
+      },
+      "validation": {
+        "naturalLanguageParseError": "Ei voitu jäsentää luonnollisen kielen syötettä"
+      }
+    },
+    "table": {
+      "syntaxColumn": "Chat-syntaksi",
+      "resultColumn": "Esimerkki tuloksesta",
+      "editFormats": "Mukauta muotoja",
+      "resetFormats": "Palauta oletusarvot",
+      "hideFormat": "Piilota tämä muoto",
+      "showFormat": "Näytä tämä muoto",
+      "unhideInProfile": "Poista piilotus profiilin asetuksista"
+    },
+    "faq": {
+      "title": "Usein kysytyt kysymykset",
+      "description": "Tämä osio on vain englanniksi toistaiseksi, ja se pohjautuu vahvasti tietoon <t1>Discord-palvelimeltamme</t1>. Jotkut linkit eivät saata toimia odotetusti ellet ole jäsen."
+    },
+    "usefulLinks": {
+      "lead": "Saatat myös löytää nämä hyödyllisenä:",
+      "server": {
+        "header": "Official HammerTime Server",
+        "p": "Keskustele verkkosivustosta, testaa syntaksia ja ehdota ominaisuuksia"
+      },
+      "bot": {
+        "header": "HammerTime-sovellus",
+        "p": "Luo aikaleimoja Discordissa kauttaviivakomennoilla"
+      },
+      "oldSite": {
+        "header": "HammerTime:n vanha sivu",
+        "p": "Projektin vanha sivu, saatavilla toistaiseksi"
+      },
+      "textColor": {
+        "header": "Rebanen <t1>Värillinen</t1> Tekstigeneraattori",
+        "p": "Yksinkertainen sovellus joka luo värillisiä Discord viestejä käyttäen ANSI-värijärjestelmää"
+      },
+      "subreddit": {
+        "p": "Yhteisön viikottainen aliarvostetun kilpapelin isännöinti inspiroi tämän projektin tekemisen"
+      },
+      "competitors": {
+        "lead": {
+          "p1": "Tiesitkö, että HammerTime ei ole ainoa työkalu aikaleimojen tekemiseen?",
+          "p2": "Saatat haluta katsoa nämä muut Discord-aikaleimojen tekijät löytääksesi parhaan juuri sinulle:"
+        }
+      }
+    }
+  }
 }
