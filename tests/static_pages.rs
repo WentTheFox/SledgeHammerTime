@@ -58,3 +58,24 @@ async fn an_unknown_install_type_is_not_found(app: Application) {
 async fn without_a_discord_client_there_is_nothing_to_install(app: Application) {
     app.get("/add-bot/user").await.assert_not_found();
 }
+
+#[laravel::test]
+async fn a_page_under_an_unknown_language_is_not_found(app: Application) {
+    app.get("/klingon/legal").await.assert_not_found();
+    app.get("/klingon/add-bot/user").await.assert_not_found();
+}
+
+#[laravel::test]
+async fn an_outdated_language_spelling_redirects_on_every_page(app: Application) {
+    app.get("/pt_BR/legal?x=1").await.assert_redirect_to("/pt-BR/legal?x=1");
+}
+
+#[laravel::test]
+async fn fixed_paths_win_over_the_language_placeholder(app: Application) {
+    app.get("/legal").await.assert_ok();
+    app.get("/up").await.assert_ok();
+    app.get("/status")
+        .header("accept", "application/json")
+        .await
+        .assert_ok();
+}

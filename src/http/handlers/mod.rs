@@ -4,6 +4,7 @@ pub mod discord;
 pub mod localization;
 pub mod not_found;
 pub mod picker;
+pub mod public_files;
 pub mod static_pages;
 pub mod status;
 pub mod welcome;

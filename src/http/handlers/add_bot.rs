@@ -11,12 +11,18 @@ pub enum InstallType {
     Guild,
 }
 
+/// The route may or may not have a language before it, so the parameters are read by name
+#[derive(Deserialize)]
+pub struct InstallParams {
+    install_type: InstallType,
+}
+
 /// Sends the visitor to Discord's install screen for the app, either on their account or in a server
-pub async fn show(Params(install_type): Params<InstallType>, site: Section<Site>) -> laravel::Result<Redirect> {
+pub async fn show(Params(params): Params<InstallParams>, site: Section<Site>) -> laravel::Result<Redirect> {
     let Some(client_id) = &site.discord_client_id else {
         laravel::abort!(404)
     };
-    let (scope, integration_type) = match install_type {
+    let (scope, integration_type) = match params.install_type {
         InstallType::User => ("applications.commands", 1),
         InstallType::Guild => ("bot%20applications.commands", 0),
     };

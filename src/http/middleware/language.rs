@@ -23,6 +23,31 @@ pub async fn redirect_to_detected_language(request: Request, next: Next) -> Resp
     }
 
     let route = locales::current_route(segment).unwrap_or_else(|| detect_route(&request));
+
+    redirect_to_language(&request, route, segment)
+}
+
+/// Guards the pages that have a language in their URL (`/{language}/legal`): an outdated spelling of a language goes to the
+/// current one, and anything that is not a language is a 404, so the `{language}` placeholder does not swallow other paths.
+#[middleware]
+pub async fn require_language_in_url(request: Request, next: Next) -> Response {
+    let segment = locales::first_segment(request.path());
+
+    if locales::is_route(segment) {
+        if request.method() == Method::GET {
+            remember_language(&request, segment);
+        }
+
+        return next.run(request).await;
+    }
+
+    match locales::current_route(segment) {
+        Some(route) => redirect_to_language(&request, route, segment),
+        None => laravel::abort(404).into_response(),
+    }
+}
+
+fn redirect_to_language(request: &Request, route: &str, segment: &str) -> Response {
     let rest = request
         .path()
         .trim_start_matches('/')
