@@ -101,6 +101,8 @@ RUN npm install -g pnpm@${PNPM_VERSION} \
  && npm uninstall -g pnpm \
  && rm -rf /root/.npm /root/.cache
 COPY --from=frontend /app/bootstrap/ssr ./bootstrap/ssr
+COPY docker/otel.cjs ./
 USER node
 EXPOSE 13714
-CMD ["node", "bootstrap/ssr/app.js"]
+# otel.cjs does nothing unless OTEL_EXPORTER_OTLP_ENDPOINT is set
+CMD ["node", "--require", "./otel.cjs", "bootstrap/ssr/app.js"]

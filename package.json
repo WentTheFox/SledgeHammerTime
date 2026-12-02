@@ -24,6 +24,8 @@
         "@fortawesome/vue-fontawesome": "^3.3.3",
         "@inertiajs/vite": "^3.8.0",
         "@inertiajs/vue3": "^3.11.0",
+        "@opentelemetry/instrumentation-http": "^0.300.0",
+        "@opentelemetry/sdk-node": "^0.300.0",
         "@tailwindcss/vite": "^4.3.3",
         "@vueuse/core": "^15.0.0",
         "@went.tf/laravel-rust-i18n": "^0.5.0",
