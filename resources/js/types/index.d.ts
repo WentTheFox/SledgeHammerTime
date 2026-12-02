@@ -26,6 +26,8 @@ export type PageProps<T extends Record<string, unknown> = Record<string, unknown
         crowdinProjectId: string;
         statusPageUrl: string | null;
         readOnly: boolean;
+        /** The theme the visitor chose, or null to follow the system */
+        theme: 'light' | 'dark' | null;
     };
     auth?: {
         user: User | null;

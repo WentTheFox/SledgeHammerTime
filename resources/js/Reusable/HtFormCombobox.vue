@@ -343,7 +343,7 @@ onMounted(() => {
     if (!props.allowTyping && mode.value === 'typing') {
         mode.value = 'select';
         if (!props.options.some((o) => o.value === model.value)) {
-            model.value = props.options?.[0].value ?? null;
+            model.value = props.options[0]?.value ?? null;
         }
     }
 });

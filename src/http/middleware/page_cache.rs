@@ -10,7 +10,7 @@ use serde_json::Value;
 use crate::config::page_cache::PageCache;
 use crate::config::site::Site;
 use crate::http::middleware::remember_language;
-use crate::support::locales;
+use crate::support::{local_settings, locales};
 
 const HTTP_DATE: &str = "%a, %d %b %Y %H:%M:%S GMT";
 const MAX_PAGE_BYTES: usize = 8 * 1024 * 1024;
@@ -27,7 +27,7 @@ struct CachedPage {
 /// chain, so a route middleware would only ever see the unrendered page. That also means it sees every web request, and
 /// only answers for the home page of a language (`/en`).
 ///
-/// The cache holds one page per language: the page does not depend on the visitor, and the theme lives in the browser.
+/// The cache holds one page per language and theme: the page does not depend on the visitor, except for the theme they chose.
 #[middleware]
 pub async fn cache_page(request: Request, next: Next) -> Response {
     let config = laravel::config();
@@ -48,9 +48,10 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
 
     // Cached HTML names the hashed assets of the build that rendered it, so every build keeps its own pages
     let key = format!(
-        "page-html-{}-{}-v{}",
+        "page-html-{}-{}-{}-v{}",
         config.section::<Site>().build,
         locales::for_request(&request),
+        local_settings::theme(&request).unwrap_or("system"),
         settings.version
     );
     let if_modified_since = request.header("if-modified-since").and_then(parse_http_date);

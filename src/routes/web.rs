@@ -1,8 +1,8 @@
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    add_bot, auth, bot_logins, credit_overrides, discord, frontend, local_user_infos, localization, not_found, picker,
-    profile, public_files, settings, static_pages, status, translation_progress, welcome,
+    add_bot, auth, bot_logins, credit_overrides, discord, frontend, local_settings, local_user_infos, localization,
+    not_found, picker, profile, public_files, settings, static_pages, status, translation_progress, welcome,
 };
 use crate::http::middleware::{redirect_to_detected_language, require_language_in_url};
 
@@ -21,6 +21,8 @@ pub fn routes(route: &mut Router) {
     route.get("/frontend/user-info", frontend::user_info);
     route.get("/frontend/translation-progress/{language}", translation_progress::show);
     route.get("/frontend/local-user-info/{provider}/{id}", local_user_infos::show);
+    route.get("/frontend/local-settings", local_settings::show);
+    route.post("/frontend/local-settings", local_settings::store);
     // The framework sends the provider back to /auth/{provider}/callback unless DISCORD_REDIRECT_URI says otherwise, and
     // the PHP app registered /oauth/callback/{provider} with Discord, so both work
     route.get("/auth/{provider}/redirect", auth::redirect);

@@ -1,4 +1,5 @@
 import { isValidHourCycle } from '@/classes/DateTimeLibraryLocale';
+import { CookieLocalSettingSource } from '@/classes/CookieLocalSettingSource';
 import { DateTimeLibraryWeekday } from '@/classes/DateTimeLibraryValue';
 import { LocalStorageLocalSettingSource } from '@/classes/LocalStorageLocalSettingSource';
 import { InitialBooleanValueFn, useLocalBooleanSetting } from '@/composables/useLocalBooleanSetting';
@@ -23,7 +24,7 @@ export const useLocalSettings = (
     currentLanguage: Ref<CurrentLanguageData> | undefined,
     chrono: DeepReadonly<Ref<Chrono | null>>,
 ) => {
-    const settingSource = new LocalStorageLocalSettingSource();
+    const settingSource = new CookieLocalSettingSource(new LocalStorageLocalSettingSource());
     const naturalLanguageInputAvailable = computed(() => Boolean(chrono.value));
     const setInitialCombinedInput: InitialBooleanValueFn = (storedPref: string | null) => {
         const storedLegacyPref = localStorage.getItem('split-input');

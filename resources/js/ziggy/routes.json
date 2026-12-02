@@ -150,6 +150,23 @@
         "HEAD"
       ]
     },
+    "local_settings.show": {
+      "uris": [
+        "/frontend/local-settings"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "local_settings.store": {
+      "uris": [
+        "/frontend/local-settings"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
     "local_user_infos.show": {
       "uris": [
         "/frontend/local-user-info/{provider}/{id}"

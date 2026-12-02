@@ -8,6 +8,7 @@ pub mod credit_overrides;
 pub mod discord;
 pub mod discord_user_settings;
 pub mod frontend;
+pub mod local_settings;
 pub mod local_user_infos;
 pub mod localization;
 pub mod not_found;

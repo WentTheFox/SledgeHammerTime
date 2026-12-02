@@ -9,7 +9,7 @@ use laravel_rust_i18n::laravel::translator;
 
 use crate::config::site::Site;
 use crate::models::User;
-use crate::support::{crowdin, locales};
+use crate::support::{crowdin, local_settings, locales};
 
 pub struct HandleInertiaRequests;
 
@@ -51,7 +51,7 @@ impl inertia::Middleware for HandleInertiaRequests {
             languageRoutes => language_routes,
             developerUrl => site.developer_url.clone(),
             developerAvatarUrl => site.developer_avatar_url.clone(),
-            app => json!({ "crowdinProjectId": site.crowdin_project_identifier, "statusPageUrl": site.status_page_url, "readOnly": false }),
+            app => json!({ "crowdinProjectId": site.crowdin_project_identifier, "statusPageUrl": site.status_page_url, "readOnly": false, "theme": local_settings::theme(request) }),
             crowdinData => crowdin_data,
             translations => i18n.namespaces(locale, &["global", "actions"]),
         })

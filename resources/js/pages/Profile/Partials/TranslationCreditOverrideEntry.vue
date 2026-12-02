@@ -157,7 +157,7 @@ const selectedUpdateMethod = ref<'copy' | 'edit'>('edit');
                 />
             </template>
         </HtFormControl>
-        <HtCollapsible :visible="selectedUpdateMethod === 'copy'">
+        <HtCollapsible v-if="allTranslators.length > 1" :visible="selectedUpdateMethod === 'copy'">
             <TranslationCreditOverrideEntryCopyForm
                 :translator="translator"
                 :all-translators="allTranslators"

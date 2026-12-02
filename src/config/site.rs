@@ -25,6 +25,10 @@ pub struct Site {
     #[env("GIT_COMMIT_HASH", default = "dev")]
     pub build: String,
 
+    /// The cookie that keeps a visitor's picker settings, so the server can render their theme
+    #[env("SETTINGS_COOKIE_NAME", default = "hammertime_settings")]
+    pub settings_cookie_name: String,
+
     #[env("APP_STATUS_PAGE_URL")]
     pub status_page_url: Option<String>,
 }
