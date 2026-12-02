@@ -1,7 +1,8 @@
 name: Crowdin Sync
 
-# The Rust app (this branch) syncs with its own Crowdin branch, laravel-rust, which holds the ICU JSON sources from lang/en/*.json,
-# so main's PHP strings and translations stay untouched. It only runs when started by hand:
+# The Rust app (this branch) syncs the ICU JSON sources from lang/en/*.json into the project's existing Crowdin branch, main, next
+# to the PHP files (global.json beside global.php): the project's plan cannot create further version branches. main's own sync
+# (crowdin.yml there) only sees the .php files, and this one only the .json files. It only runs when started by hand:
 #
 #   gh workflow run crowdin.yml --ref laravel-rust
 #
@@ -50,7 +51,7 @@ jobs:
           auto_approve_imported: ${{ inputs.auto_approve }}
           import_eq_suggestions: false
           download_translations: false
-          crowdin_branch_name: laravel-rust
+          crowdin_branch_name: main
         env:
           CROWDIN_PROJECT_ID: ${{ vars.CROWDIN_PROJECT_ID }}
           CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
@@ -60,7 +61,7 @@ jobs:
           upload_sources: true
           download_translations: true
           localization_branch_name: i18n_laravel_rust
-          crowdin_branch_name: laravel-rust
+          crowdin_branch_name: main
           create_pull_request: true
           pull_request_title: "chore(i18n): new Crowdin updates (laravel-rust)"
           pull_request_base_branch_name: laravel-rust
