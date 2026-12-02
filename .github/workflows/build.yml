@@ -23,6 +23,20 @@ jobs:
     name: 'Rust: format, clippy and tests'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    # The application boots its database provider even for in-process tests, so they need a reachable Postgres
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: laravel
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -41,9 +55,11 @@ jobs:
       - name: Clippy
         run: cargo clippy --all-targets --locked -- -D warnings
 
-      # The tests render pages and format translations in-process; none of them needs a database
       - name: Tests
         run: cargo test --locked
+        env:
+          DB_CONNECTION: postgres
+          DATABASE_URL: postgres://postgres@127.0.0.1:5432/laravel
 
   frontend:
     name: 'Frontend: types, lint and tests'
