@@ -1,0 +1,7 @@
+# cargo-deny configuration (run in CI by .github/workflows/build.yml: `check advisories`).
+# Only advisories are checked: licences and duplicate versions are not policy here.
+
+[advisories]
+# Unmaintained crates are reported for direct dependencies only, so a transitive crate the app cannot replace does not fail the build
+unmaintained = "workspace"
+yanked = "deny"

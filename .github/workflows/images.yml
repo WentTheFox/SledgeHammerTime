@@ -20,8 +20,8 @@ name: Publish container images
 # (which follows ^sha-<7 hex>$) never picks them up and beta (which follows ^beta-sha-<7 hex>$) never picks up main's.
 #
 # THIS BRANCH (laravel-rust) publishes the single Rust image ghcr.io/wentthefox/sledgehammertime-app, tagged sha-<sha7>-rusted, which
-# is what the Rathalos `sledgehammertime-rusted` ImageUpdater follows (new.hammertime.cyou). The PHP test workflow (build.yml) does
-# not apply here, so publishing waits only for the bake; Rust/frontend CI still needs writing.
+# is what the Rathalos `sledgehammertime-rusted` ImageUpdater follows (new.hammertime.cyou). Publishing waits for build.yml
+# (Rust format, clippy and tests; frontend types, lint and tests; dependency advisories) as well as the bake.
 on:
   push:
     branches: [ laravel-rust ]
@@ -36,6 +36,10 @@ permissions:
   packages: write
 
 jobs:
+  build:
+    name: 'Format, clippy, advisories and tests'
+    uses: ./.github/workflows/build.yml
+
   bake:
     name: 'Bake ${{ matrix.arch }}'
     runs-on: ${{ matrix.runner }}
@@ -83,7 +87,7 @@ jobs:
 
   publish:
     name: 'Publish multi-arch tags'
-    needs: [bake]
+    needs: [build, bake]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

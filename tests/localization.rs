@@ -21,8 +21,14 @@ async fn unknown_locales_fall_back_to_english(_app: Application) {
 
 #[laravel::test]
 async fn converted_plurals_follow_the_count(_app: Application) {
-    assert_eq!(trans("en", "profile.apiKeys.create.expiresInDays", &[("count", "1")]), "1 day");
-    assert_eq!(trans("en", "profile.apiKeys.create.expiresInDays", &[("count", "5")]), "5 days");
+    assert_eq!(
+        trans("en", "profile.apiKeys.create.expiresInDays", &[("count", "1")]),
+        "1 day"
+    );
+    assert_eq!(
+        trans("en", "profile.apiKeys.create.expiresInDays", &[("count", "5")]),
+        "5 days"
+    );
 }
 
 #[laravel::test]
@@ -58,7 +64,10 @@ async fn apostrophes_only_quote_braces(_app: Application) {
 
 #[laravel::test]
 async fn unsupported_or_broken_messages_are_returned_as_written(_app: Application) {
-    assert_eq!(format("en", "{count, plural, one {# day}", &[("count", "1")]), "{count, plural, one {# day}");
+    assert_eq!(
+        format("en", "{count, plural, one {# day}", &[("count", "1")]),
+        "{count, plural, one {# day}"
+    );
     assert_eq!(format("en", "{when, date, short}", &[]), "{when, date, short}");
     assert_eq!(format("en", "Hello {name}", &[]), "Hello {name}");
 }

@@ -8,7 +8,10 @@ enum Node {
     Text(String),
     Argument(String),
     Pound,
-    Plural { name: String, branches: Vec<(String, Vec<Node>)> },
+    Plural {
+        name: String,
+        branches: Vec<(String, Vec<Node>)>,
+    },
 }
 
 /// Formats an ICU MessageFormat string, supporting `{name}`, `{count, plural, ...}` and `#`.
@@ -48,14 +51,23 @@ fn render(nodes: &[Node], context: &Context, pound: Option<&str>, output: &mut S
                     continue;
                 };
 
-                render(select_branch(branches, value, context.locale), context, Some(value), output);
+                render(
+                    select_branch(branches, value, context.locale),
+                    context,
+                    Some(value),
+                    output,
+                );
             }
         }
     }
 }
 
 fn argument<'a>(context: &Context<'a>, name: &str) -> Option<&'a str> {
-    context.args.iter().find(|(key, _)| *key == name).map(|(_, value)| *value)
+    context
+        .args
+        .iter()
+        .find(|(key, _)| *key == name)
+        .map(|(_, value)| *value)
 }
 
 fn select_branch<'a>(branches: &'a [(String, Vec<Node>)], value: &str, locale: &str) -> &'a [Node] {
@@ -81,7 +93,10 @@ fn select_branch<'a>(branches: &'a [(String, Vec<Node>)], value: &str, locale: &
 
 fn category(value: &str, locale: &str) -> &'static str {
     let locale = Locale::try_from_str(&locale.replace('_', "-")).unwrap_or(Locale::UNKNOWN);
-    let (Ok(rules), Ok(number)) = (PluralRules::try_new_cardinal(locale.into()), Decimal::try_from_str(value)) else {
+    let (Ok(rules), Ok(number)) = (
+        PluralRules::try_new_cardinal(locale.into()),
+        Decimal::try_from_str(value),
+    ) else {
         return "other";
     };
 

@@ -32,7 +32,12 @@ export default defineComponent({
                 formatRich<VNodeChild>(locale(), text, props.values, (tag, chunks) => {
                     const slot = slots[tag];
 
-                    return slot ? (slot({ text: chunks.filter((chunk) => typeof chunk === 'string').join(''), chunks }) as VNodeChild[]) : chunks;
+                    return slot
+                        ? (slot({
+                              text: chunks.filter((chunk) => typeof chunk === 'string').join(''),
+                              chunks,
+                          }) as VNodeChild[])
+                        : chunks;
                 }),
             );
         };
