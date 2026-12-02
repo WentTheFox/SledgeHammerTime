@@ -1,5 +1,4 @@
-import '@fontsource/montserrat/400.css';
-import '@fontsource/montserrat/700.css';
+import '@fontsource-variable/montserrat/wght.css';
 import '../css/app.css';
 import '../css/app.scss';
 import 'tippy.js/dist/tippy.css';

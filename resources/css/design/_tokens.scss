@@ -5,6 +5,7 @@
 $_base-blue: #5865f2;
 
 $values: (
+    font-family-base: #{'Montserrat Variable', 'Montserrat', sans-serif},
     sidebar-spacing: 0.5rem,
     sidebar-max-width: (
         default: 25rem,
