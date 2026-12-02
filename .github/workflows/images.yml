@@ -109,7 +109,7 @@ jobs:
         run: |
           registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
           sha="${GITHUB_SHA:0:7}"
-          for image in fpm web ssr; do
+          for image in app; do
             repo="$registry/sledgehammertime-$image"
             docker buildx imagetools create -t "$repo:$sha" "$repo:$sha-amd64" "$repo:$sha-arm64"
           done
@@ -125,11 +125,11 @@ jobs:
             beta) prefix=beta-sha ;;
             *) echo "::error::Images are only published from main and beta"; exit 1 ;;
           esac
-          for image in fpm web ssr; do
+          for image in app; do
             repo="$registry/sledgehammertime-$image"
             docker buildx imagetools inspect "$repo:$sha" > /dev/null
           done
-          for image in fpm web ssr; do
+          for image in app; do
             repo="$registry/sledgehammertime-$image"
             if [ "$prefix" = sha ]; then docker buildx imagetools create -t "$repo:latest" "$repo:$sha"; fi
             docker buildx imagetools create -t "$repo:$prefix-$sha" "$repo:$sha"
