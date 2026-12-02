@@ -1,4 +1,6 @@
+use app::models::FaqEntry;
 use app::support::locales;
+use laravel::model::create;
 use laravel::testing::prelude::*;
 use laravel::time::Timestamp;
 use laravel_rust_i18n::Translator;
@@ -86,14 +88,22 @@ async fn the_language_last_visited_wins_over_the_browser(app: Application) {
 
 #[laravel::test]
 async fn the_head_describes_the_page_for_search_and_sharing(app: Application) {
+    let url = app.config().app.url.trim_end_matches('/').to_owned();
+
     app.get("/pt-BR")
         .await
         .assert_ok()
-        .assert_see(r#"<link rel="canonical" href="http://localhost:8000/pt-BR">"#)
-        .assert_see(r#"<link rel="alternate" hreflang="zh-TW" href="http://localhost:8000/zh-TW">"#)
-        .assert_see(r#"<link rel="alternate" hreflang="x-default" href="http://localhost:8000/en">"#)
+        .assert_see(&format!(r#"<link rel="canonical" href="{url}/pt-BR">"#))
+        .assert_see(&format!(
+            r#"<link rel="alternate" hreflang="zh-TW" href="{url}/zh-TW">"#
+        ))
+        .assert_see(&format!(
+            r#"<link rel="alternate" hreflang="x-default" href="{url}/en">"#
+        ))
         .assert_see(r#"<meta property="og:locale" content="pt_BR">"#)
-        .assert_see(r#"<meta property="og:image" content="http://localhost:8000/logos/social.png">"#)
+        .assert_see(&format!(
+            r#"<meta property="og:image" content="{url}/logos/social.png">"#
+        ))
         .assert_see(r#"<link rel="icon" href="/logos/logo.png">"#)
         .assert_see("Gere indicadores de timestamp para mensagens do Discord");
 }
@@ -127,4 +137,32 @@ async fn every_language_url_shows_a_translated_catalog_with_language_settings(ap
             .equals("locale", locale)
             .has("translations.global.changeLanguage");
     }
+}
+
+#[laravel::test]
+async fn the_picker_lists_the_faq_entries_by_identifier(app: Application) {
+    create!(FaqEntry {
+        identifier: 200,
+        topic: "Second",
+        source_text: "b",
+        converted_html: "<p>Answer two</p>"
+    })
+    .await
+    .unwrap();
+    create!(FaqEntry {
+        identifier: 100,
+        topic: "First",
+        source_text: "a",
+        converted_html: "<p>Answer one</p>"
+    })
+    .await
+    .unwrap();
+
+    app.get("/en")
+        .await
+        .assert_inertia()
+        .has_count("faqEntries", 2)
+        .equals("faqEntries.0.topic", "First")
+        .equals("faqEntries.0.body", "<p>Answer one</p>")
+        .equals("faqEntries.1.identifier", 200);
 }
