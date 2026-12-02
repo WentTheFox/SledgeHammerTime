@@ -1,6 +1,6 @@
 use laravel::prelude::*;
 
-use crate::http::handlers::{add_bot, discord, localization, picker, static_pages, status, welcome};
+use crate::http::handlers::{add_bot, discord, localization, not_found, picker, static_pages, status, welcome};
 use crate::http::middleware::redirect_to_detected_language;
 use crate::support::locales;
 
@@ -26,5 +26,5 @@ pub fn routes(route: &mut Router) {
     route.get("/welcome", welcome::show);
     route.get("/localization", localization::show);
 
-    route.fallback(async || laravel::abort(404));
+    route.fallback(not_found::show);
 }
