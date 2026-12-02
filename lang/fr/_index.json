@@ -122,7 +122,7 @@
         "3": "Chaîne de caractères",
         "4": "Nombre entier",
         "5": "Booléen",
-        "6": "User",
+        "6": "Utilisateur",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Mode Maintenance",
+      "heading": "Service non disponible",
       "content": {
         "pleaseWait": "L'application est en cours de mise à jour, merci de réessayer dans quelques secondes.",
         "joinSupportServer": "Si le problème persiste plus de quelques minutes, merci de rejoindre le serveur Discord de support et nous en informer.",
@@ -265,7 +265,7 @@
     },
     "nav": {
       "menu": "Menu",
-      "botSettings": "Paramètres de l'application",
+      "botSettings": "Paramètre de l'application",
       "profile": "Profil",
       "api": "API",
       "legal": "Mentions légales",
@@ -499,7 +499,7 @@
       },
       "create": {
         "heading": "Create an API key",
-        "name": "Name",
+        "name": "Nom",
         "namePlaceholder": "What will it be used for?",
         "account": "Acts as Discord account",
         "scopes": "Permissions",
@@ -534,7 +534,7 @@
       "updateMethodCopyLabel": "Copier à partir d'une autre langue",
       "updateMethodEditLabel": "Spécification des valeurs individuelles",
       "creditSourceLanguage": "Langue à copier depuis",
-      "displayName": "Nom affiché",
+      "displayName": "Nom d'affichage",
       "avatarProvider": "Avatar",
       "avatarProviders": {
         "discord": "Discord",
@@ -596,7 +596,7 @@
       },
       "button": {
         "jumpToToday": "Aller au mois en cours",
-        "contextRange": "<t0></t0>–<t2></t2>"
+        "contextRange": "<t0></t0> à <t2></t2>"
       },
       "tooltip": {
         "setToCurrent": "Régler a l'heure actuelle",

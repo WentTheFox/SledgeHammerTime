@@ -122,7 +122,7 @@
         "3": "String",
         "4": "Integer",
         "5": "Boolean",
-        "6": "User",
+        "6": "Người dùng",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Đang bảo trì",
+      "heading": "Trạng Thái Bảo Trì",
       "content": {
         "pleaseWait": "Ứng dụng hiện đang được cập nhật, vui lòng thử lại sau vài giây.",
         "joinSupportServer": "Nếu vấn đề vẫn tiếp diễn sau vài phút, vui lòng tham gia cộng đồng hỗ trợ trên Discord và thông báo cho chúng tôi.",
@@ -505,7 +505,7 @@
         "scopes": "Permissions",
         "expiry": "Expires",
         "neverExpires": "Never",
-        "expiresInDays": "{count} ngày",
+        "expiresInDays": "{count, plural, one {# day} other {# days}}",
         "submit": "Create key"
       },
       "scopes": {

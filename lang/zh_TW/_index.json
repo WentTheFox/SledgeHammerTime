@@ -12,7 +12,7 @@
   },
   "analytics": {
     "heading": "頁面瀏覽分析",
-    "description": "本頁面包含過去 {count} 天內應用程式中總頁面瀏覽量的基本分析數據（無論是儲存或顯示的數據，均不含任何可識別個人身分的詳細資訊）。",
+    "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
     "collectionMethod": "資料是在伺服器端收集的，依據傳送至特定頁面集的回應進行。頁面瀏覽次數會逐一記錄，但會由背景程序每日進行彙總。",
     "lastUpdated": "本頁面的資訊會暫存一段短時間，以減輕伺服器負載。您所看到的資料最後更新於 <t1></t1>。",
     "charts": {
@@ -122,7 +122,7 @@
         "3": "字串",
         "4": "整數",
         "5": "布林值",
-        "6": "User",
+        "6": "使用者",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -265,7 +265,7 @@
     },
     "nav": {
       "menu": "Menu",
-      "botSettings": "應用程式設定",
+      "botSettings": "程式設定",
       "profile": "輪廓",
       "api": "API",
       "legal": "法律資訊",
@@ -324,7 +324,7 @@
           "potentiallyWrong": "您的系統時鐘可能不準確。",
           "value": "本地時間和伺服器時間之差為:offset。"
         },
-        "details": "詳細資訊",
+        "details": "細節",
         "syncButtonLabel": "同步",
         "roundTripDuration": "往返時長",
         "t0": "客戶端請求傳輸的時間戳",
@@ -460,7 +460,7 @@
     }
   },
   "profile": {
-    "title": "個人簡介",
+    "title": "輪廓",
     "intro": "個人資料頁面可讓您管理與本網站直接相關的帳戶資訊。若您想了解如何變更 Discord 應用程式的預設值及其他設定，請造訪 <t1>應用程式設定</t1> 頁面。",
     "information": {
       "heading": "個人資料",
@@ -499,13 +499,13 @@
       },
       "create": {
         "heading": "Create an API key",
-        "name": "Name",
+        "name": "姓名",
         "namePlaceholder": "What will it be used for?",
         "account": "Acts as Discord account",
         "scopes": "Permissions",
         "expiry": "Expires",
         "neverExpires": "Never",
-        "expiresInDays": "{count} 天",
+        "expiresInDays": "{count, plural, one {# day} other {# days}}",
         "submit": "Create key"
       },
       "scopes": {

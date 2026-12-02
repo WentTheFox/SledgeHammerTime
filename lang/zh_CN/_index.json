@@ -12,7 +12,7 @@
   },
   "analytics": {
     "heading": "页面浏览分析",
-    "description": "本页面包含过去 {count} 天内应用中页面浏览总量的基本分析数据（这些数据在存储和显示中均不包含任何个人身份信息）。",
+    "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
     "collectionMethod": "数据在服务器端收集，基于发送给特定一组页面的响应。页面浏览量会被逐条记录，随后由后台进程按日进行汇总。",
     "lastUpdated": "为减少服务器负载，本页面上的信息会在短期内缓存。您所看到的数据最后更新于<t1></t1> 。",
     "charts": {
@@ -122,7 +122,7 @@
         "3": "字符串",
         "4": "整数",
         "5": "布尔值",
-        "6": "User",
+        "6": "用户",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -499,13 +499,13 @@
       },
       "create": {
         "heading": "Create an API key",
-        "name": "Name",
+        "name": "名字",
         "namePlaceholder": "What will it be used for?",
         "account": "Acts as Discord account",
         "scopes": "Permissions",
         "expiry": "Expires",
         "neverExpires": "Never",
-        "expiresInDays": "{count} 天",
+        "expiresInDays": "{count, plural, one {# day} other {# days}}",
         "submit": "Create key"
       },
       "scopes": {
@@ -534,7 +534,7 @@
       "updateMethodCopyLabel": "从其他语言复制",
       "updateMethodEditLabel": "自定义各项信息",
       "creditSourceLanguage": "复制来源语言",
-      "displayName": "显示名字",
+      "displayName": "显示名称",
       "avatarProvider": "头像",
       "avatarProviders": {
         "discord": "Discord",

@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Mod de Mentenanță",
+      "heading": "modul de întreținere",
       "content": {
         "pleaseWait": "Aplicația este în curs de actualizare, vă rugăm să încercați din nou în câteva secunde.",
         "joinSupportServer": "Dacă problema persistă mai mult de câteva minute, te rugăm să intri pe serverul de suport Discord și să ne anunți.",
@@ -534,7 +534,7 @@
       "updateMethodCopyLabel": "Copy from another language",
       "updateMethodEditLabel": "Specify individual values",
       "creditSourceLanguage": "Language to copy from",
-      "displayName": "Display Name",
+      "displayName": "Numele afișat",
       "avatarProvider": "Avatar",
       "avatarProviders": {
         "discord": "Discord",

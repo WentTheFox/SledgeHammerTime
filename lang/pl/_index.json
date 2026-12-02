@@ -135,7 +135,7 @@
       "minValue": "Minimalna wartość",
       "maxValue": "Maksymalna wartość",
       "length": "Długość",
-      "lengthBetween": "<t0></t0>–<t2></t2>",
+      "lengthBetween": "<t0></t0>-<t2></t2>",
       "minLength": "Minimalna długość",
       "maxLength": "Maksymalna długość",
       "choices": "Możliwe wartości:",
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Tryb serwisowy",
+      "heading": "Tryb konserwacji",
       "content": {
         "pleaseWait": "Aplikacja jest obecnie aktualizowana, proszę spróbować ponownie za kilka sekund.",
         "joinSupportServer": "Jeśli problem będzie się powtarzał przez więcej niż kilka minut, dołącz do serwera wsparcia Discord'a i daj nam znać.",
@@ -499,7 +499,7 @@
       },
       "create": {
         "heading": "Create an API key",
-        "name": "Name",
+        "name": "Nazwa użytkownika",
         "namePlaceholder": "What will it be used for?",
         "account": "Acts as Discord account",
         "scopes": "Permissions",
@@ -534,7 +534,7 @@
       "updateMethodCopyLabel": "Kopiuj z innego języka",
       "updateMethodEditLabel": "Określ poszczególne wartości",
       "creditSourceLanguage": "Język, z którego kopiować",
-      "displayName": "Nazwa wyświetlana",
+      "displayName": "Wyświetlana nazwa",
       "avatarProvider": "Zdjęcie profilowe",
       "avatarProviders": {
         "discord": "Discord",

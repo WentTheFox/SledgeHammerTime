@@ -122,7 +122,7 @@
         "3": "String",
         "4": "Integer",
         "5": "Boolean",
-        "6": "User",
+        "6": "Användare",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Underhållsläge",
+      "heading": "underhållsläge",
       "content": {
         "pleaseWait": "Applikationen uppdateras för närvarande, försök igen inom kort.",
         "joinSupportServer": "Om problemet kvarstår i mer än ett par minuter, gå med i vår Discord-server och låt oss veta.",

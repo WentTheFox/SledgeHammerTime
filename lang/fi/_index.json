@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Huoltotila",
+      "heading": "Maintenance Mode",
       "content": {
         "pleaseWait": "Sovellusta päivitetään parhaillaan, ole hyvä ja yritä uudelleen muutaman sekunnin päästä.",
         "joinSupportServer": "Jos ongelma jatkuu yli muutaman minuutin, liity Discord-palvelimelle ja ilmoita asiasta.",
@@ -265,7 +265,7 @@
     },
     "nav": {
       "menu": "Valikko",
-      "botSettings": "Sovelluksen asetukset",
+      "botSettings": "Asetukset",
       "profile": "Profiili",
       "api": "API",
       "legal": "Lailliset tiedot",
@@ -324,7 +324,7 @@
           "potentiallyWrong": "Järjestelmäsi kello saattaa olla väärässä.",
           "value": "Ero paikallis- ja palvelinajan kanssa on {offset}."
         },
-        "details": "Lisätiedot",
+        "details": "Details",
         "syncButtonLabel": "Synkronoi",
         "roundTripDuration": "Meno-paluu matkan kesto",
         "t0": "Asiakkaan aikaleima pyynnön lähettämisestä",

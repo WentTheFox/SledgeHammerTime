@@ -48,7 +48,7 @@
       "description": "Een sleutel heeft de rechten waarmee het is gemaakt en de rest van deze pagina verwijst naar hen door middel van deze codes.",
       "me": "Elke sleutel kan <t1></t1> aanroepen om te achterhalen welke rechten hij heeft, ongeacht de bijbehorende rechten.",
       "columns": {
-        "permission": "Recht",
+        "permission": "Rechten",
         "allows": "Staat toe"
       },
       "scopes": {
@@ -104,7 +104,7 @@
     "commandsReference": {
       "title": "Commands naslagwerk",
       "description": "Hieronder vind je een lijst met alle commands en bijhorende opties. Ze hebben hier dezelfde omschrijving als die je ziet in Discord bij het uitvoeren van het command. Mogelijk wordt dit later uitgebreid.",
-      "commandType": "Soort",
+      "commandType": "Type",
       "commandTypeNames": {
         "1": "slash command",
         "2": "user context menu command",
@@ -122,7 +122,7 @@
         "3": "Tekst",
         "4": "Heel getal",
         "5": "Waar of niet waar",
-        "6": "User",
+        "6": "Gebruiker",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -148,9 +148,9 @@
       "additionalDescription": {
         "commands": {
           "in": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
-          "ago": "U moet minstens één tijdscomponent opgeven die u wilt wijzigen",
-          "add": "Je moet minstens één tijdonderdeel specificeren dat je gewijzigd wilt hebben",
-          "subtract": "Je moet minstens één tijdonderdeel specificeren dat je gewijzigd wilt hebben",
+          "ago": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
+          "add": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
+          "subtract": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
           "Message Sent": "Geeft de tijdstempel voor het tijdstip waarop een bericht verstuurd is",
           "Message Last Edited": "Specificeer de tijd syntaxis voor de tijd wanneer een bericht laatst was aangepast",
           "Extract Timestamps": "Geeft een lijst weer van alle dynamische tijdstempels die in een specifiek bericht zijn gevonden"
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Onderhoudsmodus",
+      "heading": "Dienst niet beschikbaar",
       "content": {
         "pleaseWait": "De applicatie wordt momenteel bijgewerkt, probeer het over een paar seconden opnieuw.",
         "joinSupportServer": "Als het probleem langer dan een paar minuten aanhoudt, laat het ons dan weten in de support server op Discord.",

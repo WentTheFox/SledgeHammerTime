@@ -122,7 +122,7 @@
         "3": "String",
         "4": "Número inteiro",
         "5": "Boolean",
-        "6": "User",
+        "6": "Do utilizador",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -150,7 +150,7 @@
           "in": "Você deve especificar pelo menos um componente tempo para alterar",
           "ago": "Você deve especificar pelo menos um componente tempo para alterar",
           "add": "Você deve especificar pelo menos um componente tempo para alterar",
-          "subtract": "Deve especificar, pelo menos, um componente temporal para efetuar a alteração",
+          "subtract": "Você deve especificar pelo menos um componente tempo para alterar",
           "Message Sent": "Fornece a sintaxe timestamp para o tempo em que uma mensagem foi enviada",
           "Message Last Edited": "Fornece a sintaxe timestamp para o tempo em que uma mensagem foi editada pela última vez",
           "Extract Timestamps": "Fornece uma lista de todos os carimbos data/hora encontrados numa mensagem específica"
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Modo de Manutenção",
+      "heading": "Modo de manutenção",
       "content": {
         "pleaseWait": "O aplicativo está sendo atualizado no momento, por favor tente novamente em alguns segundos.",
         "joinSupportServer": "Se o problema persistir por mais de alguns minutos, entre no servidor de suporte do Discord e nos avise.",
@@ -499,7 +499,7 @@
       },
       "create": {
         "heading": "Create an API key",
-        "name": "Name",
+        "name": "Nome",
         "namePlaceholder": "What will it be used for?",
         "account": "Acts as Discord account",
         "scopes": "Permissions",
@@ -534,7 +534,7 @@
       "updateMethodCopyLabel": "Copiar de outro idioma",
       "updateMethodEditLabel": "Especifique valores individuais",
       "creditSourceLanguage": "Idioma a ser copiado",
-      "displayName": "Nome de exibição",
+      "displayName": "Nome de Exibição",
       "avatarProvider": "Imagem de Perfil",
       "avatarProviders": {
         "discord": "Discord",
