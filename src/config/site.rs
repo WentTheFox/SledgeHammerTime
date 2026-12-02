@@ -35,4 +35,8 @@ pub struct Site {
     /// The API server, whose OpenAPI document the API page shows
     #[env("PUBLIC_API_URL", default = "https://api.hammertime.cyou")]
     pub public_api_url: String,
+
+    /// Shared with the API server, which is the only caller of the `/internal` endpoints
+    #[env("INTERNAL_API_SECRET")]
+    pub internal_api_secret: Option<String>,
 }

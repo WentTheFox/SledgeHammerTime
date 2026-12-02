@@ -204,7 +204,8 @@
     },
     "discord_user_settings.show": {
       "uris": [
-        "/api/settings/{discord_user_id}"
+        "/api/settings/{discord_user_id}",
+        "/internal/settings/{discord_user_id}"
       ],
       "methods": [
         "GET",
@@ -226,6 +227,30 @@
       "methods": [
         "GET",
         "HEAD"
+      ]
+    },
+    "internal_api.command_telemetry": {
+      "uris": [
+        "/internal/command-telemetry"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
+    "internal_api.update_settings": {
+      "uris": [
+        "/internal/settings/{discord_user_id}"
+      ],
+      "methods": [
+        "PATCH"
+      ]
+    },
+    "internal_api.validate_key": {
+      "uris": [
+        "/internal/keys/validate"
+      ],
+      "methods": [
+        "POST"
       ]
     },
     "local_settings.show": {

@@ -15,6 +15,7 @@ pub mod discord;
 pub mod discord_user_settings;
 pub mod faq_entries;
 pub mod frontend;
+pub mod internal_api;
 pub mod local_settings;
 pub mod local_user_infos;
 pub mod localization;

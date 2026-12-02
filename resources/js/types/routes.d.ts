@@ -30,6 +30,9 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'discord_user_settings.show': { 'discord_user_id': string | number };
             'faq_entries.update': Record<never, never>;
             'frontend.user_info': Record<never, never>;
+            'internal_api.command_telemetry': Record<never, never>;
+            'internal_api.update_settings': { 'discord_user_id': string | number };
+            'internal_api.validate_key': Record<never, never>;
             'local_settings.show': Record<never, never>;
             'local_settings.store': Record<never, never>;
             'local_user_infos.show': { 'provider': string | number; 'id': string | number };

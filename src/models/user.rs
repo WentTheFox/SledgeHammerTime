@@ -31,6 +31,11 @@ pub struct User {
 }
 
 impl User {
+    /// The account the bot's tokens belong to, which no one logs in with
+    pub fn is_console(&self) -> bool {
+        self.name == "Console" && self.email.is_none()
+    }
+
     /// What the frontend knows about the person who is logged in
     pub fn for_display(&self) -> serde_json::Value {
         serde_json::json!({ "id": self.id, "name": self.name, "hiddenFormats": self.hidden_formats })

@@ -111,3 +111,16 @@ pub async fn replace(discord_user: &DiscordUser, desired: BTreeMap<&'static str,
 
     Ok(())
 }
+
+/// Changes only the settings `patch` names, where a null puts one back to its default
+pub async fn patch(discord_user: &DiscordUser, patch: BTreeMap<&'static str, Value>) -> laravel::Result<()> {
+    let mut desired: BTreeMap<&'static str, Value> = BTreeMap::new();
+    for (name, value) in stored(discord_user).await? {
+        if let Some(name) = NAMES.iter().find(|known| **known == name) {
+            desired.insert(name, value);
+        }
+    }
+    desired.extend(patch);
+
+    replace(discord_user, desired).await
+}

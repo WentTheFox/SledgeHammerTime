@@ -84,7 +84,7 @@ fn is_utc_offset(value: &str) -> bool {
 }
 
 #[laravel::input]
-#[validate(authenticated)]
+#[validate(anyone)]
 #[serde(rename_all = "camelCase")]
 pub struct BotSettings {
     #[validate(Timezone)]

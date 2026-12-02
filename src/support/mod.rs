@@ -7,3 +7,4 @@ pub mod discord_markdown;
 pub mod local_settings;
 pub mod locales;
 pub mod public_api_spec;
+pub mod telemetry;

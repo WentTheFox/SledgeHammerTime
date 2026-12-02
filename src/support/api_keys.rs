@@ -4,11 +4,14 @@ use laravel::str;
 use laravel::time::Timestamp;
 use serde_json::{Value, json};
 
-use crate::models::{ApiToken, User};
+use crate::models::{ApiToken, DiscordUser, User};
 
 pub const SCOPES: [&str; 3] = ["timestamps:create", "settings:read", "settings:write"];
 pub const EXPIRY_DAYS: [i32; 3] = [30, 90, 365];
 pub const MAX_KEYS: u64 = 10;
+
+/// A key that lets the API server run commands for the bot, which only the console user can have
+pub const ACT_AS_DISCORD_USER: &str = "act-as-discord-user";
 
 const SECRET_PREFIX: &str = "htk_";
 
@@ -98,4 +101,57 @@ pub async fn rotate(user: &User, token_id: i64) -> laravel::Result<Option<NewKey
     old.delete().await?;
 
     Ok(Some(new_key))
+}
+
+/// What the API server needs to know about a key someone presented, or `None` when it is unknown, expired or revoked
+pub async fn validate(plain_text: &str) -> laravel::Result<Option<Value>> {
+    let Some((id, secret)) = ApiToken::parse(plain_text) else {
+        return Ok(None);
+    };
+    let Some(mut token) =
+        ApiToken::first_where(ApiToken::id.eq(id) & ApiToken::token_hash.eq(ApiToken::hash(secret))).await?
+    else {
+        return Ok(None);
+    };
+    if token
+        .expires_at
+        .is_some_and(|expires_at| expires_at <= laravel::now().timestamp())
+    {
+        return Ok(None);
+    }
+    let Some(owner) = User::first_where(User::id.eq(token.user_id)).await? else {
+        return Ok(None);
+    };
+
+    let key = if token.can(ACT_AS_DISCORD_USER) {
+        if !owner.is_console() {
+            return Ok(None);
+        }
+        // The bot only gets to run commands, never to change settings or manage keys
+        json!({ "kind": "service", "discord_user_id": null, "scopes": [SCOPES[0]], "key_id": token.id.to_string() })
+    } else {
+        let scopes: Vec<&str> = SCOPES.into_iter().filter(|scope| token.can(scope)).collect();
+        let Some(discord_user_id) = token.discord_user_id.filter(|_| !scopes.is_empty()) else {
+            return Ok(None);
+        };
+        // The account has to still belong to the person who created the key
+        let still_theirs =
+            DiscordUser::first_where(DiscordUser::id.eq(discord_user_id) & DiscordUser::user_id.eq(owner.id))
+                .await?
+                .is_some();
+        if !still_theirs {
+            return Ok(None);
+        }
+        json!({ "kind": "user", "discord_user_id": discord_user_id, "scopes": scopes, "key_id": token.id.to_string() })
+    };
+
+    let stale = token
+        .last_used_at
+        .is_none_or(|used| used <= laravel::now().timestamp() - 60.seconds());
+    if stale {
+        let last_used_at = Some(laravel::now().timestamp());
+        laravel::model::update!(token { last_used_at }).await?;
+    }
+
+    Ok(Some(key))
 }
