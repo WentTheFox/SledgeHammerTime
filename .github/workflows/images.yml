@@ -113,7 +113,7 @@ jobs:
 
       # Last registry step: only now that all three multi-arch manifest lists exist is the tag Image Updater follows
       # added (re-pointing the already-pushed manifest list, no rebuild), so it never exists on a partial set.
-      - name: Add latest (main only) and sha- tag (beta-sha- on the beta branch) to all three images
+      - name: Add the sha-<sha7>-rusted tag
         run: |
           registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
           sha="${GITHUB_SHA:0:7}"
