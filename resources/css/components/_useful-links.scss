@@ -1,0 +1,99 @@
+@use 'sass:math';
+@use '../design';
+
+.useful-links-card {
+    .lead-text {
+        text-align: center;
+    }
+
+    .links {
+        display: flex;
+        flex-flow: row wrap;
+        justify-content: space-around;
+        align-items: stretch;
+        gap: design.app-value('useful-link-spacing');
+
+        &.justify-center {
+            justify-content: center;
+
+            .useful-link {
+                flex-grow: 0;
+            }
+        }
+    }
+
+    .useful-link {
+        flex: 1 1 auto;
+        margin-top: design.app-value('useful-link-spacing');
+        margin-bottom: design.app-value('useful-link-spacing');
+
+        &.small-size {
+            max-width: design.app-value('useful-link-max-width-small-size');
+        }
+
+        .link-wrap {
+            border-radius: design.app-value('useful-link-border-radius');
+            text-decoration: none !important;
+            max-width: design.app-value('useful-link-max-width');
+            margin: 0 auto;
+
+            &,
+            .link-card {
+                display: flex;
+                height: 100%;
+                flex-flow: column nowrap;
+                justify-content: center;
+            }
+
+            .link-card {
+                border-radius: design.app-value('card-border-radius');
+                background-color: design.app-color('useful-link-card-bg');
+                padding: design.app-value('useful-link-padding');
+                text-align: center;
+            }
+
+            .card-top-half {
+                flex: 0 0 auto;
+                position: relative;
+                height: 0;
+                padding-top: #{math.div(9, 16) * 100%};
+
+                &,
+                * {
+                    border-radius: inherit;
+                }
+
+                img {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    top: 0;
+                    left: 0;
+                    border-radius: design.app-value('card-border-radius');
+                }
+
+                @include design.themed-images;
+            }
+
+            .card-bottom-half {
+                flex: 1 1 auto;
+                display: flex;
+                flex-flow: column nowrap;
+                justify-content: center;
+                align-items: center;
+                padding: design.app-value('useful-link-spacing');
+                gap: design.app-value('useful-link-spacing');
+            }
+
+            .link-name {
+                font-weight: bold;
+                text-decoration: underline;
+            }
+
+            .link-desc {
+                font-size: design.app-value('useful-link-desc-font-size');
+                line-height: design.app-value('useful-link-desc-line-height');
+            }
+        }
+    }
+}

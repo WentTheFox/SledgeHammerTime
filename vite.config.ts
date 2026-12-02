@@ -9,6 +9,11 @@ export default defineConfig({
     lint: {
         ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
         options: { denyWarnings: true, typeAware: true, typeCheck: true },
+        overrides: [
+            // Ported from the PHP app, whose tests await synchronous calls and whose composables hand out methods
+            { files: ['resources/js/**/*.test.ts'], rules: { 'typescript/await-thenable': 'off' } },
+            { files: ['resources/js/composables/useLocalSettings.ts'], rules: { 'typescript/unbound-method': 'off' } },
+        ],
     },
     fmt: {
         printWidth: 120,
@@ -30,6 +35,7 @@ export default defineConfig({
     ]),
     test: {
         include: ['resources/js/**/*.test.ts'],
+        setupFiles: ['./resources/js/test-setup.ts'],
     },
     server: {
         host: 'localhost',

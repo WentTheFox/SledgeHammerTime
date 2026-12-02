@@ -1,4 +1,15 @@
 {
+  "actions": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save_and_close": "Save & Close",
+    "log_in": "Log In",
+    "close": "Close",
+    "select": "Select",
+    "save": "Save",
+    "restore": "Restore",
+    "log_out": "Log Out"
+  },
   "addApp": {
     "title": "Select where you would like to add the app",
     "user": {

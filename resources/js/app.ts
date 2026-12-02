@@ -1,11 +1,24 @@
 import '../css/app.css';
+import '../css/app.scss';
+import 'tippy.js/dist/tippy.css';
+import { i18nPlugin } from '@went.tf/laravel-rust-i18n/inertia/vue';
+import { getDateFnsNormalizedLocaleName, preloadDateFnsLocale } from '@/classes/DateFnsDTL';
 import { createInertiaApp, router } from '@inertiajs/vue3';
+import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+import type { DefineComponent } from 'vue';
 
 void createInertiaApp({
     serverHead: true,
     progress: {
         color: '#F53003',
     },
+    // The date library formats with the page's locale, which has to be loaded before anything renders
+    resolve: async (name, page) => {
+        await preloadDateFnsLocale(getDateFnsNormalizedLocaleName(String(page?.props.locale ?? 'en')));
+
+        return resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue'));
+    },
+    withApp: (app) => app.use(i18nPlugin),
 });
 
 if (import.meta.env.DEV && typeof document !== 'undefined') {
