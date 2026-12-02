@@ -1,3 +1,7 @@
+mod credit_review_demo;
+
+pub use credit_review_demo::credit_review_demo;
+
 use laravel::db::seeder;
 use laravel::model::create;
 
