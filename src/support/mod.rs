@@ -1,6 +1,7 @@
 pub mod api_keys;
 pub mod avatars;
 pub mod bot_settings;
+pub mod browsers;
 pub mod crowdin;
 pub mod discord;
 pub mod discord_markdown;

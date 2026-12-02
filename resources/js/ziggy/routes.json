@@ -10,10 +10,46 @@
         "HEAD"
       ]
     },
+    "analytics.data": {
+      "uris": [
+        "/frontend/analytics"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "analytics.show": {
+      "uris": [
+        "/analytics",
+        "/{language}/analytics"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "api.import_crowdin_translators": {
+      "uris": [
+        "/api/import-crowdin-translators"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
     "api.ntp": {
       "uris": [
         "/frontend/ntp",
         "/api/ntp"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "api.user": {
+      "uris": [
+        "/api/user"
       ],
       "methods": [
         "GET",
@@ -142,6 +178,14 @@
       "methods": [
         "GET",
         "HEAD"
+      ]
+    },
+    "bot_timezones.update": {
+      "uris": [
+        "/api/bot-timezones"
+      ],
+      "methods": [
+        "PUT"
       ]
     },
     "command_telemetry.store": {

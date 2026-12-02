@@ -1,3 +1,4 @@
+mod analytics;
 mod bot_token;
 mod crowdin;
 mod inspire;
@@ -10,4 +11,5 @@ fn schedule(schedule: &mut Schedule) {
     schedule.command("inspire").hourly();
     schedule.command("crowdin:fetch-translators").hourly();
     schedule.command("telemetry:calculate-usage").hourly();
+    schedule.command("analytics:compress-page-views").daily();
 }

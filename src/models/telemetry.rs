@@ -55,3 +55,17 @@ pub struct TelemetryCommandOptionUse {
     pub source: String,
     pub created_at: Timestamp,
 }
+
+/// Visits of a page on a day. A fresh row is one visit, and compressing a day sums its rows.
+#[model(table = "page_views")]
+pub struct PageView {
+    #[key]
+    pub id: Uuid,
+    pub route_name: Option<String>,
+    pub locale: Option<String>,
+    #[default]
+    pub amount: i64,
+    pub date: Date,
+    #[default]
+    pub is_crawler: bool,
+}

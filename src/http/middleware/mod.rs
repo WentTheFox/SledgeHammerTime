@@ -2,6 +2,7 @@ mod handle_inertia_requests;
 mod internal_secret;
 mod language;
 mod page_cache;
+mod page_views;
 
 use laravel::http::{Next, middleware};
 use laravel::prelude::*;
@@ -10,6 +11,7 @@ pub use handle_inertia_requests::HandleInertiaRequests;
 pub use internal_secret::internal_service;
 pub use language::{redirect_to_detected_language, remember_language, require_language_in_url};
 pub use page_cache::{cache_page, is_complete_page, is_shared_page};
+pub use page_views::track_page_views;
 
 #[middleware]
 pub async fn example_middleware(request: Request, next: Next) -> Response {

@@ -1,4 +1,5 @@
 pub mod add_bot;
+pub mod analytics;
 pub mod api;
 pub mod api_info;
 pub mod api_keys;
@@ -8,6 +9,7 @@ pub mod bot_info;
 pub mod bot_info_usage;
 pub mod bot_login_links;
 pub mod bot_logins;
+pub mod bot_timezones;
 pub mod command_telemetry;
 pub mod credit_override_reviews;
 pub mod credit_overrides;

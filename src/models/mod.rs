@@ -8,12 +8,12 @@ mod telemetry;
 mod user;
 
 pub use api_token::{ApiToken, BOT_ENDPOINTS};
-pub use bot_command::{BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation};
+pub use bot_command::{BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation, BotTimezone};
 pub use crowdin::{
     CrowdinUser, TranslationCreditOverride, TranslationCreditOverrideProposal, TranslationProgress, Translator,
 };
 pub use discord_user::{DiscordUser, DiscordUserFactory};
 pub use faq_entry::{FaqEntry, FaqEntryFactory};
 pub use setting::Setting;
-pub use telemetry::{TelemetryCommandExecution, TelemetryCommandOptionUse, TelemetryUsage, WebhookDelivery};
+pub use telemetry::{PageView, TelemetryCommandExecution, TelemetryCommandOptionUse, TelemetryUsage, WebhookDelivery};
 pub use user::{User, UserFactory};

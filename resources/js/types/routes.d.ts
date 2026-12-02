@@ -5,7 +5,11 @@ declare module '@went.tf/laravel-rust-ziggy' {
     interface Register {
         routes: {
             'add_bot.show': { 'install_type': string | number } | { 'language': string | number; 'install_type': string | number };
+            'analytics.data': Record<never, never>;
+            'analytics.show': Record<never, never> | { 'language': string | number };
+            'api.import_crowdin_translators': Record<never, never>;
             'api.ntp': Record<never, never>;
+            'api.user': Record<never, never>;
             'api.version': Record<never, never>;
             'api_info.show': Record<never, never> | { 'language': string | number };
             'api_keys.destroy': { 'token_id': string | number };
@@ -20,6 +24,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'bot_info_usage.show': Record<never, never>;
             'bot_login_links.store': { 'discord_user_id': string | number; 'locale': string | number };
             'bot_logins.show': { 'discord_user_id': string | number; 'locale': string | number };
+            'bot_timezones.update': Record<never, never>;
             'command_telemetry.store': Record<never, never>;
             'credit_override_reviews.store': { 'proposal': string | number };
             'credit_overrides.cancel_proposal': { 'crowdin_user': string | number; 'language_code': string | number };

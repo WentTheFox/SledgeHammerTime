@@ -54,6 +54,14 @@ const page = usePage();
                         <PageIcon :page="PageName.Api" :fixed-width="true" />
                         <span>{{ $t('global.nav.api') }}</span>
                     </Link>
+                    <Link
+                        :href="route('analytics.show', languageParams())"
+                        :class="['nav-link', { current: page.component === 'Analytics/IndexComponent' }]"
+                        @click.passive="hide"
+                    >
+                        <PageIcon :page="PageName.Analytics" :fixed-width="true" />
+                        <span>{{ $t('global.nav.analytics') }}</span>
+                    </Link>
                     <template v-if="user">
                         <hr class="nav-divider" />
                         <Link :href="route('settings.edit', languageParams())" class="nav-link" @click.passive="hide">

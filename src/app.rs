@@ -1,7 +1,7 @@
 use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia, model};
 
-use crate::http::middleware::{HandleInertiaRequests, cache_page, example_middleware};
+use crate::http::middleware::{HandleInertiaRequests, cache_page, example_middleware, track_page_views};
 use crate::models::User;
 use crate::routes;
 use crate::support::discord::{Crowdin, DISCORD_LINK, Discord};
@@ -30,7 +30,8 @@ pub fn configure() -> ApplicationBuilder {
         .with_middleware(|middleware, _| {
             middleware.web(|web| {
                 // The page cache wraps Inertia: the page only turns into HTML (and is server-rendered) at the end of this chain
-                web.append(cache_page)
+                web.append(track_page_views)
+                    .append(cache_page)
                     .append(inertia::middleware(HandleInertiaRequests))
                     .append(example_middleware);
             });
