@@ -1,0 +1,19 @@
+use laravel::config::Section;
+
+#[derive(Debug, Clone, Section)]
+pub struct Site {
+    #[env("DEVELOPER_URL", default = "https://went.tf")]
+    pub developer_url: String,
+
+    #[env(
+        "DEVELOPER_AVATAR_URL",
+        default = "https://gravatar.com/avatar/f341ebe7cfc73b35ff4ec66897b5c30d?size=64"
+    )]
+    pub developer_avatar_url: String,
+
+    #[env("CROWDIN_PROJECT_IDENTIFIER", default = "sledgehammertime")]
+    pub crowdin_project_identifier: String,
+
+    #[env("APP_STATUS_PAGE_URL")]
+    pub status_page_url: Option<String>,
+}

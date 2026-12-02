@@ -10,7 +10,6 @@ publish = false
 name = "app"
 
 [dependencies]
-chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
 laravel-rust = { version = "0.1", features = ["database-postgres", "redis", "sqs"] }
 laravel-rust-i18n = { version = "0.5", features = ["laravel"] }
 mimalloc = "0.1"

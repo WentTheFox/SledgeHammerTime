@@ -1,0 +1,94 @@
+use laravel::prelude::*;
+use laravel_rust_i18n::laravel::translator;
+
+/// The language segment of a URL and the catalog locale it shows, e.g. `/zh` shows `zh_CN`
+const ROUTES: [(&str, &str); 41] = [
+    ("ar", "ar"),
+    ("bg", "bg"),
+    ("ca", "ca"),
+    ("cs", "cs"),
+    ("da", "da"),
+    ("de", "de"),
+    ("el", "el"),
+    ("en-GB", "en_GB"),
+    ("en", "en"),
+    ("es", "es"),
+    ("eo", "eo"),
+    ("fa", "fa"),
+    ("fi", "fi"),
+    ("fr", "fr"),
+    ("he", "he"),
+    ("hi", "hi"),
+    ("hr", "hr"),
+    ("hu", "hu"),
+    ("id", "id"),
+    ("it", "it"),
+    ("ja", "ja"),
+    ("ko", "ko"),
+    ("lt", "lt"),
+    ("lv", "lv"),
+    ("ms", "ms"),
+    ("nl", "nl"),
+    ("nb", "nb"),
+    ("pl", "pl"),
+    ("pt", "pt"),
+    ("pt-BR", "pt_BR"),
+    ("ro", "ro"),
+    ("ru", "ru"),
+    ("sr", "sr_Latn"),
+    ("sv", "sv"),
+    ("th", "th"),
+    ("tr", "tr"),
+    ("uk", "uk"),
+    ("ur", "ur"),
+    ("vi", "vi"),
+    ("zh", "zh_CN"),
+    ("zh-TW", "zh_TW"),
+];
+
+/// Older spellings of a language segment, which redirect to the current one
+const ALIASES: [(&str, &str); 8] = [
+    ("en-US", "en"),
+    ("en_US", "en"),
+    ("es-ES", "es"),
+    ("sv-SV", "sv"),
+    ("pt_BR", "pt-BR"),
+    ("zh_CN", "zh"),
+    ("zh-CN", "zh"),
+    ("no", "nb"),
+];
+
+pub const FALLBACK_ROUTE: &str = "en";
+
+pub fn is_route(segment: &str) -> bool {
+    ROUTES.iter().any(|(route, _)| *route == segment)
+}
+
+pub fn current_route(alias: &str) -> Option<&'static str> {
+    ALIASES.iter().find(|(old, _)| *old == alias).map(|(_, route)| *route)
+}
+
+pub fn route_for_locale(locale: &str) -> Option<&'static str> {
+    ROUTES
+        .iter()
+        .find(|(_, candidate)| *candidate == locale)
+        .map(|(route, _)| *route)
+}
+
+pub fn routes() -> impl Iterator<Item = (&'static str, &'static str)> {
+    ROUTES.into_iter()
+}
+
+pub fn first_segment(path: &str) -> &str {
+    path.trim_start_matches('/').split('/').next().unwrap_or_default()
+}
+
+/// The locale a request is shown in: the one in its URL, otherwise the best match for what the browser asks for
+pub fn for_request(request: &Request) -> &'static str {
+    let from_url = ROUTES.iter().find(|(route, _)| *route == first_segment(request.path()));
+    if let Some((_, locale)) = from_url {
+        return locale;
+    }
+
+    translator().resolve_locale(request.header("accept-language"))
+}

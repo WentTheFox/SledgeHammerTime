@@ -1,13 +1,9 @@
 use laravel::testing::prelude::*;
+use laravel::time::Timestamp;
 
 #[laravel::test]
 async fn the_picker_starts_at_the_current_minute_in_utc(app: Application) {
-    let page = app
-        .get("/")
-        .header("accept-language", "en")
-        .await
-        .assert_ok()
-        .assert_inertia();
+    let page = app.get("/en").await.assert_ok().assert_inertia();
 
     page.component("Picker")
         .equals("locale", "en")
@@ -16,10 +12,69 @@ async fn the_picker_starts_at_the_current_minute_in_utc(app: Application) {
 }
 
 #[laravel::test]
+async fn the_picker_time_is_cut_to_the_minute(app: Application) {
+    app.travel_to("2026-12-02T10:20:45Z".parse::<Timestamp>().unwrap());
+
+    app.get("/en")
+        .await
+        .assert_inertia()
+        .equals("initialUtcDate", "2026-12-02")
+        .equals("initialUtcTime", "10:20:00")
+        .equals("initialTimestamp", 1_796_206_800);
+}
+
+#[laravel::test]
 async fn the_page_declares_its_language(app: Application) {
-    app.get("/")
-        .header("accept-language", "pt-BR")
+    app.get("/pt-BR").await.assert_ok().assert_see(r#"<html lang="pt-BR">"#);
+}
+
+#[laravel::test]
+async fn a_language_segment_picks_the_catalog_locale(app: Application) {
+    app.get("/zh")
         .await
         .assert_ok()
-        .assert_see(r#"<html lang="pt-BR">"#);
+        .assert_inertia()
+        .equals("locale", "zh_CN")
+        .equals("languageTag", "zh-CN");
+}
+
+#[laravel::test]
+async fn the_home_page_redirects_to_the_browsers_language(app: Application) {
+    app.get("/")
+        .header("accept-language", "pt-BR,pt;q=0.9,en;q=0.8")
+        .await
+        .assert_redirect_to("/pt-BR");
+}
+
+#[laravel::test]
+async fn the_home_page_falls_back_to_english(app: Application) {
+    app.get("/")
+        .header("accept-language", "tlh")
+        .await
+        .assert_redirect_to("/en");
+}
+
+#[laravel::test]
+async fn the_redirect_keeps_the_query(app: Application) {
+    app.get("/?t=1700000000&tz=UTC")
+        .header("accept-language", "hu")
+        .await
+        .assert_redirect_to("/hu?t=1700000000&tz=UTC");
+}
+
+#[laravel::test]
+async fn an_outdated_language_segment_redirects_to_the_current_one(app: Application) {
+    app.get("/zh-CN").await.assert_redirect_to("/zh");
+}
+
+#[laravel::test]
+async fn the_language_last_visited_wins_over_the_browser(app: Application) {
+    let first = app.get("/de").await;
+    first.assert_ok();
+
+    app.get("/")
+        .with_cookies_from(&first)
+        .header("accept-language", "fr")
+        .await
+        .assert_redirect_to("/de");
 }

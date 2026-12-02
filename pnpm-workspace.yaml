@@ -39,6 +39,8 @@ minimumReleaseAgeExclude:
 
 # Install scripts are denied unless listed here; review before enabling a package
 allowBuilds:
+  # Optional file watcher for sass --watch, which falls back to polling without it
+  '@parcel/watcher': false
   '@vgpu/adapter-node': false
   webgpu: false
 
