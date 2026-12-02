@@ -4,6 +4,9 @@ import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
 import { execSync } from 'node:child_process';
+import { resolve } from 'node:path';
+import viteImagemin from '@wentthefox-forks/vite-plugin-imagemin';
+import sharp from 'sharp';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
 const tryExec = (command: string): string | null => {
@@ -17,6 +20,11 @@ const tryExec = (command: string): string | null => {
         return null;
     }
 };
+
+// AVIF and WebP copies of every PNG, which HtOptimizedImage offers to the browsers that support them
+const toWebp = (buffer: Buffer) => sharp(buffer).webp({ quality: 80, lossless: false }).toBuffer();
+const toAvif = (buffer: Buffer) =>
+    sharp(buffer).avif({ quality: 60, lossless: false, effort: 4, chromaSubsampling: '4:2:0' }).toBuffer();
 
 // The container build has no git history, so CI passes these in (`unknown` is the bake default)
 const fromEnv = (name: string) => (process.env[name] && process.env[name] !== 'unknown' ? process.env[name] : null);
@@ -43,6 +51,9 @@ export default defineConfig({
         singleQuote: true,
         ignorePatterns: ['**/*.md', 'resources/views/**'],
     },
+    resolve: {
+        alias: { '@img': resolve(import.meta.dirname, 'resources/img') },
+    },
     plugins: lazyPlugins(() => [
         laravel({
             input: 'resources/js/app.ts',
@@ -54,6 +65,12 @@ export default defineConfig({
         vue(),
         tailwindcss(),
         wgslVitePlugin(),
+        viteImagemin({
+            skipIfLarger: false,
+            plugins: { bypass: () => [] },
+            makeWebp: { plugins: { png: toWebp }, skipIfLargerThan: false },
+            makeAvif: { plugins: { png: toAvif }, skipIfLargerThan: false },
+        }),
     ]),
     test: {
         include: ['resources/js/**/*.test.ts'],

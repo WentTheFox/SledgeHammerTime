@@ -3,8 +3,8 @@
     "type": "module",
     "scripts": {
         "dev": "concurrently --kill-others --names server,queue,vite --prefix-colors blue,green,magenta \"pnpm run dev:server\" \"pnpm run dev:queue\" \"pnpm run dev:vite\"",
-        "dev:server": "nodemon --watch src --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
-        "dev:queue": "nodemon --watch src --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
+        "dev:server": "setup/dev/with-secrets.sh nodemon --watch src --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run\"",
+        "dev:queue": "setup/dev/with-secrets.sh nodemon --watch src --watch Cargo.toml --watch Cargo.lock --watch .env --ext rs,toml,lock,env --delay 300ms --signal SIGTERM --exec \"cargo run --quiet -- queue:work\"",
         "dev:vite": "vp dev",
         "build": "vp build",
         "build:ssr": "vp build && vp build --ssr",
@@ -52,10 +52,12 @@
         "@vitejs/plugin-vue": "^6.0.11",
         "@vue/server-renderer": "^3.5.45",
         "@went.tf/hammertime-css": "^2.1.2",
+        "@wentthefox-forks/vite-plugin-imagemin": "^2.2.2",
         "concurrently": "^10.0.6",
         "laravel-vite-plugin": "^3.2.0",
         "nodemon": "3.1.11",
         "sass": "^1.108.2",
+        "sharp": "^0.35.5",
         "vite-plus": "1.8.0",
         "vitest": "^5.1.1",
         "vue-tsc": "^3.3.14"

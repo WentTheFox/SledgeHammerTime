@@ -14,6 +14,9 @@ pub struct Site {
     #[env("CROWDIN_PROJECT_IDENTIFIER", default = "sledgehammertime")]
     pub crowdin_project_identifier: String,
 
+    #[env("DISCORD_INVITE_URL")]
+    pub discord_invite_url: Option<String>,
+
     #[env("APP_STATUS_PAGE_URL")]
     pub status_page_url: Option<String>,
 }
