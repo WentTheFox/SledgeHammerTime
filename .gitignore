@@ -26,6 +26,17 @@
 npm-debug.log
 yarn-error.log
 
+# Leftovers from the old PHP app (this checkout only; safe to delete)
+/vendor
+/bootstrap/cache
+/storage/framework
+/storage/debugbar
+/public/storage
+/public/.well-known/test.txt
+.phpstorm.meta.php
+_ide_helper*.php
+.phpunit.result.cache
+
 # generated files
 lang/php_*.json
 crowdin_report*.json5
