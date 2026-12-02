@@ -17,18 +17,18 @@
 name: Deploy
 
 on:
-  workflow_dispatch:
+    workflow_dispatch:
 
 concurrency:
-  group: deploy
-  cancel-in-progress: false
+    group: deploy
+    cancel-in-progress: false
 
 permissions: {}
 
 jobs:
-  sync:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 2
-    steps:
-      - name: Sync requested
-        run: echo "Sync of sledgehammertime-prod requested; the cluster receiver acts on GitHub's workflow_run webhook for this run."
+    sync:
+        runs-on: ubuntu-24.04
+        timeout-minutes: 2
+        steps:
+            - name: Sync requested
+              run: echo "Sync of sledgehammertime-prod requested; the cluster receiver acts on GitHub's workflow_run webhook for this run."

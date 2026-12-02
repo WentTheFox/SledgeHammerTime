@@ -1,316 +1,293 @@
 {
-  "version": 3,
-  "languages": {
-    "ar": {
-      "name": "Arabic",
-      "nativeName": "اللغة العربية",
-      "countryCode": "AE",
-      "emoji": "🇸🇦",
-      "rtl": true,
-      "calendarWeekdayFormat": "dddd"
-    },
-    "bg": {
-      "name": "Bulgarian",
-      "nativeName": "Български",
-      "countryCode": "BG",
-      "emoji": "🇧🇬"
-    },
-    "ca": {
-      "name": "Catalan",
-      "nativeName": "Català",
-      "countryCode": "ES-CA"
-    },
-    "zh-CN": {
-      "name": "Chinese Simplified",
-      "nativeName": "中文",
-      "countryCode": "CN",
-      "emoji": "🇨🇳",
-      "crowdinLocale": "zh-CN",
-      "laravelLocale": "zh_CN",
-      "dateFnsLocale": "zh-CN",
-      "calendarLabelFormat": "YYYY年MMM",
-      "calendarYearLabelFormat": "YYYY年"
-    },
-    "zh-TW": {
-      "name": "Chinese Traditional",
-      "nativeName": "繁體中文",
-      "countryCode": "TW",
-      "emoji": "🇹🇼",
-      "laravelLocale": "zh_TW",
-      "calendarLabelFormat": "YYYY年MMM",
-      "calendarYearLabelFormat": "YYYY年"
-    },
-    "hr": {
-      "name": "Croatian",
-      "nativeName": "Hrvatski",
-      "countryCode": "HR",
-      "emoji": "🇭🇷",
-      "weekendDays": [
-        0
-      ]
-    },
-    "cs": {
-      "name": "Czech",
-      "nativeName": "Čeština",
-      "countryCode": "CZ",
-      "emoji": "🇨🇿"
-    },
-    "nl": {
-      "name": "Dutch",
-      "nativeName": "Nederlands",
-      "countryCode": "NL",
-      "emoji": "🇳🇱",
-      "weekendDays": [
-        6,
-        0
-      ]
-    },
-    "en-GB": {
-      "name": "English, United Kingdom",
-      "nativeName": "English, UK",
-      "countryCode": "GB",
-      "emoji": "🇬🇧",
-      "laravelLocale": "en_GB"
-    },
-    "en": {
-      "name": "English, United States",
-      "nativeName": "English, US",
-      "countryCode": "US",
-      "emoji": "🇺🇸",
-      "dateFnsLocale": "en-US"
-    },
-    "fr": {
-      "name": "French",
-      "nativeName": "Français",
-      "countryCode": "FR",
-      "emoji": "🇫🇷"
-    },
-    "de": {
-      "name": "German",
-      "nativeName": "Deutsch",
-      "countryCode": "DE",
-      "emoji": "🇩🇪"
-    },
-    "el": {
-      "name": "Greek",
-      "nativeName": "Ελληνικά",
-      "countryCode": "GR",
-      "emoji": "🇬🇷"
-    },
-    "hi": {
-      "name": "Hindi",
-      "nativeName": "हिंदी",
-      "countryCode": "IN",
-      "emoji": "🇮🇳"
-    },
-    "he": {
-      "name": "Hebrew",
-      "nativeName": "עִברִית",
-      "countryCode": "IL",
-      "emoji": "🇮🇱",
-      "rtl": true,
-      "weekendDays": [
-        5,
-        6
-      ]
-    },
-    "hu": {
-      "name": "Hungarian",
-      "nativeName": "Magyar",
-      "countryCode": "HU",
-      "emoji": "🇭🇺",
-      "weekendDays": [
-        6,
-        0
-      ]
-    },
-    "id": {
-      "name": "Indonesian",
-      "nativeName": "Bahasa Indonesia",
-      "countryCode": "ID",
-      "emoji": "🇮🇩"
-    },
-    "it": {
-      "name": "Italian",
-      "nativeName": "Italiano",
-      "countryCode": "IT",
-      "emoji": "🇮🇹",
-      "weekendDays": [
-        6,
-        0
-      ]
-    },
-    "ja": {
-      "name": "Japanese",
-      "nativeName": "日本語",
-      "countryCode": "JP",
-      "emoji": "🇯🇵",
-      "calendarLabelFormat": "YYYY年MMMM",
-      "calendarYearLabelFormat": "YYYY年"
-    },
-    "ko": {
-      "name": "Korean",
-      "nativeName": "한국어",
-      "countryCode": "KR",
-      "emoji": "🇰🇷",
-      "calendarLabelFormat": "YYYY년 MMMM",
-      "calendarYearLabelFormat": "YYYY년"
-    },
-    "lv": {
-      "name": "Latvian",
-      "nativeName": "Latviski",
-      "countryCode": "LV",
-      "emoji": "🇱🇻"
-    },
-    "lt": {
-      "name": "Lithuanian",
-      "nativeName": "Lietuviškai",
-      "countryCode": "LT",
-      "emoji": "🇱🇹"
-    },
-    "ms": {
-      "name": "Malay",
-      "nativeName": "Bahasa Melayu",
-      "countryCode": "MY",
-      "emoji": "🇲🇾",
-      "firstDayOfWeek": 0,
-      "weekendDays": [
-        0
-      ],
-      "blueDay": 6
-    },
-    "mn": {
-      "name": "Mongolian",
-      "nativeName": "Монгол",
-      "countryCode": "MN"
-    },
-    "fa": {
-      "name": "Persian",
-      "nativeName": "فارسی",
-      "countryCode": "IR",
-      "emoji": "🇮🇷",
-      "rtl": true
-    },
-    "pl": {
-      "name": "Polish",
-      "nativeName": "Polski",
-      "countryCode": "PL",
-      "emoji": "🇵🇱",
-      "weekendDays": [
-        0
-      ]
-    },
-    "pt": {
-      "name": "Portuguese",
-      "nativeName": "Português",
-      "countryCode": "PT",
-      "crowdinLocale": "pt-PT",
-      "emoji": "🇵🇹",
-      "calendarWeekdayFormat": "ddd"
-    },
-    "pt-BR": {
-      "name": "Portuguese, Brazilian",
-      "nativeName": "Português do Brasil",
-      "countryCode": "BR",
-      "emoji": "🇧🇷",
-      "calendarWeekdayFormat": "ddd"
-    },
-    "ro": {
-      "name": "Romanian",
-      "nativeName": "Română",
-      "countryCode": "RO",
-      "emoji": "🇷🇴"
-    },
-    "ru": {
-      "name": "Russian",
-      "nativeName": "Русский",
-      "countryCode": "RU",
-      "emoji": "🇷🇺"
-    },
-    "sr": {
-      "name": "Serbian (Latin)",
-      "nativeName": "Srpski",
-      "countryCode": "RS",
-      "emoji": "🇷🇸",
-      "crowdinLocale": "sr-CS",
-      "weekendDays": [
-        6,
-        0
-      ],
-      "laravelLocale": "sr_Latin",
-      "dateFnsLocale": "sr-Latn"
-    },
-    "es": {
-      "name": "Spanish",
-      "nativeName": "Español",
-      "countryCode": "ES",
-      "emoji": "🇪🇸",
-      "crowdinLocale": "es-ES"
-    },
-    "sv": {
-      "name": "Swedish",
-      "nativeName": "Svenska",
-      "countryCode": "SE",
-      "emoji": "🇸🇪",
-      "crowdinLocale": "sv-SE",
-      "weekendDays": [
-        0
-      ]
-    },
-    "th": {
-      "name": "Thai",
-      "nativeName": "ไทย",
-      "countryCode": "TH",
-      "emoji": "🇹🇭"
-    },
-    "tr": {
-      "name": "Turkish",
-      "nativeName": "Türkçe",
-      "countryCode": "TR",
-      "emoji": "🇹🇷"
-    },
-    "uk": {
-      "name": "Ukrainian",
-      "nativeName": "Українська",
-      "countryCode": "UA",
-      "emoji": "🇺🇦"
-    },
-    "ur": {
-      "name": "Urdu (Pakistan)",
-      "nativeName": "اردو",
-      "countryCode": "PK",
-      "emoji": "🇵🇰",
-      "rtl": true
-    },
-    "vi": {
-      "name": "Vietnamese",
-      "nativeName": "Tiếng Việt",
-      "countryCode": "VN",
-      "emoji": "🇻🇳"
-    },
-    "da": {
-      "name": "Danish",
-      "nativeName": "Dansk",
-      "countryCode": "DK",
-      "emoji": "🇩🇰"
-    },
-    "nb": {
-      "name": "Norwegian",
-      "nativeName": "Norsk",
-      "countryCode": "NO",
-      "emoji": "🇳🇴"
-    },
-    "fi": {
-      "name": "Finnish",
-      "nativeName": "Suomi",
-      "countryCode": "FI",
-      "emoji": "🇫🇮"
-    },
-    "eo": {
-      "name": "Esperanto",
-      "nativeName": "Esperanto",
-      "countryCode": "EO",
-      "customFlag": true
+    "version": 3,
+    "languages": {
+        "ar": {
+            "name": "Arabic",
+            "nativeName": "اللغة العربية",
+            "countryCode": "AE",
+            "emoji": "🇸🇦",
+            "rtl": true,
+            "calendarWeekdayFormat": "dddd"
+        },
+        "bg": {
+            "name": "Bulgarian",
+            "nativeName": "Български",
+            "countryCode": "BG",
+            "emoji": "🇧🇬"
+        },
+        "ca": {
+            "name": "Catalan",
+            "nativeName": "Català",
+            "countryCode": "ES-CA"
+        },
+        "zh-CN": {
+            "name": "Chinese Simplified",
+            "nativeName": "中文",
+            "countryCode": "CN",
+            "emoji": "🇨🇳",
+            "crowdinLocale": "zh-CN",
+            "laravelLocale": "zh_CN",
+            "dateFnsLocale": "zh-CN",
+            "calendarLabelFormat": "YYYY年MMM",
+            "calendarYearLabelFormat": "YYYY年"
+        },
+        "zh-TW": {
+            "name": "Chinese Traditional",
+            "nativeName": "繁體中文",
+            "countryCode": "TW",
+            "emoji": "🇹🇼",
+            "laravelLocale": "zh_TW",
+            "calendarLabelFormat": "YYYY年MMM",
+            "calendarYearLabelFormat": "YYYY年"
+        },
+        "hr": {
+            "name": "Croatian",
+            "nativeName": "Hrvatski",
+            "countryCode": "HR",
+            "emoji": "🇭🇷",
+            "weekendDays": [0]
+        },
+        "cs": {
+            "name": "Czech",
+            "nativeName": "Čeština",
+            "countryCode": "CZ",
+            "emoji": "🇨🇿"
+        },
+        "nl": {
+            "name": "Dutch",
+            "nativeName": "Nederlands",
+            "countryCode": "NL",
+            "emoji": "🇳🇱",
+            "weekendDays": [6, 0]
+        },
+        "en-GB": {
+            "name": "English, United Kingdom",
+            "nativeName": "English, UK",
+            "countryCode": "GB",
+            "emoji": "🇬🇧",
+            "laravelLocale": "en_GB"
+        },
+        "en": {
+            "name": "English, United States",
+            "nativeName": "English, US",
+            "countryCode": "US",
+            "emoji": "🇺🇸",
+            "dateFnsLocale": "en-US"
+        },
+        "fr": {
+            "name": "French",
+            "nativeName": "Français",
+            "countryCode": "FR",
+            "emoji": "🇫🇷"
+        },
+        "de": {
+            "name": "German",
+            "nativeName": "Deutsch",
+            "countryCode": "DE",
+            "emoji": "🇩🇪"
+        },
+        "el": {
+            "name": "Greek",
+            "nativeName": "Ελληνικά",
+            "countryCode": "GR",
+            "emoji": "🇬🇷"
+        },
+        "hi": {
+            "name": "Hindi",
+            "nativeName": "हिंदी",
+            "countryCode": "IN",
+            "emoji": "🇮🇳"
+        },
+        "he": {
+            "name": "Hebrew",
+            "nativeName": "עִברִית",
+            "countryCode": "IL",
+            "emoji": "🇮🇱",
+            "rtl": true,
+            "weekendDays": [5, 6]
+        },
+        "hu": {
+            "name": "Hungarian",
+            "nativeName": "Magyar",
+            "countryCode": "HU",
+            "emoji": "🇭🇺",
+            "weekendDays": [6, 0]
+        },
+        "id": {
+            "name": "Indonesian",
+            "nativeName": "Bahasa Indonesia",
+            "countryCode": "ID",
+            "emoji": "🇮🇩"
+        },
+        "it": {
+            "name": "Italian",
+            "nativeName": "Italiano",
+            "countryCode": "IT",
+            "emoji": "🇮🇹",
+            "weekendDays": [6, 0]
+        },
+        "ja": {
+            "name": "Japanese",
+            "nativeName": "日本語",
+            "countryCode": "JP",
+            "emoji": "🇯🇵",
+            "calendarLabelFormat": "YYYY年MMMM",
+            "calendarYearLabelFormat": "YYYY年"
+        },
+        "ko": {
+            "name": "Korean",
+            "nativeName": "한국어",
+            "countryCode": "KR",
+            "emoji": "🇰🇷",
+            "calendarLabelFormat": "YYYY년 MMMM",
+            "calendarYearLabelFormat": "YYYY년"
+        },
+        "lv": {
+            "name": "Latvian",
+            "nativeName": "Latviski",
+            "countryCode": "LV",
+            "emoji": "🇱🇻"
+        },
+        "lt": {
+            "name": "Lithuanian",
+            "nativeName": "Lietuviškai",
+            "countryCode": "LT",
+            "emoji": "🇱🇹"
+        },
+        "ms": {
+            "name": "Malay",
+            "nativeName": "Bahasa Melayu",
+            "countryCode": "MY",
+            "emoji": "🇲🇾",
+            "firstDayOfWeek": 0,
+            "weekendDays": [0],
+            "blueDay": 6
+        },
+        "mn": {
+            "name": "Mongolian",
+            "nativeName": "Монгол",
+            "countryCode": "MN"
+        },
+        "fa": {
+            "name": "Persian",
+            "nativeName": "فارسی",
+            "countryCode": "IR",
+            "emoji": "🇮🇷",
+            "rtl": true
+        },
+        "pl": {
+            "name": "Polish",
+            "nativeName": "Polski",
+            "countryCode": "PL",
+            "emoji": "🇵🇱",
+            "weekendDays": [0]
+        },
+        "pt": {
+            "name": "Portuguese",
+            "nativeName": "Português",
+            "countryCode": "PT",
+            "crowdinLocale": "pt-PT",
+            "emoji": "🇵🇹",
+            "calendarWeekdayFormat": "ddd"
+        },
+        "pt-BR": {
+            "name": "Portuguese, Brazilian",
+            "nativeName": "Português do Brasil",
+            "countryCode": "BR",
+            "emoji": "🇧🇷",
+            "calendarWeekdayFormat": "ddd"
+        },
+        "ro": {
+            "name": "Romanian",
+            "nativeName": "Română",
+            "countryCode": "RO",
+            "emoji": "🇷🇴"
+        },
+        "ru": {
+            "name": "Russian",
+            "nativeName": "Русский",
+            "countryCode": "RU",
+            "emoji": "🇷🇺"
+        },
+        "sr": {
+            "name": "Serbian (Latin)",
+            "nativeName": "Srpski",
+            "countryCode": "RS",
+            "emoji": "🇷🇸",
+            "crowdinLocale": "sr-CS",
+            "weekendDays": [6, 0],
+            "laravelLocale": "sr_Latin",
+            "dateFnsLocale": "sr-Latn"
+        },
+        "es": {
+            "name": "Spanish",
+            "nativeName": "Español",
+            "countryCode": "ES",
+            "emoji": "🇪🇸",
+            "crowdinLocale": "es-ES"
+        },
+        "sv": {
+            "name": "Swedish",
+            "nativeName": "Svenska",
+            "countryCode": "SE",
+            "emoji": "🇸🇪",
+            "crowdinLocale": "sv-SE",
+            "weekendDays": [0]
+        },
+        "th": {
+            "name": "Thai",
+            "nativeName": "ไทย",
+            "countryCode": "TH",
+            "emoji": "🇹🇭"
+        },
+        "tr": {
+            "name": "Turkish",
+            "nativeName": "Türkçe",
+            "countryCode": "TR",
+            "emoji": "🇹🇷"
+        },
+        "uk": {
+            "name": "Ukrainian",
+            "nativeName": "Українська",
+            "countryCode": "UA",
+            "emoji": "🇺🇦"
+        },
+        "ur": {
+            "name": "Urdu (Pakistan)",
+            "nativeName": "اردو",
+            "countryCode": "PK",
+            "emoji": "🇵🇰",
+            "rtl": true
+        },
+        "vi": {
+            "name": "Vietnamese",
+            "nativeName": "Tiếng Việt",
+            "countryCode": "VN",
+            "emoji": "🇻🇳"
+        },
+        "da": {
+            "name": "Danish",
+            "nativeName": "Dansk",
+            "countryCode": "DK",
+            "emoji": "🇩🇰"
+        },
+        "nb": {
+            "name": "Norwegian",
+            "nativeName": "Norsk",
+            "countryCode": "NO",
+            "emoji": "🇳🇴"
+        },
+        "fi": {
+            "name": "Finnish",
+            "nativeName": "Suomi",
+            "countryCode": "FI",
+            "emoji": "🇫🇮"
+        },
+        "eo": {
+            "name": "Esperanto",
+            "nativeName": "Esperanto",
+            "countryCode": "EO",
+            "customFlag": true
+        }
     }
-  }
 }

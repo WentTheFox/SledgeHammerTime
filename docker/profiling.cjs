@@ -5,19 +5,23 @@
 const serverAddress = process.env.PYROSCOPE_SERVER_ADDRESS;
 
 if (serverAddress) {
-  const Pyroscope = require('@pyroscope/nodejs');
-  // Same value as the deployment.environment of the traces, so profiles and traces are filtered the same way
-  const resourceEnvironment = /(?:^|,)deployment\.environment=([^,]+)/.exec(process.env.OTEL_RESOURCE_ATTRIBUTES || '')?.[1];
-  const tags = { env: process.env.PYROSCOPE_ENVIRONMENT || resourceEnvironment || process.env.NODE_ENV || 'production' };
-  if (process.env.GIT_COMMIT_HASH) {
-    tags.version = process.env.GIT_COMMIT_HASH;
-  }
-  Pyroscope.init({
-    serverAddress,
-    appName: process.env.PYROSCOPE_APPLICATION_NAME || 'sledgehammertime-ssr',
-    tags,
-    flushIntervalMs: Number(process.env.PYROSCOPE_FLUSH_INTERVAL_MS) || undefined,
-    wall: { collectCpuTime: true },
-  });
-  Pyroscope.start();
+    const Pyroscope = require('@pyroscope/nodejs');
+    // Same value as the deployment.environment of the traces, so profiles and traces are filtered the same way
+    const resourceEnvironment = /(?:^|,)deployment\.environment=([^,]+)/.exec(
+        process.env.OTEL_RESOURCE_ATTRIBUTES || '',
+    )?.[1];
+    const tags = {
+        env: process.env.PYROSCOPE_ENVIRONMENT || resourceEnvironment || process.env.NODE_ENV || 'production',
+    };
+    if (process.env.GIT_COMMIT_HASH) {
+        tags.version = process.env.GIT_COMMIT_HASH;
+    }
+    Pyroscope.init({
+        serverAddress,
+        appName: process.env.PYROSCOPE_APPLICATION_NAME || 'sledgehammertime-ssr',
+        tags,
+        flushIntervalMs: Number(process.env.PYROSCOPE_FLUSH_INTERVAL_MS) || undefined,
+        wall: { collectCpuTime: true },
+    });
+    Pyroscope.start();
 }

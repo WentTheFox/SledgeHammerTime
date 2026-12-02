@@ -4,9 +4,9 @@
 import { register } from 'node:module';
 
 const enabled =
-  (process.env.OTEL_EXPORTER_OTLP_ENDPOINT || process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT) &&
-  process.env.OTEL_SDK_DISABLED !== 'true';
+    (process.env.OTEL_EXPORTER_OTLP_ENDPOINT || process.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT) &&
+    process.env.OTEL_SDK_DISABLED !== 'true';
 
 if (enabled) {
-  register('@opentelemetry/instrumentation/hook.mjs', import.meta.url);
+    register('@opentelemetry/instrumentation/hook.mjs', import.meta.url);
 }

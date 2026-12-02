@@ -1,0 +1,37 @@
+use laravel::model::model;
+use laravel::str::Uuid;
+use laravel::time::Timestamp;
+use laravel::time::civil::Date;
+
+/// How often a command was run, or an option used, on a day. What was recorded before there were sources belongs to the bot.
+#[model(table = "telemetry_usage")]
+pub struct TelemetryUsage {
+    #[key]
+    pub id: Uuid,
+    pub source_type: String,
+    pub source_id: String,
+    #[default]
+    pub source: String,
+    pub date: Date,
+    pub value: i32,
+}
+
+impl TelemetryUsage {
+    pub fn for_display(&self) -> serde_json::Value {
+        serde_json::json!({ "date": self.date.to_string(), "value": self.value, "source": self.source })
+    }
+}
+
+/// A webhook call from Discord that the bot answered. A fresh row is one request, and its averages are its own duration.
+#[model(table = "webhook_deliveries")]
+pub struct WebhookDelivery {
+    #[key]
+    pub id: Uuid,
+    pub occurred_at: Timestamp,
+    #[default]
+    pub request_count: i32,
+    #[default]
+    pub error_count: i32,
+    pub avg_duration_ms: f64,
+    pub p95_duration_ms: f64,
+}

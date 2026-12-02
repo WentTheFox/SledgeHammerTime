@@ -1,658 +1,658 @@
 {
-  "addApp": {
-    "title": "Seleccione dónde quiere agregar la aplicación",
-    "user": {
-      "title": "Añadir a Mis Aplicaciones",
-      "description": "¡Usa esta aplicación en todas partes!"
-    },
-    "guild": {
-      "title": "Añadir al servidor",
-      "description": "Personaliza tu servidor añadiendo esta aplicación"
-    }
-  },
-  "analytics": {
-    "heading": "Análisis de Vista de Página",
-    "description": "{count, plural, one {Esta página muestra métricas básicas (almacenadas y presentadas de forma anónima) sobre el total de visitas a la aplicación en el último día.} other {Esta página muestra métricas básicas (almacenadas y presentadas de forma anónima) sobre el total de visitas a la aplicación en los últimos # días.}}",
-    "collectionMethod": "Los datos se recopilan en el lado del servidor, basándose en las respuestas enviadas a un conjunto limitado de páginas. Las vistas de las páginas se registran individualmente, pero se agregan diariamente por un proceso en segundo plano.",
-    "lastUpdated": "La información en esta página se almacena en caché durante un corto período de tiempo para reducir la carga del servidor. Los datos que ves fueron actualizados por última vez <t1></t1>.",
-    "charts": {
-      "dailyTotal": "Total de páginas vistas diariamente",
-      "breakdown": "Desglose de vistas a la página",
-      "byPage": "Por Páginas",
-      "byLanguage": "Por Idioma"
-    },
-    "values": {
-      "unknown": "Desconocido"
-    }
-  },
-  "api": {
-    "heading": "Acceso API",
-    "description": "Genera marcas de tiempo y modifica la configuración de tu aplicación desde tus propios programas. Cada punto de acceso se corresponde con un comando de la aplicación, y las solicitudes se ajustan a la configuración de la cuenta de Discord para la que se creó la clave.",
-    "overview": {
-      "baseUrl": "URL base",
-      "reference": "Referencia interactiva",
-      "spec": "Especificación OpenAPI"
-    },
-    "keys": {
-      "loginPrompt": "Inicia sesión para crear claves API. Estas claves funcionan como una de las cuentas de Discord vinculadas a tu perfil."
-    },
-    "usage": {
-      "heading": "Uso de la API",
-      "authentication": "Envíe su clave como token de portador en el encabezado «Authorization» de cada solicitud.",
-      "example": "Esto devuelve la marca de tiempo correspondiente a las 18:30 de hoy en su zona horaria guardada. La clave que aparece en los ejemplos es ficticia; utilice la suya propia:",
-      "limits": "Las solicitudes están sujetas a un límite de frecuencia por clave. Los encabezados «RateLimit» de cada respuesta le indican cuál es su situación actual, y una respuesta 429 incluye un encabezado «Retry-After».",
-      "statistics": "Las ejecuciones se contabilizan como comandos de la aplicación, y la respuesta indica de qué ejecución se trata, a menos que haya desactivado la telemetría en la configuración de la aplicación."
-    },
-    "permissions": {
-      "heading": "Permisos",
-      "description": "Una clave tiene los permisos con los que fue creada, y el resto de esta página se refiere a ellos por estos códigos.",
-      "me": "Cada clave puede llamar a <t1></t1>, independientemente de sus permisos, para averiguar cuáles tiene.",
-      "columns": {
-        "permission": "Permisos",
-        "allows": "Permite"
-      },
-      "scopes": {
-        "timestamps:create": "Generar marcas de tiempo con los puntos de conexión de marcas de tiempo y herramientas MCP, actuando como la cuenta de Discord que representa la clave.",
-        "settings:read": "Leer la configuración de la aplicación de esa cuenta.",
-        "settings:write": "Cambiar la configuración de la aplicación de esa cuenta, únicamente los campos que se envíen."
-      }
-    },
-    "reference": {
-      "heading": "Referencia de puntos de conexión",
-      "description": "Cada punto de conexión con los campos que recibe y las respuestas que devuelve. Esto se lee desde la especificación OpenAPI del servidor de la API, por lo que siempre coincide con la versión que se está ejecutando.",
-      "errors": "Errores",
-      "errorsDescription": "Todas las respuestas de error incluyen este cuerpo. El código de estado indica de qué tipo de error se trata, y «error.code» especifica el motivo exacto.",
-      "optional": "opcional",
-      "unavailable": "No ha sido posible cargar la referencia en este momento. La referencia interactiva contiene la misma información.",
-      "permission": "Permisos",
-      "anyKey": "Cualquier clave válida",
-      "noKey": "No se requiere clave",
-      "requestBody": "Cuerpo de la solicitud (JSON)",
-      "responses": "Respuestas",
-      "nullable": "Can be null"
-    },
-    "mcp": {
-      "heading": "Uso del servidor MCP",
-      "description": "El servidor MCP utiliza el protocolo de transporte HTTP «Streamable» y las mismas claves. Ofrece una herramienta por comando, además de opciones de configuración, y únicamente aquellas herramientas que permitan los permisos de tu clave.",
-      "url": "URL del servidor",
-      "placeholderKey": "La clave que aparece en los ejemplos siguientes es ficticia; no funcionará. Sustitúyala por una de sus propias claves.",
-      "claudeCode": "Añádelo a Claude Code con:",
-      "otherClients": "Otros clientes utilizan una configuración similar, con la URL y un encabezado «Authorization»:"
-    }
-  },
-  "botInfo": {
-    "heading": "Aplicación de Discord",
-    "description": "La aplicación HammerTime te permite obtener códigos de marca de tiempo fáciles de copiar desde la interfaz de usuario de Discord usando comandos de barra y menú contextual.",
-    "customizeSettingsGuest": "Parte de su funcionalidad también puede personalizarse <t1>iniciando sesión</t1>, y luego visitando la página <t3>Ajustes de la aplicación</t3> (también disponible haciendo clic en tu nombre de usuario en la barra lateral).",
-    "customizeSettingsAuthenticated": "Parte de su funcionalidad también puede personalizarse visitando la página <t1>Ajustes de la aplicación</t1> (también disponible haciendo clic en tu nombre de usuario en la barra lateral).",
-    "addAppLead": "Agrega la aplicación a tu servidor o tu cuenta y úsala cuando necesites una marca de tiempo pero no quieras abrir el navegador.",
-    "appDiscoveryLead": "La aplicación se puede encontrar en la página de descubrimiento de aplicaciones de Discord, que puedes consultar aquí:",
-    "appDiscoveryCta": "Ver en descubrimiento de aplicaciones",
-    "shareableLink": "También puedes compartir el enlace de abajo con otros, lo que les permitirá agregar la aplicación sin distracciones adicionales:",
-    "webhookDeliveryStats": {
-      "title": "Tiempos de entrega de webhooks",
-      "description": "{count, plural, one {La aplicación opera detrás del punto de conexión de interacciones HTTP de Discord, lo que significa que cada respuesta debe enviarse dentro de un plazo estricto. A continuación se muestra la velocidad de respuesta y la frecuencia de los fallos durante la última hora.} other {La aplicación opera detrás del punto de conexión de interacciones HTTP de Discord, lo que significa que cada respuesta debe enviarse dentro de un plazo estricto. A continuación se muestra la velocidad de respuesta y la frecuencia de los fallos durante las últimas # horas.}}",
-      "noData": "Aún no se han registrado datos de entrega.",
-      "latencyChartTitle": "Tiempo de respuesta",
-      "latencyAvgLabel": "Promedio",
-      "latencyP95Label": "Percentil 95",
-      "latencyMedianLabel": "Mediana",
-      "latencyLimitLabel": "Límite de respuesta de Discord",
-      "healthChartTitle": "Estado de salud de la aplicación",
-      "successRateLabel": "Tasa de éxito"
-    },
-    "commandsReference": {
-      "title": "Referencia de comandos",
-      "description": "A continuación encontrarás una lista de todos los comandos y sus opciones para tu referencia. Esta página actualmente muestra las mismas descripciones que verías en Discord mientras ejecutas el comando, pero podría ampliarse con información adicional y ejemplos más adelante.",
-      "commandType": "Tipo",
-      "commandTypeNames": {
-        "1": "comando de barra",
-        "2": "user context menu command",
-        "3": "comando de menú contextual de mensaje"
-      },
-      "totalExecutions": "Número total de veces ejecutado (desde que empezamos a contar)",
-      "shortDescription": "Descripción corta",
-      "commandOptions": "Opciones",
-      "requiredOption": "Requerido",
-      "removedOption": "Eliminado",
-      "optionType": "Tipo",
-      "optionTypes": {
-        "1": "Sub-command",
-        "2": "Sub-command Group",
-        "3": "Cadena de texto",
-        "4": "Número entero",
-        "5": "Booleano",
-        "6": "Usuario",
-        "7": "Channel",
-        "8": "Role",
-        "9": "Mentionable",
-        "10": "Número",
-        "11": "Attachment"
-      },
-      "totalUses": "Número total de veces usado (desde que empezamos a contar)",
-      "values": "Valores",
-      "valuesBetween": "<t0></t0>–<t2></t2>",
-      "minValue": "Valor mínimo",
-      "maxValue": "Maximum value",
-      "length": "Longitud",
-      "lengthBetween": "<t0></t0>–<t2></t2>",
-      "minLength": "Longitud mínima",
-      "maxLength": "Maximum length",
-      "choices": "Valores posibles:",
-      "usageGraphNoData": "No se encontraron datos de uso recientes",
-      "usageSources": {
-        "discord-bot": "Aplicación de Discord",
-        "api": "API",
-        "mcp": "MCP"
-      },
-      "additionalDescription": {
-        "commands": {
-          "in": "Debes especificar al menos un componente de tiempo para cambiar",
-          "ago": "Debes especificar al menos un componente de tiempo para cambiar",
-          "add": "Debes especificar al menos un componente de tiempo para cambiar",
-          "subtract": "Debes especificar al menos un componente de tiempo para cambiar",
-          "Message Sent": "Proporciona la sintaxis de marca de tiempo para el momento en que se envió un mensaje",
-          "Message Last Edited": "Proporciona la sintaxis de marca de tiempo para el momento en que un mensaje fue editado por última vez",
-          "Extract Timestamps": "Proporciona una lista de todas las marcas de tiempo dinámicas encontradas en un mensaje específico"
+    "addApp": {
+        "title": "Seleccione dónde quiere agregar la aplicación",
+        "user": {
+            "title": "Añadir a Mis Aplicaciones",
+            "description": "¡Usa esta aplicación en todas partes!"
+        },
+        "guild": {
+            "title": "Añadir al servidor",
+            "description": "Personaliza tu servidor añadiendo esta aplicación"
         }
-      }
-    }
-  },
-  "botSettings": {
-    "title": "Ajustes de la aplicación",
-    "description": "A continuación puedes ver tu configuración actual en la aplicación HammerTime para cada cuenta conectada.",
-    "learnMore": "¿No sabes qué es la aplicación o tienes curiosidad sobre lo que puede hacer? Visita el enlace de <t1>Discord App</t1> para obtener más información.",
-    "advancedSettings": {
-      "toggleText": "Ajustes avanzados"
     },
-    "defaultOption": "Predeterminado",
-    "fields": {
-      "timezone": {
-        "displayName": "Zona Horaria"
-      },
-      "format": {
-        "displayName": "Formato"
-      },
-      "formatMinimalReply": {
-        "displayName": "Respuesta de solo vista previa al usar la opción de formato"
-      },
-      "columns": {
-        "displayName": "Columnas"
-      },
-      "ephemeral": {
-        "displayName": "Efímero"
-      },
-      "header": {
-        "displayName": "Encabezado"
-      },
-      "boldPreview": {
-        "displayName": "Formatear vista previa en negrita"
-      },
-      "defaultAtHour": {
-        "displayName": "Opción \"{hourOptionName}\" predeterminada para el comando /{atCommandName}"
-      },
-      "defaultAtMinute": {
-        "displayName": "Opción \"{minuteOptionName}\" predeterminada para el comando /{atCommandName}"
-      },
-      "defaultAtSecond": {
-        "displayName": "Opción \"{secondOptionName}\" predeterminada para el comando /{atCommandName}"
-      },
-      "telemetry": {
-        "displayName": "Permitir recopilación de telemetría",
-        "explanation": "Esto es completamente opcional y no afecta tu capacidad de usar el bot. Consulta la página <t1></t1> para más detalles."
-      },
-      "defaultAt12Hour": {
-        "displayName": "Opción \"{hourOptionName}\" predeterminada para el comando /{at12CommandName}"
-      }
-    },
-    "saveSuccess": "Tu configuración se ha guardado correctamente."
-  },
-  "design": {
-    "title": "Lenguaje de diseño"
-  },
-  "global": {
-    "seoDescription": "Genera marcas de tiempo para mensajes de chat de Discord",
-    "changeLanguage": "Cambiar Idioma",
-    "notFound": {
-      "heading": "Página no encontrada",
-      "content": "No hay resultados para mostrar.",
-      "suggestions": {
-        "heading": "¿Buscando algo más?",
-        "description": "Aquí van algunas páginas que te pueden ayudar:",
-        "picker": "Selector de Marcas de Tiempo",
-        "botInfoDescription": "Información sobre la aplicación de Discord y comandos disponibles",
-        "discordCta": "¿Crees que falta algo? Únete al servidor de Discord y háznoslo saber.",
-        "discordButton": "Unirse al Servidor de Discord"
-      }
-    },
-    "maintenanceMode": {
-      "heading": "Modo de mantenimiento",
-      "content": {
-        "pleaseWait": "La aplicación se está actualizando actualmente, por favor intenta de nuevo en unos segundos.",
-        "joinSupportServer": "Si el problema persiste por más de unos minutos, por favor únete al servidor de soporte de Discord y avísanos.",
-        "contactDeveloper": "Si el problema persiste por más de unos minutos, por favor contacta al desarrollador y avísale."
-      },
-      "autoReload": "La página se recargará automáticamente <t1></t1>",
-      "reloadButton": "Recargar manualmente",
-      "supportServerButton": "Servidor de soporte",
-      "contactDeveloperButton": "Contactar al desarrollador",
-      "statusPageButton": "Página de Estado"
-    },
-    "incompleteTranslations": "Las traducciones están incompletas",
-    "contributeTranslations": "Contribuye",
-    "timezoneBadge": {
-      "currently": "Observado actualmente",
-      "atPickedDate": "Observado en el momento elegido",
-      "currentlyAndAtPickedDate": "Observado actualmente y en el momento elegido"
-    },
-    "copyToClipboard": "Copiar al portapapeles",
-    "copiedToClipboard": "¡Copiado al portapapeles!",
-    "jsDisabled": {
-      "title": "JavaScript es necesario",
-      "body": "Su navegador no soporta JavaScript o está actualmente deshabilitado. Algunos navegadores deshabilitan JavaScript por defecto por razones de seguridad, pero es necesario para esta aplicación. Por favor, actívelo y actualice la página o utilice un navegador diferente."
-    },
-    "privacyUpdated": {
-      "title": "Privacy Policy updated.",
-      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
-    },
-    "requestFailed": {
-      "title": "Something went wrong.",
-      "body": "If it keeps happening, include this reference when you report the problem:"
-    },
-    "readOnly": {
-      "title": "Read-only mode.",
-      "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
-    },
-    "nav": {
-      "menu": "Menú",
-      "botSettings": "Ajustes de la aplicación",
-      "profile": "Perfil",
-      "api": "API",
-      "legal": "Información legal",
-      "analytics": "Analíticas"
-    },
-    "sidebar": {
-      "inputSettings": {
-        "title": "Ajustes de entrada",
-        "naturalLanguageInput": {
-          "label": "Campo de entrada @time",
-          "description": "Permite manipular la marca de tiempo seleccionada con lenguaje natural (ej. «en 5 horas») mediante un campo de entrada de texto libre adicional. Similar a la nueva etiqueta @time de Discord. Solo se admite un número limitado de idiomas."
+    "analytics": {
+        "heading": "Análisis de Vista de Página",
+        "description": "{count, plural, one {Esta página muestra métricas básicas (almacenadas y presentadas de forma anónima) sobre el total de visitas a la aplicación en el último día.} other {Esta página muestra métricas básicas (almacenadas y presentadas de forma anónima) sobre el total de visitas a la aplicación en los últimos # días.}}",
+        "collectionMethod": "Los datos se recopilan en el lado del servidor, basándose en las respuestas enviadas a un conjunto limitado de páginas. Las vistas de las páginas se registran individualmente, pero se agregan diariamente por un proceso en segundo plano.",
+        "lastUpdated": "La información en esta página se almacena en caché durante un corto período de tiempo para reducir la carga del servidor. Los datos que ves fueron actualizados por última vez <t1></t1>.",
+        "charts": {
+            "dailyTotal": "Total de páginas vistas diariamente",
+            "breakdown": "Desglose de vistas a la página",
+            "byPage": "Por Páginas",
+            "byLanguage": "Por Idioma"
         },
-        "customDateInput": {
-          "label": "Entrada de fecha personalizada",
-          "description": "Reemplaza la entrada de fecha predeterminada del navegador con una personalizada."
-        },
-        "customTimeInput": {
-          "label": "Entrada de hora personalizada",
-          "description": "Reemplaza la entrada de hora predeterminada del navegador con una personalizada. Esto es especialmente útil si tienes problemas para seleccionar la hora en navegadores móviles."
-        },
-        "separateInputs": {
-          "label": "Entradas separadas",
-          "description": "Muestra dos entradas diferentes para la fecha y la hora en lugar de una combinada (que no es compatible con algunos navegadores)"
-        },
-        "flatUi": {
-          "label": "Aplanar interfaz",
-          "description": "Desactivar efectos de sombra y altura en campos de entrada y botones"
-        },
-        "timezoneStickyHeaders": {
-          "label": "Cabeceras de grupos de zonas horarias",
-          "description": "Mostrar cabeceras de grupo pegajosas (por ejemplo, América, Europa) en el desplegable del selector de zona horaria."
-        },
-        "hourCycle": {
-          "label": "Formato de hora",
-          "description": "Cambia como se muestra la hora en toda la aplicación, incluyendo la entrada de hora personalizada y las previsualizaciones.",
-          "options": {
-            "default": "Lenguaje por defecto",
-            "h12": "12-hora",
-            "h24": "24-hora"
-          }
-        },
-        "firstDayOfWeek": {
-          "label": "Primer día de la semana",
-          "description": "Cambie qué día debe considerarse el primer día de la semana en el calendario de la entrada de fecha personalizada.",
-          "options": {
-            "default": "Lenguaje por defecto"
-          }
-        },
-        "advancedSettings": "Configuración de entrada avanzada"
-      },
-      "timeSync": {
-        "title": "Sincronización de hora",
-        "status": {
-          "syncing": "El reloj de tu sistema se está sincronizando actualmente con nuestros servidores, por favor espera.",
-          "accurate": "El reloj del sistema es preciso.",
-          "potentiallyWrong": "El reloj de tu sistema podría estar mal.",
-          "value": "La diferencia entre la hora local y la del servidor es {offset}."
-        },
-        "details": "Detalles",
-        "syncButtonLabel": "Sincronizar",
-        "roundTripDuration": "Duración del viaje de ida y vuelta",
-        "t0": "La marca de tiempo del cliente en el momento de la transmisión de la solicitud",
-        "t1": "La marca de tiempo del servidor en la recepción de la solicitud",
-        "t2": "La marca de tiempo del servidor en la transmisión de la respuesta",
-        "t3": "La marca de tiempo del cliente en la recepción de la respuesta",
-        "timestampValue": "{value} s",
-        "offsetAmount": "{offset} ms",
-        "networkOffsetCell": "Desfase detectado (a través de la red)"
-      },
-      "localSettings": {
-        "title": "Configuración local"
-      },
-      "credits": {
-        "title": "Créditos",
-        "developedBy": "Desarrollado por <t1></t1>",
-        "using": "Utilizando <t1></t1>",
-        "fontAwesomeFree": "Font Awesome Free",
-        "laravel": "Laravel",
-        "vueJs": "Vue.js",
-        "dateFns": "date-fns",
-        "vueTippy": "VueTippy",
-        "chrono": "chrono",
-        "hammerTimeCss": "HammerTimeCSS",
-        "translatedBy": "Traducciones por <t1></t1>",
-        "openSourceSoftware": "Software de código abierto",
-        "viewSourceCode": "Ver código fuente",
-        "notAffiliated": "Este proyecto no está afiliado con Discord.",
-        "status": "Estado del Servicio"
-      },
-      "themeButton": {
-        "dark": "Tema oscuro",
-        "light": "Tema claro",
-        "system": "Usar tema del sistema"
-      }
-    },
-    "designEditor": {
-      "title": "Editor de diseño",
-      "description": "Puedes ajustar muchos aspectos de la apariencia del sitio web usando los campos en la tabla de abajo. Los nombres de las variables están basados en identificadores del código y por lo tanto no pueden ser traducidos. Los valores se restablecerán al actualizar la página.",
-      "designPageLink": "Página de diseño",
-      "exportInfo": "Puedes exportar tus cambios a un archivo UserStyle, que puede usarse con una extensión como <t1>Stylus</t1> para personalizar la apariencia de la aplicación permanentemente. Ten en cuenta, sin embargo, que estas variables pueden cambiar en cualquier momento, requiriendo que actualices manualmente tus estilos personalizados.",
-      "export": "Exportar como UserStyle",
-      "variableColumnHeader": "Variable CSS",
-      "valueColumnHeader": "Valor"
-    }
-  },
-  "legal": {
-    "translations": {
-      "title": "Contenido traducido",
-      "text": "Este proyecto contiene traducciones realizadas por traductores voluntarios y otros miembros de la comunidad. Estas traducciones se proporcionan para la conveniencia de los usuarios y pueden no estar siempre completamente actualizadas. En todos los casos, se considera vigente la <t1>versión en el idioma original</t1> de esta página."
-    },
-    "lastUpdated": "Última actualización: <t1></t1>",
-    "privacy": {
-      "heading": "Política de Privacidad",
-      "operator": "<t0></t0> (\"nosotros\", \"nuestro\", \"nos\", o \"Desarrollador\") opera el sitio web HammerTime (el \"Sitio\") y HammerTimeBot (el \"Bot\", o \"Aplicación\"), colectivamente el Proyecto HammerTime (el \"Proyecto\"). Esta página te informa sobre nuestras políticas respecto a la recopilación, uso y divulgación de Información Personal que recibimos de los usuarios del Proyecto (\"tú\", \"Usuario\", o colectivamente \"Usuarios\").",
-      "notAffiliated": "Aunque el nombre \"HammerTime\" (\"Nombre del Proyecto\") se deriva del antiguo nombre \"Hammer & Chisel\" de Discord, Inc. (\"Discord\")<t1></t1>, el Proyecto no está afiliado de ninguna manera con Discord, ni con M.C. Hammer, cuya canción<t3></t3> presenta esta frase de manera destacada. El Desarrollador no posee ninguna marca registrada ni derechos de autor sobre el Nombre del Proyecto.",
-      "infoCollection": {
-        "heading": "Recopilación y Uso de Información",
-        "pii": "Al usar el Proyecto, no te pedimos ni te animamos a proporcionarnos ninguna Información de Identificación Personal (\"PII\", \"Información Personal\") que pueda usarse para identificarte como individuo. La PII puede incluir, pero no se limita a: tu nombre, fecha de nacimiento, números de identificación nacional, ubicación, número de teléfono.",
-        "auth": "El inicio de sesión se proporciona usando la API OAuth 2 de Discord (\"API\") que también está protegida mediante HTTPS. Durante el proceso de autenticación OAuth, nuestro Sitio no recibe el nombre de usuario ni la contraseña, solo un token que puede usarse para verificar la identidad del usuario usando esta API. Por razones de rendimiento, almacenamos localmente la información básica proporcionada por la API (ID de usuario, nombre de usuario actual, nombre para mostrar, enlace de avatar).",
-        "removal": "Esta información no se elimina de nuestra base de datos automáticamente si desactivas tu cuenta de Discord, así que asegúrate de contactarnos si deseas que se eliminen tus datos."
-      },
-      "logData": {
-        "heading": "Datos de registro",
-        "browserInfo": "Recopilamos información que tu navegador envía cada vez que visitas nuestro Sitio (\"Datos de Registro\"). Estos Datos de Registro pueden incluir información como la dirección IP de tu computadora, sistema operativo, tipo de navegador, versión del navegador, las páginas de nuestro Sitio que visitas, la hora y fecha de tu visita.",
-        "thirdParty": "Estos Datos de Registro se almacenan únicamente en nuestro servidor y no se comparten con terceros. Los Datos de Registro se usan para fines de diagnóstico, y se comparten con agencias de aplicación de la ley si se solicita explícitamente. Se conservan hasta 14 días y se descartan después.",
-        "debugging": "El Bot puede recibir interacciones de Usuarios a través del cliente de Discord, lo que incluye comandos de barra y comandos de menú contextual (\"Acción\", \"Comando\", o colectivamente \"Comandos\"). Los comandos de barra también pueden ejecutarse con pares clave-valor estructurados proporcionados por el Usuario (\"Opciones\"). El Bot registra las ejecuciones de Comandos con fines de depuración, específicamente: el nombre de usuario de Discord y el identificador Snowflake (\"ID\") del Usuario que ejecutó el Comando, el nombre del Comando (incluyendo todas las Opciones) y el ID del Servidor donde se ejecutó el Comando. Estos datos se almacenan en el servidor del Proyecto por hasta 30 días, y solo son accesibles por el Desarrollador.",
-        "noPii": "Al ejecutar Comandos debes evitar incluir cualquier Información Personal. Parte de la información aún puede retenerse en nuestro Registro de Aplicación, así que por favor contáctanos usando los métodos descritos al final de este documento para notificarnos si se necesita nuestra intervención."
-      },
-      "performance": {
-        "heading": "Performance Monitoring",
-        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
-        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
-        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
-        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
-        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
-      },
-      "optOut": {
-        "heading": "Opt Out of Performance Monitoring",
-        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
-        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
-        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
-        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
-        "label": "Do not record performance traces of my visits",
-        "statusOptedOut": "You are currently opted out on this device.",
-        "statusNotOptedOut": "You are currently not opted out on this device.",
-        "saved": "Your choice was saved."
-      },
-      "telemetry": {
-        "heading": "Telemetría y estadísticas",
-        "statsCollection": "Para evaluar el uso del Bot y así impulsar las decisiones de desarrollo (por ejemplo, la adición/eliminación de funciones) se puede recopilar un conjunto específico de datos sobre los Comandos y su uso (\"Telemetría\"). La información de Telemetría se limita a qué comando y opciones se usaron, y cuándo se usaron, sin ninguna información identificativa (por lo tanto nunca incluye IDs de servidor o usuario, ni valores proporcionados por el usuario, y es completamente anónima). La Telemetría se almacena indefinidamente y las estadísticas derivadas de ella están destinadas a mostrarse y compartirse públicamente de forma agregada.",
-        "telemetryOptOut": "Al usar el Proyecto, los Usuarios aceptan la recopilación de Telemetría por defecto. Si un Usuario desea excluirse de la recopilación de Telemetría, puede indicar su preferencia a través de la opción apropiada en la página <t1></t1>."
-      },
-      "cookies": {
-        "heading": "Cookies",
-        "intro": "Las cookies son archivos con una pequeña cantidad de datos. Las cookies se envían a tu navegador desde un sitio web y se almacenan en el disco duro de tu computadora.",
-        "disable": "Usamos \"cookies\" para almacenar información. Puedes configurar tu navegador para rechazar todas las cookies o para que te indique cuándo se envía una cookie. Sin embargo, si no aceptas las cookies, es posible que no puedas utilizar algunas secciones de nuestro sitio.",
-        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
-        "session": "Para los usuarios que han iniciado sesión, se utiliza una cookie persistente para recordar el estado de inicio de sesión entre sesiones del navegador durante 30 días. Si deseas dejar de ser recordado, puedes cerrar sesión o eliminar las cookies establecidas por nuestro sitio."
-      },
-      "rights": {
-        "heading": "Your Rights",
-        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
-        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
-      },
-      "objection": {
-        "heading": "Right to Object",
-        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
-      },
-      "security": {
-        "heading": "Seguridad",
-        "noGuarantee": "La seguridad de tu Información Personal es importante para nosotros, pero recuerda que ningún método de transmisión por Internet ni método de almacenamiento electrónico es 100% seguro. Aunque nos esforzamos por usar medios comercialmente aceptables para proteger tu Información Personal, no podemos garantizar su seguridad absoluta.",
-        "httpsCloudFlare": "El Sitio utiliza HTTPS con suites de cifrado TLS modernas para proteger la integridad y el transporte seguro de los datos entre el navegador y nuestro Sitio. Sin embargo, hacemos uso del servicio de Proxy Reverso de CloudFlare, lo que significa que parte de los datos enviados a nuestro Sitio pasa por sus servidores. CloudFlare opera bajo su propia <t1>política de privacidad</t1>.",
-        "breachNotify": "En caso de una brecha de seguridad, todos los usuarios serán notificados dentro de las 24 horas posteriores a su detección mediante un aviso publicado en este sitio web, en respuestas publicadas por el Bot y a través de un anuncio en el servidor de soporte de Discord del Bot."
-      }
-    },
-    "terms": {
-      "heading": "Términos y Condiciones",
-      "license": "Todo el código fuente del Proyecto se proporciona en GitHub tal cual, sin ninguna garantía ni responsabilidad. Para los términos completos de la licencia, consulta la <t1>licencia MIT</t1>, de la cual se puede encontrar una copia en cada repositorio. Los términos que se detallan a continuación se aplican a la versión del Proyecto alojada por el Desarrollador (\"Instancia\") y las limitaciones impuestas en ella no deben considerarse como restricciones sobre el uso del código fuente del Proyecto.",
-      "noAbuse": "No debes configurar automatizaciones para ejecutar Comandos a través de la Instancia de forma repetida. Este Bot no está diseñado para ser utilizado por herramientas automatizadas, como otros bots o cualquier otro software destinado a imitar la actividad legítima de un usuario. En lugar de depender de la salida de nuestro Bot para fines de automatización, consulta la documentación del lenguaje de programación utilizado por tu bot para generar y manipular marcas de tiempo UNIX.",
-      "fuckWeb3": "Esta Instancia no debe usarse para ayudar en el proceso de entrenamiento de modelos de IA generativa, ni para facilitar cualquier evento y/o transacción relacionada con tokens no fungibles (\"NFTs\") o cualquier forma de criptomoneda (por ejemplo, Ethereum, Bitcoin).",
-      "accessRevocation": "Tu acceso a la Instancia puede ser revocado por cualquier motivo (incluido ningún motivo) a discreción del Desarrollador. Las razones pueden incluir, pero no se limitan a: violación de estos términos, uso intencionado indebido de las funciones de la Instancia, amenazas de violencia hacia el Desarrollador o cualquiera de los colaboradores del Proyecto, uso de la Instancia con fines maliciosos."
-    },
-    "changes": {
-      "heading": "Cambios y revisiones",
-      "effectiveFrom": "Los Términos y Condiciones y la Política de Privacidad, colectivamente denominados \"Documentos\", son efectivos a partir de su última fecha de actualización y permanecerán vigentes, excepto en lo que respecta a cualquier cambio en sus disposiciones en el futuro, los cuales entrarán en vigor inmediatamente después de ser publicados en esta página.",
-      "rightToChange": "Nos reservamos el derecho de actualizar o cambiar estos Documentos en cualquier momento, y debes revisar esta página periódicamente. El uso continuo del Proyecto después de que publiquemos cualquier modificación de los Documentos en esta página constituirá tu reconocimiento de las modificaciones y tu consentimiento para cumplir y estar sujeto a los Documentos modificados.",
-      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
-    },
-    "contact": {
-      "heading": "Contactanos",
-      "whereToContact": "Si tienes alguna pregunta sobre estos Documentos o deseas solicitar la eliminación de cualquier Información Personal Identificable (PII) que almacenemos, por favor contáctanos a través de <t1>el servidor de Discord del Bot</t1> o usando cualquiera de los métodos listados en el <t3>sitio web del Desarrollador</t3>."
-    }
-  },
-  "profile": {
-    "title": "Perfil",
-    "intro": "La página de perfil te permite administrar la información de tu cuenta específicamente relacionada con el sitio web. Si buscas dónde cambiar los valores predeterminados y otras configuraciones para la aplicación de Discord, visita la página <t1>Ajustes de la aplicación</t1>.",
-    "information": {
-      "heading": "Información del perfil",
-      "description": "Actualiza la información de perfil de tu cuenta.",
-      "displayName": "Nombre para mostrar",
-      "hiddenFormats": "Formatos ocultos de la tabla de selección",
-      "saveSuccess": "Tu perfil se ha actualizado correctamente."
-    },
-    "accounts": {
-      "heading": "Cuentas conectadas",
-      "description": "Puedes vincular varias cuentas a tu cuenta de HammerTime para poder gestionarlas todas en un solo lugar. La información básica de usuario que se muestra aquí se actualiza automáticamente como máximo una vez por hora al cargar esta página.",
-      "discord": "Cuentas de Discord",
-      "crowdin": "Cuentas de Crowdin",
-      "noConnectedAccounts": "No tienes ninguna cuenta conectada en este momento",
-      "linkAdditional": {
-        "heading": "Vincular cuentas adicionales",
-        "description": "Utiliza los botones de abajo para conectar cuentas adicionales a tu cuenta actual de HammerTime.",
-        "discord": {
-          "description": "Si tu foto de perfil o nombre para mostrar cambió, también puedes usar esto para actualizar esa información para cualquier cuenta de Discord que ya esté vinculada.",
-          "authorize": "Autorizar cuenta de Discord"
-        },
-        "crowdin": {
-          "description": "Si eres traductor/a del proyecto, vincular tu cuenta de Crowdin te permite personalizar cómo aparece tu nombre en los créditos de traducción y, además, sirve como una forma adicional de verificar que estas cuentas te pertenecen en caso de que te unas al servidor de Discord del proyecto.",
-          "authorize": "Autorizar cuenta de Crowdin"
+        "values": {
+            "unknown": "Desconocido"
         }
-      }
     },
-    "apiKeys": {
-      "heading": "Claves API",
-      "description": "Las claves API permiten a los programas generar marcas de tiempo y cambiar las configuraciones de los bots de una de tus cuentas de Discord ligadas. Estas siguen las configuraciones de dicha cuenta, de la misma forma que lo hacen los comandos de la aplicación.",
-      "none": "Aún no has creado ninguna clave de API.",
-      "limitReached": "Puedes tener como máximo {max} claves API, revoca una para crear otra.",
-      "newKey": {
-        "heading": "Tu nueva clave API \"{name}\"",
-        "warning": "Copia ahora, no será mostrada nuevamente. Cualquiera con esta clave puede actuar como la cuenta de Discord para la que fue creada, dentro de los permisos que le concediste."
-      },
-      "create": {
-        "heading": "Crear una clave API",
-        "name": "Nombre",
-        "namePlaceholder": "¿Para qué será utilizada?",
-        "account": "Funciona como una cuenta de Discord",
-        "scopes": "Permisos",
-        "expiry": "Expira",
-        "neverExpires": "Nunca",
-        "expiresInDays": "{count, plural, one {# día} other {# días}}",
-        "submit": "Crear clave"
-      },
-      "scopes": {
-        "timestamps:create": "Generar marcas de tiempo",
-        "settings:read": "Leer las configuraciones del bot",
-        "settings:write": "Modificar las configuraciones del bot"
-      },
-      "list": {
-        "actsAs": "Actúa como: {accountName}",
-        "createdAt": "Creada: {createdAt}",
-        "lastUsedAt": "Último uso: {lastUsedAt}",
-        "neverUsed": "Nunca usada",
-        "expiresAt": "Expira: {expiresAt}",
-        "expired": "Expirada",
-        "rotate": "Rotación",
-        "rotateConfirm": "¿Rotar \"{name}\"? Obtienes una nueva clave con las mismas configuraciones, y la actual deja de funcionar inmediatamente.",
-        "revoke": "Revocar",
-        "revokeConfirm": "¿Revocar \"{name}\"? Los programas que la utilicen dejaran de funcionar inmediatamente."
-      }
-    },
-    "creditOverrides": {
-      "heading": "Créditos de traducción",
-      "description": "Preséntate como quieras en los créditos de cada lenguaje donde eres contribuyente.",
-      "updateMethodLabel": "Actualizar método",
-      "updateMethodDescription": "Copiar desde otro idioma no requiere revisión manual",
-      "updateMethodCopyLabel": "Copiar desde otro idioma",
-      "updateMethodEditLabel": "Especificar valores individuales",
-      "creditSourceLanguage": "Idioma del que copiar",
-      "displayName": "Nombre para mostrar",
-      "avatarProvider": "Foto",
-      "avatarProviders": {
-        "discord": "Discord",
-        "gravatar": "Gravatar",
-        "libravatar": "Libravatar",
-        "crowdin": "Crowdin"
-      },
-      "gravatarEmail": "Correo",
-      "gravatarDescription": "<t1>Gravatar</t1> permite que uses una única foto de perfil en varios sitios web que lo admitan. Tu correo se guardará como una huella digital MD5.",
-      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
-      "avatarAccount": "Cuenta",
-      "url": "Enlace",
-      "visibility": "Visibilidad",
-      "submit": "Enviar",
-      "saveSuccess": "Enviado",
-      "saveHideSuccess": "Estado de visibilidad actualizada",
-      "copySuccess": "Créditos copiados",
-      "cancel": "Cancelar cambios",
-      "statusPrefix": "Estado",
-      "status": {
-        "approved": "Aprobado",
-        "inReview": "Bajo revisión",
-        "rejected": "Rechazado"
-      },
-      "currentlyApproved": "Valores aprobados actualmente",
-      "reApprovalWarning": "Cualquier cambio que no sea la visibilidad requerirá una revisión manual. Puede cancelar la solicitud de revisión en cualquier momento desde esta página.",
-      "deleteOverride": "Restaurar valores",
-      "deleteOverrideConfirm": "¿Estás seguro de restaurar los valores de tu información de traductor? Tus datos volverán a los valores por defecto de Crowdin.",
-      "approvedValues": {
-        "displayName": "Nombre",
-        "avatarProvider": "Proveedor de avatares",
-        "avatarId": "ID de avatar",
-        "url": "URL de Perfil",
-        "visible": "Visible",
-        "hidden": "Oculto"
-      }
-    },
-    "deletion": {
-      "heading": "Eliminación de cuenta",
-      "description": "Una vez que tu cuenta sea eliminada, todos sus recursos y datos serán eliminados permanentemente. Antes de eliminar tu cuenta, por favor descarga cualquier dato o información que desees conservar.",
-      "deleteButton": "Eliminar cuenta",
-      "confirmDialog": {
-        "header": "¿Estás seguro de que quieres eliminar tu cuenta?",
-        "body": "Una vez que tu cuenta sea eliminada, todos sus recursos y datos serán eliminados permanentemente."
-      }
-    }
-  },
-  "timestampPicker": {
-    "howTo": "Elige una fecha, copia la marca de tiempo que desees de la columna {syntaxColName}, luego cópiala en un mensaje de chat. El resultado será una marca de tiempo dinámica que se mostrará diferente a cada usuario basado en su zona horaria.",
-    "picker": {
-      "label": {
-        "date": "Fecha",
-        "time": "Hora",
-        "dateAndTime": "Fecha y Hora",
-        "timezone": "Zona Horaria",
-        "naturalLanguageInput": "Entrada @time",
-        "modeOffset": "Diferencia horaria con GMT",
-        "modeZoneName": "Nombre de la zona"
-      },
-      "button": {
-        "jumpToToday": "Saltar al mes actual",
-        "contextRange": "<t0></t0>–<t2></t2>"
-      },
-      "tooltip": {
-        "setToCurrent": "Establecer a hora actual",
-        "lock": "Bloquear la marca de tiempo vía URL",
-        "unlock": "Desbloquear marca de tiempo",
-        "previousYear": "El año anterior",
-        "previousMonth": "El mes anterior",
-        "previousDecade": "La década anterior",
-        "nextMonth": "El próximo mes",
-        "nextYear": "El próximo año",
-        "nextDecade": "La próxima década"
-      },
-      "validation": {
-        "naturalLanguageParseError": "No se pudo interpretar la entrada de lenguaje natural"
-      }
-    },
-    "table": {
-      "syntaxColumn": "Sintaxis de chat",
-      "resultColumn": "Ejemplo del resultado",
-      "editFormats": "Personalizar formatos",
-      "resetFormats": "Restablecer a los valores predeterminados",
-      "hideFormat": "Ocultar este formato",
-      "showFormat": "Mostrar este formato",
-      "unhideInProfile": "Mostrar en los ajustes del perfil"
-    },
-    "faq": {
-      "title": "Preguntas Frecuentes",
-      "description": "Por ahora, esta sección solo está disponible en inglés y se basa en gran medida en el contenido de <t1>nuestro servidor de Discord</t1>. Puede que algunos enlaces no funcionen como deberían si no eres un miembro."
-    },
-    "usefulLinks": {
-      "lead": "También puede que encuentre útiles:",
-      "server": {
-        "header": "Servidor Oficial de HammerTime",
-        "p": "Discuta el sitio web, prueba la sintaxis y sugiera funciones"
-      },
-      "bot": {
-        "header": "Aplicación HammerTime",
-        "p": "Genera marcas de tiempo desde Discord usando comandos de barra diagonal"
-      },
-      "oldSite": {
-        "header": "Sitio web antiguo de HammerTime",
-        "p": "El antiguo sitio web del proyecto, todavía disponible hasta próximo aviso"
-      },
-      "textColor": {
-        "header": "Generador de texto de <t1>color</t1> de Rebane",
-        "p": "Una aplicación simple que crea mensajes coloreados de Discord utilizando los códigos de color ANSI"
-      },
-      "subreddit": {
-        "p": "La comunidad que organiza retos semanales para un juego de carrera infravalorado que inspiró la creación de este proyecto"
-      },
-      "competitors": {
-        "lead": {
-          "p1": "¿Sabías que HammerTime no es la única herramienta para generar timestamps?",
-          "p2": "Puede que quiera echar un vistazo a estos otros generadores de timestamps de Discord para encontrar el que mejor funcione para usted:"
+    "api": {
+        "heading": "Acceso API",
+        "description": "Genera marcas de tiempo y modifica la configuración de tu aplicación desde tus propios programas. Cada punto de acceso se corresponde con un comando de la aplicación, y las solicitudes se ajustan a la configuración de la cuenta de Discord para la que se creó la clave.",
+        "overview": {
+            "baseUrl": "URL base",
+            "reference": "Referencia interactiva",
+            "spec": "Especificación OpenAPI"
+        },
+        "keys": {
+            "loginPrompt": "Inicia sesión para crear claves API. Estas claves funcionan como una de las cuentas de Discord vinculadas a tu perfil."
+        },
+        "usage": {
+            "heading": "Uso de la API",
+            "authentication": "Envíe su clave como token de portador en el encabezado «Authorization» de cada solicitud.",
+            "example": "Esto devuelve la marca de tiempo correspondiente a las 18:30 de hoy en su zona horaria guardada. La clave que aparece en los ejemplos es ficticia; utilice la suya propia:",
+            "limits": "Las solicitudes están sujetas a un límite de frecuencia por clave. Los encabezados «RateLimit» de cada respuesta le indican cuál es su situación actual, y una respuesta 429 incluye un encabezado «Retry-After».",
+            "statistics": "Las ejecuciones se contabilizan como comandos de la aplicación, y la respuesta indica de qué ejecución se trata, a menos que haya desactivado la telemetría en la configuración de la aplicación."
+        },
+        "permissions": {
+            "heading": "Permisos",
+            "description": "Una clave tiene los permisos con los que fue creada, y el resto de esta página se refiere a ellos por estos códigos.",
+            "me": "Cada clave puede llamar a <t1></t1>, independientemente de sus permisos, para averiguar cuáles tiene.",
+            "columns": {
+                "permission": "Permisos",
+                "allows": "Permite"
+            },
+            "scopes": {
+                "timestamps:create": "Generar marcas de tiempo con los puntos de conexión de marcas de tiempo y herramientas MCP, actuando como la cuenta de Discord que representa la clave.",
+                "settings:read": "Leer la configuración de la aplicación de esa cuenta.",
+                "settings:write": "Cambiar la configuración de la aplicación de esa cuenta, únicamente los campos que se envíen."
+            }
+        },
+        "reference": {
+            "heading": "Referencia de puntos de conexión",
+            "description": "Cada punto de conexión con los campos que recibe y las respuestas que devuelve. Esto se lee desde la especificación OpenAPI del servidor de la API, por lo que siempre coincide con la versión que se está ejecutando.",
+            "errors": "Errores",
+            "errorsDescription": "Todas las respuestas de error incluyen este cuerpo. El código de estado indica de qué tipo de error se trata, y «error.code» especifica el motivo exacto.",
+            "optional": "opcional",
+            "unavailable": "No ha sido posible cargar la referencia en este momento. La referencia interactiva contiene la misma información.",
+            "permission": "Permisos",
+            "anyKey": "Cualquier clave válida",
+            "noKey": "No se requiere clave",
+            "requestBody": "Cuerpo de la solicitud (JSON)",
+            "responses": "Respuestas",
+            "nullable": "Can be null"
+        },
+        "mcp": {
+            "heading": "Uso del servidor MCP",
+            "description": "El servidor MCP utiliza el protocolo de transporte HTTP «Streamable» y las mismas claves. Ofrece una herramienta por comando, además de opciones de configuración, y únicamente aquellas herramientas que permitan los permisos de tu clave.",
+            "url": "URL del servidor",
+            "placeholderKey": "La clave que aparece en los ejemplos siguientes es ficticia; no funcionará. Sustitúyala por una de sus propias claves.",
+            "claudeCode": "Añádelo a Claude Code con:",
+            "otherClients": "Otros clientes utilizan una configuración similar, con la URL y un encabezado «Authorization»:"
         }
-      }
+    },
+    "botInfo": {
+        "heading": "Aplicación de Discord",
+        "description": "La aplicación HammerTime te permite obtener códigos de marca de tiempo fáciles de copiar desde la interfaz de usuario de Discord usando comandos de barra y menú contextual.",
+        "customizeSettingsGuest": "Parte de su funcionalidad también puede personalizarse <t1>iniciando sesión</t1>, y luego visitando la página <t3>Ajustes de la aplicación</t3> (también disponible haciendo clic en tu nombre de usuario en la barra lateral).",
+        "customizeSettingsAuthenticated": "Parte de su funcionalidad también puede personalizarse visitando la página <t1>Ajustes de la aplicación</t1> (también disponible haciendo clic en tu nombre de usuario en la barra lateral).",
+        "addAppLead": "Agrega la aplicación a tu servidor o tu cuenta y úsala cuando necesites una marca de tiempo pero no quieras abrir el navegador.",
+        "appDiscoveryLead": "La aplicación se puede encontrar en la página de descubrimiento de aplicaciones de Discord, que puedes consultar aquí:",
+        "appDiscoveryCta": "Ver en descubrimiento de aplicaciones",
+        "shareableLink": "También puedes compartir el enlace de abajo con otros, lo que les permitirá agregar la aplicación sin distracciones adicionales:",
+        "webhookDeliveryStats": {
+            "title": "Tiempos de entrega de webhooks",
+            "description": "{count, plural, one {La aplicación opera detrás del punto de conexión de interacciones HTTP de Discord, lo que significa que cada respuesta debe enviarse dentro de un plazo estricto. A continuación se muestra la velocidad de respuesta y la frecuencia de los fallos durante la última hora.} other {La aplicación opera detrás del punto de conexión de interacciones HTTP de Discord, lo que significa que cada respuesta debe enviarse dentro de un plazo estricto. A continuación se muestra la velocidad de respuesta y la frecuencia de los fallos durante las últimas # horas.}}",
+            "noData": "Aún no se han registrado datos de entrega.",
+            "latencyChartTitle": "Tiempo de respuesta",
+            "latencyAvgLabel": "Promedio",
+            "latencyP95Label": "Percentil 95",
+            "latencyMedianLabel": "Mediana",
+            "latencyLimitLabel": "Límite de respuesta de Discord",
+            "healthChartTitle": "Estado de salud de la aplicación",
+            "successRateLabel": "Tasa de éxito"
+        },
+        "commandsReference": {
+            "title": "Referencia de comandos",
+            "description": "A continuación encontrarás una lista de todos los comandos y sus opciones para tu referencia. Esta página actualmente muestra las mismas descripciones que verías en Discord mientras ejecutas el comando, pero podría ampliarse con información adicional y ejemplos más adelante.",
+            "commandType": "Tipo",
+            "commandTypeNames": {
+                "1": "comando de barra",
+                "2": "user context menu command",
+                "3": "comando de menú contextual de mensaje"
+            },
+            "totalExecutions": "Número total de veces ejecutado (desde que empezamos a contar)",
+            "shortDescription": "Descripción corta",
+            "commandOptions": "Opciones",
+            "requiredOption": "Requerido",
+            "removedOption": "Eliminado",
+            "optionType": "Tipo",
+            "optionTypes": {
+                "1": "Sub-command",
+                "2": "Sub-command Group",
+                "3": "Cadena de texto",
+                "4": "Número entero",
+                "5": "Booleano",
+                "6": "Usuario",
+                "7": "Channel",
+                "8": "Role",
+                "9": "Mentionable",
+                "10": "Número",
+                "11": "Attachment"
+            },
+            "totalUses": "Número total de veces usado (desde que empezamos a contar)",
+            "values": "Valores",
+            "valuesBetween": "<t0></t0>–<t2></t2>",
+            "minValue": "Valor mínimo",
+            "maxValue": "Maximum value",
+            "length": "Longitud",
+            "lengthBetween": "<t0></t0>–<t2></t2>",
+            "minLength": "Longitud mínima",
+            "maxLength": "Maximum length",
+            "choices": "Valores posibles:",
+            "usageGraphNoData": "No se encontraron datos de uso recientes",
+            "usageSources": {
+                "discord-bot": "Aplicación de Discord",
+                "api": "API",
+                "mcp": "MCP"
+            },
+            "additionalDescription": {
+                "commands": {
+                    "in": "Debes especificar al menos un componente de tiempo para cambiar",
+                    "ago": "Debes especificar al menos un componente de tiempo para cambiar",
+                    "add": "Debes especificar al menos un componente de tiempo para cambiar",
+                    "subtract": "Debes especificar al menos un componente de tiempo para cambiar",
+                    "Message Sent": "Proporciona la sintaxis de marca de tiempo para el momento en que se envió un mensaje",
+                    "Message Last Edited": "Proporciona la sintaxis de marca de tiempo para el momento en que un mensaje fue editado por última vez",
+                    "Extract Timestamps": "Proporciona una lista de todas las marcas de tiempo dinámicas encontradas en un mensaje específico"
+                }
+            }
+        }
+    },
+    "botSettings": {
+        "title": "Ajustes de la aplicación",
+        "description": "A continuación puedes ver tu configuración actual en la aplicación HammerTime para cada cuenta conectada.",
+        "learnMore": "¿No sabes qué es la aplicación o tienes curiosidad sobre lo que puede hacer? Visita el enlace de <t1>Discord App</t1> para obtener más información.",
+        "advancedSettings": {
+            "toggleText": "Ajustes avanzados"
+        },
+        "defaultOption": "Predeterminado",
+        "fields": {
+            "timezone": {
+                "displayName": "Zona Horaria"
+            },
+            "format": {
+                "displayName": "Formato"
+            },
+            "formatMinimalReply": {
+                "displayName": "Respuesta de solo vista previa al usar la opción de formato"
+            },
+            "columns": {
+                "displayName": "Columnas"
+            },
+            "ephemeral": {
+                "displayName": "Efímero"
+            },
+            "header": {
+                "displayName": "Encabezado"
+            },
+            "boldPreview": {
+                "displayName": "Formatear vista previa en negrita"
+            },
+            "defaultAtHour": {
+                "displayName": "Opción \"{hourOptionName}\" predeterminada para el comando /{atCommandName}"
+            },
+            "defaultAtMinute": {
+                "displayName": "Opción \"{minuteOptionName}\" predeterminada para el comando /{atCommandName}"
+            },
+            "defaultAtSecond": {
+                "displayName": "Opción \"{secondOptionName}\" predeterminada para el comando /{atCommandName}"
+            },
+            "telemetry": {
+                "displayName": "Permitir recopilación de telemetría",
+                "explanation": "Esto es completamente opcional y no afecta tu capacidad de usar el bot. Consulta la página <t1></t1> para más detalles."
+            },
+            "defaultAt12Hour": {
+                "displayName": "Opción \"{hourOptionName}\" predeterminada para el comando /{at12CommandName}"
+            }
+        },
+        "saveSuccess": "Tu configuración se ha guardado correctamente."
+    },
+    "design": {
+        "title": "Lenguaje de diseño"
+    },
+    "global": {
+        "seoDescription": "Genera marcas de tiempo para mensajes de chat de Discord",
+        "changeLanguage": "Cambiar Idioma",
+        "notFound": {
+            "heading": "Página no encontrada",
+            "content": "No hay resultados para mostrar.",
+            "suggestions": {
+                "heading": "¿Buscando algo más?",
+                "description": "Aquí van algunas páginas que te pueden ayudar:",
+                "picker": "Selector de Marcas de Tiempo",
+                "botInfoDescription": "Información sobre la aplicación de Discord y comandos disponibles",
+                "discordCta": "¿Crees que falta algo? Únete al servidor de Discord y háznoslo saber.",
+                "discordButton": "Unirse al Servidor de Discord"
+            }
+        },
+        "maintenanceMode": {
+            "heading": "Modo de mantenimiento",
+            "content": {
+                "pleaseWait": "La aplicación se está actualizando actualmente, por favor intenta de nuevo en unos segundos.",
+                "joinSupportServer": "Si el problema persiste por más de unos minutos, por favor únete al servidor de soporte de Discord y avísanos.",
+                "contactDeveloper": "Si el problema persiste por más de unos minutos, por favor contacta al desarrollador y avísale."
+            },
+            "autoReload": "La página se recargará automáticamente <t1></t1>",
+            "reloadButton": "Recargar manualmente",
+            "supportServerButton": "Servidor de soporte",
+            "contactDeveloperButton": "Contactar al desarrollador",
+            "statusPageButton": "Página de Estado"
+        },
+        "incompleteTranslations": "Las traducciones están incompletas",
+        "contributeTranslations": "Contribuye",
+        "timezoneBadge": {
+            "currently": "Observado actualmente",
+            "atPickedDate": "Observado en el momento elegido",
+            "currentlyAndAtPickedDate": "Observado actualmente y en el momento elegido"
+        },
+        "copyToClipboard": "Copiar al portapapeles",
+        "copiedToClipboard": "¡Copiado al portapapeles!",
+        "jsDisabled": {
+            "title": "JavaScript es necesario",
+            "body": "Su navegador no soporta JavaScript o está actualmente deshabilitado. Algunos navegadores deshabilitan JavaScript por defecto por razones de seguridad, pero es necesario para esta aplicación. Por favor, actívelo y actualice la página o utilice un navegador diferente."
+        },
+        "privacyUpdated": {
+            "title": "Privacy Policy updated.",
+            "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+        },
+        "requestFailed": {
+            "title": "Something went wrong.",
+            "body": "If it keeps happening, include this reference when you report the problem:"
+        },
+        "readOnly": {
+            "title": "Read-only mode.",
+            "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
+        },
+        "nav": {
+            "menu": "Menú",
+            "botSettings": "Ajustes de la aplicación",
+            "profile": "Perfil",
+            "api": "API",
+            "legal": "Información legal",
+            "analytics": "Analíticas"
+        },
+        "sidebar": {
+            "inputSettings": {
+                "title": "Ajustes de entrada",
+                "naturalLanguageInput": {
+                    "label": "Campo de entrada @time",
+                    "description": "Permite manipular la marca de tiempo seleccionada con lenguaje natural (ej. «en 5 horas») mediante un campo de entrada de texto libre adicional. Similar a la nueva etiqueta @time de Discord. Solo se admite un número limitado de idiomas."
+                },
+                "customDateInput": {
+                    "label": "Entrada de fecha personalizada",
+                    "description": "Reemplaza la entrada de fecha predeterminada del navegador con una personalizada."
+                },
+                "customTimeInput": {
+                    "label": "Entrada de hora personalizada",
+                    "description": "Reemplaza la entrada de hora predeterminada del navegador con una personalizada. Esto es especialmente útil si tienes problemas para seleccionar la hora en navegadores móviles."
+                },
+                "separateInputs": {
+                    "label": "Entradas separadas",
+                    "description": "Muestra dos entradas diferentes para la fecha y la hora en lugar de una combinada (que no es compatible con algunos navegadores)"
+                },
+                "flatUi": {
+                    "label": "Aplanar interfaz",
+                    "description": "Desactivar efectos de sombra y altura en campos de entrada y botones"
+                },
+                "timezoneStickyHeaders": {
+                    "label": "Cabeceras de grupos de zonas horarias",
+                    "description": "Mostrar cabeceras de grupo pegajosas (por ejemplo, América, Europa) en el desplegable del selector de zona horaria."
+                },
+                "hourCycle": {
+                    "label": "Formato de hora",
+                    "description": "Cambia como se muestra la hora en toda la aplicación, incluyendo la entrada de hora personalizada y las previsualizaciones.",
+                    "options": {
+                        "default": "Lenguaje por defecto",
+                        "h12": "12-hora",
+                        "h24": "24-hora"
+                    }
+                },
+                "firstDayOfWeek": {
+                    "label": "Primer día de la semana",
+                    "description": "Cambie qué día debe considerarse el primer día de la semana en el calendario de la entrada de fecha personalizada.",
+                    "options": {
+                        "default": "Lenguaje por defecto"
+                    }
+                },
+                "advancedSettings": "Configuración de entrada avanzada"
+            },
+            "timeSync": {
+                "title": "Sincronización de hora",
+                "status": {
+                    "syncing": "El reloj de tu sistema se está sincronizando actualmente con nuestros servidores, por favor espera.",
+                    "accurate": "El reloj del sistema es preciso.",
+                    "potentiallyWrong": "El reloj de tu sistema podría estar mal.",
+                    "value": "La diferencia entre la hora local y la del servidor es {offset}."
+                },
+                "details": "Detalles",
+                "syncButtonLabel": "Sincronizar",
+                "roundTripDuration": "Duración del viaje de ida y vuelta",
+                "t0": "La marca de tiempo del cliente en el momento de la transmisión de la solicitud",
+                "t1": "La marca de tiempo del servidor en la recepción de la solicitud",
+                "t2": "La marca de tiempo del servidor en la transmisión de la respuesta",
+                "t3": "La marca de tiempo del cliente en la recepción de la respuesta",
+                "timestampValue": "{value} s",
+                "offsetAmount": "{offset} ms",
+                "networkOffsetCell": "Desfase detectado (a través de la red)"
+            },
+            "localSettings": {
+                "title": "Configuración local"
+            },
+            "credits": {
+                "title": "Créditos",
+                "developedBy": "Desarrollado por <t1></t1>",
+                "using": "Utilizando <t1></t1>",
+                "fontAwesomeFree": "Font Awesome Free",
+                "laravel": "Laravel",
+                "vueJs": "Vue.js",
+                "dateFns": "date-fns",
+                "vueTippy": "VueTippy",
+                "chrono": "chrono",
+                "hammerTimeCss": "HammerTimeCSS",
+                "translatedBy": "Traducciones por <t1></t1>",
+                "openSourceSoftware": "Software de código abierto",
+                "viewSourceCode": "Ver código fuente",
+                "notAffiliated": "Este proyecto no está afiliado con Discord.",
+                "status": "Estado del Servicio"
+            },
+            "themeButton": {
+                "dark": "Tema oscuro",
+                "light": "Tema claro",
+                "system": "Usar tema del sistema"
+            }
+        },
+        "designEditor": {
+            "title": "Editor de diseño",
+            "description": "Puedes ajustar muchos aspectos de la apariencia del sitio web usando los campos en la tabla de abajo. Los nombres de las variables están basados en identificadores del código y por lo tanto no pueden ser traducidos. Los valores se restablecerán al actualizar la página.",
+            "designPageLink": "Página de diseño",
+            "exportInfo": "Puedes exportar tus cambios a un archivo UserStyle, que puede usarse con una extensión como <t1>Stylus</t1> para personalizar la apariencia de la aplicación permanentemente. Ten en cuenta, sin embargo, que estas variables pueden cambiar en cualquier momento, requiriendo que actualices manualmente tus estilos personalizados.",
+            "export": "Exportar como UserStyle",
+            "variableColumnHeader": "Variable CSS",
+            "valueColumnHeader": "Valor"
+        }
+    },
+    "legal": {
+        "translations": {
+            "title": "Contenido traducido",
+            "text": "Este proyecto contiene traducciones realizadas por traductores voluntarios y otros miembros de la comunidad. Estas traducciones se proporcionan para la conveniencia de los usuarios y pueden no estar siempre completamente actualizadas. En todos los casos, se considera vigente la <t1>versión en el idioma original</t1> de esta página."
+        },
+        "lastUpdated": "Última actualización: <t1></t1>",
+        "privacy": {
+            "heading": "Política de Privacidad",
+            "operator": "<t0></t0> (\"nosotros\", \"nuestro\", \"nos\", o \"Desarrollador\") opera el sitio web HammerTime (el \"Sitio\") y HammerTimeBot (el \"Bot\", o \"Aplicación\"), colectivamente el Proyecto HammerTime (el \"Proyecto\"). Esta página te informa sobre nuestras políticas respecto a la recopilación, uso y divulgación de Información Personal que recibimos de los usuarios del Proyecto (\"tú\", \"Usuario\", o colectivamente \"Usuarios\").",
+            "notAffiliated": "Aunque el nombre \"HammerTime\" (\"Nombre del Proyecto\") se deriva del antiguo nombre \"Hammer & Chisel\" de Discord, Inc. (\"Discord\")<t1></t1>, el Proyecto no está afiliado de ninguna manera con Discord, ni con M.C. Hammer, cuya canción<t3></t3> presenta esta frase de manera destacada. El Desarrollador no posee ninguna marca registrada ni derechos de autor sobre el Nombre del Proyecto.",
+            "infoCollection": {
+                "heading": "Recopilación y Uso de Información",
+                "pii": "Al usar el Proyecto, no te pedimos ni te animamos a proporcionarnos ninguna Información de Identificación Personal (\"PII\", \"Información Personal\") que pueda usarse para identificarte como individuo. La PII puede incluir, pero no se limita a: tu nombre, fecha de nacimiento, números de identificación nacional, ubicación, número de teléfono.",
+                "auth": "El inicio de sesión se proporciona usando la API OAuth 2 de Discord (\"API\") que también está protegida mediante HTTPS. Durante el proceso de autenticación OAuth, nuestro Sitio no recibe el nombre de usuario ni la contraseña, solo un token que puede usarse para verificar la identidad del usuario usando esta API. Por razones de rendimiento, almacenamos localmente la información básica proporcionada por la API (ID de usuario, nombre de usuario actual, nombre para mostrar, enlace de avatar).",
+                "removal": "Esta información no se elimina de nuestra base de datos automáticamente si desactivas tu cuenta de Discord, así que asegúrate de contactarnos si deseas que se eliminen tus datos."
+            },
+            "logData": {
+                "heading": "Datos de registro",
+                "browserInfo": "Recopilamos información que tu navegador envía cada vez que visitas nuestro Sitio (\"Datos de Registro\"). Estos Datos de Registro pueden incluir información como la dirección IP de tu computadora, sistema operativo, tipo de navegador, versión del navegador, las páginas de nuestro Sitio que visitas, la hora y fecha de tu visita.",
+                "thirdParty": "Estos Datos de Registro se almacenan únicamente en nuestro servidor y no se comparten con terceros. Los Datos de Registro se usan para fines de diagnóstico, y se comparten con agencias de aplicación de la ley si se solicita explícitamente. Se conservan hasta 14 días y se descartan después.",
+                "debugging": "El Bot puede recibir interacciones de Usuarios a través del cliente de Discord, lo que incluye comandos de barra y comandos de menú contextual (\"Acción\", \"Comando\", o colectivamente \"Comandos\"). Los comandos de barra también pueden ejecutarse con pares clave-valor estructurados proporcionados por el Usuario (\"Opciones\"). El Bot registra las ejecuciones de Comandos con fines de depuración, específicamente: el nombre de usuario de Discord y el identificador Snowflake (\"ID\") del Usuario que ejecutó el Comando, el nombre del Comando (incluyendo todas las Opciones) y el ID del Servidor donde se ejecutó el Comando. Estos datos se almacenan en el servidor del Proyecto por hasta 30 días, y solo son accesibles por el Desarrollador.",
+                "noPii": "Al ejecutar Comandos debes evitar incluir cualquier Información Personal. Parte de la información aún puede retenerse en nuestro Registro de Aplicación, así que por favor contáctanos usando los métodos descritos al final de este documento para notificarnos si se necesita nuestra intervención."
+            },
+            "performance": {
+                "heading": "Performance Monitoring",
+                "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
+                "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
+                "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
+                "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
+                "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+            },
+            "optOut": {
+                "heading": "Opt Out of Performance Monitoring",
+                "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
+                "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
+                "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
+                "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
+                "label": "Do not record performance traces of my visits",
+                "statusOptedOut": "You are currently opted out on this device.",
+                "statusNotOptedOut": "You are currently not opted out on this device.",
+                "saved": "Your choice was saved."
+            },
+            "telemetry": {
+                "heading": "Telemetría y estadísticas",
+                "statsCollection": "Para evaluar el uso del Bot y así impulsar las decisiones de desarrollo (por ejemplo, la adición/eliminación de funciones) se puede recopilar un conjunto específico de datos sobre los Comandos y su uso (\"Telemetría\"). La información de Telemetría se limita a qué comando y opciones se usaron, y cuándo se usaron, sin ninguna información identificativa (por lo tanto nunca incluye IDs de servidor o usuario, ni valores proporcionados por el usuario, y es completamente anónima). La Telemetría se almacena indefinidamente y las estadísticas derivadas de ella están destinadas a mostrarse y compartirse públicamente de forma agregada.",
+                "telemetryOptOut": "Al usar el Proyecto, los Usuarios aceptan la recopilación de Telemetría por defecto. Si un Usuario desea excluirse de la recopilación de Telemetría, puede indicar su preferencia a través de la opción apropiada en la página <t1></t1>."
+            },
+            "cookies": {
+                "heading": "Cookies",
+                "intro": "Las cookies son archivos con una pequeña cantidad de datos. Las cookies se envían a tu navegador desde un sitio web y se almacenan en el disco duro de tu computadora.",
+                "disable": "Usamos \"cookies\" para almacenar información. Puedes configurar tu navegador para rechazar todas las cookies o para que te indique cuándo se envía una cookie. Sin embargo, si no aceptas las cookies, es posible que no puedas utilizar algunas secciones de nuestro sitio.",
+                "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+                "session": "Para los usuarios que han iniciado sesión, se utiliza una cookie persistente para recordar el estado de inicio de sesión entre sesiones del navegador durante 30 días. Si deseas dejar de ser recordado, puedes cerrar sesión o eliminar las cookies establecidas por nuestro sitio."
+            },
+            "rights": {
+                "heading": "Your Rights",
+                "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
+                "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+            },
+            "objection": {
+                "heading": "Right to Object",
+                "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+            },
+            "security": {
+                "heading": "Seguridad",
+                "noGuarantee": "La seguridad de tu Información Personal es importante para nosotros, pero recuerda que ningún método de transmisión por Internet ni método de almacenamiento electrónico es 100% seguro. Aunque nos esforzamos por usar medios comercialmente aceptables para proteger tu Información Personal, no podemos garantizar su seguridad absoluta.",
+                "httpsCloudFlare": "El Sitio utiliza HTTPS con suites de cifrado TLS modernas para proteger la integridad y el transporte seguro de los datos entre el navegador y nuestro Sitio. Sin embargo, hacemos uso del servicio de Proxy Reverso de CloudFlare, lo que significa que parte de los datos enviados a nuestro Sitio pasa por sus servidores. CloudFlare opera bajo su propia <t1>política de privacidad</t1>.",
+                "breachNotify": "En caso de una brecha de seguridad, todos los usuarios serán notificados dentro de las 24 horas posteriores a su detección mediante un aviso publicado en este sitio web, en respuestas publicadas por el Bot y a través de un anuncio en el servidor de soporte de Discord del Bot."
+            }
+        },
+        "terms": {
+            "heading": "Términos y Condiciones",
+            "license": "Todo el código fuente del Proyecto se proporciona en GitHub tal cual, sin ninguna garantía ni responsabilidad. Para los términos completos de la licencia, consulta la <t1>licencia MIT</t1>, de la cual se puede encontrar una copia en cada repositorio. Los términos que se detallan a continuación se aplican a la versión del Proyecto alojada por el Desarrollador (\"Instancia\") y las limitaciones impuestas en ella no deben considerarse como restricciones sobre el uso del código fuente del Proyecto.",
+            "noAbuse": "No debes configurar automatizaciones para ejecutar Comandos a través de la Instancia de forma repetida. Este Bot no está diseñado para ser utilizado por herramientas automatizadas, como otros bots o cualquier otro software destinado a imitar la actividad legítima de un usuario. En lugar de depender de la salida de nuestro Bot para fines de automatización, consulta la documentación del lenguaje de programación utilizado por tu bot para generar y manipular marcas de tiempo UNIX.",
+            "fuckWeb3": "Esta Instancia no debe usarse para ayudar en el proceso de entrenamiento de modelos de IA generativa, ni para facilitar cualquier evento y/o transacción relacionada con tokens no fungibles (\"NFTs\") o cualquier forma de criptomoneda (por ejemplo, Ethereum, Bitcoin).",
+            "accessRevocation": "Tu acceso a la Instancia puede ser revocado por cualquier motivo (incluido ningún motivo) a discreción del Desarrollador. Las razones pueden incluir, pero no se limitan a: violación de estos términos, uso intencionado indebido de las funciones de la Instancia, amenazas de violencia hacia el Desarrollador o cualquiera de los colaboradores del Proyecto, uso de la Instancia con fines maliciosos."
+        },
+        "changes": {
+            "heading": "Cambios y revisiones",
+            "effectiveFrom": "Los Términos y Condiciones y la Política de Privacidad, colectivamente denominados \"Documentos\", son efectivos a partir de su última fecha de actualización y permanecerán vigentes, excepto en lo que respecta a cualquier cambio en sus disposiciones en el futuro, los cuales entrarán en vigor inmediatamente después de ser publicados en esta página.",
+            "rightToChange": "Nos reservamos el derecho de actualizar o cambiar estos Documentos en cualquier momento, y debes revisar esta página periódicamente. El uso continuo del Proyecto después de que publiquemos cualquier modificación de los Documentos en esta página constituirá tu reconocimiento de las modificaciones y tu consentimiento para cumplir y estar sujeto a los Documentos modificados.",
+            "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+        },
+        "contact": {
+            "heading": "Contactanos",
+            "whereToContact": "Si tienes alguna pregunta sobre estos Documentos o deseas solicitar la eliminación de cualquier Información Personal Identificable (PII) que almacenemos, por favor contáctanos a través de <t1>el servidor de Discord del Bot</t1> o usando cualquiera de los métodos listados en el <t3>sitio web del Desarrollador</t3>."
+        }
+    },
+    "profile": {
+        "title": "Perfil",
+        "intro": "La página de perfil te permite administrar la información de tu cuenta específicamente relacionada con el sitio web. Si buscas dónde cambiar los valores predeterminados y otras configuraciones para la aplicación de Discord, visita la página <t1>Ajustes de la aplicación</t1>.",
+        "information": {
+            "heading": "Información del perfil",
+            "description": "Actualiza la información de perfil de tu cuenta.",
+            "displayName": "Nombre para mostrar",
+            "hiddenFormats": "Formatos ocultos de la tabla de selección",
+            "saveSuccess": "Tu perfil se ha actualizado correctamente."
+        },
+        "accounts": {
+            "heading": "Cuentas conectadas",
+            "description": "Puedes vincular varias cuentas a tu cuenta de HammerTime para poder gestionarlas todas en un solo lugar. La información básica de usuario que se muestra aquí se actualiza automáticamente como máximo una vez por hora al cargar esta página.",
+            "discord": "Cuentas de Discord",
+            "crowdin": "Cuentas de Crowdin",
+            "noConnectedAccounts": "No tienes ninguna cuenta conectada en este momento",
+            "linkAdditional": {
+                "heading": "Vincular cuentas adicionales",
+                "description": "Utiliza los botones de abajo para conectar cuentas adicionales a tu cuenta actual de HammerTime.",
+                "discord": {
+                    "description": "Si tu foto de perfil o nombre para mostrar cambió, también puedes usar esto para actualizar esa información para cualquier cuenta de Discord que ya esté vinculada.",
+                    "authorize": "Autorizar cuenta de Discord"
+                },
+                "crowdin": {
+                    "description": "Si eres traductor/a del proyecto, vincular tu cuenta de Crowdin te permite personalizar cómo aparece tu nombre en los créditos de traducción y, además, sirve como una forma adicional de verificar que estas cuentas te pertenecen en caso de que te unas al servidor de Discord del proyecto.",
+                    "authorize": "Autorizar cuenta de Crowdin"
+                }
+            }
+        },
+        "apiKeys": {
+            "heading": "Claves API",
+            "description": "Las claves API permiten a los programas generar marcas de tiempo y cambiar las configuraciones de los bots de una de tus cuentas de Discord ligadas. Estas siguen las configuraciones de dicha cuenta, de la misma forma que lo hacen los comandos de la aplicación.",
+            "none": "Aún no has creado ninguna clave de API.",
+            "limitReached": "Puedes tener como máximo {max} claves API, revoca una para crear otra.",
+            "newKey": {
+                "heading": "Tu nueva clave API \"{name}\"",
+                "warning": "Copia ahora, no será mostrada nuevamente. Cualquiera con esta clave puede actuar como la cuenta de Discord para la que fue creada, dentro de los permisos que le concediste."
+            },
+            "create": {
+                "heading": "Crear una clave API",
+                "name": "Nombre",
+                "namePlaceholder": "¿Para qué será utilizada?",
+                "account": "Funciona como una cuenta de Discord",
+                "scopes": "Permisos",
+                "expiry": "Expira",
+                "neverExpires": "Nunca",
+                "expiresInDays": "{count, plural, one {# día} other {# días}}",
+                "submit": "Crear clave"
+            },
+            "scopes": {
+                "timestamps:create": "Generar marcas de tiempo",
+                "settings:read": "Leer las configuraciones del bot",
+                "settings:write": "Modificar las configuraciones del bot"
+            },
+            "list": {
+                "actsAs": "Actúa como: {accountName}",
+                "createdAt": "Creada: {createdAt}",
+                "lastUsedAt": "Último uso: {lastUsedAt}",
+                "neverUsed": "Nunca usada",
+                "expiresAt": "Expira: {expiresAt}",
+                "expired": "Expirada",
+                "rotate": "Rotación",
+                "rotateConfirm": "¿Rotar \"{name}\"? Obtienes una nueva clave con las mismas configuraciones, y la actual deja de funcionar inmediatamente.",
+                "revoke": "Revocar",
+                "revokeConfirm": "¿Revocar \"{name}\"? Los programas que la utilicen dejaran de funcionar inmediatamente."
+            }
+        },
+        "creditOverrides": {
+            "heading": "Créditos de traducción",
+            "description": "Preséntate como quieras en los créditos de cada lenguaje donde eres contribuyente.",
+            "updateMethodLabel": "Actualizar método",
+            "updateMethodDescription": "Copiar desde otro idioma no requiere revisión manual",
+            "updateMethodCopyLabel": "Copiar desde otro idioma",
+            "updateMethodEditLabel": "Especificar valores individuales",
+            "creditSourceLanguage": "Idioma del que copiar",
+            "displayName": "Nombre para mostrar",
+            "avatarProvider": "Foto",
+            "avatarProviders": {
+                "discord": "Discord",
+                "gravatar": "Gravatar",
+                "libravatar": "Libravatar",
+                "crowdin": "Crowdin"
+            },
+            "gravatarEmail": "Correo",
+            "gravatarDescription": "<t1>Gravatar</t1> permite que uses una única foto de perfil en varios sitios web que lo admitan. Tu correo se guardará como una huella digital MD5.",
+            "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+            "avatarAccount": "Cuenta",
+            "url": "Enlace",
+            "visibility": "Visibilidad",
+            "submit": "Enviar",
+            "saveSuccess": "Enviado",
+            "saveHideSuccess": "Estado de visibilidad actualizada",
+            "copySuccess": "Créditos copiados",
+            "cancel": "Cancelar cambios",
+            "statusPrefix": "Estado",
+            "status": {
+                "approved": "Aprobado",
+                "inReview": "Bajo revisión",
+                "rejected": "Rechazado"
+            },
+            "currentlyApproved": "Valores aprobados actualmente",
+            "reApprovalWarning": "Cualquier cambio que no sea la visibilidad requerirá una revisión manual. Puede cancelar la solicitud de revisión en cualquier momento desde esta página.",
+            "deleteOverride": "Restaurar valores",
+            "deleteOverrideConfirm": "¿Estás seguro de restaurar los valores de tu información de traductor? Tus datos volverán a los valores por defecto de Crowdin.",
+            "approvedValues": {
+                "displayName": "Nombre",
+                "avatarProvider": "Proveedor de avatares",
+                "avatarId": "ID de avatar",
+                "url": "URL de Perfil",
+                "visible": "Visible",
+                "hidden": "Oculto"
+            }
+        },
+        "deletion": {
+            "heading": "Eliminación de cuenta",
+            "description": "Una vez que tu cuenta sea eliminada, todos sus recursos y datos serán eliminados permanentemente. Antes de eliminar tu cuenta, por favor descarga cualquier dato o información que desees conservar.",
+            "deleteButton": "Eliminar cuenta",
+            "confirmDialog": {
+                "header": "¿Estás seguro de que quieres eliminar tu cuenta?",
+                "body": "Una vez que tu cuenta sea eliminada, todos sus recursos y datos serán eliminados permanentemente."
+            }
+        }
+    },
+    "timestampPicker": {
+        "howTo": "Elige una fecha, copia la marca de tiempo que desees de la columna {syntaxColName}, luego cópiala en un mensaje de chat. El resultado será una marca de tiempo dinámica que se mostrará diferente a cada usuario basado en su zona horaria.",
+        "picker": {
+            "label": {
+                "date": "Fecha",
+                "time": "Hora",
+                "dateAndTime": "Fecha y Hora",
+                "timezone": "Zona Horaria",
+                "naturalLanguageInput": "Entrada @time",
+                "modeOffset": "Diferencia horaria con GMT",
+                "modeZoneName": "Nombre de la zona"
+            },
+            "button": {
+                "jumpToToday": "Saltar al mes actual",
+                "contextRange": "<t0></t0>–<t2></t2>"
+            },
+            "tooltip": {
+                "setToCurrent": "Establecer a hora actual",
+                "lock": "Bloquear la marca de tiempo vía URL",
+                "unlock": "Desbloquear marca de tiempo",
+                "previousYear": "El año anterior",
+                "previousMonth": "El mes anterior",
+                "previousDecade": "La década anterior",
+                "nextMonth": "El próximo mes",
+                "nextYear": "El próximo año",
+                "nextDecade": "La próxima década"
+            },
+            "validation": {
+                "naturalLanguageParseError": "No se pudo interpretar la entrada de lenguaje natural"
+            }
+        },
+        "table": {
+            "syntaxColumn": "Sintaxis de chat",
+            "resultColumn": "Ejemplo del resultado",
+            "editFormats": "Personalizar formatos",
+            "resetFormats": "Restablecer a los valores predeterminados",
+            "hideFormat": "Ocultar este formato",
+            "showFormat": "Mostrar este formato",
+            "unhideInProfile": "Mostrar en los ajustes del perfil"
+        },
+        "faq": {
+            "title": "Preguntas Frecuentes",
+            "description": "Por ahora, esta sección solo está disponible en inglés y se basa en gran medida en el contenido de <t1>nuestro servidor de Discord</t1>. Puede que algunos enlaces no funcionen como deberían si no eres un miembro."
+        },
+        "usefulLinks": {
+            "lead": "También puede que encuentre útiles:",
+            "server": {
+                "header": "Servidor Oficial de HammerTime",
+                "p": "Discuta el sitio web, prueba la sintaxis y sugiera funciones"
+            },
+            "bot": {
+                "header": "Aplicación HammerTime",
+                "p": "Genera marcas de tiempo desde Discord usando comandos de barra diagonal"
+            },
+            "oldSite": {
+                "header": "Sitio web antiguo de HammerTime",
+                "p": "El antiguo sitio web del proyecto, todavía disponible hasta próximo aviso"
+            },
+            "textColor": {
+                "header": "Generador de texto de <t1>color</t1> de Rebane",
+                "p": "Una aplicación simple que crea mensajes coloreados de Discord utilizando los códigos de color ANSI"
+            },
+            "subreddit": {
+                "p": "La comunidad que organiza retos semanales para un juego de carrera infravalorado que inspiró la creación de este proyecto"
+            },
+            "competitors": {
+                "lead": {
+                    "p1": "¿Sabías que HammerTime no es la única herramienta para generar timestamps?",
+                    "p2": "Puede que quiera echar un vistazo a estos otros generadores de timestamps de Discord para encontrar el que mejor funcione para usted:"
+                }
+            }
+        }
     }
-  }
 }

@@ -12,6 +12,7 @@
     },
     "api.ntp": {
       "uris": [
+        "/frontend/ntp",
         "/api/ntp"
       ],
       "methods": [
@@ -71,6 +72,25 @@
       ],
       "methods": [
         "PUT"
+      ]
+    },
+    "bot_info.show": {
+      "uris": [
+        "/app",
+        "/{language}/app"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "bot_info_usage.show": {
+      "uris": [
+        "/frontend/app-usage"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
       ]
     },
     "bot_login_links.store": {
@@ -265,6 +285,15 @@
         "PUT"
       ]
     },
+    "sitemap.show": {
+      "uris": [
+        "/sitemap.xml"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
     "static_pages.add_bot": {
       "uris": [
         "/add-bot",
@@ -297,6 +326,23 @@
     "translation_progress.show": {
       "uris": [
         "/frontend/translation-progress/{language}"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "webhook_deliveries.store": {
+      "uris": [
+        "/api/webhook-deliveries"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
+    "webhook_delivery_stats.show": {
+      "uris": [
+        "/frontend/webhook-delivery-stats"
       ],
       "methods": [
         "GET",

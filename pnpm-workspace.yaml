@@ -2,50 +2,50 @@ minimumReleaseAge: 20160
 
 # Our own forks and packages are published by us and used right away, not after the quarantine for third-party releases
 minimumReleaseAgeExclude:
-  - '@wentthefox-forks/*'
-  - '@went.tf/hammertime-css'
-  - '@went.tf/laravel-rust-i18n'
-  - '@went.tf/laravel-rust-ziggy'
+    - '@wentthefox-forks/*'
+    - '@went.tf/hammertime-css'
+    - '@went.tf/laravel-rust-i18n'
+    - '@went.tf/laravel-rust-ziggy'
 
-  # Vite+ toolchain required by the Laravel Rust scaffold, pinned to exact versions that are still inside the release-age window.
-  # Remove these once they have aged out (around 2026-12-08).
-  - 'tsrs@7.1.0-beta.tsrs4'
-  - '@tsrs/darwin-arm64@7.1.0-beta.tsrs4'
-  - '@tsrs/darwin-x64@7.1.0-beta.tsrs4'
-  - '@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs4'
-  - '@tsrs/linux-arm64-musl@7.1.0-beta.tsrs4'
-  - '@tsrs/linux-x64-gnu@7.1.0-beta.tsrs4'
-  - '@tsrs/linux-x64-musl@7.1.0-beta.tsrs4'
-  - '@tsrs/win32-arm64@7.1.0-beta.tsrs4'
-  - '@tsrs/win32-x64@7.1.0-beta.tsrs4'
-  - 'vite-plus@1.8.0'
-  - 'vitest@5.1.1'
-  - '@vitest/browser@5.1.1'
-  - '@vitest/browser-preview@5.1.1'
-  - '@vitest/mocker@5.1.1'
-  - '@vitest/pretty-format@5.1.1'
-  - '@vitest/snapshot@5.1.1'
-  - '@vitest/spy@5.1.1'
-  - '@vitest/ui@5.1.1'
-  - '@vitest/utils@5.1.1'
-  - '@voidzero-dev/vite-plus-core@8.3.8001'
-  - '@voidzero-dev/vite-plus-darwin-arm64@1.8.0'
-  - '@voidzero-dev/vite-plus-darwin-x64@1.8.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.8.0'
-  - '@voidzero-dev/vite-plus-linux-arm64-musl@1.8.0'
-  - '@voidzero-dev/vite-plus-linux-x64-gnu@1.8.0'
-  - '@voidzero-dev/vite-plus-linux-x64-musl@1.8.0'
-  - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.8.0'
-  - '@voidzero-dev/vite-plus-win32-x64-msvc@1.8.0'
+    # Vite+ toolchain required by the Laravel Rust scaffold, pinned to exact versions that are still inside the release-age window.
+    # Remove these once they have aged out (around 2026-12-08).
+    - 'tsrs@7.1.0-beta.tsrs4'
+    - '@tsrs/darwin-arm64@7.1.0-beta.tsrs4'
+    - '@tsrs/darwin-x64@7.1.0-beta.tsrs4'
+    - '@tsrs/linux-arm64-gnu@7.1.0-beta.tsrs4'
+    - '@tsrs/linux-arm64-musl@7.1.0-beta.tsrs4'
+    - '@tsrs/linux-x64-gnu@7.1.0-beta.tsrs4'
+    - '@tsrs/linux-x64-musl@7.1.0-beta.tsrs4'
+    - '@tsrs/win32-arm64@7.1.0-beta.tsrs4'
+    - '@tsrs/win32-x64@7.1.0-beta.tsrs4'
+    - 'vite-plus@1.8.0'
+    - 'vitest@5.1.1'
+    - '@vitest/browser@5.1.1'
+    - '@vitest/browser-preview@5.1.1'
+    - '@vitest/mocker@5.1.1'
+    - '@vitest/pretty-format@5.1.1'
+    - '@vitest/snapshot@5.1.1'
+    - '@vitest/spy@5.1.1'
+    - '@vitest/ui@5.1.1'
+    - '@vitest/utils@5.1.1'
+    - '@voidzero-dev/vite-plus-core@8.3.8001'
+    - '@voidzero-dev/vite-plus-darwin-arm64@1.8.0'
+    - '@voidzero-dev/vite-plus-darwin-x64@1.8.0'
+    - '@voidzero-dev/vite-plus-linux-arm64-gnu@1.8.0'
+    - '@voidzero-dev/vite-plus-linux-arm64-musl@1.8.0'
+    - '@voidzero-dev/vite-plus-linux-x64-gnu@1.8.0'
+    - '@voidzero-dev/vite-plus-linux-x64-musl@1.8.0'
+    - '@voidzero-dev/vite-plus-win32-arm64-msvc@1.8.0'
+    - '@voidzero-dev/vite-plus-win32-x64-msvc@1.8.0'
 
 # Install scripts are denied unless listed here; review before enabling a package
 allowBuilds:
-  # Optional file watcher for sass --watch, which falls back to polling without it
-  '@parcel/watcher': false
-  '@vgpu/adapter-node': false
-  # A transitive dependency of the OpenTelemetry SDK (docker/otel.cjs); its install script only sets up optional CLI tooling
-  protobufjs: false
-  webgpu: false
+    # Optional file watcher for sass --watch, which falls back to polling without it
+    '@parcel/watcher': false
+    '@vgpu/adapter-node': false
+    # A transitive dependency of the OpenTelemetry SDK (docker/otel.cjs); its install script only sets up optional CLI tooling
+    protobufjs: false
+    webgpu: false
 
 overrides:
-  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+    vite: npm:@voidzero-dev/vite-plus-core@8.3.8001

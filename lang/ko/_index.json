@@ -1,658 +1,658 @@
 {
-  "addApp": {
-    "title": "앱을 추가할 위치를 선택하세요",
-    "user": {
-      "title": "내 앱에 추가하기",
-      "description": "이 앱을 어디서든 사용하세요!"
-    },
-    "guild": {
-      "title": "서버에 추가",
-      "description": "이 앱을 추가하여 서버를 커스터마이즈"
-    }
-  },
-  "analytics": {
-    "heading": "페이지 조회 통계",
-    "description": "{count, plural, other {이 페이지에는 지난 # 일 동안 앱을 통한 총 페이지 조회수에 대한 기본 분석 정보(개인 식별 정보가 포함되지 않은 상태로 저장 및 표시됨)가 포함되어 있습니다.}}",
-    "collectionMethod": "데이터는 제한된 일부 페이지에 대한 응답을 기반으로 서버 측에서 수집됩니다. 페이지 조회수는 개별적으로 기록되지만, 백그라운드 프로세스에 의해 일 단위로 집계됩니다.",
-    "lastUpdated": "이 페이지의 정보는 서버 부하를 줄이기 위해 짧은 기간 동안 캐시됩니다. 표시된 데이터는 <t1></t1>에 마지막으로 업데이트되었습니다.",
-    "charts": {
-      "dailyTotal": "일일 총 페이지 조회수",
-      "breakdown": "페이지 조회수 세부 내역",
-      "byPage": "페이지별",
-      "byLanguage": "언어에 따라"
-    },
-    "values": {
-      "unknown": "알 수 없음"
-    }
-  },
-  "api": {
-    "heading": "API Access",
-    "description": "Generate timestamps and change your app settings from your own programs. Every endpoint matches an app command, and requests follow the settings of the Discord account the key was created for.",
-    "overview": {
-      "baseUrl": "Base URL",
-      "reference": "Interactive reference",
-      "spec": "OpenAPI specification"
-    },
-    "keys": {
-      "loginPrompt": "Log in to create API keys. The keys act as one of the Discord accounts linked to your profile."
-    },
-    "usage": {
-      "heading": "Using the API",
-      "authentication": "Send your key as a bearer token in the Authorization header of every request.",
-      "example": "This returns the timestamp for 18:30 today in your saved time zone. The key in the examples is made up, use your own:",
-      "limits": "Requests are rate limited per key. The RateLimit headers of every response tell you where you stand, and a 429 response comes with a Retry-After header.",
-      "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
-    },
-    "permissions": {
-      "heading": "Permissions",
-      "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
-      "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
-      "columns": {
-        "permission": "Permission",
-        "allows": "Allows"
-      },
-      "scopes": {
-        "timestamps:create": "Generating timestamps with the timestamp endpoints and MCP tools, as the Discord account the key acts as.",
-        "settings:read": "Reading the app settings of that account.",
-        "settings:write": "Changing the app settings of that account, only the fields that are sent."
-      }
-    },
-    "reference": {
-      "heading": "Endpoint reference",
-      "description": "Every endpoint with the fields it takes and the responses it gives. This is read from the OpenAPI specification of the API server, so it always matches the version that is running.",
-      "errors": "Errors",
-      "errorsDescription": "Every error response has this body. The status code tells what kind of error it is, and error.code the exact reason.",
-      "optional": "optional",
-      "unavailable": "The reference could not be loaded right now. The interactive reference has the same information.",
-      "permission": "Permission",
-      "anyKey": "Any valid key",
-      "noKey": "No key needed",
-      "requestBody": "Request body (JSON)",
-      "responses": "Responses",
-      "nullable": "Can be null"
-    },
-    "mcp": {
-      "heading": "Using the MCP server",
-      "description": "The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key's permissions allow.",
-      "url": "Server URL",
-      "placeholderKey": "The key in the examples below is made up, it will not work. Replace it with one of your own keys.",
-      "claudeCode": "Add it to Claude Code with:",
-      "otherClients": "Other clients take a similar configuration, with the URL and an Authorization header:"
-    }
-  },
-  "botInfo": {
-    "heading": "Discord 앱",
-    "description": "HammerTime 앱을 사용하여, 슬래시 명령어 및 컨텍스트 메뉴 명령어를 통해 Discord UI 내에서 복사하기 쉬운 타임스탬프 코드를 얻을 수 있습니다.",
-    "customizeSettingsGuest": "Some of its functionality can also be customized by <t1>logging in</t1>, then visiting the <t3>App Settings</t3> page (also available by clicking your username in the sidebar).",
-    "customizeSettingsAuthenticated": "Some of its functionality can also be customized by visiting the <t1>App Settings</t1> page (also available by clicking your username in the sidebar).",
-    "addAppLead": "Add the app to your server or your account and use it whenever you need a timestamp but don't feel like opening the browser.",
-    "appDiscoveryLead": "The app can be found on Discord's App Discovery page, which you can check out here:",
-    "appDiscoveryCta": "View on App Discovery",
-    "shareableLink": "You can also share the link below with others which will let them add the app without any additional distractions:",
-    "webhookDeliveryStats": {
-      "title": "Webhook Delivery Times",
-      "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
-      "noData": "No delivery data has been recorded yet.",
-      "latencyChartTitle": "Response time",
-      "latencyAvgLabel": "Average",
-      "latencyP95Label": "95th percentile",
-      "latencyMedianLabel": "Median",
-      "latencyLimitLabel": "Discord response limit",
-      "healthChartTitle": "App health",
-      "successRateLabel": "Success rate"
-    },
-    "commandsReference": {
-      "title": "명령어 안내",
-      "description": "아래에는 참고를 위해 모든 명령어와 옵션 목록이 표시됩니다. 이 페이지에는 Discord에서 명령어 실행 시 보이는 설명과 동일한 내용이 제공되며, 추후 추가 정보와 예시가 포함될 수 있습니다.",
-      "commandType": "유형",
-      "commandTypeNames": {
-        "1": "slash command",
-        "2": "user context menu command",
-        "3": "message context menu command"
-      },
-      "totalExecutions": "총 실행 횟수 (집계 시작 이후)",
-      "shortDescription": "Short Description",
-      "commandOptions": "Options",
-      "requiredOption": "Required",
-      "removedOption": "Removed",
-      "optionType": "유형",
-      "optionTypes": {
-        "1": "Sub-command",
-        "2": "Sub-command Group",
-        "3": "String",
-        "4": "Integer",
-        "5": "Boolean",
-        "6": "사용자",
-        "7": "Channel",
-        "8": "Role",
-        "9": "Mentionable",
-        "10": "Number",
-        "11": "Attachment"
-      },
-      "totalUses": "총 사용 횟수 (집계 시작 이후)",
-      "values": "Values",
-      "valuesBetween": "<t0></t0> ~ <t2></t2>",
-      "minValue": "최소 값",
-      "maxValue": "Maximum value",
-      "length": "길이",
-      "lengthBetween": "<t0></t0> ~ <t2></t2>",
-      "minLength": "Minimum length",
-      "maxLength": "Maximum length",
-      "choices": "Possible values:",
-      "usageGraphNoData": "최근 사용 데이터 없음",
-      "usageSources": {
-        "discord-bot": "Discord app",
-        "api": "API",
-        "mcp": "MCP"
-      },
-      "additionalDescription": {
-        "commands": {
-          "in": "You must specify at least one time component to change",
-          "ago": "You must specify at least one time component to change",
-          "add": "You must specify at least one time component to change",
-          "subtract": "You must specify at least one time component to change",
-          "Message Sent": "Provides the timestamp syntax for the time when a message was sent",
-          "Message Last Edited": "Provides the timestamp syntax for the time when a message was last edited",
-          "Extract Timestamps": "Provides a list of all dynamic timestamps found in a specific message"
+    "addApp": {
+        "title": "앱을 추가할 위치를 선택하세요",
+        "user": {
+            "title": "내 앱에 추가하기",
+            "description": "이 앱을 어디서든 사용하세요!"
+        },
+        "guild": {
+            "title": "서버에 추가",
+            "description": "이 앱을 추가하여 서버를 커스터마이즈"
         }
-      }
-    }
-  },
-  "botSettings": {
-    "title": "앱 설정",
-    "description": "아래에서 연결된 각 계정의 HammerTime 앱 현재 설정을 확인할 수 있습니다.",
-    "learnMore": "앱이 무엇인지 잘 모르겠거나 어떤 기능을 하는지 궁금하신가요? 자세히 알아보려면 <t1>디스코드 앱</t1> 링크를 방문하세요.",
-    "advancedSettings": {
-      "toggleText": "고급 설정"
     },
-    "defaultOption": "기본값",
-    "fields": {
-      "timezone": {
-        "displayName": "시간대"
-      },
-      "format": {
-        "displayName": "형식"
-      },
-      "formatMinimalReply": {
-        "displayName": "형식 옵션 사용 시 미리보기 전용 응답"
-      },
-      "columns": {
-        "displayName": "열"
-      },
-      "ephemeral": {
-        "displayName": "임시"
-      },
-      "header": {
-        "displayName": "헤더"
-      },
-      "boldPreview": {
-        "displayName": "미리 보기를 굵은 글씨로"
-      },
-      "defaultAtHour": {
-        "displayName": "​/{atCommandName} 명령어의 기본 \"{hourOptionName}\" 옵션"
-      },
-      "defaultAtMinute": {
-        "displayName": "​/{atCommandName} 명령어의 기본 \"{minuteOptionName}\" 옵션"
-      },
-      "defaultAtSecond": {
-        "displayName": "​/{atCommandName} 명령어의 기본 \"{secondOptionName}\" 옵션"
-      },
-      "telemetry": {
-        "displayName": "Telemetry 허용",
-        "explanation": "이 옵션은 선택적입니다. 세부 사항은 <t1></t1> 페이지를 보십시오."
-      },
-      "defaultAt12Hour": {
-        "displayName": "​/{at12CommandName} 명령어의 기본 \"{hourOptionName}\" 옵션"
-      }
-    },
-    "saveSuccess": "설정이 정상적으로 저장되었습니다."
-  },
-  "design": {
-    "title": "디자인 언어"
-  },
-  "global": {
-    "seoDescription": "Discord 타임스탬프 생성",
-    "changeLanguage": "언어 변경",
-    "notFound": {
-      "heading": "페이지를 찾을 수 없습니다",
-      "content": "표시할 콘텐츠가 없습니다.",
-      "suggestions": {
-        "heading": "뭔가를 찾고 계시나요?",
-        "description": "도움이 될 수 있는 페이지를 소개합니다.",
-        "picker": "타임스탬프 선택기",
-        "botInfoDescription": "Discord 봇 및 사용 가능한 명령어에 대한 정보",
-        "discordCta": "무언가 빠진 게 있다고 생각하시나요? Discord 서버에 참가하여 알려주세요.",
-        "discordButton": "Discord 서버 참가하기"
-      }
-    },
-    "maintenanceMode": {
-      "heading": "점검 모드",
-      "content": {
-        "pleaseWait": "현재 업데이트가 진행 중입니다. 잠시 후에 다시 시도해 주세요.",
-        "joinSupportServer": "문제가 몇 분간 계속된다면, Discord 지원 서버에 참가 후 문의해 주세요.",
-        "contactDeveloper": "문제가 몇 분간 계속된다면, 개발자에게 연락하여 문제를 알려 주세요."
-      },
-      "autoReload": "페이지가 <t1></t1> 자동으로 새로고침됩니다.",
-      "reloadButton": "직접 새로고침",
-      "supportServerButton": "지원 서버",
-      "contactDeveloperButton": "개발자 연락",
-      "statusPageButton": "Status Page"
-    },
-    "incompleteTranslations": "번역 미완료",
-    "contributeTranslations": "기여하기",
-    "timezoneBadge": {
-      "currently": "현재 기준",
-      "atPickedDate": "지정 시간 기준",
-      "currentlyAndAtPickedDate": "현재 및 지정 시간 기준"
-    },
-    "copyToClipboard": "클립보드에 복사",
-    "copiedToClipboard": "클립보드 복사 완료!",
-    "jsDisabled": {
-      "title": "JavaScript 필요",
-      "body": "현재 사용하고 계시는 브라우저가 JavaScript를 지원하지 않거나, 비활성화되어 있습니다. 일부 브라우저는 보안상의 이유로 기본값으로 JavaScript를 비활성화하지만, 본 앱의 실행에 필요합니다. JavaScript를 활성화한 후 페이지를 새로고침하거나, 다른 브라우저를 사용해 주세요."
-    },
-    "privacyUpdated": {
-      "title": "Privacy Policy updated.",
-      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
-    },
-    "requestFailed": {
-      "title": "Something went wrong.",
-      "body": "If it keeps happening, include this reference when you report the problem:"
-    },
-    "readOnly": {
-      "title": "Read-only mode.",
-      "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
-    },
-    "nav": {
-      "menu": "Menu",
-      "botSettings": "앱 설정",
-      "profile": "프로필",
-      "api": "API",
-      "legal": "법률 정보",
-      "analytics": "통계"
-    },
-    "sidebar": {
-      "inputSettings": {
-        "title": "입력 설정",
-        "naturalLanguageInput": {
-          "label": "@time 입력란",
-          "description": "선택한 타임스탬프를 자유 텍스트 입력을 통해 자연어(예: '5시간 후')로 수정할 수 있습니다. Discord의 @time 태그와 비슷합니다. 이 기능은 몇몇 언어에서만 지원합니다."
+    "analytics": {
+        "heading": "페이지 조회 통계",
+        "description": "{count, plural, other {이 페이지에는 지난 # 일 동안 앱을 통한 총 페이지 조회수에 대한 기본 분석 정보(개인 식별 정보가 포함되지 않은 상태로 저장 및 표시됨)가 포함되어 있습니다.}}",
+        "collectionMethod": "데이터는 제한된 일부 페이지에 대한 응답을 기반으로 서버 측에서 수집됩니다. 페이지 조회수는 개별적으로 기록되지만, 백그라운드 프로세스에 의해 일 단위로 집계됩니다.",
+        "lastUpdated": "이 페이지의 정보는 서버 부하를 줄이기 위해 짧은 기간 동안 캐시됩니다. 표시된 데이터는 <t1></t1>에 마지막으로 업데이트되었습니다.",
+        "charts": {
+            "dailyTotal": "일일 총 페이지 조회수",
+            "breakdown": "페이지 조회수 세부 내역",
+            "byPage": "페이지별",
+            "byLanguage": "언어에 따라"
         },
-        "customDateInput": {
-          "label": "커스텀 날짜 입력",
-          "description": "브라우저의 날짜 입력 창을 사이트 내 커스텀 Ui로 변경합니다."
-        },
-        "customTimeInput": {
-          "label": "커스텀 시간 입력",
-          "description": "브라우저의 시간 입력 창을 사이트 내 커스텀 UI로 변경합니다. 모바일 브라우저에서 시간 선택에 문제가 있는 경우에 유용합니다."
-        },
-        "separateInputs": {
-          "label": "입력 분리",
-          "description": "한 입력창 대신, 날짜와 시간으로 나뉜 두 입력창을 표시합니다 (단일 입력창을 지원하지 않는 일부 브라우저를 위함)"
-        },
-        "flatUi": {
-          "label": "인터페이스 평면화",
-          "description": "입력 창과 버튼의 그림자 및 높이 효과를 비활성화합니다"
-        },
-        "timezoneStickyHeaders": {
-          "label": "시간대 그룹 헤더",
-          "description": "시간대 선택 드롭다운 메뉴에 고정 그룹 헤더(예: America, Europe)를 표시합니다."
-        },
-        "hourCycle": {
-          "label": "시간 형식",
-          "description": "커스텀 시간 입력 및 미리보기 등을 포함하여, 앱 전체에서 시간이 표시되는 방식을 변경합니다.",
-          "options": {
-            "default": "언어 기본값",
-            "h12": "12시간제",
-            "h24": "24시간제"
-          }
-        },
-        "firstDayOfWeek": {
-          "label": "한 주의 시작 요일",
-          "description": "커스텀 입력 창에서의 일주일의 시작 요일을 변경합니다.",
-          "options": {
-            "default": "언어 기본값"
-          }
-        },
-        "advancedSettings": "고급 입력 설정"
-      },
-      "timeSync": {
-        "title": "시간 동기화",
-        "status": {
-          "syncing": "현재 시스템 시간이 서버와 동기화 중입니다. 잠시 기다려 주세요.",
-          "accurate": "시스템 시간이 정확합니다.",
-          "potentiallyWrong": "시스템 시간이 틀렸을 수 있습니다.",
-          "value": "시스템 시간과 서버 시간의 차이가 {offset}입니다."
-        },
-        "details": "세부",
-        "syncButtonLabel": "동기화",
-        "roundTripDuration": "왕복 시간",
-        "t0": "요청 전송 시점의 클라이언트 타임스탬프",
-        "t1": "요청 수신 시점의 서버 타임스탬프",
-        "t2": "응답 전송 시점의 서버 타임스탬프",
-        "t3": "응답 수신 시점의 클라이언트 타임스탬프",
-        "timestampValue": "{value}초",
-        "offsetAmount": "{offset} ms",
-        "networkOffsetCell": "감지 오프셋 (네트워크)"
-      },
-      "localSettings": {
-        "title": "로컬 설정"
-      },
-      "credits": {
-        "title": "크레딧",
-        "developedBy": "개발: <t1></t1>",
-        "using": "사용 프로젝트: <t1></t1>",
-        "fontAwesomeFree": "Font Awesome Free",
-        "laravel": "Laravel",
-        "vueJs": "Vue.js",
-        "dateFns": "date-fns",
-        "vueTippy": "VueTippy",
-        "chrono": "chrono",
-        "hammerTimeCss": "HammerTimeCSS",
-        "translatedBy": "번역: <t1></t1>",
-        "openSourceSoftware": "오픈 소스 소프트웨어",
-        "viewSourceCode": "소스 코드 보기",
-        "notAffiliated": "이 프로젝트는 Discord와 관련이 없습니다.",
-        "status": "Service status"
-      },
-      "themeButton": {
-        "dark": "다크 모드",
-        "light": "라이트 모드",
-        "system": "시스템 설정 사용"
-      }
-    },
-    "designEditor": {
-      "title": "디자인 변경",
-      "description": "본 웹사이트의 디자인을 아래 표를 사용하여 변경할 수 있습니다. 변수명은 코드 내 식별자이기에 번역되지 않습니다. 변경된 값은 새로고침 시 초기화됩니다.",
-      "designPageLink": "디자인 페이지",
-      "exportInfo": "변경 사항을 UserStyle 파일로 저장할 수 있으며, <t1>Stylus</t1> 등의 확장 프로그램을 사용하여 디자인을 영구적으로 변경할 수 있습니다. 단, 아래 변수들은 언제든지 변경될 수 있으며, 커스텀 스타일을 수동으로 수정해야 할 수 있습니다.",
-      "export": "UserStyle 파일 저장",
-      "variableColumnHeader": "CSS 변수",
-      "valueColumnHeader": "값"
-    }
-  },
-  "legal": {
-    "translations": {
-      "title": "번역된 콘텐츠",
-      "text": "본 프로젝트는 자원봉사 번역가 및 커뮤니티의 구성원들이 작성한 번역본을 포함합니다. 이러한 번역본은 사용자의 편의를 위해 제공되며, 항상 최신 상태가 아닐 수 있습니다. 모든 사항에 있어, 본 페이지의 <t1>영어 원본</t1>을 최종본으로 간주합니다."
-    },
-    "lastUpdated": "마지막 업데이트: <t1></t1>",
-    "privacy": {
-      "heading": "개인정보 보호정책",
-      "operator": "<t0></t0> (\"us\", \"we\", \"our\", or \"Developer\") operates the HammerTime website (the \"Site\"), and HammerTimeBot (the \"Bot\", or \"App\"), collectively the HammerTime Project (the \"Project\"). This page informs you of our policies regarding the collection, use and disclosure of Personal Information we receive from users of the Project (\"you\", \"User\", or collectively \"Users\").",
-      "notAffiliated": "Although the \"HammerTime\" name (\"Project Name\") is derived from the former name \"Hammer & Chisel\" of Discord, Inc. (\"Discord\")<t1></t1> the Project is not affiliated in any way, shape, or form, with Discord, nor M.C. Hammer, whose song<t3></t3> features this phrase prominently. The Developer holds no trademark or copyright over the Project Name.",
-      "infoCollection": {
-        "heading": "Information Collection And Use",
-        "pii": "While using the Project we do not ask nor encourage you to provide us with any Personally Identifiable Information (\"PII\", \"Personal Information\") that can be used to identify you as an individual. PII may include, but is not limited to: your name, birth date, national identification numbers, location, phone number.",
-        "auth": "Sign in is provided using Discord's OAuth 2 API (\"API\") which is also secured using HTTPS. During the OAuth authentication process our Site does not receive the username or password, only a token that can be used to verify the user's identity using this API. For performance reasons we store the basic information provided by the API (user ID, current username, display name, avatar link) locally.",
-        "removal": "This information is not removed from our database automatically if you deactivate your Discord account, so be sure to reach out to us if you would like your data removed."
-      },
-      "logData": {
-        "heading": "Log Data",
-        "browserInfo": "We collect information that your browser sends whenever you visit our Site (\"Log Data\"). This Log Data may include information such as your computer's IP address, operating system, browser type, browser version, the pages of our Site that you visit, the time and date of your visit.",
-        "thirdParty": "This Log Data is stored only within our server and is not shared with any third party. Log Data is used for diagnostic purposes, and shared with law enforcement agencies if explicitly requested. It is kept for up to 14 days and discarded afterwards.",
-        "debugging": "The Bot can receive interactions from Users via the Discord client, which includes slash commands and context menu commands (\"Action\", \"Command\", or collectively \"Commands\"). Slash commands can additionally be executed with User-supplied structured key-value pairs (\"Options\"). The Bot records Command executions for debugging purposes, namely: the Discord username and Snowflake identifier (\"ID\") of the User that executed the Command, the name of the Command (including all Options) and the ID of the Server the Command was executed in. This data is stored on the Project server for up to 30 days, and is only accessible by the Developer.",
-        "noPii": "When executing Commands you should avoid including any Personal Information. Some information may still be retained in our Application Log, so please contact us using the methods described at the end of this document to notify us if our intervention is needed."
-      },
-      "performance": {
-        "heading": "Performance Monitoring",
-        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
-        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
-        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
-        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
-        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
-      },
-      "optOut": {
-        "heading": "Opt Out of Performance Monitoring",
-        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
-        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
-        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
-        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
-        "label": "Do not record performance traces of my visits",
-        "statusOptedOut": "You are currently opted out on this device.",
-        "statusNotOptedOut": "You are currently not opted out on this device.",
-        "saved": "Your choice was saved."
-      },
-      "telemetry": {
-        "heading": "Telemetry & Statistics",
-        "statsCollection": "In order to assess the Bot's usage and thereby drive development decisions (e.g. the addition/removal of features) a specific set of data about Commands and their usage may be collected (\"Telemetry\"). Telemetry information is limited to which command and options were used, and when they were used, without any identifying information (therefore it never includes server or user IDs, nor any user-supplied values, and is fully anonymous). Telemetry is stored indefinitely and statistics derived from it are intended to be displayed and shared publicly in aggregate form.",
-        "telemetryOptOut": "By using the Project, Users agree to the collection of Telemetry by default. If a User wishes to opt out of Telemetry collection, they may indicate their preference via the appropriate option on the <t1></t1> page."
-      },
-      "cookies": {
-        "heading": "Cookies",
-        "intro": "Cookies are files with small amount of data. Cookies are sent to your browser from a web site and stored on your computer's hard drive.",
-        "disable": "We use \"cookies\" to retain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our Site.",
-        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
-        "session": "로그인한 사용자에게는 지속적인 쿠키가 사용되어 브라우저 세션 간에 30일 동안 로그인 상태를 기억합니다. 더 이상 기억되기를 원하지 않는 경우 로그아웃하거나 당사 사이트에서 설정한 쿠키를 삭제하면 됩니다."
-      },
-      "rights": {
-        "heading": "Your Rights",
-        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
-        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
-      },
-      "objection": {
-        "heading": "Right to Object",
-        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
-      },
-      "security": {
-        "heading": "보안",
-        "noGuarantee": "The security of your Personal Information is important to us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While we strive to use commercially acceptable means to protect your Personal Information, we cannot guarantee its absolute security.",
-        "httpsCloudFlare": "본 사이트는 최신 TLS 암호화 제품을 사용한 HTTPS를 통해 브라우저와 사이트 간 데이터의 무결성과 안전한 전송을 보호합니다. 그러나 우리는 CloudFlare의 리버스 프록시 서비스를 사용하므로, 사이트로 전송되는 일부 데이터가 그들의 서버를 거치게 됩니다. CloudFlare는 자체 <t1>개인정보 처리방침</t1>에 따라 운영됩니다.",
-        "breachNotify": "보안 침해가 발생할 경우, 모든 사용자는 발견 후 24시간 이내에 본 웹사이트에 게시된 공지, 봇이 게시한 답글, 그리고 봇의 Discord 지원 서버에 올라온 공지를 통해 통보받게 됩니다."
-      }
-    },
-    "terms": {
-      "heading": "이용약관",
-      "license": "All of the Project's source code is provided on GitHub as-is, without any warranty or liability. For the full license terms, please see the <t1>MIT license</t1>, a copy of which can be found in each repository. The terms outlined below apply to the version of the Project hosted by the Developer (\"Instance\") and the limitations imposed within are not to be treated as  restrictions on the usage of the Project source code.",
-      "noAbuse": "You must not set up automations to run Commands via the Instance repeatedly. This Bot is not meant to be used by automated tools, such as other bots, or any other software designed to mimic legitimate user activity. Instead of relying on our Bot's output for automation purposes, please refer to the documentation of the programming language used by your bot on how to generate and manipulate UNIX timestamps.",
-      "fuckWeb3": "This Instance shall not be used to aid in the process of training generative AI models, nor to help facilitate any events and/or transactions related to non-fungible tokens (\"NFTs\") or any form of cryptocurrency (e.g. Ethereum, Bitcoin).",
-      "accessRevocation": "Your access to the Instance may be revoked for any reason (including no reason) at the Developer's discretion. Reasons can include, but are not limited to: violation of these terms, intentional abuse of the Instance's features, threats of violence towards the Developer or any of the Project's contributors, use of the Instance for malicious purposes."
-    },
-    "changes": {
-      "heading": "Changes & Revisions",
-      "effectiveFrom": "The Terms & Conditions and Privacy Policy, collectively \"Documents\", are effective as of their last update date and will remain in effect except with respect to any changes in its provisions in the future, which will be in effect immediately after being posted on this page.",
-      "rightToChange": "We reserve the right to update or change these Documents at any time and you should check this page periodically. Your continued use of the Project after we post any modifications to the Documents on this page will constitute your acknowledgment of the modifications and your consent to abide and be bound by the modified Documents.",
-      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
-    },
-    "contact": {
-      "heading": "Contact Us",
-      "whereToContact": "If you have any questions about these Documents or want to ask for the removal of any PII we store please contact us via <t1>the Bot's Discord server</t1> or using any of the methods listed on the <t3>Developer's website</t3>."
-    }
-  },
-  "profile": {
-    "title": "프로필",
-    "intro": "이 프로필 페이지를 사용하여, 이 사이트에 연결된 계정 정보를 변경 할 수 있습니다. \n만약 Discord 앱의 기본 설정이나 다른 설정을 원하시면 <t1>앱 설정</t1> 페이지를 사용 해 주십시오.",
-    "information": {
-      "heading": "프로필 정보",
-      "description": "계정의 프로필을 업데이트 해 주십시오.",
-      "displayName": "공개 이름",
-      "hiddenFormats": "테이블에서 숨긴 포맷들",
-      "saveSuccess": "당신의 프로필이 성공적으로 업데이트 되었습니다."
-    },
-    "accounts": {
-      "heading": "연결된 계정",
-      "description": "이 페이지를 사용하여 HammerTime 계정에 다른 계정들의 연결과 관리가 가능합니다. \n변경 된 기본 정보들은 최대 한 시간에 한번씩 자동으로 업데이트 됩니다.",
-      "discord": "Discord 계정",
-      "crowdin": "Crowdin 계정",
-      "noConnectedAccounts": "현재 연결 된 계정이 없습니다",
-      "linkAdditional": {
-        "heading": "다른 계정 연결",
-        "description": "아래의 버튼으로 현재 HammerTime 계정에 다른 계정 들을 연결합니다.",
-        "discord": {
-          "description": "만약 Discord 계정의 프로필이나 이름이 바뀌었을 경우, 아래 버튼을 사용하여 이미 연결된 Discord 계정 정보를 업데이트 할 수 있습니다.",
-          "authorize": "Discord 계정 연결"
-        },
-        "crowdin": {
-          "description": "이 프로젝트의 번역가라면, Crowdin 계정을 연동하면 번역 크레딧에 표시될 이름을 직접 설정할 수 있을 뿐만 아니라, 프로젝트의 Discord 서버에 가입할 경우 해당 계정이 본인의 것임을 확인하는 추가적인 수단으로도 활용됩니다.",
-          "authorize": "Crowdin 계정 연결"
+        "values": {
+            "unknown": "알 수 없음"
         }
-      }
     },
-    "apiKeys": {
-      "heading": "API Keys",
-      "description": "API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account's settings, the same way the app commands do.",
-      "none": "You have not created any API keys yet.",
-      "limitReached": "You can have at most {max} API keys, revoke one to create another.",
-      "newKey": {
-        "heading": "Your new API key \"{name}\"",
-        "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
-      },
-      "create": {
-        "heading": "Create an API key",
-        "name": "이름",
-        "namePlaceholder": "What will it be used for?",
-        "account": "Acts as Discord account",
-        "scopes": "Permissions",
-        "expiry": "Expires",
-        "neverExpires": "Never",
-        "expiresInDays": "{count, plural, other {#일}}",
-        "submit": "Create key"
-      },
-      "scopes": {
-        "timestamps:create": "Generate timestamps",
-        "settings:read": "Read the app settings",
-        "settings:write": "Change the app settings"
-      },
-      "list": {
-        "actsAs": "Acts as: {accountName}",
-        "createdAt": "Created: {createdAt}",
-        "lastUsedAt": "Last used: {lastUsedAt}",
-        "neverUsed": "Never used",
-        "expiresAt": "Expires: {expiresAt}",
-        "expired": "Expired",
-        "rotate": "Rotate",
-        "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
-        "revoke": "Revoke",
-        "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
-      }
-    },
-    "creditOverrides": {
-      "heading": "번역 크레딧",
-      "description": "기여자로 등록된 각 언어의 번역 크레딧에 표시되는 내용을 사용자 지정할 수 있습니다.",
-      "updateMethodLabel": "업데이트 방법",
-      "updateMethodDescription": "다른 언어에서 내용을 복사할 경우 수동 검토가 필요하지 않습니다",
-      "updateMethodCopyLabel": "다른 언어에서 가져오기",
-      "updateMethodEditLabel": "개별 값 지정",
-      "creditSourceLanguage": "복사할 언어",
-      "displayName": "공개 이름",
-      "avatarProvider": "아바타",
-      "avatarProviders": {
-        "discord": "디스코드",
-        "gravatar": "Gravatar",
-        "libravatar": "Libravatar",
-        "crowdin": "Crowdin"
-      },
-      "gravatarEmail": "이메일 주소",
-      "gravatarDescription": "<t1>Gravatar</t1>을(를) 사용하면 이를 지원하는 여러 웹사이트에서 하나의 아바타를 사용할 수 있습니다. 귀하의 이메일 주소는 MD5 해시 형태로 저장됩니다.",
-      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
-      "avatarAccount": "계정",
-      "url": "링크",
-      "visibility": "표시 여부",
-      "submit": "심사 요청",
-      "saveSuccess": "심사 요청됨",
-      "saveHideSuccess": "표시 여부 업데이트됨",
-      "copySuccess": "크레딧 복사됨",
-      "cancel": "변경 사항 되돌리기",
-      "statusPrefix": "상태",
-      "status": {
-        "approved": "승인됨",
-        "inReview": "심사 중",
-        "rejected": "거부됨"
-      },
-      "currentlyApproved": "승인된 값 목록",
-      "reApprovalWarning": "‘표시 여부’ 이외의 항목을 변경하면 수동 검토가 필요합니다. 이 페이지에서 언제든지 검토 요청을 취소할 수 있습니다.",
-      "deleteOverride": "덮어쓰기 제거",
-      "deleteOverrideConfirm": "번역 크레딧 재정의 설정을 정말로 제거하시겠습니까? 해당 항목은 Crowdin의 기본 정보로 되돌아가게 됩니다.",
-      "approvedValues": {
-        "displayName": "이름",
-        "avatarProvider": "Avatar provider",
-        "avatarId": "Avatar ID",
-        "url": "Profile URL",
-        "visible": "Visible",
-        "hidden": "Hidden"
-      }
-    },
-    "deletion": {
-      "heading": "계정 삭제 안내",
-      "description": "계정 삭제 후엔 모든 데이터와 리소스가 영구 삭제 됩니다. 계정 삭제 전에 필요하신 데이터와 정보들을 다운로드 해주십시오.",
-      "deleteButton": "계정 삭제",
-      "confirmDialog": {
-        "header": "정말로 계정을 삭제하시겠습니까?",
-        "body": "계정 삭제 후엔 모든 데이터와 리소스가 영구 삭제 됩니다."
-      }
-    }
-  },
-  "timestampPicker": {
-    "howTo": "날짜를 고르고, {syntaxColName} 목록에서 원하는 형식의 타임스탬프를 복사하여, 메시지에 그대로 붙여 넣으세요. 시간대에 따라, 모두에게 다르게 보이는 동적 타임스탬프로 표시됩니다.",
-    "picker": {
-      "label": {
-        "date": "날짜",
-        "time": "시간",
-        "dateAndTime": "일시",
-        "timezone": "시간대",
-        "naturalLanguageInput": "@time 입력",
-        "modeOffset": "절대 오프셋",
-        "modeZoneName": "시간대 이름"
-      },
-      "button": {
-        "jumpToToday": "이번 달로",
-        "contextRange": "<t0></t0> ~ <t2></t2>"
-      },
-      "tooltip": {
-        "setToCurrent": "현재 시간으로 설정",
-        "lock": "URL로 타임스탬프 잠그기",
-        "unlock": "타임스탬프 잠금 해제",
-        "previousYear": "작년",
-        "previousMonth": "저번 달",
-        "previousDecade": "이전 10년",
-        "nextMonth": "다음 달",
-        "nextYear": "내년",
-        "nextDecade": "다음 10년"
-      },
-      "validation": {
-        "naturalLanguageParseError": "자연어 입력 분석 실패"
-      }
-    },
-    "table": {
-      "syntaxColumn": "메시지 형식",
-      "resultColumn": "결과 예시",
-      "editFormats": "형식 사용자 지정",
-      "resetFormats": "설정 초기화",
-      "hideFormat": "이 형식 숨기기",
-      "showFormat": "이 형식 표시",
-      "unhideInProfile": "프로필 설정에서 숨김 해제"
-    },
-    "faq": {
-      "title": "자주 묻는 질문",
-      "description": "이 구간은 현재 영어로만 제공되며, 주로 <t1>Discord 서버 내</t1> 콘텐츠를 기반으로 합니다. 서버 멤버가 아닌 경우 일부 링크가 정상적으로 작동하지 않을 수 있습니다."
-    },
-    "usefulLinks": {
-      "lead": "유용할 수도 있는 링크들",
-      "server": {
-        "header": "공식 HammerTime 서버",
-        "p": "웹사이트에 대한 토론, 타임스탬프 테스트, 기능 요청 등"
-      },
-      "bot": {
-        "header": "HammerTime 앱",
-        "p": "슬래시 명령어로 Discord 내에서 타임스탬프 생성"
-      },
-      "oldSite": {
-        "header": "HammerTime 이전 사이트",
-        "p": "프로젝트의 이전 사이트 버전이며, 공지 전까지 이용 가능"
-      },
-      "textColor": {
-        "header": "Rebane님의 <t1>컬러</t1> 텍스트 생성기",
-        "p": "ANSI 컬러 코드를 사용해서 Discord용 컬러 텍스트를 생성하는 간단한 앱"
-      },
-      "subreddit": {
-        "p": "이 프로젝트 제작에 영감을 준 저평가된 레이싱 게임들을 위한 주간 챌린지를 개최하는 커뮤니티"
-      },
-      "competitors": {
-        "lead": {
-          "p1": "HammerTime이 타임스탬프를 생성하는 유일한 도구가 아니라는 사실을 알고 계셨나요?",
-          "p2": "아래의 다른 Discord 타임스탬프 생성기를 확인해 보세요."
+    "api": {
+        "heading": "API Access",
+        "description": "Generate timestamps and change your app settings from your own programs. Every endpoint matches an app command, and requests follow the settings of the Discord account the key was created for.",
+        "overview": {
+            "baseUrl": "Base URL",
+            "reference": "Interactive reference",
+            "spec": "OpenAPI specification"
+        },
+        "keys": {
+            "loginPrompt": "Log in to create API keys. The keys act as one of the Discord accounts linked to your profile."
+        },
+        "usage": {
+            "heading": "Using the API",
+            "authentication": "Send your key as a bearer token in the Authorization header of every request.",
+            "example": "This returns the timestamp for 18:30 today in your saved time zone. The key in the examples is made up, use your own:",
+            "limits": "Requests are rate limited per key. The RateLimit headers of every response tell you where you stand, and a 429 response comes with a Retry-After header.",
+            "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
+        },
+        "permissions": {
+            "heading": "Permissions",
+            "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
+            "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
+            "columns": {
+                "permission": "Permission",
+                "allows": "Allows"
+            },
+            "scopes": {
+                "timestamps:create": "Generating timestamps with the timestamp endpoints and MCP tools, as the Discord account the key acts as.",
+                "settings:read": "Reading the app settings of that account.",
+                "settings:write": "Changing the app settings of that account, only the fields that are sent."
+            }
+        },
+        "reference": {
+            "heading": "Endpoint reference",
+            "description": "Every endpoint with the fields it takes and the responses it gives. This is read from the OpenAPI specification of the API server, so it always matches the version that is running.",
+            "errors": "Errors",
+            "errorsDescription": "Every error response has this body. The status code tells what kind of error it is, and error.code the exact reason.",
+            "optional": "optional",
+            "unavailable": "The reference could not be loaded right now. The interactive reference has the same information.",
+            "permission": "Permission",
+            "anyKey": "Any valid key",
+            "noKey": "No key needed",
+            "requestBody": "Request body (JSON)",
+            "responses": "Responses",
+            "nullable": "Can be null"
+        },
+        "mcp": {
+            "heading": "Using the MCP server",
+            "description": "The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key's permissions allow.",
+            "url": "Server URL",
+            "placeholderKey": "The key in the examples below is made up, it will not work. Replace it with one of your own keys.",
+            "claudeCode": "Add it to Claude Code with:",
+            "otherClients": "Other clients take a similar configuration, with the URL and an Authorization header:"
         }
-      }
+    },
+    "botInfo": {
+        "heading": "Discord 앱",
+        "description": "HammerTime 앱을 사용하여, 슬래시 명령어 및 컨텍스트 메뉴 명령어를 통해 Discord UI 내에서 복사하기 쉬운 타임스탬프 코드를 얻을 수 있습니다.",
+        "customizeSettingsGuest": "Some of its functionality can also be customized by <t1>logging in</t1>, then visiting the <t3>App Settings</t3> page (also available by clicking your username in the sidebar).",
+        "customizeSettingsAuthenticated": "Some of its functionality can also be customized by visiting the <t1>App Settings</t1> page (also available by clicking your username in the sidebar).",
+        "addAppLead": "Add the app to your server or your account and use it whenever you need a timestamp but don't feel like opening the browser.",
+        "appDiscoveryLead": "The app can be found on Discord's App Discovery page, which you can check out here:",
+        "appDiscoveryCta": "View on App Discovery",
+        "shareableLink": "You can also share the link below with others which will let them add the app without any additional distractions:",
+        "webhookDeliveryStats": {
+            "title": "Webhook Delivery Times",
+            "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
+            "noData": "No delivery data has been recorded yet.",
+            "latencyChartTitle": "Response time",
+            "latencyAvgLabel": "Average",
+            "latencyP95Label": "95th percentile",
+            "latencyMedianLabel": "Median",
+            "latencyLimitLabel": "Discord response limit",
+            "healthChartTitle": "App health",
+            "successRateLabel": "Success rate"
+        },
+        "commandsReference": {
+            "title": "명령어 안내",
+            "description": "아래에는 참고를 위해 모든 명령어와 옵션 목록이 표시됩니다. 이 페이지에는 Discord에서 명령어 실행 시 보이는 설명과 동일한 내용이 제공되며, 추후 추가 정보와 예시가 포함될 수 있습니다.",
+            "commandType": "유형",
+            "commandTypeNames": {
+                "1": "slash command",
+                "2": "user context menu command",
+                "3": "message context menu command"
+            },
+            "totalExecutions": "총 실행 횟수 (집계 시작 이후)",
+            "shortDescription": "Short Description",
+            "commandOptions": "Options",
+            "requiredOption": "Required",
+            "removedOption": "Removed",
+            "optionType": "유형",
+            "optionTypes": {
+                "1": "Sub-command",
+                "2": "Sub-command Group",
+                "3": "String",
+                "4": "Integer",
+                "5": "Boolean",
+                "6": "사용자",
+                "7": "Channel",
+                "8": "Role",
+                "9": "Mentionable",
+                "10": "Number",
+                "11": "Attachment"
+            },
+            "totalUses": "총 사용 횟수 (집계 시작 이후)",
+            "values": "Values",
+            "valuesBetween": "<t0></t0> ~ <t2></t2>",
+            "minValue": "최소 값",
+            "maxValue": "Maximum value",
+            "length": "길이",
+            "lengthBetween": "<t0></t0> ~ <t2></t2>",
+            "minLength": "Minimum length",
+            "maxLength": "Maximum length",
+            "choices": "Possible values:",
+            "usageGraphNoData": "최근 사용 데이터 없음",
+            "usageSources": {
+                "discord-bot": "Discord app",
+                "api": "API",
+                "mcp": "MCP"
+            },
+            "additionalDescription": {
+                "commands": {
+                    "in": "You must specify at least one time component to change",
+                    "ago": "You must specify at least one time component to change",
+                    "add": "You must specify at least one time component to change",
+                    "subtract": "You must specify at least one time component to change",
+                    "Message Sent": "Provides the timestamp syntax for the time when a message was sent",
+                    "Message Last Edited": "Provides the timestamp syntax for the time when a message was last edited",
+                    "Extract Timestamps": "Provides a list of all dynamic timestamps found in a specific message"
+                }
+            }
+        }
+    },
+    "botSettings": {
+        "title": "앱 설정",
+        "description": "아래에서 연결된 각 계정의 HammerTime 앱 현재 설정을 확인할 수 있습니다.",
+        "learnMore": "앱이 무엇인지 잘 모르겠거나 어떤 기능을 하는지 궁금하신가요? 자세히 알아보려면 <t1>디스코드 앱</t1> 링크를 방문하세요.",
+        "advancedSettings": {
+            "toggleText": "고급 설정"
+        },
+        "defaultOption": "기본값",
+        "fields": {
+            "timezone": {
+                "displayName": "시간대"
+            },
+            "format": {
+                "displayName": "형식"
+            },
+            "formatMinimalReply": {
+                "displayName": "형식 옵션 사용 시 미리보기 전용 응답"
+            },
+            "columns": {
+                "displayName": "열"
+            },
+            "ephemeral": {
+                "displayName": "임시"
+            },
+            "header": {
+                "displayName": "헤더"
+            },
+            "boldPreview": {
+                "displayName": "미리 보기를 굵은 글씨로"
+            },
+            "defaultAtHour": {
+                "displayName": "​/{atCommandName} 명령어의 기본 \"{hourOptionName}\" 옵션"
+            },
+            "defaultAtMinute": {
+                "displayName": "​/{atCommandName} 명령어의 기본 \"{minuteOptionName}\" 옵션"
+            },
+            "defaultAtSecond": {
+                "displayName": "​/{atCommandName} 명령어의 기본 \"{secondOptionName}\" 옵션"
+            },
+            "telemetry": {
+                "displayName": "Telemetry 허용",
+                "explanation": "이 옵션은 선택적입니다. 세부 사항은 <t1></t1> 페이지를 보십시오."
+            },
+            "defaultAt12Hour": {
+                "displayName": "​/{at12CommandName} 명령어의 기본 \"{hourOptionName}\" 옵션"
+            }
+        },
+        "saveSuccess": "설정이 정상적으로 저장되었습니다."
+    },
+    "design": {
+        "title": "디자인 언어"
+    },
+    "global": {
+        "seoDescription": "Discord 타임스탬프 생성",
+        "changeLanguage": "언어 변경",
+        "notFound": {
+            "heading": "페이지를 찾을 수 없습니다",
+            "content": "표시할 콘텐츠가 없습니다.",
+            "suggestions": {
+                "heading": "뭔가를 찾고 계시나요?",
+                "description": "도움이 될 수 있는 페이지를 소개합니다.",
+                "picker": "타임스탬프 선택기",
+                "botInfoDescription": "Discord 봇 및 사용 가능한 명령어에 대한 정보",
+                "discordCta": "무언가 빠진 게 있다고 생각하시나요? Discord 서버에 참가하여 알려주세요.",
+                "discordButton": "Discord 서버 참가하기"
+            }
+        },
+        "maintenanceMode": {
+            "heading": "점검 모드",
+            "content": {
+                "pleaseWait": "현재 업데이트가 진행 중입니다. 잠시 후에 다시 시도해 주세요.",
+                "joinSupportServer": "문제가 몇 분간 계속된다면, Discord 지원 서버에 참가 후 문의해 주세요.",
+                "contactDeveloper": "문제가 몇 분간 계속된다면, 개발자에게 연락하여 문제를 알려 주세요."
+            },
+            "autoReload": "페이지가 <t1></t1> 자동으로 새로고침됩니다.",
+            "reloadButton": "직접 새로고침",
+            "supportServerButton": "지원 서버",
+            "contactDeveloperButton": "개발자 연락",
+            "statusPageButton": "Status Page"
+        },
+        "incompleteTranslations": "번역 미완료",
+        "contributeTranslations": "기여하기",
+        "timezoneBadge": {
+            "currently": "현재 기준",
+            "atPickedDate": "지정 시간 기준",
+            "currentlyAndAtPickedDate": "현재 및 지정 시간 기준"
+        },
+        "copyToClipboard": "클립보드에 복사",
+        "copiedToClipboard": "클립보드 복사 완료!",
+        "jsDisabled": {
+            "title": "JavaScript 필요",
+            "body": "현재 사용하고 계시는 브라우저가 JavaScript를 지원하지 않거나, 비활성화되어 있습니다. 일부 브라우저는 보안상의 이유로 기본값으로 JavaScript를 비활성화하지만, 본 앱의 실행에 필요합니다. JavaScript를 활성화한 후 페이지를 새로고침하거나, 다른 브라우저를 사용해 주세요."
+        },
+        "privacyUpdated": {
+            "title": "Privacy Policy updated.",
+            "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+        },
+        "requestFailed": {
+            "title": "Something went wrong.",
+            "body": "If it keeps happening, include this reference when you report the problem:"
+        },
+        "readOnly": {
+            "title": "Read-only mode.",
+            "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
+        },
+        "nav": {
+            "menu": "Menu",
+            "botSettings": "앱 설정",
+            "profile": "프로필",
+            "api": "API",
+            "legal": "법률 정보",
+            "analytics": "통계"
+        },
+        "sidebar": {
+            "inputSettings": {
+                "title": "입력 설정",
+                "naturalLanguageInput": {
+                    "label": "@time 입력란",
+                    "description": "선택한 타임스탬프를 자유 텍스트 입력을 통해 자연어(예: '5시간 후')로 수정할 수 있습니다. Discord의 @time 태그와 비슷합니다. 이 기능은 몇몇 언어에서만 지원합니다."
+                },
+                "customDateInput": {
+                    "label": "커스텀 날짜 입력",
+                    "description": "브라우저의 날짜 입력 창을 사이트 내 커스텀 Ui로 변경합니다."
+                },
+                "customTimeInput": {
+                    "label": "커스텀 시간 입력",
+                    "description": "브라우저의 시간 입력 창을 사이트 내 커스텀 UI로 변경합니다. 모바일 브라우저에서 시간 선택에 문제가 있는 경우에 유용합니다."
+                },
+                "separateInputs": {
+                    "label": "입력 분리",
+                    "description": "한 입력창 대신, 날짜와 시간으로 나뉜 두 입력창을 표시합니다 (단일 입력창을 지원하지 않는 일부 브라우저를 위함)"
+                },
+                "flatUi": {
+                    "label": "인터페이스 평면화",
+                    "description": "입력 창과 버튼의 그림자 및 높이 효과를 비활성화합니다"
+                },
+                "timezoneStickyHeaders": {
+                    "label": "시간대 그룹 헤더",
+                    "description": "시간대 선택 드롭다운 메뉴에 고정 그룹 헤더(예: America, Europe)를 표시합니다."
+                },
+                "hourCycle": {
+                    "label": "시간 형식",
+                    "description": "커스텀 시간 입력 및 미리보기 등을 포함하여, 앱 전체에서 시간이 표시되는 방식을 변경합니다.",
+                    "options": {
+                        "default": "언어 기본값",
+                        "h12": "12시간제",
+                        "h24": "24시간제"
+                    }
+                },
+                "firstDayOfWeek": {
+                    "label": "한 주의 시작 요일",
+                    "description": "커스텀 입력 창에서의 일주일의 시작 요일을 변경합니다.",
+                    "options": {
+                        "default": "언어 기본값"
+                    }
+                },
+                "advancedSettings": "고급 입력 설정"
+            },
+            "timeSync": {
+                "title": "시간 동기화",
+                "status": {
+                    "syncing": "현재 시스템 시간이 서버와 동기화 중입니다. 잠시 기다려 주세요.",
+                    "accurate": "시스템 시간이 정확합니다.",
+                    "potentiallyWrong": "시스템 시간이 틀렸을 수 있습니다.",
+                    "value": "시스템 시간과 서버 시간의 차이가 {offset}입니다."
+                },
+                "details": "세부",
+                "syncButtonLabel": "동기화",
+                "roundTripDuration": "왕복 시간",
+                "t0": "요청 전송 시점의 클라이언트 타임스탬프",
+                "t1": "요청 수신 시점의 서버 타임스탬프",
+                "t2": "응답 전송 시점의 서버 타임스탬프",
+                "t3": "응답 수신 시점의 클라이언트 타임스탬프",
+                "timestampValue": "{value}초",
+                "offsetAmount": "{offset} ms",
+                "networkOffsetCell": "감지 오프셋 (네트워크)"
+            },
+            "localSettings": {
+                "title": "로컬 설정"
+            },
+            "credits": {
+                "title": "크레딧",
+                "developedBy": "개발: <t1></t1>",
+                "using": "사용 프로젝트: <t1></t1>",
+                "fontAwesomeFree": "Font Awesome Free",
+                "laravel": "Laravel",
+                "vueJs": "Vue.js",
+                "dateFns": "date-fns",
+                "vueTippy": "VueTippy",
+                "chrono": "chrono",
+                "hammerTimeCss": "HammerTimeCSS",
+                "translatedBy": "번역: <t1></t1>",
+                "openSourceSoftware": "오픈 소스 소프트웨어",
+                "viewSourceCode": "소스 코드 보기",
+                "notAffiliated": "이 프로젝트는 Discord와 관련이 없습니다.",
+                "status": "Service status"
+            },
+            "themeButton": {
+                "dark": "다크 모드",
+                "light": "라이트 모드",
+                "system": "시스템 설정 사용"
+            }
+        },
+        "designEditor": {
+            "title": "디자인 변경",
+            "description": "본 웹사이트의 디자인을 아래 표를 사용하여 변경할 수 있습니다. 변수명은 코드 내 식별자이기에 번역되지 않습니다. 변경된 값은 새로고침 시 초기화됩니다.",
+            "designPageLink": "디자인 페이지",
+            "exportInfo": "변경 사항을 UserStyle 파일로 저장할 수 있으며, <t1>Stylus</t1> 등의 확장 프로그램을 사용하여 디자인을 영구적으로 변경할 수 있습니다. 단, 아래 변수들은 언제든지 변경될 수 있으며, 커스텀 스타일을 수동으로 수정해야 할 수 있습니다.",
+            "export": "UserStyle 파일 저장",
+            "variableColumnHeader": "CSS 변수",
+            "valueColumnHeader": "값"
+        }
+    },
+    "legal": {
+        "translations": {
+            "title": "번역된 콘텐츠",
+            "text": "본 프로젝트는 자원봉사 번역가 및 커뮤니티의 구성원들이 작성한 번역본을 포함합니다. 이러한 번역본은 사용자의 편의를 위해 제공되며, 항상 최신 상태가 아닐 수 있습니다. 모든 사항에 있어, 본 페이지의 <t1>영어 원본</t1>을 최종본으로 간주합니다."
+        },
+        "lastUpdated": "마지막 업데이트: <t1></t1>",
+        "privacy": {
+            "heading": "개인정보 보호정책",
+            "operator": "<t0></t0> (\"us\", \"we\", \"our\", or \"Developer\") operates the HammerTime website (the \"Site\"), and HammerTimeBot (the \"Bot\", or \"App\"), collectively the HammerTime Project (the \"Project\"). This page informs you of our policies regarding the collection, use and disclosure of Personal Information we receive from users of the Project (\"you\", \"User\", or collectively \"Users\").",
+            "notAffiliated": "Although the \"HammerTime\" name (\"Project Name\") is derived from the former name \"Hammer & Chisel\" of Discord, Inc. (\"Discord\")<t1></t1> the Project is not affiliated in any way, shape, or form, with Discord, nor M.C. Hammer, whose song<t3></t3> features this phrase prominently. The Developer holds no trademark or copyright over the Project Name.",
+            "infoCollection": {
+                "heading": "Information Collection And Use",
+                "pii": "While using the Project we do not ask nor encourage you to provide us with any Personally Identifiable Information (\"PII\", \"Personal Information\") that can be used to identify you as an individual. PII may include, but is not limited to: your name, birth date, national identification numbers, location, phone number.",
+                "auth": "Sign in is provided using Discord's OAuth 2 API (\"API\") which is also secured using HTTPS. During the OAuth authentication process our Site does not receive the username or password, only a token that can be used to verify the user's identity using this API. For performance reasons we store the basic information provided by the API (user ID, current username, display name, avatar link) locally.",
+                "removal": "This information is not removed from our database automatically if you deactivate your Discord account, so be sure to reach out to us if you would like your data removed."
+            },
+            "logData": {
+                "heading": "Log Data",
+                "browserInfo": "We collect information that your browser sends whenever you visit our Site (\"Log Data\"). This Log Data may include information such as your computer's IP address, operating system, browser type, browser version, the pages of our Site that you visit, the time and date of your visit.",
+                "thirdParty": "This Log Data is stored only within our server and is not shared with any third party. Log Data is used for diagnostic purposes, and shared with law enforcement agencies if explicitly requested. It is kept for up to 14 days and discarded afterwards.",
+                "debugging": "The Bot can receive interactions from Users via the Discord client, which includes slash commands and context menu commands (\"Action\", \"Command\", or collectively \"Commands\"). Slash commands can additionally be executed with User-supplied structured key-value pairs (\"Options\"). The Bot records Command executions for debugging purposes, namely: the Discord username and Snowflake identifier (\"ID\") of the User that executed the Command, the name of the Command (including all Options) and the ID of the Server the Command was executed in. This data is stored on the Project server for up to 30 days, and is only accessible by the Developer.",
+                "noPii": "When executing Commands you should avoid including any Personal Information. Some information may still be retained in our Application Log, so please contact us using the methods described at the end of this document to notify us if our intervention is needed."
+            },
+            "performance": {
+                "heading": "Performance Monitoring",
+                "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
+                "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
+                "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
+                "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
+                "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+            },
+            "optOut": {
+                "heading": "Opt Out of Performance Monitoring",
+                "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
+                "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
+                "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
+                "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
+                "label": "Do not record performance traces of my visits",
+                "statusOptedOut": "You are currently opted out on this device.",
+                "statusNotOptedOut": "You are currently not opted out on this device.",
+                "saved": "Your choice was saved."
+            },
+            "telemetry": {
+                "heading": "Telemetry & Statistics",
+                "statsCollection": "In order to assess the Bot's usage and thereby drive development decisions (e.g. the addition/removal of features) a specific set of data about Commands and their usage may be collected (\"Telemetry\"). Telemetry information is limited to which command and options were used, and when they were used, without any identifying information (therefore it never includes server or user IDs, nor any user-supplied values, and is fully anonymous). Telemetry is stored indefinitely and statistics derived from it are intended to be displayed and shared publicly in aggregate form.",
+                "telemetryOptOut": "By using the Project, Users agree to the collection of Telemetry by default. If a User wishes to opt out of Telemetry collection, they may indicate their preference via the appropriate option on the <t1></t1> page."
+            },
+            "cookies": {
+                "heading": "Cookies",
+                "intro": "Cookies are files with small amount of data. Cookies are sent to your browser from a web site and stored on your computer's hard drive.",
+                "disable": "We use \"cookies\" to retain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent. However, if you do not accept cookies, you may not be able to use some portions of our Site.",
+                "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+                "session": "로그인한 사용자에게는 지속적인 쿠키가 사용되어 브라우저 세션 간에 30일 동안 로그인 상태를 기억합니다. 더 이상 기억되기를 원하지 않는 경우 로그아웃하거나 당사 사이트에서 설정한 쿠키를 삭제하면 됩니다."
+            },
+            "rights": {
+                "heading": "Your Rights",
+                "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
+                "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+            },
+            "objection": {
+                "heading": "Right to Object",
+                "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+            },
+            "security": {
+                "heading": "보안",
+                "noGuarantee": "The security of your Personal Information is important to us, but remember that no method of transmission over the Internet, or method of electronic storage, is 100% secure. While we strive to use commercially acceptable means to protect your Personal Information, we cannot guarantee its absolute security.",
+                "httpsCloudFlare": "본 사이트는 최신 TLS 암호화 제품을 사용한 HTTPS를 통해 브라우저와 사이트 간 데이터의 무결성과 안전한 전송을 보호합니다. 그러나 우리는 CloudFlare의 리버스 프록시 서비스를 사용하므로, 사이트로 전송되는 일부 데이터가 그들의 서버를 거치게 됩니다. CloudFlare는 자체 <t1>개인정보 처리방침</t1>에 따라 운영됩니다.",
+                "breachNotify": "보안 침해가 발생할 경우, 모든 사용자는 발견 후 24시간 이내에 본 웹사이트에 게시된 공지, 봇이 게시한 답글, 그리고 봇의 Discord 지원 서버에 올라온 공지를 통해 통보받게 됩니다."
+            }
+        },
+        "terms": {
+            "heading": "이용약관",
+            "license": "All of the Project's source code is provided on GitHub as-is, without any warranty or liability. For the full license terms, please see the <t1>MIT license</t1>, a copy of which can be found in each repository. The terms outlined below apply to the version of the Project hosted by the Developer (\"Instance\") and the limitations imposed within are not to be treated as  restrictions on the usage of the Project source code.",
+            "noAbuse": "You must not set up automations to run Commands via the Instance repeatedly. This Bot is not meant to be used by automated tools, such as other bots, or any other software designed to mimic legitimate user activity. Instead of relying on our Bot's output for automation purposes, please refer to the documentation of the programming language used by your bot on how to generate and manipulate UNIX timestamps.",
+            "fuckWeb3": "This Instance shall not be used to aid in the process of training generative AI models, nor to help facilitate any events and/or transactions related to non-fungible tokens (\"NFTs\") or any form of cryptocurrency (e.g. Ethereum, Bitcoin).",
+            "accessRevocation": "Your access to the Instance may be revoked for any reason (including no reason) at the Developer's discretion. Reasons can include, but are not limited to: violation of these terms, intentional abuse of the Instance's features, threats of violence towards the Developer or any of the Project's contributors, use of the Instance for malicious purposes."
+        },
+        "changes": {
+            "heading": "Changes & Revisions",
+            "effectiveFrom": "The Terms & Conditions and Privacy Policy, collectively \"Documents\", are effective as of their last update date and will remain in effect except with respect to any changes in its provisions in the future, which will be in effect immediately after being posted on this page.",
+            "rightToChange": "We reserve the right to update or change these Documents at any time and you should check this page periodically. Your continued use of the Project after we post any modifications to the Documents on this page will constitute your acknowledgment of the modifications and your consent to abide and be bound by the modified Documents.",
+            "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+        },
+        "contact": {
+            "heading": "Contact Us",
+            "whereToContact": "If you have any questions about these Documents or want to ask for the removal of any PII we store please contact us via <t1>the Bot's Discord server</t1> or using any of the methods listed on the <t3>Developer's website</t3>."
+        }
+    },
+    "profile": {
+        "title": "프로필",
+        "intro": "이 프로필 페이지를 사용하여, 이 사이트에 연결된 계정 정보를 변경 할 수 있습니다. \n만약 Discord 앱의 기본 설정이나 다른 설정을 원하시면 <t1>앱 설정</t1> 페이지를 사용 해 주십시오.",
+        "information": {
+            "heading": "프로필 정보",
+            "description": "계정의 프로필을 업데이트 해 주십시오.",
+            "displayName": "공개 이름",
+            "hiddenFormats": "테이블에서 숨긴 포맷들",
+            "saveSuccess": "당신의 프로필이 성공적으로 업데이트 되었습니다."
+        },
+        "accounts": {
+            "heading": "연결된 계정",
+            "description": "이 페이지를 사용하여 HammerTime 계정에 다른 계정들의 연결과 관리가 가능합니다. \n변경 된 기본 정보들은 최대 한 시간에 한번씩 자동으로 업데이트 됩니다.",
+            "discord": "Discord 계정",
+            "crowdin": "Crowdin 계정",
+            "noConnectedAccounts": "현재 연결 된 계정이 없습니다",
+            "linkAdditional": {
+                "heading": "다른 계정 연결",
+                "description": "아래의 버튼으로 현재 HammerTime 계정에 다른 계정 들을 연결합니다.",
+                "discord": {
+                    "description": "만약 Discord 계정의 프로필이나 이름이 바뀌었을 경우, 아래 버튼을 사용하여 이미 연결된 Discord 계정 정보를 업데이트 할 수 있습니다.",
+                    "authorize": "Discord 계정 연결"
+                },
+                "crowdin": {
+                    "description": "이 프로젝트의 번역가라면, Crowdin 계정을 연동하면 번역 크레딧에 표시될 이름을 직접 설정할 수 있을 뿐만 아니라, 프로젝트의 Discord 서버에 가입할 경우 해당 계정이 본인의 것임을 확인하는 추가적인 수단으로도 활용됩니다.",
+                    "authorize": "Crowdin 계정 연결"
+                }
+            }
+        },
+        "apiKeys": {
+            "heading": "API Keys",
+            "description": "API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account's settings, the same way the app commands do.",
+            "none": "You have not created any API keys yet.",
+            "limitReached": "You can have at most {max} API keys, revoke one to create another.",
+            "newKey": {
+                "heading": "Your new API key \"{name}\"",
+                "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
+            },
+            "create": {
+                "heading": "Create an API key",
+                "name": "이름",
+                "namePlaceholder": "What will it be used for?",
+                "account": "Acts as Discord account",
+                "scopes": "Permissions",
+                "expiry": "Expires",
+                "neverExpires": "Never",
+                "expiresInDays": "{count, plural, other {#일}}",
+                "submit": "Create key"
+            },
+            "scopes": {
+                "timestamps:create": "Generate timestamps",
+                "settings:read": "Read the app settings",
+                "settings:write": "Change the app settings"
+            },
+            "list": {
+                "actsAs": "Acts as: {accountName}",
+                "createdAt": "Created: {createdAt}",
+                "lastUsedAt": "Last used: {lastUsedAt}",
+                "neverUsed": "Never used",
+                "expiresAt": "Expires: {expiresAt}",
+                "expired": "Expired",
+                "rotate": "Rotate",
+                "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
+                "revoke": "Revoke",
+                "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
+            }
+        },
+        "creditOverrides": {
+            "heading": "번역 크레딧",
+            "description": "기여자로 등록된 각 언어의 번역 크레딧에 표시되는 내용을 사용자 지정할 수 있습니다.",
+            "updateMethodLabel": "업데이트 방법",
+            "updateMethodDescription": "다른 언어에서 내용을 복사할 경우 수동 검토가 필요하지 않습니다",
+            "updateMethodCopyLabel": "다른 언어에서 가져오기",
+            "updateMethodEditLabel": "개별 값 지정",
+            "creditSourceLanguage": "복사할 언어",
+            "displayName": "공개 이름",
+            "avatarProvider": "아바타",
+            "avatarProviders": {
+                "discord": "디스코드",
+                "gravatar": "Gravatar",
+                "libravatar": "Libravatar",
+                "crowdin": "Crowdin"
+            },
+            "gravatarEmail": "이메일 주소",
+            "gravatarDescription": "<t1>Gravatar</t1>을(를) 사용하면 이를 지원하는 여러 웹사이트에서 하나의 아바타를 사용할 수 있습니다. 귀하의 이메일 주소는 MD5 해시 형태로 저장됩니다.",
+            "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+            "avatarAccount": "계정",
+            "url": "링크",
+            "visibility": "표시 여부",
+            "submit": "심사 요청",
+            "saveSuccess": "심사 요청됨",
+            "saveHideSuccess": "표시 여부 업데이트됨",
+            "copySuccess": "크레딧 복사됨",
+            "cancel": "변경 사항 되돌리기",
+            "statusPrefix": "상태",
+            "status": {
+                "approved": "승인됨",
+                "inReview": "심사 중",
+                "rejected": "거부됨"
+            },
+            "currentlyApproved": "승인된 값 목록",
+            "reApprovalWarning": "‘표시 여부’ 이외의 항목을 변경하면 수동 검토가 필요합니다. 이 페이지에서 언제든지 검토 요청을 취소할 수 있습니다.",
+            "deleteOverride": "덮어쓰기 제거",
+            "deleteOverrideConfirm": "번역 크레딧 재정의 설정을 정말로 제거하시겠습니까? 해당 항목은 Crowdin의 기본 정보로 되돌아가게 됩니다.",
+            "approvedValues": {
+                "displayName": "이름",
+                "avatarProvider": "Avatar provider",
+                "avatarId": "Avatar ID",
+                "url": "Profile URL",
+                "visible": "Visible",
+                "hidden": "Hidden"
+            }
+        },
+        "deletion": {
+            "heading": "계정 삭제 안내",
+            "description": "계정 삭제 후엔 모든 데이터와 리소스가 영구 삭제 됩니다. 계정 삭제 전에 필요하신 데이터와 정보들을 다운로드 해주십시오.",
+            "deleteButton": "계정 삭제",
+            "confirmDialog": {
+                "header": "정말로 계정을 삭제하시겠습니까?",
+                "body": "계정 삭제 후엔 모든 데이터와 리소스가 영구 삭제 됩니다."
+            }
+        }
+    },
+    "timestampPicker": {
+        "howTo": "날짜를 고르고, {syntaxColName} 목록에서 원하는 형식의 타임스탬프를 복사하여, 메시지에 그대로 붙여 넣으세요. 시간대에 따라, 모두에게 다르게 보이는 동적 타임스탬프로 표시됩니다.",
+        "picker": {
+            "label": {
+                "date": "날짜",
+                "time": "시간",
+                "dateAndTime": "일시",
+                "timezone": "시간대",
+                "naturalLanguageInput": "@time 입력",
+                "modeOffset": "절대 오프셋",
+                "modeZoneName": "시간대 이름"
+            },
+            "button": {
+                "jumpToToday": "이번 달로",
+                "contextRange": "<t0></t0> ~ <t2></t2>"
+            },
+            "tooltip": {
+                "setToCurrent": "현재 시간으로 설정",
+                "lock": "URL로 타임스탬프 잠그기",
+                "unlock": "타임스탬프 잠금 해제",
+                "previousYear": "작년",
+                "previousMonth": "저번 달",
+                "previousDecade": "이전 10년",
+                "nextMonth": "다음 달",
+                "nextYear": "내년",
+                "nextDecade": "다음 10년"
+            },
+            "validation": {
+                "naturalLanguageParseError": "자연어 입력 분석 실패"
+            }
+        },
+        "table": {
+            "syntaxColumn": "메시지 형식",
+            "resultColumn": "결과 예시",
+            "editFormats": "형식 사용자 지정",
+            "resetFormats": "설정 초기화",
+            "hideFormat": "이 형식 숨기기",
+            "showFormat": "이 형식 표시",
+            "unhideInProfile": "프로필 설정에서 숨김 해제"
+        },
+        "faq": {
+            "title": "자주 묻는 질문",
+            "description": "이 구간은 현재 영어로만 제공되며, 주로 <t1>Discord 서버 내</t1> 콘텐츠를 기반으로 합니다. 서버 멤버가 아닌 경우 일부 링크가 정상적으로 작동하지 않을 수 있습니다."
+        },
+        "usefulLinks": {
+            "lead": "유용할 수도 있는 링크들",
+            "server": {
+                "header": "공식 HammerTime 서버",
+                "p": "웹사이트에 대한 토론, 타임스탬프 테스트, 기능 요청 등"
+            },
+            "bot": {
+                "header": "HammerTime 앱",
+                "p": "슬래시 명령어로 Discord 내에서 타임스탬프 생성"
+            },
+            "oldSite": {
+                "header": "HammerTime 이전 사이트",
+                "p": "프로젝트의 이전 사이트 버전이며, 공지 전까지 이용 가능"
+            },
+            "textColor": {
+                "header": "Rebane님의 <t1>컬러</t1> 텍스트 생성기",
+                "p": "ANSI 컬러 코드를 사용해서 Discord용 컬러 텍스트를 생성하는 간단한 앱"
+            },
+            "subreddit": {
+                "p": "이 프로젝트 제작에 영감을 준 저평가된 레이싱 게임들을 위한 주간 챌린지를 개최하는 커뮤니티"
+            },
+            "competitors": {
+                "lead": {
+                    "p1": "HammerTime이 타임스탬프를 생성하는 유일한 도구가 아니라는 사실을 알고 계셨나요?",
+                    "p2": "아래의 다른 Discord 타임스탬프 생성기를 확인해 보세요."
+                }
+            }
+        }
     }
-  }
 }

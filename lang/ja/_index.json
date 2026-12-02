@@ -1,658 +1,658 @@
 {
-  "addApp": {
-    "title": "アプリを追加したい場所を選択してください",
-    "user": {
-      "title": "マイアプリに追加",
-      "description": "このアプリをあらゆる場所で使おう！"
-    },
-    "guild": {
-      "title": "サーバーに追加",
-      "description": "このアプリを追加してサーバーをカスタマイズしよう"
-    }
-  },
-  "analytics": {
-    "heading": "ページ閲覧数のアナリティクス",
-    "description": "{count, plural, other {このページには過去#日間の総ページ閲覧数に関する基本的なアナリティクス（保存・表示ともに個人を特定可能な詳細情報は含んでいません）が表示されます。}}",
-    "collectionMethod": "データは特定のページに対して送られたレスポンスに基づいてサーバー側で集計されています。ページの閲覧数は個別に記録されていますが、バックグラウンドプロセスにおいて日単位で総計されています。",
-    "lastUpdated": "サーバー負荷を軽減するため、このページの情報は短期間キャッシュされています。現在表示中のデータの最終更新は<t1></t1>です。",
-    "charts": {
-      "dailyTotal": "日別ページ閲覧数",
-      "breakdown": "ページ閲覧数の内訳",
-      "byPage": "ページ別",
-      "byLanguage": "言語別"
-    },
-    "values": {
-      "unknown": "不明"
-    }
-  },
-  "api": {
-    "heading": "APIアクセス",
-    "description": "タイムスタンプの生成とアプリの設定の変更を自分のプログラムで行うための機能です。各アプリコマンドに対応するエンドポイントが提供されており、リクエストはキーを作成したDiscordアカウントの設定に従って処理されます。",
-    "overview": {
-      "baseUrl": "ベースURL",
-      "reference": "インタラクティブな仕様書",
-      "spec": "OpenAPI形式の仕様書"
-    },
-    "keys": {
-      "loginPrompt": "APIキーを作成するにはログインが必要です。キーはあなたのプロフィールにリンクした一つのDiscordアカウントとして機能します。"
-    },
-    "usage": {
-      "heading": "APIの使い方",
-      "authentication": "AuthorizationヘッダーにBearerトークンとしてキーを含めてリクエストを送信してください。",
-      "example": "下記の例では、保存されたタイムゾーンにおける今日の18:30のタイムスタンプが返ります。例の中のキーは架空のものであり、実際にはご自身のキーを使用する必要があります。",
-      "limits": "リクエストにはキー単位で速度制限が適用されています。各レスポンスのRateLimitヘッダーでは現在の状態が、429レスポンスではRetry-Afterヘッダーが提供されます。",
-      "statistics": "実行回数はアプリコマンドと同様に計上され、アプリの設定でテレメトリをオフにしていない限り、応答メッセージに何回目の実行であったかが表示されます。"
-    },
-    "permissions": {
-      "heading": "権限",
-      "description": "キーには作成時に付与された権限を保有しており、このページではこれ以降以下のコードによって各権限を表現します。",
-      "me": "すべてのキーは<t1></t1>を呼び出すことで自身の持つ権限を確認でき、これは権限に関係なく実行可能です。",
-      "columns": {
-        "permission": "必要な権限",
-        "allows": "許可する内容"
-      },
-      "scopes": {
-        "timestamps:create": "タイムスタンプエンドポイントとMCPツールを用いたタイムスタンプの生成を可能にします。このときキーがDiscordアカウントとして機能し、生成はこのアカウントとして行われます。",
-        "settings:read": "そのアカウントのアプリ設定の読み取りを可能にします。",
-        "settings:write": "そのアカウントのアプリ設定の変更を可能にします。ここで、変更は送信されたフィールドにのみ適用されます。"
-      }
-    },
-    "reference": {
-      "heading": "エンドポイントの仕様書",
-      "description": "全エンドポイントと、それぞれが要求するフィールド・与えるレスポンスの一覧です。これはAPIサーバーのOpenAPI仕様書から読みこまれているため、実行中のバージョンと常に一致しているはずです。",
-      "errors": "エラー",
-      "errorsDescription": "すべてのエラーは以下の形式の本文を持ちます。ステータスコードはエラーの種類を、error.code は具体的な理由を示します。",
-      "optional": "任意",
-      "unavailable": "現在、仕様書を読み込むことができません。「インタラクティブな仕様書」で同等の情報をご確認いただけます。",
-      "permission": "必要な権限",
-      "anyKey": "任意の有効なキーで利用可能",
-      "noKey": "キー無しで利用可能",
-      "requestBody": "リクエスト本文（JSON）",
-      "responses": "レスポンス",
-      "nullable": "Can be null"
-    },
-    "mcp": {
-      "heading": "MCPサーバーの使い方",
-      "description": "MCPサーバーではStreamable HTTPトランスポートおよび共通のキーを使用します。コマンドごとに一つのツールと設定が提供され、キーの権限で許可されているツールのみが利用可能です。",
-      "url": "サーバーURL",
-      "placeholderKey": "下記の中のキーは架空のものであり、実際には機能しません。ご自身のキーに置き換えてください。",
-      "claudeCode": "Claude Codeに追加するコマンドの例：",
-      "otherClients": "その他のクライアントも同様の構成を使用しており、以下の形式のURLとAuthorizationヘッダーを使用しています。"
-    }
-  },
-  "botInfo": {
-    "heading": "Discordアプリ",
-    "description": "HammerTimeアプリでは、Discordのユーザーインターフェース内でスラッシュコマンドやコンテキストメニューコマンドを使用して、簡単にコピーできるタイムスタンプコードを取得できます。",
-    "customizeSettingsGuest": "一部の機能は、<t1>ログイン</t1>後、<t3>アプリ設定</t3>ページ（サイドバーのユーザー名をクリックしてもアクセス可能）でもカスタマイズできます。",
-    "customizeSettingsAuthenticated": "一部の機能は、<t1>アプリ設定</t1>ページ（サイドバーのユーザー名をクリックしてもアクセス可能）でカスタマイズできます。",
-    "addAppLead": "アプリをサーバーまたはアカウントに追加し、タイムスタンプが必要な時にブラウザを開くのが面倒な場合でもいつでも利用できます。",
-    "appDiscoveryLead": "このアプリはDiscordのアプリ発見ページで見つけることができます。こちらから確認できます：",
-    "appDiscoveryCta": "App Discovery で表示",
-    "shareableLink": "以下のリンクを他の人と共有することもできます。これにより、追加の手間なくアプリを追加できます：",
-    "webhookDeliveryStats": {
-      "title": "Webhookの配信時間",
-      "description": "{count, plural, other {このアプリはDiscordのHTTP Interactionsエンドポイントの背後で動作しているため、すべての返信は厳格な時間制限内に返送されなければなりません。以下は、過去 # 時間の間に、このアプリがどれほどの速さで応答していたか、また応答が失敗した頻度を示したものです。}}",
-      "noData": "配信データはまだ記録されていません。",
-      "latencyChartTitle": "応答時間",
-      "latencyAvgLabel": "平均",
-      "latencyP95Label": "95パーセンタイル",
-      "latencyMedianLabel": "中央値",
-      "latencyLimitLabel": "Discordのレスポンス制限",
-      "healthChartTitle": "アプリの健全性",
-      "successRateLabel": "成功率"
-    },
-    "commandsReference": {
-      "title": "コマンド参照",
-      "description": "以下に、すべてのコマンドとそのオプションの一覧を参考までに記載します。このページには現在、Discordでコマンドを実行中に表示される説明と同じ内容が表示されていますが、今後追加情報や例が拡充される可能性があります。",
-      "commandType": "タイプ",
-      "commandTypeNames": {
-        "1": "スラッシュコマンド",
-        "2": "user context menu command",
-        "3": "メッセージ文脈メニューコマンド"
-      },
-      "totalExecutions": "総実行回数（計測開始以降）",
-      "shortDescription": "簡潔な説明",
-      "commandOptions": "オプション",
-      "requiredOption": "必須",
-      "removedOption": "削除されました",
-      "optionType": "タイプ",
-      "optionTypes": {
-        "1": "Sub-command",
-        "2": "Sub-command Group",
-        "3": "文字列",
-        "4": "整数",
-        "5": "真偽",
-        "6": "ユーザー",
-        "7": "Channel",
-        "8": "Role",
-        "9": "Mentionable",
-        "10": "数値",
-        "11": "Attachment"
-      },
-      "totalUses": "使用総回数（計測開始以降）",
-      "values": "値",
-      "valuesBetween": "<t0></t0>〜<t2></t2>",
-      "minValue": "最小値",
-      "maxValue": "Maximum value",
-      "length": "長さ",
-      "lengthBetween": "<t0></t0>〜<t2></t2>",
-      "minLength": "最小値",
-      "maxLength": "Maximum length",
-      "choices": "有効な値：",
-      "usageGraphNoData": "最近の使用データが見つかりませんでした",
-      "usageSources": {
-        "discord-bot": "Discordアプリ",
-        "api": "API",
-        "mcp": "MCP"
-      },
-      "additionalDescription": {
-        "commands": {
-          "in": "変更するには、少なくとも1つの時間要素を指定する必要があります",
-          "ago": "変更するには、少なくとも1つの時間要素を指定する必要があります",
-          "add": "変更するには、少なくとも1つの時間要素を指定する必要があります",
-          "subtract": "変更するには、少なくとも1つの時間要素を指定する必要があります",
-          "Message Sent": "メッセージが送信された時刻のタイムスタンプ構文を表示します",
-          "Message Last Edited": "メッセージが最後に編集された時刻のタイムスタンプが閲覧出来ます",
-          "Extract Timestamps": "特定のメッセージ内で検出されたすべての動的タイムスタンプのリストを表示します"
+    "addApp": {
+        "title": "アプリを追加したい場所を選択してください",
+        "user": {
+            "title": "マイアプリに追加",
+            "description": "このアプリをあらゆる場所で使おう！"
+        },
+        "guild": {
+            "title": "サーバーに追加",
+            "description": "このアプリを追加してサーバーをカスタマイズしよう"
         }
-      }
-    }
-  },
-  "botSettings": {
-    "title": "アプリ設定",
-    "description": "HammerTimeアプリでは、接続済みアカウントごとの現在の設定を以下で確認できます。",
-    "learnMore": "アプリの内容、またはどんなことができるのか気になりますか？詳細については<t1>こちら</t1>をご覧ください。",
-    "advancedSettings": {
-      "toggleText": "詳細設定"
     },
-    "defaultOption": "初期説明",
-    "fields": {
-      "timezone": {
-        "displayName": "タイムゾーン"
-      },
-      "format": {
-        "displayName": "形式"
-      },
-      "formatMinimalReply": {
-        "displayName": "フォーマットオプション使用時はプレビューのみでの返信"
-      },
-      "columns": {
-        "displayName": "コラム"
-      },
-      "ephemeral": {
-        "displayName": "一時的"
-      },
-      "header": {
-        "displayName": "見出し"
-      },
-      "boldPreview": {
-        "displayName": "プレビューを太字で表示"
-      },
-      "defaultAtHour": {
-        "displayName": "/{atCommandName} コマンドの初期説明の:hourOptionName オプション"
-      },
-      "defaultAtMinute": {
-        "displayName": "/{atCommandName} コマンドの初期説明の \"{minuteOptionName}\" オプション"
-      },
-      "defaultAtSecond": {
-        "displayName": "/{atCommandName} コマンドの初期説明の \"{secondOptionName}\" オプション"
-      },
-      "telemetry": {
-        "displayName": "テレメトリの収集を許可する",
-        "explanation": "これは完全に任意であり、ボットの性能には影響しません。詳細は<t1></t1>ページを参照してください。"
-      },
-      "defaultAt12Hour": {
-        "displayName": "/{at12CommandName} コマンドの初期説明の \"{hourOptionName}\" オプション"
-      }
-    },
-    "saveSuccess": "設定が正常に保存されました。"
-  },
-  "design": {
-    "title": "デザイン言語"
-  },
-  "global": {
-    "seoDescription": "Discordメッセージのタイムスタンプを生成できる",
-    "changeLanguage": "言語を変える",
-    "notFound": {
-      "heading": "ページが見つかりませんでした",
-      "content": "ここは何もありません",
-      "suggestions": {
-        "heading": "何かお探しですか？",
-        "description": "以下のページがお役に立つかもしれません：",
-        "picker": "タイムスタンプピッカー",
-        "botInfoDescription": "Discordアプリと利用可能なコマンドに関する情報",
-        "discordCta": "追加すべきものがあるとお考えの場合は、Discordサーバーに参加してお知らせください。",
-        "discordButton": "Discordサーバーに参加"
-      }
-    },
-    "maintenanceMode": {
-      "heading": "メンテナンスモード",
-      "content": {
-        "pleaseWait": "アプリケーションは現在更新中です。しばらくしてからもう一度お試しください。",
-        "joinSupportServer": "問題が数分以上続く場合は、Discordサポートサーバーに参加してご連絡ください。",
-        "contactDeveloper": "問題が数分以上続く場合は、開発者に連絡し、その旨をお知らせください。"
-      },
-      "autoReload": "このページは<t1></t1>に自動的に再読み込みされます",
-      "reloadButton": "手動で再読み込み",
-      "supportServerButton": "サポートサーバー",
-      "contactDeveloperButton": "開発者に連絡する",
-      "statusPageButton": "状態ページ"
-    },
-    "incompleteTranslations": "翻訳は未完成です",
-    "contributeTranslations": "貢献",
-    "timezoneBadge": {
-      "currently": "現在実施中",
-      "atPickedDate": "指定の時刻で実施期間内",
-      "currentlyAndAtPickedDate": "現在・指定時刻ともに実施期間内"
-    },
-    "copyToClipboard": "クリップボードにコピー",
-    "copiedToClipboard": "クリップボードにコピーしました！",
-    "jsDisabled": {
-      "title": "JavaScriptが必要です",
-      "body": "お使いのブラウザはJavaScriptをサポートしないか、無効化されています。一部ブラウザではセキュリティ上の理由でJavaScriptをデフォルトで無効化しますが、このアプリには必要です。有効にしてページを再読み込みするか、違うブラウザを使用してください。"
-    },
-    "privacyUpdated": {
-      "title": "Privacy Policy updated.",
-      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
-    },
-    "requestFailed": {
-      "title": "Something went wrong.",
-      "body": "If it keeps happening, include this reference when you report the problem:"
-    },
-    "readOnly": {
-      "title": "Read-only mode.",
-      "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
-    },
-    "nav": {
-      "menu": "メニュー",
-      "botSettings": "アプリ設定",
-      "profile": "プロフィール",
-      "api": "API",
-      "legal": "法的情報",
-      "analytics": "アナリティクス"
-    },
-    "sidebar": {
-      "inputSettings": {
-        "title": "入力設定",
-        "naturalLanguageInput": {
-          "label": "@time 入力フィールド",
-          "description": "選択したタイムスタンプを自然言語（例：「５時間後」）で操作できるようにするため、追加の自由入力フィールドを提供します。Discordの新しい@timeタグと同様の機能です。対応言語は限定されています。"
+    "analytics": {
+        "heading": "ページ閲覧数のアナリティクス",
+        "description": "{count, plural, other {このページには過去#日間の総ページ閲覧数に関する基本的なアナリティクス（保存・表示ともに個人を特定可能な詳細情報は含んでいません）が表示されます。}}",
+        "collectionMethod": "データは特定のページに対して送られたレスポンスに基づいてサーバー側で集計されています。ページの閲覧数は個別に記録されていますが、バックグラウンドプロセスにおいて日単位で総計されています。",
+        "lastUpdated": "サーバー負荷を軽減するため、このページの情報は短期間キャッシュされています。現在表示中のデータの最終更新は<t1></t1>です。",
+        "charts": {
+            "dailyTotal": "日別ページ閲覧数",
+            "breakdown": "ページ閲覧数の内訳",
+            "byPage": "ページ別",
+            "byLanguage": "言語別"
         },
-        "customDateInput": {
-          "label": "カスタム日付入力",
-          "description": "ブラウザの既定の日付入力フィールドをカスタム入力フィールドに置き換える。"
-        },
-        "customTimeInput": {
-          "label": "カスタム時刻入力",
-          "description": "ブラウザのデフォルトの時間入力フィールドをカスタム入力フィールドに置き換えます。特にモバイルブラウザで時間を選択しづらい場合に便利です。"
-        },
-        "separateInputs": {
-          "label": "分離入力",
-          "description": "日付と時刻の入力を分離させます（一部ブラウザではサポートされていません）"
-        },
-        "flatUi": {
-          "label": "インターフェースをフラット化する",
-          "description": "入力項目とボタンで影と高さの立体エフェクトを無効にする"
-        },
-        "timezoneStickyHeaders": {
-          "label": "タイムゾーングループのヘッダー",
-          "description": "タイムゾーンのドロップダウンに、追従するグループ名ヘッダー（例：アメリカ、ヨーロッパ）を表示する。"
-        },
-        "hourCycle": {
-          "label": "時刻表示形式",
-          "description": "時刻の表示形式を変更します。カスタム時刻の入力やプレビューを含め、アプリ全体に適用されます。",
-          "options": {
-            "default": "デフォルトの言語",
-            "h12": "12時間",
-            "h24": "24時間"
-          }
-        },
-        "firstDayOfWeek": {
-          "label": "週の初めの日",
-          "description": "カスタム日付入力のカレンダーにおいて、週の最初の日をどの曜日に設定するか変更する。",
-          "options": {
-            "default": "デフォルトの言語"
-          }
-        },
-        "advancedSettings": "高度な入力設定"
-      },
-      "timeSync": {
-        "title": "時刻更新",
-        "status": {
-          "syncing": "システム時計が現在、当社のサーバーと同期中です。しばらくお待ちください。",
-          "accurate": "時計は正確です。",
-          "potentiallyWrong": "システム時計が正確でない可能性があります。",
-          "value": "ローカル時間とサーバー時間の差が {offset} あります。"
-        },
-        "details": "詳細",
-        "syncButtonLabel": "同期",
-        "roundTripDuration": "往復の所要時間",
-        "t0": "クライアントのリクエスト送信時刻",
-        "t1": "リクエスト受信時のサーバーのタイムスタンプ",
-        "t2": "サーバーの応答送信時刻",
-        "t3": "クライアントの応答受信時刻",
-        "timestampValue": "{value} s",
-        "offsetAmount": "{offset} ms",
-        "networkOffsetCell": "検出されたオフセット（ネットワーク経由）"
-      },
-      "localSettings": {
-        "title": "局所設定"
-      },
-      "credits": {
-        "title": "クレジット",
-        "developedBy": "開発: <t1></t1>",
-        "using": "使用: <t1></t1>",
-        "fontAwesomeFree": "Font Awesome Free",
-        "laravel": "Laravel",
-        "vueJs": "Vue.js",
-        "dateFns": "date-fns",
-        "vueTippy": "VueTippy",
-        "chrono": "chrono",
-        "hammerTimeCss": "HammerTimeCSS",
-        "translatedBy": "翻訳: <t1></t1>",
-        "openSourceSoftware": "オープンソース",
-        "viewSourceCode": "ソースコードを見る",
-        "notAffiliated": "このサイトとDiscordは関係していません。",
-        "status": "サービス状態"
-      },
-      "themeButton": {
-        "dark": "ダークモード",
-        "light": "ライトモード",
-        "system": "システム設定カラー"
-      }
-    },
-    "designEditor": {
-      "title": "デザイン編集",
-      "description": "以下の表の入力項目を使用して、ウェブサイトの表示に関する多くの要素を調整できます。変数名はコード内の識別子に基づいているため、翻訳できません。ページを更新すると値がリセットされます。",
-      "designPageLink": "デザインページ",
-      "exportInfo": "変更内容をUserStyleファイルにエクスポートできます。このファイルは<t1>Stylus</t1>などの拡張機能で使用でき、アプリの外観を恒久的にカスタマイズできます。ただし、これらの変数は随時変更される可能性があるため、カスタムスタイルを手動で更新する必要が生じる点に注意してください。",
-      "export": "ユーザースタイルとして書き出す",
-      "variableColumnHeader": "CSS 変数",
-      "valueColumnHeader": "評価"
-    }
-  },
-  "legal": {
-    "translations": {
-      "title": "翻訳コンテンツ",
-      "text": "このプロジェクトには、ボランティア翻訳者やコミュニティの他のメンバーによる翻訳が含まれています。これらの翻訳はユーザーの利便性のために提供されており、常に完全に最新であるとは限りません。あらゆる事項において、このページの<t1>原文版</t1>が有効とみなされます。"
-    },
-    "lastUpdated": "最終更新：<t1></t1>",
-    "privacy": {
-      "heading": "プライバシーポリシー",
-      "operator": "<t0></t0>（「当社」、「我々」、「当社の」、または「開発者」）は、HammerTimeウェブサイト（「本サイト」）およびHammerTimeBot（「本ボット」または「本アプリ」）を運営しており、これらを総称してHammerTimeプロジェクト（「本プロジェクト」）と呼びます。このページでは、プロジェクトの利用者（「あなた」、「ユーザー」、または総称して「ユーザー」）から受け取る個人情報の収集、利用、開示に関する当社のポリシーについてお知らせします。",
-      "notAffiliated": "「HammerTime」（プロジェクト名）という名称は、Discord, Inc.（以下「Discord」）<t1></t1>の旧名称「Hammer & Chisel」に由来するものの、本プロジェクトはDiscord、またこのフレーズを曲<t3></t3>で顕著に使用しているM.C. Hammerのいずれとも一切関係ありません。開発者はプロジェクト名に関する商標権や著作権を保有していません。",
-      "infoCollection": {
-        "heading": "情報の収集および利用",
-        "pii": "本プロジェクトの利用にあたり、当社は個人を特定できる情報（「PII」、「個人情報」）の提供を求めたり推奨したりすることはありません。PIIには、氏名、生年月日、国民識別番号、所在地、電話番号などが含まれますが、これらに限定されるものではありません。",
-        "auth": "DiscordのOAuth 2 API（「API」）を使用したサインイン機能を提供しており、こちらもHTTPSで保護されています。OAuth認証プロセス中、当サイトはユーザー名やパスワードを受け取ることはなく、このAPIを使用してユーザーの身元を確認するために使用できるトークンのみが提供されます。パフォーマンス上の理由から、APIから提供される基本情報（ユーザーID、現在のユーザー名、表示名、アバターリンク）をローカルに保存します。",
-        "removal": "Discordアカウントを無効化しても、この情報は自動的にデータベースから削除されません。データの削除をご希望の場合は、必ず当社までご連絡ください。"
-      },
-      "logData": {
-        "heading": "ログ情報",
-        "browserInfo": "お客様が当社サイトを訪問するたびに、お客様のブラウザが送信する情報（ログデータ）を収集します。このログデータには、お客様のコンピューターのIPアドレス、オペレーティングシステム、ブラウザの種類、ブラウザのバージョン、当社サイトの訪問ページ、訪問日時などの情報が含まれる場合があります。",
-        "thirdParty": "このログデータは当社のサーバー内にのみ保存され、いかなる第三者とも共有されません。ログデータは診断目的で使用され、明示的に要求された場合に限り法執行機関と共有されます。最大14日間保持され、その後破棄されます。",
-        "debugging": "ボットはDiscordクライアント経由でユーザーからの操作を受け取ることができ、これにはスラッシュコマンドとコンテキストメニューコマンド（アクション、コマンド、または総称してコマンド）が含まれます。スラッシュコマンドは、ユーザーが提供する構造化されたキーと値のペア（オプション）を付加して実行することも可能です。ボットはデバッグ目的でコマンド実行を記録します。具体的には：コマンドを実行したユーザーのDiscordユーザー名とSnowflake識別子（ID）、コマンド名（すべてのオプションを含む）、およびコマンドが実行されたサーバーのIDです。このデータはプロジェクトサーバーに最大30日間保存され、開発者のみがアクセス可能です。",
-        "noPii": "コマンドを実行する際には、個人情報の含めることを避けてください。一部の情報はアプリケーションログに保持される可能性がありますので、当社の介入が必要な場合は、本文書末尾に記載の方法で当社までご連絡ください。"
-      },
-      "performance": {
-        "heading": "Performance Monitoring",
-        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
-        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
-        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
-        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
-        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
-      },
-      "optOut": {
-        "heading": "Opt Out of Performance Monitoring",
-        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
-        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
-        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
-        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
-        "label": "Do not record performance traces of my visits",
-        "statusOptedOut": "You are currently opted out on this device.",
-        "statusNotOptedOut": "You are currently not opted out on this device.",
-        "saved": "Your choice was saved."
-      },
-      "telemetry": {
-        "heading": "テレメトリーと統計",
-        "statsCollection": "ボットの使用状況を評価し、それに基づいて開発上の決定（機能の追加・削除など）を推進するため、コマンドとその使用状況に関する特定のデータ（「テレメトリ」）が収集される場合があります。テレメトリー情報は、どのコマンドとオプションがいつ使用されたかに限定され、個人を特定する情報は一切含まれません（したがってサーバーIDやユーザーID、ユーザー入力値は一切含まれず、完全に匿名化されています）。テレメトリーは無期限に保存され、そこから導出される統計データは集計形式で公開・共有されることを目的としています。",
-        "telemetryOptOut": "本プロジェクトの利用により、ユーザーはデフォルトでテレメトリデータの収集に同意するものとします。テレメトリデータの収集をオプトアウトしたいユーザーは、<t1></t1> ページ上の適切なオプションを通じてその意向を示すことができます。"
-      },
-      "cookies": {
-        "heading": "Cookies",
-        "intro": "Cookiesは少量のデータを含むファイルです。cookiesはウェブサイトからブラウザに送信され、コンピュータのハードドライブに保存されます。",
-        "disable": "当社は情報を保持するために「cookies」を使用します。お客様はブラウザの設定で、すべてのクッキーを拒否するか、クッキーが送信される際に通知するように設定できます。ただし、クッキーを受け入れない場合、当サイトの一部をご利用いただけない可能性があります。",
-        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
-        "session": "ログイン済みユーザーは、ブラウザセッションをまたいで30日間ログイン状態を記憶するために永続的なcookiesが使用されます。保存情報を削除したい場合は、サインアウトするか、当サイトが設定したcookiesを削除してください。"
-      },
-      "rights": {
-        "heading": "Your Rights",
-        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
-        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
-      },
-      "objection": {
-        "heading": "Right to Object",
-        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
-      },
-      "security": {
-        "heading": "安全",
-        "noGuarantee": "お客様の個人情報のセキュリティは当社にとって重要ですが、インターネットを介した送信方法や電子的な保存方法に100%安全なものは存在しないことをご承知おきください。当社は商業的に妥当な手段を用いて個人情報を保護するよう努めておりますが、その絶対的な安全性を保証することはできません。",
-        "httpsCloudFlare": "当サイトは、ブラウザと当サイト間のデータの完全性と安全な転送を保護するため、最新のTLS暗号化スイートを使用したHTTPSを採用しています。ただし、CloudFlareのリバースプロキシサービスを利用しているため、当サイトに送信されるデータの一部は同社のサーバーを経由します。CloudFlareは独自の<t1>プライバシーポリシー</t1>に基づいて運営されています。",
-        "breachNotify": "セキュリティ侵害が発生した場合、発見後24時間以内に、本ウェブサイトへの通知掲載、ボットによる返信、およびボットのDiscordサポートサーバー内での告知を通じて、全ユーザーに通知されます。"
-      }
-    },
-    "terms": {
-      "heading": "利用規約",
-      "license": "本プロジェクトのソースコードはすべて、保証や責任を一切負わない状態でGitHub上に提供されています。完全なライセンス条項については、各リポジトリ内にコピーが掲載されている<t1>MITライセンス</t1>をご参照ください。以下に概説する条項は、開発者がホストするプロジェクトのバージョン（Instance）に適用され、ここに課される制限はプロジェクトのソースコードの使用に対する制約として扱われるべきではありません。",
-      "noAbuse": "インスタンス経由でコマンドを繰り返し実行する自動化を設定してはなりません。本ボットは、他のボットや正当なユーザー活動を模倣するように設計されたソフトウェアなど、自動化ツールによる使用を意図したものではありません。自動化目的で当ボットの出力を依存する代わりに、UNIXタイムスタンプの生成および操作方法については、ご使用のボットが採用するプログラミング言語のドキュメントを参照してください。",
-      "fuckWeb3": "本インスタンスは、生成AIモデルのトレーニングプロセスを支援するため、または非代替性トークン（NFT）もしくはいかなる形態の暗号資産（例：イーサリアム、ビットコイン）に関連するイベントや取引を促進するために使用してはならない。",
-      "accessRevocation": "開発者の裁量により、いかなる理由（理由なしを含む）でも本インスタンスへのアクセス権が取り消される場合があります。理由には以下が含まれますが、これらに限定されません：本規約の違反、本インスタンスの機能に対する意図的な悪用、開発者またはプロジェクトの貢献者に対する暴力の脅迫、悪意のある目的での本インスタンスの利用。"
-    },
-    "changes": {
-      "heading": "変更と改訂",
-      "effectiveFrom": "利用規約およびプライバシーポリシー、以下、総称して「本規約」は、最終更新日をもって発効し、将来的にその規定に変更が生じた場合を除き、引き続き有効です。変更が生じた場合、当該変更は本ページに掲載された直後に発効します。",
-      "rightToChange": "当社は、これらの文書を随時更新または変更する権利を留保します。お客様は定期的にこのページを確認する必要があります。当社が本ページに文書の変更を掲載した後もプロジェクトを継続してご利用になる場合、お客様は変更を承認し、変更後の文書に従い拘束されることに同意したものとみなされます。",
-      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
-    },
-    "contact": {
-      "heading": "連絡先",
-      "whereToContact": "これらの文書に関するご質問や、当社が保管する個人識別情報の削除をご希望の場合は、<t1>ボットのDiscordサーバー</t1>または<t3>開発者向けウェブサイト</t3>に記載されているいずれかの方法でご連絡ください。"
-    }
-  },
-  "profile": {
-    "title": "プロフィール",
-    "intro": "プロフィールページでは、当ウェブサイトに関連するアカウント情報を管理できます。Discordアプリのデフォルト設定やその他の設定を変更する場所をお探しの場合は、<t1>アプリ設定</t1>ページをご覧ください。",
-    "information": {
-      "heading": "プロフィール情報",
-      "description": "プロフィール情報を変更します。",
-      "displayName": "表示名",
-      "hiddenFormats": "選択テーブルから非表示のフォーマット",
-      "saveSuccess": "プロフィールが正常に更新されました。"
-    },
-    "accounts": {
-      "heading": "アカウント連携",
-      "description": "複数のアカウントをHammerTimeアカウントに連携させ、一箇所で管理できます。ここに表示される基本ユーザー情報は、このページを読み込む際に最大1時間に1回自動更新されます。",
-      "discord": "Discordアカウント",
-      "crowdin": "Crowdinアカウント",
-      "noConnectedAccounts": "現在、接続されているアカウントはありません",
-      "linkAdditional": {
-        "heading": "連携アカウントの追加",
-        "description": "以下のボタンを使用して、現在のHammerTimeアカウントに追加のアカウントを接続してください。",
-        "discord": {
-          "description": "プロフィール画像や表示名が変更された場合、既に連携済みのDiscordアカウントについても、この方法で情報を更新できます。",
-          "authorize": "Discordアカウントを認証する"
-        },
-        "crowdin": {
-          "description": "プロジェクトの翻訳者の方はCrowdinアカウントを連携していただくと、翻訳クレジットでの名前の表示形式の変更が可能なほか、プロジェクトのDiscordサーバーに参加された際により高位の認証を得ることができます。",
-          "authorize": "Crowdinアカウントを認証する"
+        "values": {
+            "unknown": "不明"
         }
-      }
     },
-    "apiKeys": {
-      "heading": "APIキー",
-      "description": "APIキーを使用すると、タイムスタンプの生成・連携しているDiscordアカウントのアプリ設定の変更をプログラムから行うことができます。アプリコマンドと同様、動作はアカウントの設定に従います。",
-      "none": "作成したAPIキーがありません。",
-      "limitReached": "APIキーの保持数上限は {max} 個です。新しく作成するには、一つを削除してください。",
-      "newKey": {
-        "heading": "新しいAPIキー「{name}」",
-        "warning": "これは再表示できません。忘れずにコピーしてください。このキーを持つ人は誰でも、与えた権限の範囲内で、作成されたDiscordアカウントとして動作することができます。"
-      },
-      "create": {
-        "heading": "APIキーを作成",
-        "name": "名前",
-        "namePlaceholder": "用途などを表現してください",
-        "account": "どのDiscordアカウントとして動作するか",
-        "scopes": "権限",
-        "expiry": "有効期限",
-        "neverExpires": "無期限",
-        "expiresInDays": "{count, plural, other {#日}}",
-        "submit": "キーを作成"
-      },
-      "scopes": {
-        "timestamps:create": "タイムスタンプの生成",
-        "settings:read": "アプリ設定の読み取り",
-        "settings:write": "アプリ設定の変更"
-      },
-      "list": {
-        "actsAs": "動作に使用するアカウント：{accountName}",
-        "createdAt": "作成日時：{createdAt}",
-        "lastUsedAt": "最終使用日時：{lastUsedAt}",
-        "neverUsed": "使用履歴なし",
-        "expiresAt": "有効期限：{expiresAt}",
-        "expired": "期限切れ",
-        "rotate": "再発行",
-        "rotateConfirm": "「{name}」を再発行しますか？同じ設定のキーが新たに発行され、現在のキーはただちに動作を停止します。",
-        "revoke": "削除",
-        "revokeConfirm": "「{name}」を削除しますか？これを使用しているプログラムはただちに動作を停止します。"
-      }
-    },
-    "creditOverrides": {
-      "heading": "翻訳クレジット",
-      "description": "ご寄稿いただいた各言語それぞれについて、翻訳クレジット上の名前の表示形式を変更できます。",
-      "updateMethodLabel": "更新方法",
-      "updateMethodDescription": "他の言語からコピーする場合、手動の審査を受ける必要はありません",
-      "updateMethodCopyLabel": "他の言語からコピー",
-      "updateMethodEditLabel": "固有の値を設定",
-      "creditSourceLanguage": "コピー元の言語",
-      "displayName": "表示名",
-      "avatarProvider": "アバター",
-      "avatarProviders": {
-        "discord": "Discord",
-        "gravatar": "Gravater",
-        "libravatar": "Libravatar",
-        "crowdin": "Crowdin"
-      },
-      "gravatarEmail": "メールアドレス",
-      "gravatarDescription": "<t1>Gravatar</t1>を使用すると、Gravatarに対応している複数のウェブサイト間で一つのアバターを共用できます。メールアドレスはMD5ハッシュで保存されます。",
-      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
-      "avatarAccount": "アカウント",
-      "url": "リンク先",
-      "visibility": "表示・非表示",
-      "submit": "提出して承認要請",
-      "saveSuccess": "承認要請を提出しました",
-      "saveHideSuccess": "表示・非表示が更新されました",
-      "copySuccess": "クレジットをコピーしました",
-      "cancel": "変更を破棄",
-      "statusPrefix": "状態",
-      "status": {
-        "approved": "承認済",
-        "inReview": "審査中",
-        "rejected": "却下"
-      },
-      "currentlyApproved": "現在承認中の値",
-      "reApprovalWarning": "表示・非表示以外の値は、変更にあたって手動の審査が必要です。審査要請はこのページからいつでもキャンセルできます。",
-      "deleteOverride": "上書き設定を削除",
-      "deleteOverrideConfirm": "翻訳クレジットの上書き設定を削除してもよろしいですか？あなたの項目はCrowdinからのデフォルト情報に戻ります。",
-      "approvedValues": {
-        "displayName": "名前",
-        "avatarProvider": "アバター参照先",
-        "avatarId": "アバターID",
-        "url": "プロフィールURL",
-        "visible": "表示",
-        "hidden": "非表示"
-      }
-    },
-    "deletion": {
-      "heading": "アカウント削除",
-      "description": "アカウントを削除すると、そのアカウントに関連するすべてのリソースとデータが完全に削除されます。アカウントを削除する前に、保存したいデータや情報は必ずダウンロードしてください。",
-      "deleteButton": "アカウントを削除する",
-      "confirmDialog": {
-        "header": "アカウントを削除してもよろしいですか？",
-        "body": "アカウントが削除されると、そのアカウントに関連するすべてのリソースとデータは永久に削除されます。"
-      }
-    }
-  },
-  "timestampPicker": {
-    "howTo": "日付を選び、 メッセージの {syntaxColName} 列文からタイムスタンプを自由にコピーし、あなたのメッセージにどこにでも貼り付ける事ができます。 みんなのタイムゾーンに基づいて表示される動的タイムスタンプになります。",
-    "picker": {
-      "label": {
-        "date": "日付",
-        "time": "時刻",
-        "dateAndTime": "日付と時刻",
-        "timezone": "タイムゾーン",
-        "naturalLanguageInput": "@time 入力",
-        "modeOffset": "協定世界時との時差",
-        "modeZoneName": "ゾーンネーム"
-      },
-      "button": {
-        "jumpToToday": "現在の月へ移動",
-        "contextRange": "<t0></t0>〜<t2></t2>"
-      },
-      "tooltip": {
-        "setToCurrent": "現在時刻にする",
-        "lock": "リンクでタイムスタンプをセーブ",
-        "unlock": "タイムスタンプをアンロック",
-        "previousYear": "前の年",
-        "previousMonth": "前の月",
-        "previousDecade": "10年前",
-        "nextMonth": "次の月",
-        "nextYear": "次の年",
-        "nextDecade": "次の10年"
-      },
-      "validation": {
-        "naturalLanguageParseError": "自然言語入力の解析ができませんでした"
-      }
-    },
-    "table": {
-      "syntaxColumn": "メッセージの構文",
-      "resultColumn": "例",
-      "editFormats": "フォーマットをカスタマイズ",
-      "resetFormats": "デフォルトに戻す",
-      "hideFormat": "このフォーマットを非表示",
-      "showFormat": "このフォーマットを表示",
-      "unhideInProfile": "プロフィール設定で非表示を解除"
-    },
-    "faq": {
-      "title": "よくある質問",
-      "description": "この節は現在英語のみとなっており、またこれは<t1>私たちのDiscordサーバー</t1> の上の内容に基づいています。メンバーでない場合、一部のリンクが正しく機能しない場合があります。"
-    },
-    "usefulLinks": {
-      "lead": "関連するもの",
-      "server": {
-        "header": "HammerTime公式サーバー",
-        "p": "サイトについての議論・タイムスタンプのテスト・機能のリクエストができます"
-      },
-      "bot": {
-        "header": "HammerTimeアプリ",
-        "p": "Discord内からコマンドでタイムスタンプを生成できます"
-      },
-      "oldSite": {
-        "header": "旧Hammer Timeサイト",
-        "p": "古いプロジェクトウェブサイトは、追って通知があるまで引き続き利用可能です"
-      },
-      "textColor": {
-        "header": "Rebaneの<t1>色付き</t1>テキストジェネレーター",
-        "p": "ANSIカラーコードを使って、色を付けたDiscordメッセージを作るアプリ"
-      },
-      "subreddit": {
-        "p": "このプロジェクトのきっかけとなった、過小評価されているレースゲームを対象に、週次チャレンジを開催しているコミュニティ"
-      },
-      "competitors": {
-        "lead": {
-          "p1": "HammarTime以外のタイムスタンプ生成ツールはご存知ですか？",
-          "p2": "以下のDiscordのタイムスタンプ生成ツールから、最適なものを探してみてください："
+    "api": {
+        "heading": "APIアクセス",
+        "description": "タイムスタンプの生成とアプリの設定の変更を自分のプログラムで行うための機能です。各アプリコマンドに対応するエンドポイントが提供されており、リクエストはキーを作成したDiscordアカウントの設定に従って処理されます。",
+        "overview": {
+            "baseUrl": "ベースURL",
+            "reference": "インタラクティブな仕様書",
+            "spec": "OpenAPI形式の仕様書"
+        },
+        "keys": {
+            "loginPrompt": "APIキーを作成するにはログインが必要です。キーはあなたのプロフィールにリンクした一つのDiscordアカウントとして機能します。"
+        },
+        "usage": {
+            "heading": "APIの使い方",
+            "authentication": "AuthorizationヘッダーにBearerトークンとしてキーを含めてリクエストを送信してください。",
+            "example": "下記の例では、保存されたタイムゾーンにおける今日の18:30のタイムスタンプが返ります。例の中のキーは架空のものであり、実際にはご自身のキーを使用する必要があります。",
+            "limits": "リクエストにはキー単位で速度制限が適用されています。各レスポンスのRateLimitヘッダーでは現在の状態が、429レスポンスではRetry-Afterヘッダーが提供されます。",
+            "statistics": "実行回数はアプリコマンドと同様に計上され、アプリの設定でテレメトリをオフにしていない限り、応答メッセージに何回目の実行であったかが表示されます。"
+        },
+        "permissions": {
+            "heading": "権限",
+            "description": "キーには作成時に付与された権限を保有しており、このページではこれ以降以下のコードによって各権限を表現します。",
+            "me": "すべてのキーは<t1></t1>を呼び出すことで自身の持つ権限を確認でき、これは権限に関係なく実行可能です。",
+            "columns": {
+                "permission": "必要な権限",
+                "allows": "許可する内容"
+            },
+            "scopes": {
+                "timestamps:create": "タイムスタンプエンドポイントとMCPツールを用いたタイムスタンプの生成を可能にします。このときキーがDiscordアカウントとして機能し、生成はこのアカウントとして行われます。",
+                "settings:read": "そのアカウントのアプリ設定の読み取りを可能にします。",
+                "settings:write": "そのアカウントのアプリ設定の変更を可能にします。ここで、変更は送信されたフィールドにのみ適用されます。"
+            }
+        },
+        "reference": {
+            "heading": "エンドポイントの仕様書",
+            "description": "全エンドポイントと、それぞれが要求するフィールド・与えるレスポンスの一覧です。これはAPIサーバーのOpenAPI仕様書から読みこまれているため、実行中のバージョンと常に一致しているはずです。",
+            "errors": "エラー",
+            "errorsDescription": "すべてのエラーは以下の形式の本文を持ちます。ステータスコードはエラーの種類を、error.code は具体的な理由を示します。",
+            "optional": "任意",
+            "unavailable": "現在、仕様書を読み込むことができません。「インタラクティブな仕様書」で同等の情報をご確認いただけます。",
+            "permission": "必要な権限",
+            "anyKey": "任意の有効なキーで利用可能",
+            "noKey": "キー無しで利用可能",
+            "requestBody": "リクエスト本文（JSON）",
+            "responses": "レスポンス",
+            "nullable": "Can be null"
+        },
+        "mcp": {
+            "heading": "MCPサーバーの使い方",
+            "description": "MCPサーバーではStreamable HTTPトランスポートおよび共通のキーを使用します。コマンドごとに一つのツールと設定が提供され、キーの権限で許可されているツールのみが利用可能です。",
+            "url": "サーバーURL",
+            "placeholderKey": "下記の中のキーは架空のものであり、実際には機能しません。ご自身のキーに置き換えてください。",
+            "claudeCode": "Claude Codeに追加するコマンドの例：",
+            "otherClients": "その他のクライアントも同様の構成を使用しており、以下の形式のURLとAuthorizationヘッダーを使用しています。"
         }
-      }
+    },
+    "botInfo": {
+        "heading": "Discordアプリ",
+        "description": "HammerTimeアプリでは、Discordのユーザーインターフェース内でスラッシュコマンドやコンテキストメニューコマンドを使用して、簡単にコピーできるタイムスタンプコードを取得できます。",
+        "customizeSettingsGuest": "一部の機能は、<t1>ログイン</t1>後、<t3>アプリ設定</t3>ページ（サイドバーのユーザー名をクリックしてもアクセス可能）でもカスタマイズできます。",
+        "customizeSettingsAuthenticated": "一部の機能は、<t1>アプリ設定</t1>ページ（サイドバーのユーザー名をクリックしてもアクセス可能）でカスタマイズできます。",
+        "addAppLead": "アプリをサーバーまたはアカウントに追加し、タイムスタンプが必要な時にブラウザを開くのが面倒な場合でもいつでも利用できます。",
+        "appDiscoveryLead": "このアプリはDiscordのアプリ発見ページで見つけることができます。こちらから確認できます：",
+        "appDiscoveryCta": "App Discovery で表示",
+        "shareableLink": "以下のリンクを他の人と共有することもできます。これにより、追加の手間なくアプリを追加できます：",
+        "webhookDeliveryStats": {
+            "title": "Webhookの配信時間",
+            "description": "{count, plural, other {このアプリはDiscordのHTTP Interactionsエンドポイントの背後で動作しているため、すべての返信は厳格な時間制限内に返送されなければなりません。以下は、過去 # 時間の間に、このアプリがどれほどの速さで応答していたか、また応答が失敗した頻度を示したものです。}}",
+            "noData": "配信データはまだ記録されていません。",
+            "latencyChartTitle": "応答時間",
+            "latencyAvgLabel": "平均",
+            "latencyP95Label": "95パーセンタイル",
+            "latencyMedianLabel": "中央値",
+            "latencyLimitLabel": "Discordのレスポンス制限",
+            "healthChartTitle": "アプリの健全性",
+            "successRateLabel": "成功率"
+        },
+        "commandsReference": {
+            "title": "コマンド参照",
+            "description": "以下に、すべてのコマンドとそのオプションの一覧を参考までに記載します。このページには現在、Discordでコマンドを実行中に表示される説明と同じ内容が表示されていますが、今後追加情報や例が拡充される可能性があります。",
+            "commandType": "タイプ",
+            "commandTypeNames": {
+                "1": "スラッシュコマンド",
+                "2": "user context menu command",
+                "3": "メッセージ文脈メニューコマンド"
+            },
+            "totalExecutions": "総実行回数（計測開始以降）",
+            "shortDescription": "簡潔な説明",
+            "commandOptions": "オプション",
+            "requiredOption": "必須",
+            "removedOption": "削除されました",
+            "optionType": "タイプ",
+            "optionTypes": {
+                "1": "Sub-command",
+                "2": "Sub-command Group",
+                "3": "文字列",
+                "4": "整数",
+                "5": "真偽",
+                "6": "ユーザー",
+                "7": "Channel",
+                "8": "Role",
+                "9": "Mentionable",
+                "10": "数値",
+                "11": "Attachment"
+            },
+            "totalUses": "使用総回数（計測開始以降）",
+            "values": "値",
+            "valuesBetween": "<t0></t0>〜<t2></t2>",
+            "minValue": "最小値",
+            "maxValue": "Maximum value",
+            "length": "長さ",
+            "lengthBetween": "<t0></t0>〜<t2></t2>",
+            "minLength": "最小値",
+            "maxLength": "Maximum length",
+            "choices": "有効な値：",
+            "usageGraphNoData": "最近の使用データが見つかりませんでした",
+            "usageSources": {
+                "discord-bot": "Discordアプリ",
+                "api": "API",
+                "mcp": "MCP"
+            },
+            "additionalDescription": {
+                "commands": {
+                    "in": "変更するには、少なくとも1つの時間要素を指定する必要があります",
+                    "ago": "変更するには、少なくとも1つの時間要素を指定する必要があります",
+                    "add": "変更するには、少なくとも1つの時間要素を指定する必要があります",
+                    "subtract": "変更するには、少なくとも1つの時間要素を指定する必要があります",
+                    "Message Sent": "メッセージが送信された時刻のタイムスタンプ構文を表示します",
+                    "Message Last Edited": "メッセージが最後に編集された時刻のタイムスタンプが閲覧出来ます",
+                    "Extract Timestamps": "特定のメッセージ内で検出されたすべての動的タイムスタンプのリストを表示します"
+                }
+            }
+        }
+    },
+    "botSettings": {
+        "title": "アプリ設定",
+        "description": "HammerTimeアプリでは、接続済みアカウントごとの現在の設定を以下で確認できます。",
+        "learnMore": "アプリの内容、またはどんなことができるのか気になりますか？詳細については<t1>こちら</t1>をご覧ください。",
+        "advancedSettings": {
+            "toggleText": "詳細設定"
+        },
+        "defaultOption": "初期説明",
+        "fields": {
+            "timezone": {
+                "displayName": "タイムゾーン"
+            },
+            "format": {
+                "displayName": "形式"
+            },
+            "formatMinimalReply": {
+                "displayName": "フォーマットオプション使用時はプレビューのみでの返信"
+            },
+            "columns": {
+                "displayName": "コラム"
+            },
+            "ephemeral": {
+                "displayName": "一時的"
+            },
+            "header": {
+                "displayName": "見出し"
+            },
+            "boldPreview": {
+                "displayName": "プレビューを太字で表示"
+            },
+            "defaultAtHour": {
+                "displayName": "/{atCommandName} コマンドの初期説明の:hourOptionName オプション"
+            },
+            "defaultAtMinute": {
+                "displayName": "/{atCommandName} コマンドの初期説明の \"{minuteOptionName}\" オプション"
+            },
+            "defaultAtSecond": {
+                "displayName": "/{atCommandName} コマンドの初期説明の \"{secondOptionName}\" オプション"
+            },
+            "telemetry": {
+                "displayName": "テレメトリの収集を許可する",
+                "explanation": "これは完全に任意であり、ボットの性能には影響しません。詳細は<t1></t1>ページを参照してください。"
+            },
+            "defaultAt12Hour": {
+                "displayName": "/{at12CommandName} コマンドの初期説明の \"{hourOptionName}\" オプション"
+            }
+        },
+        "saveSuccess": "設定が正常に保存されました。"
+    },
+    "design": {
+        "title": "デザイン言語"
+    },
+    "global": {
+        "seoDescription": "Discordメッセージのタイムスタンプを生成できる",
+        "changeLanguage": "言語を変える",
+        "notFound": {
+            "heading": "ページが見つかりませんでした",
+            "content": "ここは何もありません",
+            "suggestions": {
+                "heading": "何かお探しですか？",
+                "description": "以下のページがお役に立つかもしれません：",
+                "picker": "タイムスタンプピッカー",
+                "botInfoDescription": "Discordアプリと利用可能なコマンドに関する情報",
+                "discordCta": "追加すべきものがあるとお考えの場合は、Discordサーバーに参加してお知らせください。",
+                "discordButton": "Discordサーバーに参加"
+            }
+        },
+        "maintenanceMode": {
+            "heading": "メンテナンスモード",
+            "content": {
+                "pleaseWait": "アプリケーションは現在更新中です。しばらくしてからもう一度お試しください。",
+                "joinSupportServer": "問題が数分以上続く場合は、Discordサポートサーバーに参加してご連絡ください。",
+                "contactDeveloper": "問題が数分以上続く場合は、開発者に連絡し、その旨をお知らせください。"
+            },
+            "autoReload": "このページは<t1></t1>に自動的に再読み込みされます",
+            "reloadButton": "手動で再読み込み",
+            "supportServerButton": "サポートサーバー",
+            "contactDeveloperButton": "開発者に連絡する",
+            "statusPageButton": "状態ページ"
+        },
+        "incompleteTranslations": "翻訳は未完成です",
+        "contributeTranslations": "貢献",
+        "timezoneBadge": {
+            "currently": "現在実施中",
+            "atPickedDate": "指定の時刻で実施期間内",
+            "currentlyAndAtPickedDate": "現在・指定時刻ともに実施期間内"
+        },
+        "copyToClipboard": "クリップボードにコピー",
+        "copiedToClipboard": "クリップボードにコピーしました！",
+        "jsDisabled": {
+            "title": "JavaScriptが必要です",
+            "body": "お使いのブラウザはJavaScriptをサポートしないか、無効化されています。一部ブラウザではセキュリティ上の理由でJavaScriptをデフォルトで無効化しますが、このアプリには必要です。有効にしてページを再読み込みするか、違うブラウザを使用してください。"
+        },
+        "privacyUpdated": {
+            "title": "Privacy Policy updated.",
+            "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+        },
+        "requestFailed": {
+            "title": "Something went wrong.",
+            "body": "If it keeps happening, include this reference when you report the problem:"
+        },
+        "readOnly": {
+            "title": "Read-only mode.",
+            "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
+        },
+        "nav": {
+            "menu": "メニュー",
+            "botSettings": "アプリ設定",
+            "profile": "プロフィール",
+            "api": "API",
+            "legal": "法的情報",
+            "analytics": "アナリティクス"
+        },
+        "sidebar": {
+            "inputSettings": {
+                "title": "入力設定",
+                "naturalLanguageInput": {
+                    "label": "@time 入力フィールド",
+                    "description": "選択したタイムスタンプを自然言語（例：「５時間後」）で操作できるようにするため、追加の自由入力フィールドを提供します。Discordの新しい@timeタグと同様の機能です。対応言語は限定されています。"
+                },
+                "customDateInput": {
+                    "label": "カスタム日付入力",
+                    "description": "ブラウザの既定の日付入力フィールドをカスタム入力フィールドに置き換える。"
+                },
+                "customTimeInput": {
+                    "label": "カスタム時刻入力",
+                    "description": "ブラウザのデフォルトの時間入力フィールドをカスタム入力フィールドに置き換えます。特にモバイルブラウザで時間を選択しづらい場合に便利です。"
+                },
+                "separateInputs": {
+                    "label": "分離入力",
+                    "description": "日付と時刻の入力を分離させます（一部ブラウザではサポートされていません）"
+                },
+                "flatUi": {
+                    "label": "インターフェースをフラット化する",
+                    "description": "入力項目とボタンで影と高さの立体エフェクトを無効にする"
+                },
+                "timezoneStickyHeaders": {
+                    "label": "タイムゾーングループのヘッダー",
+                    "description": "タイムゾーンのドロップダウンに、追従するグループ名ヘッダー（例：アメリカ、ヨーロッパ）を表示する。"
+                },
+                "hourCycle": {
+                    "label": "時刻表示形式",
+                    "description": "時刻の表示形式を変更します。カスタム時刻の入力やプレビューを含め、アプリ全体に適用されます。",
+                    "options": {
+                        "default": "デフォルトの言語",
+                        "h12": "12時間",
+                        "h24": "24時間"
+                    }
+                },
+                "firstDayOfWeek": {
+                    "label": "週の初めの日",
+                    "description": "カスタム日付入力のカレンダーにおいて、週の最初の日をどの曜日に設定するか変更する。",
+                    "options": {
+                        "default": "デフォルトの言語"
+                    }
+                },
+                "advancedSettings": "高度な入力設定"
+            },
+            "timeSync": {
+                "title": "時刻更新",
+                "status": {
+                    "syncing": "システム時計が現在、当社のサーバーと同期中です。しばらくお待ちください。",
+                    "accurate": "時計は正確です。",
+                    "potentiallyWrong": "システム時計が正確でない可能性があります。",
+                    "value": "ローカル時間とサーバー時間の差が {offset} あります。"
+                },
+                "details": "詳細",
+                "syncButtonLabel": "同期",
+                "roundTripDuration": "往復の所要時間",
+                "t0": "クライアントのリクエスト送信時刻",
+                "t1": "リクエスト受信時のサーバーのタイムスタンプ",
+                "t2": "サーバーの応答送信時刻",
+                "t3": "クライアントの応答受信時刻",
+                "timestampValue": "{value} s",
+                "offsetAmount": "{offset} ms",
+                "networkOffsetCell": "検出されたオフセット（ネットワーク経由）"
+            },
+            "localSettings": {
+                "title": "局所設定"
+            },
+            "credits": {
+                "title": "クレジット",
+                "developedBy": "開発: <t1></t1>",
+                "using": "使用: <t1></t1>",
+                "fontAwesomeFree": "Font Awesome Free",
+                "laravel": "Laravel",
+                "vueJs": "Vue.js",
+                "dateFns": "date-fns",
+                "vueTippy": "VueTippy",
+                "chrono": "chrono",
+                "hammerTimeCss": "HammerTimeCSS",
+                "translatedBy": "翻訳: <t1></t1>",
+                "openSourceSoftware": "オープンソース",
+                "viewSourceCode": "ソースコードを見る",
+                "notAffiliated": "このサイトとDiscordは関係していません。",
+                "status": "サービス状態"
+            },
+            "themeButton": {
+                "dark": "ダークモード",
+                "light": "ライトモード",
+                "system": "システム設定カラー"
+            }
+        },
+        "designEditor": {
+            "title": "デザイン編集",
+            "description": "以下の表の入力項目を使用して、ウェブサイトの表示に関する多くの要素を調整できます。変数名はコード内の識別子に基づいているため、翻訳できません。ページを更新すると値がリセットされます。",
+            "designPageLink": "デザインページ",
+            "exportInfo": "変更内容をUserStyleファイルにエクスポートできます。このファイルは<t1>Stylus</t1>などの拡張機能で使用でき、アプリの外観を恒久的にカスタマイズできます。ただし、これらの変数は随時変更される可能性があるため、カスタムスタイルを手動で更新する必要が生じる点に注意してください。",
+            "export": "ユーザースタイルとして書き出す",
+            "variableColumnHeader": "CSS 変数",
+            "valueColumnHeader": "評価"
+        }
+    },
+    "legal": {
+        "translations": {
+            "title": "翻訳コンテンツ",
+            "text": "このプロジェクトには、ボランティア翻訳者やコミュニティの他のメンバーによる翻訳が含まれています。これらの翻訳はユーザーの利便性のために提供されており、常に完全に最新であるとは限りません。あらゆる事項において、このページの<t1>原文版</t1>が有効とみなされます。"
+        },
+        "lastUpdated": "最終更新：<t1></t1>",
+        "privacy": {
+            "heading": "プライバシーポリシー",
+            "operator": "<t0></t0>（「当社」、「我々」、「当社の」、または「開発者」）は、HammerTimeウェブサイト（「本サイト」）およびHammerTimeBot（「本ボット」または「本アプリ」）を運営しており、これらを総称してHammerTimeプロジェクト（「本プロジェクト」）と呼びます。このページでは、プロジェクトの利用者（「あなた」、「ユーザー」、または総称して「ユーザー」）から受け取る個人情報の収集、利用、開示に関する当社のポリシーについてお知らせします。",
+            "notAffiliated": "「HammerTime」（プロジェクト名）という名称は、Discord, Inc.（以下「Discord」）<t1></t1>の旧名称「Hammer & Chisel」に由来するものの、本プロジェクトはDiscord、またこのフレーズを曲<t3></t3>で顕著に使用しているM.C. Hammerのいずれとも一切関係ありません。開発者はプロジェクト名に関する商標権や著作権を保有していません。",
+            "infoCollection": {
+                "heading": "情報の収集および利用",
+                "pii": "本プロジェクトの利用にあたり、当社は個人を特定できる情報（「PII」、「個人情報」）の提供を求めたり推奨したりすることはありません。PIIには、氏名、生年月日、国民識別番号、所在地、電話番号などが含まれますが、これらに限定されるものではありません。",
+                "auth": "DiscordのOAuth 2 API（「API」）を使用したサインイン機能を提供しており、こちらもHTTPSで保護されています。OAuth認証プロセス中、当サイトはユーザー名やパスワードを受け取ることはなく、このAPIを使用してユーザーの身元を確認するために使用できるトークンのみが提供されます。パフォーマンス上の理由から、APIから提供される基本情報（ユーザーID、現在のユーザー名、表示名、アバターリンク）をローカルに保存します。",
+                "removal": "Discordアカウントを無効化しても、この情報は自動的にデータベースから削除されません。データの削除をご希望の場合は、必ず当社までご連絡ください。"
+            },
+            "logData": {
+                "heading": "ログ情報",
+                "browserInfo": "お客様が当社サイトを訪問するたびに、お客様のブラウザが送信する情報（ログデータ）を収集します。このログデータには、お客様のコンピューターのIPアドレス、オペレーティングシステム、ブラウザの種類、ブラウザのバージョン、当社サイトの訪問ページ、訪問日時などの情報が含まれる場合があります。",
+                "thirdParty": "このログデータは当社のサーバー内にのみ保存され、いかなる第三者とも共有されません。ログデータは診断目的で使用され、明示的に要求された場合に限り法執行機関と共有されます。最大14日間保持され、その後破棄されます。",
+                "debugging": "ボットはDiscordクライアント経由でユーザーからの操作を受け取ることができ、これにはスラッシュコマンドとコンテキストメニューコマンド（アクション、コマンド、または総称してコマンド）が含まれます。スラッシュコマンドは、ユーザーが提供する構造化されたキーと値のペア（オプション）を付加して実行することも可能です。ボットはデバッグ目的でコマンド実行を記録します。具体的には：コマンドを実行したユーザーのDiscordユーザー名とSnowflake識別子（ID）、コマンド名（すべてのオプションを含む）、およびコマンドが実行されたサーバーのIDです。このデータはプロジェクトサーバーに最大30日間保存され、開発者のみがアクセス可能です。",
+                "noPii": "コマンドを実行する際には、個人情報の含めることを避けてください。一部の情報はアプリケーションログに保持される可能性がありますので、当社の介入が必要な場合は、本文書末尾に記載の方法で当社までご連絡ください。"
+            },
+            "performance": {
+                "heading": "Performance Monitoring",
+                "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
+                "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
+                "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
+                "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
+                "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+            },
+            "optOut": {
+                "heading": "Opt Out of Performance Monitoring",
+                "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
+                "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
+                "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
+                "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
+                "label": "Do not record performance traces of my visits",
+                "statusOptedOut": "You are currently opted out on this device.",
+                "statusNotOptedOut": "You are currently not opted out on this device.",
+                "saved": "Your choice was saved."
+            },
+            "telemetry": {
+                "heading": "テレメトリーと統計",
+                "statsCollection": "ボットの使用状況を評価し、それに基づいて開発上の決定（機能の追加・削除など）を推進するため、コマンドとその使用状況に関する特定のデータ（「テレメトリ」）が収集される場合があります。テレメトリー情報は、どのコマンドとオプションがいつ使用されたかに限定され、個人を特定する情報は一切含まれません（したがってサーバーIDやユーザーID、ユーザー入力値は一切含まれず、完全に匿名化されています）。テレメトリーは無期限に保存され、そこから導出される統計データは集計形式で公開・共有されることを目的としています。",
+                "telemetryOptOut": "本プロジェクトの利用により、ユーザーはデフォルトでテレメトリデータの収集に同意するものとします。テレメトリデータの収集をオプトアウトしたいユーザーは、<t1></t1> ページ上の適切なオプションを通じてその意向を示すことができます。"
+            },
+            "cookies": {
+                "heading": "Cookies",
+                "intro": "Cookiesは少量のデータを含むファイルです。cookiesはウェブサイトからブラウザに送信され、コンピュータのハードドライブに保存されます。",
+                "disable": "当社は情報を保持するために「cookies」を使用します。お客様はブラウザの設定で、すべてのクッキーを拒否するか、クッキーが送信される際に通知するように設定できます。ただし、クッキーを受け入れない場合、当サイトの一部をご利用いただけない可能性があります。",
+                "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+                "session": "ログイン済みユーザーは、ブラウザセッションをまたいで30日間ログイン状態を記憶するために永続的なcookiesが使用されます。保存情報を削除したい場合は、サインアウトするか、当サイトが設定したcookiesを削除してください。"
+            },
+            "rights": {
+                "heading": "Your Rights",
+                "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
+                "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+            },
+            "objection": {
+                "heading": "Right to Object",
+                "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+            },
+            "security": {
+                "heading": "安全",
+                "noGuarantee": "お客様の個人情報のセキュリティは当社にとって重要ですが、インターネットを介した送信方法や電子的な保存方法に100%安全なものは存在しないことをご承知おきください。当社は商業的に妥当な手段を用いて個人情報を保護するよう努めておりますが、その絶対的な安全性を保証することはできません。",
+                "httpsCloudFlare": "当サイトは、ブラウザと当サイト間のデータの完全性と安全な転送を保護するため、最新のTLS暗号化スイートを使用したHTTPSを採用しています。ただし、CloudFlareのリバースプロキシサービスを利用しているため、当サイトに送信されるデータの一部は同社のサーバーを経由します。CloudFlareは独自の<t1>プライバシーポリシー</t1>に基づいて運営されています。",
+                "breachNotify": "セキュリティ侵害が発生した場合、発見後24時間以内に、本ウェブサイトへの通知掲載、ボットによる返信、およびボットのDiscordサポートサーバー内での告知を通じて、全ユーザーに通知されます。"
+            }
+        },
+        "terms": {
+            "heading": "利用規約",
+            "license": "本プロジェクトのソースコードはすべて、保証や責任を一切負わない状態でGitHub上に提供されています。完全なライセンス条項については、各リポジトリ内にコピーが掲載されている<t1>MITライセンス</t1>をご参照ください。以下に概説する条項は、開発者がホストするプロジェクトのバージョン（Instance）に適用され、ここに課される制限はプロジェクトのソースコードの使用に対する制約として扱われるべきではありません。",
+            "noAbuse": "インスタンス経由でコマンドを繰り返し実行する自動化を設定してはなりません。本ボットは、他のボットや正当なユーザー活動を模倣するように設計されたソフトウェアなど、自動化ツールによる使用を意図したものではありません。自動化目的で当ボットの出力を依存する代わりに、UNIXタイムスタンプの生成および操作方法については、ご使用のボットが採用するプログラミング言語のドキュメントを参照してください。",
+            "fuckWeb3": "本インスタンスは、生成AIモデルのトレーニングプロセスを支援するため、または非代替性トークン（NFT）もしくはいかなる形態の暗号資産（例：イーサリアム、ビットコイン）に関連するイベントや取引を促進するために使用してはならない。",
+            "accessRevocation": "開発者の裁量により、いかなる理由（理由なしを含む）でも本インスタンスへのアクセス権が取り消される場合があります。理由には以下が含まれますが、これらに限定されません：本規約の違反、本インスタンスの機能に対する意図的な悪用、開発者またはプロジェクトの貢献者に対する暴力の脅迫、悪意のある目的での本インスタンスの利用。"
+        },
+        "changes": {
+            "heading": "変更と改訂",
+            "effectiveFrom": "利用規約およびプライバシーポリシー、以下、総称して「本規約」は、最終更新日をもって発効し、将来的にその規定に変更が生じた場合を除き、引き続き有効です。変更が生じた場合、当該変更は本ページに掲載された直後に発効します。",
+            "rightToChange": "当社は、これらの文書を随時更新または変更する権利を留保します。お客様は定期的にこのページを確認する必要があります。当社が本ページに文書の変更を掲載した後もプロジェクトを継続してご利用になる場合、お客様は変更を承認し、変更後の文書に従い拘束されることに同意したものとみなされます。",
+            "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+        },
+        "contact": {
+            "heading": "連絡先",
+            "whereToContact": "これらの文書に関するご質問や、当社が保管する個人識別情報の削除をご希望の場合は、<t1>ボットのDiscordサーバー</t1>または<t3>開発者向けウェブサイト</t3>に記載されているいずれかの方法でご連絡ください。"
+        }
+    },
+    "profile": {
+        "title": "プロフィール",
+        "intro": "プロフィールページでは、当ウェブサイトに関連するアカウント情報を管理できます。Discordアプリのデフォルト設定やその他の設定を変更する場所をお探しの場合は、<t1>アプリ設定</t1>ページをご覧ください。",
+        "information": {
+            "heading": "プロフィール情報",
+            "description": "プロフィール情報を変更します。",
+            "displayName": "表示名",
+            "hiddenFormats": "選択テーブルから非表示のフォーマット",
+            "saveSuccess": "プロフィールが正常に更新されました。"
+        },
+        "accounts": {
+            "heading": "アカウント連携",
+            "description": "複数のアカウントをHammerTimeアカウントに連携させ、一箇所で管理できます。ここに表示される基本ユーザー情報は、このページを読み込む際に最大1時間に1回自動更新されます。",
+            "discord": "Discordアカウント",
+            "crowdin": "Crowdinアカウント",
+            "noConnectedAccounts": "現在、接続されているアカウントはありません",
+            "linkAdditional": {
+                "heading": "連携アカウントの追加",
+                "description": "以下のボタンを使用して、現在のHammerTimeアカウントに追加のアカウントを接続してください。",
+                "discord": {
+                    "description": "プロフィール画像や表示名が変更された場合、既に連携済みのDiscordアカウントについても、この方法で情報を更新できます。",
+                    "authorize": "Discordアカウントを認証する"
+                },
+                "crowdin": {
+                    "description": "プロジェクトの翻訳者の方はCrowdinアカウントを連携していただくと、翻訳クレジットでの名前の表示形式の変更が可能なほか、プロジェクトのDiscordサーバーに参加された際により高位の認証を得ることができます。",
+                    "authorize": "Crowdinアカウントを認証する"
+                }
+            }
+        },
+        "apiKeys": {
+            "heading": "APIキー",
+            "description": "APIキーを使用すると、タイムスタンプの生成・連携しているDiscordアカウントのアプリ設定の変更をプログラムから行うことができます。アプリコマンドと同様、動作はアカウントの設定に従います。",
+            "none": "作成したAPIキーがありません。",
+            "limitReached": "APIキーの保持数上限は {max} 個です。新しく作成するには、一つを削除してください。",
+            "newKey": {
+                "heading": "新しいAPIキー「{name}」",
+                "warning": "これは再表示できません。忘れずにコピーしてください。このキーを持つ人は誰でも、与えた権限の範囲内で、作成されたDiscordアカウントとして動作することができます。"
+            },
+            "create": {
+                "heading": "APIキーを作成",
+                "name": "名前",
+                "namePlaceholder": "用途などを表現してください",
+                "account": "どのDiscordアカウントとして動作するか",
+                "scopes": "権限",
+                "expiry": "有効期限",
+                "neverExpires": "無期限",
+                "expiresInDays": "{count, plural, other {#日}}",
+                "submit": "キーを作成"
+            },
+            "scopes": {
+                "timestamps:create": "タイムスタンプの生成",
+                "settings:read": "アプリ設定の読み取り",
+                "settings:write": "アプリ設定の変更"
+            },
+            "list": {
+                "actsAs": "動作に使用するアカウント：{accountName}",
+                "createdAt": "作成日時：{createdAt}",
+                "lastUsedAt": "最終使用日時：{lastUsedAt}",
+                "neverUsed": "使用履歴なし",
+                "expiresAt": "有効期限：{expiresAt}",
+                "expired": "期限切れ",
+                "rotate": "再発行",
+                "rotateConfirm": "「{name}」を再発行しますか？同じ設定のキーが新たに発行され、現在のキーはただちに動作を停止します。",
+                "revoke": "削除",
+                "revokeConfirm": "「{name}」を削除しますか？これを使用しているプログラムはただちに動作を停止します。"
+            }
+        },
+        "creditOverrides": {
+            "heading": "翻訳クレジット",
+            "description": "ご寄稿いただいた各言語それぞれについて、翻訳クレジット上の名前の表示形式を変更できます。",
+            "updateMethodLabel": "更新方法",
+            "updateMethodDescription": "他の言語からコピーする場合、手動の審査を受ける必要はありません",
+            "updateMethodCopyLabel": "他の言語からコピー",
+            "updateMethodEditLabel": "固有の値を設定",
+            "creditSourceLanguage": "コピー元の言語",
+            "displayName": "表示名",
+            "avatarProvider": "アバター",
+            "avatarProviders": {
+                "discord": "Discord",
+                "gravatar": "Gravater",
+                "libravatar": "Libravatar",
+                "crowdin": "Crowdin"
+            },
+            "gravatarEmail": "メールアドレス",
+            "gravatarDescription": "<t1>Gravatar</t1>を使用すると、Gravatarに対応している複数のウェブサイト間で一つのアバターを共用できます。メールアドレスはMD5ハッシュで保存されます。",
+            "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+            "avatarAccount": "アカウント",
+            "url": "リンク先",
+            "visibility": "表示・非表示",
+            "submit": "提出して承認要請",
+            "saveSuccess": "承認要請を提出しました",
+            "saveHideSuccess": "表示・非表示が更新されました",
+            "copySuccess": "クレジットをコピーしました",
+            "cancel": "変更を破棄",
+            "statusPrefix": "状態",
+            "status": {
+                "approved": "承認済",
+                "inReview": "審査中",
+                "rejected": "却下"
+            },
+            "currentlyApproved": "現在承認中の値",
+            "reApprovalWarning": "表示・非表示以外の値は、変更にあたって手動の審査が必要です。審査要請はこのページからいつでもキャンセルできます。",
+            "deleteOverride": "上書き設定を削除",
+            "deleteOverrideConfirm": "翻訳クレジットの上書き設定を削除してもよろしいですか？あなたの項目はCrowdinからのデフォルト情報に戻ります。",
+            "approvedValues": {
+                "displayName": "名前",
+                "avatarProvider": "アバター参照先",
+                "avatarId": "アバターID",
+                "url": "プロフィールURL",
+                "visible": "表示",
+                "hidden": "非表示"
+            }
+        },
+        "deletion": {
+            "heading": "アカウント削除",
+            "description": "アカウントを削除すると、そのアカウントに関連するすべてのリソースとデータが完全に削除されます。アカウントを削除する前に、保存したいデータや情報は必ずダウンロードしてください。",
+            "deleteButton": "アカウントを削除する",
+            "confirmDialog": {
+                "header": "アカウントを削除してもよろしいですか？",
+                "body": "アカウントが削除されると、そのアカウントに関連するすべてのリソースとデータは永久に削除されます。"
+            }
+        }
+    },
+    "timestampPicker": {
+        "howTo": "日付を選び、 メッセージの {syntaxColName} 列文からタイムスタンプを自由にコピーし、あなたのメッセージにどこにでも貼り付ける事ができます。 みんなのタイムゾーンに基づいて表示される動的タイムスタンプになります。",
+        "picker": {
+            "label": {
+                "date": "日付",
+                "time": "時刻",
+                "dateAndTime": "日付と時刻",
+                "timezone": "タイムゾーン",
+                "naturalLanguageInput": "@time 入力",
+                "modeOffset": "協定世界時との時差",
+                "modeZoneName": "ゾーンネーム"
+            },
+            "button": {
+                "jumpToToday": "現在の月へ移動",
+                "contextRange": "<t0></t0>〜<t2></t2>"
+            },
+            "tooltip": {
+                "setToCurrent": "現在時刻にする",
+                "lock": "リンクでタイムスタンプをセーブ",
+                "unlock": "タイムスタンプをアンロック",
+                "previousYear": "前の年",
+                "previousMonth": "前の月",
+                "previousDecade": "10年前",
+                "nextMonth": "次の月",
+                "nextYear": "次の年",
+                "nextDecade": "次の10年"
+            },
+            "validation": {
+                "naturalLanguageParseError": "自然言語入力の解析ができませんでした"
+            }
+        },
+        "table": {
+            "syntaxColumn": "メッセージの構文",
+            "resultColumn": "例",
+            "editFormats": "フォーマットをカスタマイズ",
+            "resetFormats": "デフォルトに戻す",
+            "hideFormat": "このフォーマットを非表示",
+            "showFormat": "このフォーマットを表示",
+            "unhideInProfile": "プロフィール設定で非表示を解除"
+        },
+        "faq": {
+            "title": "よくある質問",
+            "description": "この節は現在英語のみとなっており、またこれは<t1>私たちのDiscordサーバー</t1> の上の内容に基づいています。メンバーでない場合、一部のリンクが正しく機能しない場合があります。"
+        },
+        "usefulLinks": {
+            "lead": "関連するもの",
+            "server": {
+                "header": "HammerTime公式サーバー",
+                "p": "サイトについての議論・タイムスタンプのテスト・機能のリクエストができます"
+            },
+            "bot": {
+                "header": "HammerTimeアプリ",
+                "p": "Discord内からコマンドでタイムスタンプを生成できます"
+            },
+            "oldSite": {
+                "header": "旧Hammer Timeサイト",
+                "p": "古いプロジェクトウェブサイトは、追って通知があるまで引き続き利用可能です"
+            },
+            "textColor": {
+                "header": "Rebaneの<t1>色付き</t1>テキストジェネレーター",
+                "p": "ANSIカラーコードを使って、色を付けたDiscordメッセージを作るアプリ"
+            },
+            "subreddit": {
+                "p": "このプロジェクトのきっかけとなった、過小評価されているレースゲームを対象に、週次チャレンジを開催しているコミュニティ"
+            },
+            "competitors": {
+                "lead": {
+                    "p1": "HammarTime以外のタイムスタンプ生成ツールはご存知ですか？",
+                    "p2": "以下のDiscordのタイムスタンプ生成ツールから、最適なものを探してみてください："
+                }
+            }
+        }
     }
-  }
 }

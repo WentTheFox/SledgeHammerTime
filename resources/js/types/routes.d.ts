@@ -12,6 +12,8 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'auth.logout': Record<never, never>;
             'auth.redirect': { 'provider': string | number };
             'bot_commands.update': Record<never, never>;
+            'bot_info.show': Record<never, never> | { 'language': string | number };
+            'bot_info_usage.show': Record<never, never>;
             'bot_login_links.store': { 'discord_user_id': string | number; 'locale': string | number };
             'bot_logins.show': { 'discord_user_id': string | number; 'locale': string | number };
             'credit_override_reviews.store': { 'proposal': string | number };
@@ -34,10 +36,13 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'public_files.robots': Record<never, never>;
             'settings.edit': Record<never, never> | { 'language': string | number };
             'settings.update': { 'discord_user_id': string | number };
+            'sitemap.show': Record<never, never>;
             'static_pages.add_bot': Record<never, never> | { 'language': string | number };
             'static_pages.legal': Record<never, never> | { 'language': string | number };
             'status.show': Record<never, never>;
             'translation_progress.show': { 'language': string | number };
+            'webhook_deliveries.store': Record<never, never>;
+            'webhook_delivery_stats.show': Record<never, never>;
             'welcome.show': Record<never, never>;
         };
     }

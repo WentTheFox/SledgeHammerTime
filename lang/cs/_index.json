@@ -1,658 +1,658 @@
 {
-  "addApp": {
-    "title": "Vyber, kde bys chtěl aplikaci přidat",
-    "user": {
-      "title": "Přidat do mých aplikací",
-      "description": "Používej tuto aplikaci všude!"
-    },
-    "guild": {
-      "title": "Přidat na server",
-      "description": "Přizpůsob svůj server přidáním této aplikace"
-    }
-  },
-  "analytics": {
-    "heading": "Analytika zobrazení stránek",
-    "description": "{count, plural, one {Tato stránka obsahuje základní analytika (uložené i zobrazené bez jakýchkoli údajů umožňující zjištění totožnosti) o celkovém počtu zobrazení stránek v aplikaci za poslední den.} few {Tato stránka obsahuje základní analytika (uložené i zobrazené bez jakýchkoli údajů umožňující zjištění totožnosti) o celkovém počtu zobrazení stránek v aplikaci za poslední # dny.} other {Tato stránka obsahuje základní analytika (uložené i zobrazené bez jakýchkoli údajů umožňující zjištění totožnosti) o celkovém počtu zobrazení stránek v aplikaci za posledních # dní.}}",
-    "collectionMethod": "Tyto údaje jsou shromažďovány na straně serveru na základě odpovědí odeslaných na omezenou sadu stránek. Zobrazení stránek jsou zaznamenávána jednotlivě, ale zpracovávány jsou denně pomocí procesu na pozadí.",
-    "lastUpdated": "Informace na této stránce jsou ukládány pouze krátkodobě, aby se snížilo zatížení serveru. Údaje, které vidíte, byly naposledy aktualizovány <t1></t1>.",
-    "charts": {
-      "dailyTotal": "Celkový denní počet zobrazení stránek",
-      "breakdown": "Rozbor zobrazení stránek",
-      "byPage": "Podle stránek",
-      "byLanguage": "Podle jazyka"
-    },
-    "values": {
-      "unknown": "Neznámý"
-    }
-  },
-  "api": {
-    "heading": "Přístup k API",
-    "description": "Generate timestamps and change your app settings from your own programs. Every endpoint matches an app command, and requests follow the settings of the Discord account the key was created for.",
-    "overview": {
-      "baseUrl": "Base URL",
-      "reference": "Interactive reference",
-      "spec": "OpenAPI specification"
-    },
-    "keys": {
-      "loginPrompt": "Log in to create API keys. The keys act as one of the Discord accounts linked to your profile."
-    },
-    "usage": {
-      "heading": "Using the API",
-      "authentication": "Send your key as a bearer token in the Authorization header of every request.",
-      "example": "This returns the timestamp for 18:30 today in your saved time zone. The key in the examples is made up, use your own:",
-      "limits": "Requests are rate limited per key. The RateLimit headers of every response tell you where you stand, and a 429 response comes with a Retry-After header.",
-      "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
-    },
-    "permissions": {
-      "heading": "Oprávnění",
-      "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
-      "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
-      "columns": {
-        "permission": "Permission",
-        "allows": "Allows"
-      },
-      "scopes": {
-        "timestamps:create": "Generating timestamps with the timestamp endpoints and MCP tools, as the Discord account the key acts as.",
-        "settings:read": "Reading the app settings of that account.",
-        "settings:write": "Changing the app settings of that account, only the fields that are sent."
-      }
-    },
-    "reference": {
-      "heading": "Endpoint reference",
-      "description": "Every endpoint with the fields it takes and the responses it gives. This is read from the OpenAPI specification of the API server, so it always matches the version that is running.",
-      "errors": "Errors",
-      "errorsDescription": "Every error response has this body. The status code tells what kind of error it is, and error.code the exact reason.",
-      "optional": "optional",
-      "unavailable": "The reference could not be loaded right now. The interactive reference has the same information.",
-      "permission": "Permission",
-      "anyKey": "Any valid key",
-      "noKey": "No key needed",
-      "requestBody": "Request body (JSON)",
-      "responses": "Responses",
-      "nullable": "Can be null"
-    },
-    "mcp": {
-      "heading": "Using the MCP server",
-      "description": "The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key's permissions allow.",
-      "url": "Server URL",
-      "placeholderKey": "The key in the examples below is made up, it will not work. Replace it with one of your own keys.",
-      "claudeCode": "Add it to Claude Code with:",
-      "otherClients": "Other clients take a similar configuration, with the URL and an Authorization header:"
-    }
-  },
-  "botInfo": {
-    "heading": "Aplikace na Discordu",
-    "description": "Aplikace HammerTime vám umožní získat snadno kopírovatelné kódy časových razítek přímo z uživatelského rozhraní na Discordu, pomocí lomítkových a kontextových příkazů.",
-    "customizeSettingsGuest": "Část funkcí aplikace lze také přizpůsobit, pokud se <t1>přihlásíte</t1>, na stránce <t3>Nastavení aplikace</t3> (dostupné také kliknutím na vaše uživatelské jméno v postranním panelu).",
-    "customizeSettingsAuthenticated": "Část funkcí aplikace lze také přizpůsobit na stránce <t1>Nastavení aplikace</t1> (dostupné také kliknutím na vaše uživatelské jméno v postranním panelu).",
-    "addAppLead": "Přidejte aplikaci na váš server nebo k vašemu účtu a používejte ji kdykoli, když potřebujete časové razítko, ale necítíte se na to otevírat prohlížeč.",
-    "appDiscoveryLead": "Tuto aplikaci najdete na Discordu v adresáři aplikací, kterou si můžete prohlédnout zde:",
-    "appDiscoveryCta": "Zobrazit v adresáři aplikací",
-    "shareableLink": "Sdílejte s ostatními odkaz níže, díky němuž budou moci aplikaci přidat bez zbytečných rozptýlení:",
-    "webhookDeliveryStats": {
-      "title": "Čas dodání webhooku",
-      "description": "{count, plural, one {Aplikace běží na základě koncového bodu HTTP Interactions služby Discord, což znamená, že každá odpověď musí být odeslána v rámci přísného časového limitu. Níže je uvedeno, jak rychle aplikace reaguje a jak často dochází k selhání těchto odpovědí za poslední hodinu.} few {Aplikace běží na základě koncového bodu HTTP Interactions služby Discord, což znamená, že každá odpověď musí být odeslána v rámci přísného časového limitu. Níže je uvedeno, jak rychle aplikace reaguje a jak často dochází k selhání těchto odpovědí za poslední # hodiny.} other {Aplikace běží na základě koncového bodu HTTP Interactions služby Discord, což znamená, že každá odpověď musí být odeslána v rámci přísného časového limitu. Níže je uvedeno, jak rychle aplikace reaguje a jak často dochází k selhání těchto odpovědí za posledních # hodin.}}",
-      "noData": "Zatím nebyly zaznamenány žádné údaje o dodání.",
-      "latencyChartTitle": "Doba odezvy",
-      "latencyAvgLabel": "Průměr",
-      "latencyP95Label": "95. percentil",
-      "latencyMedianLabel": "Medián",
-      "latencyLimitLabel": "Limit odezvy Discordu",
-      "healthChartTitle": "Zdraví aplikace",
-      "successRateLabel": "Úspěšnost"
-    },
-    "commandsReference": {
-      "title": "Přehled příkazů",
-      "description": "Níže najdete seznam všech příkazů a jejich možností pro vaši informaci. Tato stránka momentálně zobrazuje stejné popisy, jaké byste viděli na Discordu při spuštění příkazu. V budoucnu může být rozšířena o další informace a příklady.",
-      "commandType": "Datový typ",
-      "commandTypeNames": {
-        "1": "lomítkový příkaz",
-        "2": "user context menu command",
-        "3": "příkaz v kontextové nabídce u zprávy"
-      },
-      "totalExecutions": "Celkový počet provedení (od zahájení počítání)",
-      "shortDescription": "Stručný popis",
-      "commandOptions": "Možnosti",
-      "requiredOption": "Povinná",
-      "removedOption": "Odebrána",
-      "optionType": "Datový typ",
-      "optionTypes": {
-        "1": "Sub-command",
-        "2": "Sub-command Group",
-        "3": "Řetězec",
-        "4": "Celé číslo",
-        "5": "Logická hodnota",
-        "6": "Uživatel",
-        "7": "Channel",
-        "8": "Role",
-        "9": "Mentionable",
-        "10": "Desetinné číslo",
-        "11": "Attachment"
-      },
-      "totalUses": "Celkový počet použití (od zahájení počítání)",
-      "values": "Rozsah",
-      "valuesBetween": "<t0></t0>–<t2></t2>",
-      "minValue": "Minimální hodnota",
-      "maxValue": "Maximum value",
-      "length": "Délka",
-      "lengthBetween": "<t0></t0>–<t2></t2>",
-      "minLength": "Minimální délka",
-      "maxLength": "Maximum length",
-      "choices": "Možné návratové hodnoty:",
-      "usageGraphNoData": "Nebyly nalezeny žádné nedávné údaje o používání",
-      "usageSources": {
-        "discord-bot": "Aplikace Discord",
-        "api": "API",
-        "mcp": "MCP"
-      },
-      "additionalDescription": {
-        "commands": {
-          "in": "Musíte zadat alespoň jednu časovou jednotku, kterou chcete změnit",
-          "ago": "Musíte zadat alespoň jednu časovou jednotku, kterou chcete změnit",
-          "add": "Musíte zadat alespoň jednu časovou jednotku, kterou chcete změnit",
-          "subtract": "Musíte zadat alespoň jednu časovou jednotku, kterou chcete změnit",
-          "Message Sent": "Poskytuje zápis razítka času, kdy byla zpráva odeslána",
-          "Message Last Edited": "Poskytuje zápis razítka času, kdy byla zpráva naposledy upravena",
-          "Extract Timestamps": "Poskytuje seznam všech dynamických časových razítek nalezených v konkrétní zprávě"
+    "addApp": {
+        "title": "Vyber, kde bys chtěl aplikaci přidat",
+        "user": {
+            "title": "Přidat do mých aplikací",
+            "description": "Používej tuto aplikaci všude!"
+        },
+        "guild": {
+            "title": "Přidat na server",
+            "description": "Přizpůsob svůj server přidáním této aplikace"
         }
-      }
-    }
-  },
-  "botSettings": {
-    "title": "Nastavení aplikace",
-    "description": "Níže můžete vidět vaše aktuální nastavení aplikace HammerTime pro každý propojený účet.",
-    "learnMore": "Nejste si jisti, co je toto za aplikaci, nebo vás zajímá, co umí? Navštivte odkaz <t1>Aplikace na Discordu</t1> a zjistěte více.",
-    "advancedSettings": {
-      "toggleText": "Pokročilá nastavení"
     },
-    "defaultOption": "Výchozí",
-    "fields": {
-      "timezone": {
-        "displayName": "Časové pásmo"
-      },
-      "format": {
-        "displayName": "Formát"
-      },
-      "formatMinimalReply": {
-        "displayName": "Při použití volby formátování zobrazit pouze náhled odpovědi"
-      },
-      "columns": {
-        "displayName": "Sloupce"
-      },
-      "ephemeral": {
-        "displayName": "Efemérní"
-      },
-      "header": {
-        "displayName": "Záhlaví"
-      },
-      "boldPreview": {
-        "displayName": "Formátovat náhled tučně"
-      },
-      "defaultAtHour": {
-        "displayName": "Výchozí volba \"{hourOptionName}\" pro příkaz /{atCommandName}"
-      },
-      "defaultAtMinute": {
-        "displayName": "Výchozí volba \"{minuteOptionName}\" pro příkaz /{atCommandName}"
-      },
-      "defaultAtSecond": {
-        "displayName": "Výchozí volba \"{secondOptionName}\" pro příkaz /{atCommandName}"
-      },
-      "telemetry": {
-        "displayName": "Povolit sběr telemetrie",
-        "explanation": "Tato možnost je zcela volitelná a nijak neovlivňuje vaši schopnost používat bota. Podrobnosti najdete na stránce <t1></t1>."
-      },
-      "defaultAt12Hour": {
-        "displayName": "Výchozí volba \"{hourOptionName}\" pro příkaz /{at12CommandName}"
-      }
-    },
-    "saveSuccess": "Vaše nastavení bylo úspěšně uloženo."
-  },
-  "design": {
-    "title": "Původní jazyk"
-  },
-  "global": {
-    "seoDescription": "Generujte časová razítka pro zprávy v chatu na Discordu",
-    "changeLanguage": "Změnit jazyk",
-    "notFound": {
-      "heading": "Stránka nenalezena",
-      "content": "Není zde nic k zobrazení.",
-      "suggestions": {
-        "heading": "Hledáte něco?",
-        "description": "Zde je několik stránek, které by vám mohly pomoci:",
-        "picker": "Selektor časového razítka",
-        "botInfoDescription": "Informace o aplikaci Discord a dostupných příkazech",
-        "discordCta": "Máte pocit, že něco chybí? Připojte se na náš Discord server a dejte nám vědět.",
-        "discordButton": "Připojit se na Discord server"
-      }
-    },
-    "maintenanceMode": {
-      "heading": "Režim údržby",
-      "content": {
-        "pleaseWait": "Aplikace se momentálně aktualizuje, zkuste to prosím znovu za několik sekund.",
-        "joinSupportServer": "Pokud problém přetrvává déle než pár minut, připojte se prosím na Discord server podpory a dejte nám vědět.",
-        "contactDeveloper": "Pokud problém přetrvává déle než pár minut, kontaktujte prosím vývojáře a dejte jim vědět."
-      },
-      "autoReload": "Stránka se automaticky obnoví <t1></t1>",
-      "reloadButton": "Obnovit ručně",
-      "supportServerButton": "Server podpory",
-      "contactDeveloperButton": "Kontaktovat vývojáře",
-      "statusPageButton": "Přehled o stavu"
-    },
-    "incompleteTranslations": "Překlad není úplný",
-    "contributeTranslations": "Přispět",
-    "timezoneBadge": {
-      "currently": "Aktuálně platný",
-      "atPickedDate": "Platný ve zvoleném čase",
-      "currentlyAndAtPickedDate": "Platný aktuálně a ve zvoleném čase"
-    },
-    "copyToClipboard": "Zkopírovat do schránky",
-    "copiedToClipboard": "Zkopírováno do schránky!",
-    "jsDisabled": {
-      "title": "JavaScript je nezbytný",
-      "body": "Váš prohlížeč buď nepodporuje JavaScript, nebo je momentálně vypnutý. Některé prohlížeče JavaScript z bezpečnostních důvodů vypínají ve výchozím nastavení, ale pro tuto aplikaci je nezbytný. Prosím, povolte jej a obnovte stránku, případně použijte jiný prohlížeč."
-    },
-    "privacyUpdated": {
-      "title": "Privacy Policy updated.",
-      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
-    },
-    "requestFailed": {
-      "title": "Something went wrong.",
-      "body": "If it keeps happening, include this reference when you report the problem:"
-    },
-    "readOnly": {
-      "title": "Read-only mode.",
-      "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
-    },
-    "nav": {
-      "menu": "Nabídka",
-      "botSettings": "Nastavení aplikace",
-      "profile": "Můj účet",
-      "api": "API",
-      "legal": "Právní informace",
-      "analytics": "Analytika"
-    },
-    "sidebar": {
-      "inputSettings": {
-        "title": "Nastavení vstupu",
-        "naturalLanguageInput": {
-          "label": "Vstupní pole pro @time",
-          "description": "Umožněte manipulaci s vybraným časovým razítkem pomocí přirozené řeči (např. „za 5 hodin“) prostřednictvím dodatečného zadání v podobě vlastního textu. Podobně jako u nové Discord funkce @time tag. K dispozici je pouze omezený počet jazyků."
+    "analytics": {
+        "heading": "Analytika zobrazení stránek",
+        "description": "{count, plural, one {Tato stránka obsahuje základní analytika (uložené i zobrazené bez jakýchkoli údajů umožňující zjištění totožnosti) o celkovém počtu zobrazení stránek v aplikaci za poslední den.} few {Tato stránka obsahuje základní analytika (uložené i zobrazené bez jakýchkoli údajů umožňující zjištění totožnosti) o celkovém počtu zobrazení stránek v aplikaci za poslední # dny.} other {Tato stránka obsahuje základní analytika (uložené i zobrazené bez jakýchkoli údajů umožňující zjištění totožnosti) o celkovém počtu zobrazení stránek v aplikaci za posledních # dní.}}",
+        "collectionMethod": "Tyto údaje jsou shromažďovány na straně serveru na základě odpovědí odeslaných na omezenou sadu stránek. Zobrazení stránek jsou zaznamenávána jednotlivě, ale zpracovávány jsou denně pomocí procesu na pozadí.",
+        "lastUpdated": "Informace na této stránce jsou ukládány pouze krátkodobě, aby se snížilo zatížení serveru. Údaje, které vidíte, byly naposledy aktualizovány <t1></t1>.",
+        "charts": {
+            "dailyTotal": "Celkový denní počet zobrazení stránek",
+            "breakdown": "Rozbor zobrazení stránek",
+            "byPage": "Podle stránek",
+            "byLanguage": "Podle jazyka"
         },
-        "customDateInput": {
-          "label": "Formátované vstupní pole data",
-          "description": "Nahradí výchozí vstupní pole prohlížeče formátovaným."
-        },
-        "customTimeInput": {
-          "label": "Formátované vstupní pole času",
-          "description": "Nahradí výchozí vstupní pole prohlížeče formátovaným. To je obzvlášť užitečné, pokud máte problém s výběrem času na mobilních prohlížečích."
-        },
-        "separateInputs": {
-          "label": "Samostatná vstupní pole",
-          "description": "Zobrazí dvě samostatná vstupní pole pro datum a čas namísto jednoho kombinovaného (které nemusí být podporováno v některých prohlížečích)"
-        },
-        "flatUi": {
-          "label": "Zjednodušené rozhraní",
-          "description": "Odstraní stíny a výškové efekty u vstupních polí a tlačítek"
-        },
-        "timezoneStickyHeaders": {
-          "label": "Záhlaví skupin časových pásem",
-          "description": "Zobrazit fixované záhlaví skupin (např. America, Europe) v rozevíracím seznamu pro výběr časového pásma."
-        },
-        "hourCycle": {
-          "label": "Časový formát",
-          "description": "Změňte způsob, jakým se v aplikaci zobrazuje čas, včetně formátovaného vstupního pole a náhledů.",
-          "options": {
-            "default": "Standard vašeho jazyka",
-            "h12": "12-hodinový",
-            "h24": "24-hodinový"
-          }
-        },
-        "firstDayOfWeek": {
-          "label": "První den v týdnu",
-          "description": "Změňte, který den by měl být považován za první den v týdnu v kalendáři vstupního pole data.",
-          "options": {
-            "default": "Standard vašeho jazyka"
-          }
-        },
-        "advancedSettings": "Rozšířená nastavení vstupu"
-      },
-      "timeSync": {
-        "title": "Synchronizace času",
-        "status": {
-          "syncing": "Váš systémový čas se právě synchronizuje s našimi servery, vyčkejte prosím.",
-          "accurate": "Váš systémový čas je přesný.",
-          "potentiallyWrong": "Váš systémový čas může být nepřesný.",
-          "value": "Rozdíl mezi časem na vašem počítači a časem serveru je {offset}."
-        },
-        "details": "Podrobnosti",
-        "syncButtonLabel": "Synchronizovat",
-        "roundTripDuration": "Doba přenosu tam a zpět",
-        "t0": "Časové razítko klienta při odeslání požadavku",
-        "t1": "Časové razítko serveru při přijetí požadavku",
-        "t2": "Časové razítko serveru při odeslání odpovědi",
-        "t3": "Časové razítko klienta při přijetí odpovědi",
-        "timestampValue": "{value} s",
-        "offsetAmount": "{offset} ms",
-        "networkOffsetCell": "Zjištěný posun (přes síť)"
-      },
-      "localSettings": {
-        "title": "Lokální nastavení"
-      },
-      "credits": {
-        "title": "Zásluhy",
-        "developedBy": "Vytvořili <t1></t1>",
-        "using": "Použitím <t1></t1>",
-        "fontAwesomeFree": "Font Awesome Free",
-        "laravel": "Laravel",
-        "vueJs": "Vue.js",
-        "dateFns": "date-fns",
-        "vueTippy": "VueTippy",
-        "chrono": "chrono",
-        "hammerTimeCss": "HammerTimeCSS",
-        "translatedBy": "Přeložili <t1></t1>",
-        "openSourceSoftware": "Otevřený software",
-        "viewSourceCode": "Zobrazit zdrojový kód",
-        "notAffiliated": "Tento projekt není nijak přidružen k společnosti Discord.",
-        "status": "Stav služby"
-      },
-      "themeButton": {
-        "dark": "Tmavý motiv",
-        "light": "Světlý motiv",
-        "system": "Použít motiv systému"
-      }
-    },
-    "designEditor": {
-      "title": "Editor vzhledu",
-      "description": "Pomocí políček v tabulce níže můžete upravit mnoho aspektů vzhledu webu. Názvy proměnných vycházejí z identifikátorů v kódu, a proto nejsou přeloženy. Hodnoty budou resetovány po obnovení stránky.",
-      "designPageLink": "Stránka se vzhledem",
-      "exportInfo": "Své změny můžete exportovat do souboru UserStyle, který lze použít s rozšířením, jako je <t1>Stylus</t1>, k trvalému přizpůsobení vzhledu aplikace. Upozorňujeme však, že tyto proměnné se mohou kdykoli změnit, což bude vyžadovat manuální aktualizaci vašich vlastních stylů.",
-      "export": "Exportovat jako UserStyle",
-      "variableColumnHeader": "Proměnná v CSS",
-      "valueColumnHeader": "Hodnota"
-    }
-  },
-  "legal": {
-    "translations": {
-      "title": "Přeložený obsah",
-      "text": "Tento projekt obsahuje překlady od dobrovolných překladatelů a dalších členů komunity. Tyto překlady jsou poskytovány uživatelům pro jejich pohodlí a nemusí být vždy zcela aktuální. Ve všech ohledech je považována za platnou <t1>verze v původním jazyce</t1> této stránky."
-    },
-    "lastUpdated": "Poslední aktualizace: <t1></t1>",
-    "privacy": {
-      "heading": "Zásady ochrany osobních údajů",
-      "operator": "<t0></t0> (dále jen \"my\", \"nás\", \"náš\" nebo \"vývojář\") provozuje webové stránky HammerTime (dále jen \"stránky\") a HammerTimeBot (dále jen \"bot\" nebo \"aplikace\"), pod společným názvem projekt HammerTime (dále jen \"projekt\"). Tato stránka vás informuje o našich zásadách týkajících se shromažďování, používání a zveřejňování osobních údajů, které získáváme od uživatelů projektu (dále jen \"vy\", \"uživatel\" nebo pod společným názvem \"uživatelé\").",
-      "notAffiliated": "Ačkoli název \"HammerTime\" (nebo také \"název projektu\") je odvozen od dřívějšího názvu \"Hammer & Chisel\" společnosti Discord, Inc. (dále jen \"Discord\")<t1></t1>, projekt není žádným způsobem, v žádné podobě ani formě přidružen k společnosti Discord, ani k umělci M.C. Hammer, v jehož písni<t3></t3> se tato fráze výrazně objevuje. Vývojář nevlastní žádnou ochrannou známku ani autorská práva k názvu projektu.",
-      "infoCollection": {
-        "heading": "Shromažďování a využití informací",
-        "pii": "Při používání projektu vás nežádáme ani nenabádáme k poskytnutí jakýchkoli údajů umožňující zjištění totožnosti (také \"PII\", \"osobní údaje\"), které by mohly být použity k vaší identifikaci jako jednotlivce. Mezi osobní údaje mimo jiné patří: vaše jméno, datum narození, rodné číslo, lokační údaje, telefonní číslo.",
-        "auth": "Přihlašování probíhá skrze rozhraní OAuth 2 API společnosti Discord (dále jen \"API\"), které je rovněž zabezpečeno pomocí protokolu HTTPS. Během procesu ověřování OAuth naše stránky neobdržují vaše uživatelské jméno ani heslo, pouze token, který používáme k ověření identity uživatele skrze API. Z výkonnostních důvodů ukládáme základní informace poskytované rozhraním API (to jest ID uživatele, aktuální uživatelské jméno, zobrazované jméno, odkaz na avatar) lokálně.",
-        "removal": "Pokud deaktivujete svůj Discord účet, tyto informace nebudou automaticky z naší databáze odstraněny, proto nás nezapomeňte kontaktovat, pokud chcete své údaje odstranit."
-      },
-      "logData": {
-        "heading": "Protokolová data",
-        "browserInfo": "Shromažďujeme informace, které váš prohlížeč odešle při každé návštěvě našich stránek (tzv. \"protokolová data\"). Tyto protokolová data mohou zahrnovat informace, jako je například IP adresa vašeho počítače, operační systém, typ prohlížeče, verze prohlížeče, stránky našeho webu, které navštívíte, čas a datum vaší návštěvy.",
-        "thirdParty": "Tyto protokolová data ukládáme pouze na našem serveru a nesdílíme je s žádnou třetí stranou. Protokolová data používáme pro diagnostické účely a na výslovné vyžádání je poskytneme příslušným orgánům činným v trestním řízení. Uchováváme je na dobu až 14 dnů a poté je likvidujeme.",
-        "debugging": "Bot od uživatelů prostřednictvím Discord klienta přijímá interakce, které zahrnují lomítkové příkazy a příkazy v kontextové nabídce (také \"akce\", \"příkaz\" nebo pod společným názvem \"příkazy\"). Lomítkové příkazy můžou navíc být vykonávány s pomocí uživatelem zadaných strukturovaných dvojic klíč-hodnota (dále jen \"možnosti\"). Bot zaznamenává vykonávání příkazů pro účely ladění, konkrétně: uživatelské jméno na Discordu a identifikátor Snowflake (dále jen \"ID\") uživatele, informaci o tom, který příkaz provedl, název příkazu (včetně všech možností), a ID Serveru, na kterém byl daný příkaz proveden. Tyto údaje jsou uloženy na serveru projektu na dobu až 30 dnů a jsou zpřístupněny pouze vývojáři.",
-        "noPii": "Při spouštění příkazů se prosím vyvarujte uvádění jakýchkoli osobních údajů, protože některé informace mohou být uchovány v našem aplikačním protokolu. Pokud tato situace nastane a vyžaduje náš zásah, kontaktujte nás prosím prostřednictvím postupů uvedených na konci tohoto dokumentu."
-      },
-      "performance": {
-        "heading": "Performance Monitoring",
-        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
-        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
-        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
-        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
-        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
-      },
-      "optOut": {
-        "heading": "Opt Out of Performance Monitoring",
-        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
-        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
-        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
-        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
-        "label": "Do not record performance traces of my visits",
-        "statusOptedOut": "You are currently opted out on this device.",
-        "statusNotOptedOut": "You are currently not opted out on this device.",
-        "saved": "Your choice was saved."
-      },
-      "telemetry": {
-        "heading": "Telemetrie a statistiky",
-        "statsCollection": "Za účelem vyhodnocování využívání bota a následného ovlivňování vývojových rozhodnutí (např. přidávání či odebírání funkcí) může být shromažďován specifický soubor údajů o příkazech a jejich používání (tzv. telemetrie). Telemetrie je omezena na informaci o tom, který příkaz a jaké možnosti byly použity a kdy k jejich použití došlo, bez jakýchkoli identifikátorů (tudíž nikdy nezahrnuje ID serverů ani uživatelů, ani žádné hodnoty zadané uživatelem, a je zcela anonymní). Telemetrie je uchovávána neomezeně dlouho a statistiky z ní odvozené jsou určeny k veřejnému zobrazování a sdílení v souhrnné podobě.",
-        "telemetryOptOut": "Používáním projektu uživatelé souhlasí se sběrem telemetrie ve výchozím nastavení. Pokud si uživatel přeje odhlásit se ze sběru telemetrie, může tak učinit prostřednictvím příslušné volby na stránce <t1></t1>."
-      },
-      "cookies": {
-        "heading": "Cookies",
-        "intro": "Cookies jsou soubory s malým množstvím dat. Webová stránka je odesílá do vašeho prohlížeče a ten je ukládá na pevný disk vašeho zařízení.",
-        "disable": "Cookies používáme k uchovávání informací. Váš prohlížeč můžete nastavit tak, aby všechny soubory cookie odmítal, nebo aby vás upozornil, když má být cookie odeslána. Pokud nepovolíte přijímání cookies, některé části našeho webu můžou pro vás přestat být dostupné či funkční.",
-        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
-        "session": "Pro přihlášené uživatele používáme trvalou cookie, která uchovává stav přihlášení napříč relacemi prohlížeče na dobu 30 dnů. Chcete-li zabránit dalšímu uchovávání tohoto stavu, můžete se buď odhlásit, nebo smazat cookies uložené naším webem."
-      },
-      "rights": {
-        "heading": "Your Rights",
-        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
-        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
-      },
-      "objection": {
-        "heading": "Right to Object",
-        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
-      },
-      "security": {
-        "heading": "Zabezpečení",
-        "noGuarantee": "Zabezpečení vašich osobních údajů je pro nás důležité, avšak mějte prosím na paměti, že žádná metoda přenosu dat přes internet ani metoda elektronického ukládání není stoprocentně bezpečná. Ačkoli usilujeme o použití komerčně uznávaných prostředků k ochraně vašich osobních údajů, nemůžeme zaručit jejich absolutní bezpečnost.",
-        "httpsCloudFlare": "Web využívá HTTPS s moderními šifrovacími sadami TLS k ochraně integrity a bezpečnému přenosu dat mezi prohlížečem a naším webem. Vzhledem k tomu, že používáme reverzní proxy službu CloudFlare, část dat odesílaných na náš web prochází skrze jejich servery. CloudFlare se řídí vlastními <t1>zásadami ochrany osobních údajů</t1>.",
-        "breachNotify": "V případě narušení bezpečnosti budou všichni uživatelé informováni do 24 hodin od zjištění prostřednictvím oznámení zveřejněného na tomto webu, v odpovědích zasílaných botem a formou oznámení na Discord serveru podpory bota."
-      }
-    },
-    "terms": {
-      "heading": "Smluvní podmínky",
-      "license": "Veškerý zdrojový kód projektu je na GitHubu poskytován „tak, jak stojí a leží“, bez jakékoli záruky či odpovědnosti. Úplné licenční podmínky naleznete v <t1>licenci MIT</t1>, jejíž kopie je dostupná v každém repozitáři. Podmínky uvedené níže se vztahují na verzi projektu hostovanou vývojářem (dále jako \"instance\") a zde uvedená omezení nesmí být chápána jako omezení používání zdrojového kódu projektu.",
-      "noAbuse": "Nesmíte nastavovat automatizace, které by opakovaně spouštěly příkazy prostřednictvím instance. Bot není určen k používání automatizovanými nástroji, jako jsou jiní boti, nebo jakýmkoli softwarem navrženým k napodobování legitimní uživatelské aktivity. Namísto spoléhání se na výstupy našeho bota pro účely automatizace se prosím obraťte na dokumentaci programovacího jazyka použitého vaším botem, zejména pokud jde o generování a práci s UNIX časovými razítky.",
-      "fuckWeb3": "Tato instance nesmí být používána k podpoře tréninku generativních modelů umělé inteligence ani k usnadňování jakýchkoli událostí či transakcí souvisejících s nezaměnitelnými tokeny (tzv. \"NFT\") nebo jakoukoli kryptoměnou (např. Ethereum, Bitcoin).",
-      "accessRevocation": "Váš přístup k instanci může být odebrán z jakéhokoli důvodu (včetně žádného) dle uvážení vývojáře. Důvody mohou zahrnovat mimo jiné: porušení těchto podmínek, úmyslné zneužití funkcí instance, vyhrožování násilím vůči vývojáři nebo jakémukoli přispěvateli projektu, nebo použití instance k škodlivým účelům."
-    },
-    "changes": {
-      "heading": "Změny a revize",
-      "effectiveFrom": "Smluvní podmínky a Zásady ochrany osobních údajů (pod společným názvem \"Dokumenty\") jsou platné ke dni jejich poslední aktualizace a zůstávají v platnosti až do případných budoucích změn, které nabývají účinnosti okamžitě po jejich zveřejnění na této stránce.",
-      "rightToChange": "Vyhrazujeme si právo tyto dokumenty kdykoli aktualizovat nebo změnit bez předchozího upozornění, a proto vám doporučujeme tuto stránku pravidelně kontrolovat. Pokračováním v používání projektu po zveřejnění jakýchkoli změn na této stránce potvrzujete, že změny berete na vědomí a souhlasíte s tím, že se zavazujete upravenými dokumenty řídit.",
-      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
-    },
-    "contact": {
-      "heading": "Kontakt",
-      "whereToContact": "Máte-li jakékoli dotazy k těmto dokumentům nebo chcete-li požádat o výmaz jakýchkoli osobních údajů, které uchováváme, kontaktujte nás prosím prostřednictvím <t1>Discord serveru bota</t1> nebo skrze některou z metod uvedených na <t3>webu vývojáře</t3>."
-    }
-  },
-  "profile": {
-    "title": "Můj účet",
-    "intro": "Tato stránka vám umožňuje spravovat informace o vašem účtu týkající se přímo tohoto webu. Pokud hledáte, kde změnit výchozí nastavení a další nastavení pro naši aplikaci na Discordu, navštivte stránku <t1>Nastavení aplikace</t1>.",
-    "information": {
-      "heading": "Informace účtu",
-      "description": "Aktualizujte informace vašeho účtu.",
-      "displayName": "Zobrazované jméno",
-      "hiddenFormats": "Formáty skryté z tabulky pro výběr",
-      "saveSuccess": "Váš profil byl úspěšně aktualizován."
-    },
-    "accounts": {
-      "heading": "Propojené účty",
-      "description": "Se svým účtem HammerTime můžete propojit několik účtů a všechny je spravovat na jednom místě. Základní informace o uživateli zobrazované zde se automaticky aktualizují pokaždé, když načtete tuto stránku, maximálně jednou za hodinu.",
-      "discord": "Discord účty",
-      "crowdin": "Crowdin účty",
-      "noConnectedAccounts": "V současné době nemáte propojené žádné účty",
-      "linkAdditional": {
-        "heading": "Propojení dalších účtů",
-        "description": "Použitím tlačítek níže můžete propojit další účty se svým stávajícím účtem HammerTime.",
-        "discord": {
-          "description": "Pokud se změnil váš avatar nebo zobrazované jméno, tuto funkci můžete rovněž použít k aktualizaci těchto informací pro jakýkoli z již propojených Discord účtů.",
-          "authorize": "Autorizovat Discord účet"
-        },
-        "crowdin": {
-          "description": "Pokud jste překladatelem tohoto projektu, propojení vašeho Crowdin účtu vám umožní upravit, jak se vaše jméno zobrazí v seznamu zásluh. Propojení zároveň slouží jako dodatečná úroveň k ověření, že tyto účty patří vám, kdybyste se připojili na Discord server tohoto projektu.",
-          "authorize": "Autorizovat Crowdin účet"
+        "values": {
+            "unknown": "Neznámý"
         }
-      }
     },
-    "apiKeys": {
-      "heading": "Klíče API",
-      "description": "Klíče API umožňují programům generovat časová razítka a měnit nastavení aplikace pro jeden z vašich propojených účtů Discordu. Řídí se nastavením tohoto účtu stejně jako příkazy aplikace.",
-      "none": "Zatím jste nevytvořili žádné klíče API.",
-      "limitReached": "Můžete mít maximálně {max} API klíčů; pokud chcete vytvořit nový, musíte jeden zrušit.",
-      "newKey": {
-        "heading": "Váš nový klíč API \"{name}\"",
-        "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
-      },
-      "create": {
-        "heading": "Vytvořit klíč API",
-        "name": "Jméno",
-        "namePlaceholder": "K čemu to bude sloužit?",
-        "account": "Acts as Discord account",
-        "scopes": "Oprávnění",
-        "expiry": "Vyprší",
-        "neverExpires": "Nikdy",
-        "expiresInDays": "{count, plural, one {# den} few {# dny} other {# dní}}",
-        "submit": "Vytvořit klíč"
-      },
-      "scopes": {
-        "timestamps:create": "Vygenerovat časová razítka",
-        "settings:read": "Přečíst nastavení aplikace",
-        "settings:write": "Změnit nastavení aplikace"
-      },
-      "list": {
-        "actsAs": "Acts as: {accountName}",
-        "createdAt": "Vytvořeno: {createdAt}",
-        "lastUsedAt": "Poslední použití: {lastUsedAt}",
-        "neverUsed": "Nikdy nepoužito",
-        "expiresAt": "Platnost do: {expiresAt}",
-        "expired": "Vypršel",
-        "rotate": "Rotate",
-        "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
-        "revoke": "Zrušit",
-        "revokeConfirm": "Zrušit \"{name}\"? Programy, které jej používají, přestanou okamžitě fungovat."
-      }
-    },
-    "creditOverrides": {
-      "heading": "Poděkování překladatelům",
-      "description": "Upravte si svůj profil v seznamu poděkování překladatelům pro každý jazyk, ke kterému přispíváte.",
-      "updateMethodLabel": "Způsob aktualizace",
-      "updateMethodDescription": "Kopírování z jiného jazyka nevyžaduje ruční schválení",
-      "updateMethodCopyLabel": "Kopírovat z jiného jazyka",
-      "updateMethodEditLabel": "Zadat jednotlivé hodnoty",
-      "creditSourceLanguage": "Jazyk, ze kterého se má kopírovat",
-      "displayName": "Zobrazované jméno",
-      "avatarProvider": "Avatar",
-      "avatarProviders": {
-        "discord": "Discord",
-        "gravatar": "Gravatar",
-        "libravatar": "Libravatar",
-        "crowdin": "Crowdin"
-      },
-      "gravatarEmail": "E-mailová adresa",
-      "gravatarDescription": "<t1>Gravatar</t1> vám umožňuje používat jeden avatar na více webových stránkách, které tuto službu podporují. Vaše e-mailová adresa bude uložena jako MD5 hash.",
-      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
-      "avatarAccount": "Účet",
-      "url": "Odkaz",
-      "visibility": "Viditelnost",
-      "submit": "Odeslat ke schválení",
-      "saveSuccess": "Odesláno ke schválení",
-      "saveHideSuccess": "Viditelnost aktualizována",
-      "copySuccess": "Údaje zkopírovány",
-      "cancel": "Zrušit změny",
-      "statusPrefix": "Stav",
-      "status": {
-        "approved": "Schváleno",
-        "inReview": "Ověřuje se",
-        "rejected": "Zamítnuto"
-      },
-      "currentlyApproved": "Aktuálně schválené hodnoty",
-      "reApprovalWarning": "Jakákoli změna kromě nastavení viditelnosti bude vyžadovat ruční schválení. Žádost o schválení můžete kdykoli zrušit na této stránce.",
-      "deleteOverride": "Odstranit přepis",
-      "deleteOverrideConfirm": "Opravdu chcete odstranit přepsané hodnoty svého profilu poděkování překladatelům? Hodnoty se navrátí k výchozím údajům ze služby Crowdin.",
-      "approvedValues": {
-        "displayName": "Jméno",
-        "avatarProvider": "Poskytovatel avataru",
-        "avatarId": "Avatar ID",
-        "url": "URL profilu",
-        "visible": "Viditelný",
-        "hidden": "Skrytý"
-      }
-    },
-    "deletion": {
-      "heading": "Smazání účtu",
-      "description": "Po smazání vašeho účtu budou všechny jeho údaje a související obsah trvale odstraněny. Před smazáním účtu si prosím stáhněte veškerá data nebo informace, které si přejete ponechat.",
-      "deleteButton": "Smazat účet",
-      "confirmDialog": {
-        "header": "Opravdu chcete svůj účet smazat?",
-        "body": "Po smazání vašeho účtu budou všechny jeho údaje a související obsah trvale odstraněny."
-      }
-    }
-  },
-  "timestampPicker": {
-    "howTo": "Vyberte datum, zkopírujte požadované časové razítko ze sloupce {syntaxColName} a vložte ho kamkoli do zprávy v chatu. Výsledkem bude dynamické časové razítko, které se každému zobrazí podle jeho časového pásma.",
-    "picker": {
-      "label": {
-        "date": "Datum",
-        "time": "Čas",
-        "dateAndTime": "Datum a čas",
-        "timezone": "Časové pásmo",
-        "naturalLanguageInput": "Vstup pro @time",
-        "modeOffset": "Absolutní posun",
-        "modeZoneName": "Časové pásmo"
-      },
-      "button": {
-        "jumpToToday": "Přejít na aktuální měsíc",
-        "contextRange": "<t0></t0>–<t2></t2>"
-      },
-      "tooltip": {
-        "setToCurrent": "Nastavit na aktuální čas",
-        "lock": "Uzamknout časové razítko pomocí URL",
-        "unlock": "Odemknout časové razítko",
-        "previousYear": "Předchozí rok",
-        "previousMonth": "Předchozí měsíc",
-        "previousDecade": "Předchozí desetiletí",
-        "nextMonth": "Následující měsíc",
-        "nextYear": "Následující rok",
-        "nextDecade": "Příští desetiletí"
-      },
-      "validation": {
-        "naturalLanguageParseError": "Nepodařilo se zpracovat vstup v přirozené řeči"
-      }
-    },
-    "table": {
-      "syntaxColumn": "Zápis v chatu",
-      "resultColumn": "Ukázkový výstup",
-      "editFormats": "Přizpůsobit formáty",
-      "resetFormats": "Obnovit výchozí nastavení",
-      "hideFormat": "Skrýt tento formát",
-      "showFormat": "Zobrazit tento formát",
-      "unhideInProfile": "Odkryjte v nastavení profilu"
-    },
-    "faq": {
-      "title": "Často kladené dotazy",
-      "description": "Tato sekce je prozatím k dispozici pouze v angličtině a do značné míry vychází z obsahu <t1>našeho Discord serveru</t1>. Některé odkazy nemusí fungovat tak, jak by měly, pokud nejste členem."
-    },
-    "usefulLinks": {
-      "lead": "Užitečné pro vás mohou být také tyto:",
-      "server": {
-        "header": "Oficální server HammerTime",
-        "p": "Diskutujte o webu, otestujte si zápis a navrhujte funkce"
-      },
-      "bot": {
-        "header": "Aplikace HammerTime",
-        "p": "Generujte časová razítka přímo na Discordu pomocí lomítkových příkazů"
-      },
-      "oldSite": {
-        "header": "Starý web HammerTime",
-        "p": "Původní web projektu, který je stále dostupný až do odvolání"
-      },
-      "textColor": {
-        "header": "Generátor <t1>barevného</t1> textu od vývojáře Rebane",
-        "p": "Jednoduchá aplikace, která vytváří barevné zprávy Discord pomocí barevných kódů ANSI"
-      },
-      "subreddit": {
-        "p": "Komunita pořádající týdenní výzvy pro nedoceněnou závodní hru, která inspirovala vznik tohoto projektu"
-      },
-      "competitors": {
-        "lead": {
-          "p1": "Věděli jste, že HammerTime není jediný nástroj pro generování časových razítek?",
-          "p2": "Můžete si prohlédnout i tyto další generátory časových razítek pro Discord a najít ten, který vám vyhovuje nejlépe:"
+    "api": {
+        "heading": "Přístup k API",
+        "description": "Generate timestamps and change your app settings from your own programs. Every endpoint matches an app command, and requests follow the settings of the Discord account the key was created for.",
+        "overview": {
+            "baseUrl": "Base URL",
+            "reference": "Interactive reference",
+            "spec": "OpenAPI specification"
+        },
+        "keys": {
+            "loginPrompt": "Log in to create API keys. The keys act as one of the Discord accounts linked to your profile."
+        },
+        "usage": {
+            "heading": "Using the API",
+            "authentication": "Send your key as a bearer token in the Authorization header of every request.",
+            "example": "This returns the timestamp for 18:30 today in your saved time zone. The key in the examples is made up, use your own:",
+            "limits": "Requests are rate limited per key. The RateLimit headers of every response tell you where you stand, and a 429 response comes with a Retry-After header.",
+            "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
+        },
+        "permissions": {
+            "heading": "Oprávnění",
+            "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
+            "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
+            "columns": {
+                "permission": "Permission",
+                "allows": "Allows"
+            },
+            "scopes": {
+                "timestamps:create": "Generating timestamps with the timestamp endpoints and MCP tools, as the Discord account the key acts as.",
+                "settings:read": "Reading the app settings of that account.",
+                "settings:write": "Changing the app settings of that account, only the fields that are sent."
+            }
+        },
+        "reference": {
+            "heading": "Endpoint reference",
+            "description": "Every endpoint with the fields it takes and the responses it gives. This is read from the OpenAPI specification of the API server, so it always matches the version that is running.",
+            "errors": "Errors",
+            "errorsDescription": "Every error response has this body. The status code tells what kind of error it is, and error.code the exact reason.",
+            "optional": "optional",
+            "unavailable": "The reference could not be loaded right now. The interactive reference has the same information.",
+            "permission": "Permission",
+            "anyKey": "Any valid key",
+            "noKey": "No key needed",
+            "requestBody": "Request body (JSON)",
+            "responses": "Responses",
+            "nullable": "Can be null"
+        },
+        "mcp": {
+            "heading": "Using the MCP server",
+            "description": "The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key's permissions allow.",
+            "url": "Server URL",
+            "placeholderKey": "The key in the examples below is made up, it will not work. Replace it with one of your own keys.",
+            "claudeCode": "Add it to Claude Code with:",
+            "otherClients": "Other clients take a similar configuration, with the URL and an Authorization header:"
         }
-      }
+    },
+    "botInfo": {
+        "heading": "Aplikace na Discordu",
+        "description": "Aplikace HammerTime vám umožní získat snadno kopírovatelné kódy časových razítek přímo z uživatelského rozhraní na Discordu, pomocí lomítkových a kontextových příkazů.",
+        "customizeSettingsGuest": "Část funkcí aplikace lze také přizpůsobit, pokud se <t1>přihlásíte</t1>, na stránce <t3>Nastavení aplikace</t3> (dostupné také kliknutím na vaše uživatelské jméno v postranním panelu).",
+        "customizeSettingsAuthenticated": "Část funkcí aplikace lze také přizpůsobit na stránce <t1>Nastavení aplikace</t1> (dostupné také kliknutím na vaše uživatelské jméno v postranním panelu).",
+        "addAppLead": "Přidejte aplikaci na váš server nebo k vašemu účtu a používejte ji kdykoli, když potřebujete časové razítko, ale necítíte se na to otevírat prohlížeč.",
+        "appDiscoveryLead": "Tuto aplikaci najdete na Discordu v adresáři aplikací, kterou si můžete prohlédnout zde:",
+        "appDiscoveryCta": "Zobrazit v adresáři aplikací",
+        "shareableLink": "Sdílejte s ostatními odkaz níže, díky němuž budou moci aplikaci přidat bez zbytečných rozptýlení:",
+        "webhookDeliveryStats": {
+            "title": "Čas dodání webhooku",
+            "description": "{count, plural, one {Aplikace běží na základě koncového bodu HTTP Interactions služby Discord, což znamená, že každá odpověď musí být odeslána v rámci přísného časového limitu. Níže je uvedeno, jak rychle aplikace reaguje a jak často dochází k selhání těchto odpovědí za poslední hodinu.} few {Aplikace běží na základě koncového bodu HTTP Interactions služby Discord, což znamená, že každá odpověď musí být odeslána v rámci přísného časového limitu. Níže je uvedeno, jak rychle aplikace reaguje a jak často dochází k selhání těchto odpovědí za poslední # hodiny.} other {Aplikace běží na základě koncového bodu HTTP Interactions služby Discord, což znamená, že každá odpověď musí být odeslána v rámci přísného časového limitu. Níže je uvedeno, jak rychle aplikace reaguje a jak často dochází k selhání těchto odpovědí za posledních # hodin.}}",
+            "noData": "Zatím nebyly zaznamenány žádné údaje o dodání.",
+            "latencyChartTitle": "Doba odezvy",
+            "latencyAvgLabel": "Průměr",
+            "latencyP95Label": "95. percentil",
+            "latencyMedianLabel": "Medián",
+            "latencyLimitLabel": "Limit odezvy Discordu",
+            "healthChartTitle": "Zdraví aplikace",
+            "successRateLabel": "Úspěšnost"
+        },
+        "commandsReference": {
+            "title": "Přehled příkazů",
+            "description": "Níže najdete seznam všech příkazů a jejich možností pro vaši informaci. Tato stránka momentálně zobrazuje stejné popisy, jaké byste viděli na Discordu při spuštění příkazu. V budoucnu může být rozšířena o další informace a příklady.",
+            "commandType": "Datový typ",
+            "commandTypeNames": {
+                "1": "lomítkový příkaz",
+                "2": "user context menu command",
+                "3": "příkaz v kontextové nabídce u zprávy"
+            },
+            "totalExecutions": "Celkový počet provedení (od zahájení počítání)",
+            "shortDescription": "Stručný popis",
+            "commandOptions": "Možnosti",
+            "requiredOption": "Povinná",
+            "removedOption": "Odebrána",
+            "optionType": "Datový typ",
+            "optionTypes": {
+                "1": "Sub-command",
+                "2": "Sub-command Group",
+                "3": "Řetězec",
+                "4": "Celé číslo",
+                "5": "Logická hodnota",
+                "6": "Uživatel",
+                "7": "Channel",
+                "8": "Role",
+                "9": "Mentionable",
+                "10": "Desetinné číslo",
+                "11": "Attachment"
+            },
+            "totalUses": "Celkový počet použití (od zahájení počítání)",
+            "values": "Rozsah",
+            "valuesBetween": "<t0></t0>–<t2></t2>",
+            "minValue": "Minimální hodnota",
+            "maxValue": "Maximum value",
+            "length": "Délka",
+            "lengthBetween": "<t0></t0>–<t2></t2>",
+            "minLength": "Minimální délka",
+            "maxLength": "Maximum length",
+            "choices": "Možné návratové hodnoty:",
+            "usageGraphNoData": "Nebyly nalezeny žádné nedávné údaje o používání",
+            "usageSources": {
+                "discord-bot": "Aplikace Discord",
+                "api": "API",
+                "mcp": "MCP"
+            },
+            "additionalDescription": {
+                "commands": {
+                    "in": "Musíte zadat alespoň jednu časovou jednotku, kterou chcete změnit",
+                    "ago": "Musíte zadat alespoň jednu časovou jednotku, kterou chcete změnit",
+                    "add": "Musíte zadat alespoň jednu časovou jednotku, kterou chcete změnit",
+                    "subtract": "Musíte zadat alespoň jednu časovou jednotku, kterou chcete změnit",
+                    "Message Sent": "Poskytuje zápis razítka času, kdy byla zpráva odeslána",
+                    "Message Last Edited": "Poskytuje zápis razítka času, kdy byla zpráva naposledy upravena",
+                    "Extract Timestamps": "Poskytuje seznam všech dynamických časových razítek nalezených v konkrétní zprávě"
+                }
+            }
+        }
+    },
+    "botSettings": {
+        "title": "Nastavení aplikace",
+        "description": "Níže můžete vidět vaše aktuální nastavení aplikace HammerTime pro každý propojený účet.",
+        "learnMore": "Nejste si jisti, co je toto za aplikaci, nebo vás zajímá, co umí? Navštivte odkaz <t1>Aplikace na Discordu</t1> a zjistěte více.",
+        "advancedSettings": {
+            "toggleText": "Pokročilá nastavení"
+        },
+        "defaultOption": "Výchozí",
+        "fields": {
+            "timezone": {
+                "displayName": "Časové pásmo"
+            },
+            "format": {
+                "displayName": "Formát"
+            },
+            "formatMinimalReply": {
+                "displayName": "Při použití volby formátování zobrazit pouze náhled odpovědi"
+            },
+            "columns": {
+                "displayName": "Sloupce"
+            },
+            "ephemeral": {
+                "displayName": "Efemérní"
+            },
+            "header": {
+                "displayName": "Záhlaví"
+            },
+            "boldPreview": {
+                "displayName": "Formátovat náhled tučně"
+            },
+            "defaultAtHour": {
+                "displayName": "Výchozí volba \"{hourOptionName}\" pro příkaz /{atCommandName}"
+            },
+            "defaultAtMinute": {
+                "displayName": "Výchozí volba \"{minuteOptionName}\" pro příkaz /{atCommandName}"
+            },
+            "defaultAtSecond": {
+                "displayName": "Výchozí volba \"{secondOptionName}\" pro příkaz /{atCommandName}"
+            },
+            "telemetry": {
+                "displayName": "Povolit sběr telemetrie",
+                "explanation": "Tato možnost je zcela volitelná a nijak neovlivňuje vaši schopnost používat bota. Podrobnosti najdete na stránce <t1></t1>."
+            },
+            "defaultAt12Hour": {
+                "displayName": "Výchozí volba \"{hourOptionName}\" pro příkaz /{at12CommandName}"
+            }
+        },
+        "saveSuccess": "Vaše nastavení bylo úspěšně uloženo."
+    },
+    "design": {
+        "title": "Původní jazyk"
+    },
+    "global": {
+        "seoDescription": "Generujte časová razítka pro zprávy v chatu na Discordu",
+        "changeLanguage": "Změnit jazyk",
+        "notFound": {
+            "heading": "Stránka nenalezena",
+            "content": "Není zde nic k zobrazení.",
+            "suggestions": {
+                "heading": "Hledáte něco?",
+                "description": "Zde je několik stránek, které by vám mohly pomoci:",
+                "picker": "Selektor časového razítka",
+                "botInfoDescription": "Informace o aplikaci Discord a dostupných příkazech",
+                "discordCta": "Máte pocit, že něco chybí? Připojte se na náš Discord server a dejte nám vědět.",
+                "discordButton": "Připojit se na Discord server"
+            }
+        },
+        "maintenanceMode": {
+            "heading": "Režim údržby",
+            "content": {
+                "pleaseWait": "Aplikace se momentálně aktualizuje, zkuste to prosím znovu za několik sekund.",
+                "joinSupportServer": "Pokud problém přetrvává déle než pár minut, připojte se prosím na Discord server podpory a dejte nám vědět.",
+                "contactDeveloper": "Pokud problém přetrvává déle než pár minut, kontaktujte prosím vývojáře a dejte jim vědět."
+            },
+            "autoReload": "Stránka se automaticky obnoví <t1></t1>",
+            "reloadButton": "Obnovit ručně",
+            "supportServerButton": "Server podpory",
+            "contactDeveloperButton": "Kontaktovat vývojáře",
+            "statusPageButton": "Přehled o stavu"
+        },
+        "incompleteTranslations": "Překlad není úplný",
+        "contributeTranslations": "Přispět",
+        "timezoneBadge": {
+            "currently": "Aktuálně platný",
+            "atPickedDate": "Platný ve zvoleném čase",
+            "currentlyAndAtPickedDate": "Platný aktuálně a ve zvoleném čase"
+        },
+        "copyToClipboard": "Zkopírovat do schránky",
+        "copiedToClipboard": "Zkopírováno do schránky!",
+        "jsDisabled": {
+            "title": "JavaScript je nezbytný",
+            "body": "Váš prohlížeč buď nepodporuje JavaScript, nebo je momentálně vypnutý. Některé prohlížeče JavaScript z bezpečnostních důvodů vypínají ve výchozím nastavení, ale pro tuto aplikaci je nezbytný. Prosím, povolte jej a obnovte stránku, případně použijte jiný prohlížeč."
+        },
+        "privacyUpdated": {
+            "title": "Privacy Policy updated.",
+            "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+        },
+        "requestFailed": {
+            "title": "Something went wrong.",
+            "body": "If it keeps happening, include this reference when you report the problem:"
+        },
+        "readOnly": {
+            "title": "Read-only mode.",
+            "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
+        },
+        "nav": {
+            "menu": "Nabídka",
+            "botSettings": "Nastavení aplikace",
+            "profile": "Můj účet",
+            "api": "API",
+            "legal": "Právní informace",
+            "analytics": "Analytika"
+        },
+        "sidebar": {
+            "inputSettings": {
+                "title": "Nastavení vstupu",
+                "naturalLanguageInput": {
+                    "label": "Vstupní pole pro @time",
+                    "description": "Umožněte manipulaci s vybraným časovým razítkem pomocí přirozené řeči (např. „za 5 hodin“) prostřednictvím dodatečného zadání v podobě vlastního textu. Podobně jako u nové Discord funkce @time tag. K dispozici je pouze omezený počet jazyků."
+                },
+                "customDateInput": {
+                    "label": "Formátované vstupní pole data",
+                    "description": "Nahradí výchozí vstupní pole prohlížeče formátovaným."
+                },
+                "customTimeInput": {
+                    "label": "Formátované vstupní pole času",
+                    "description": "Nahradí výchozí vstupní pole prohlížeče formátovaným. To je obzvlášť užitečné, pokud máte problém s výběrem času na mobilních prohlížečích."
+                },
+                "separateInputs": {
+                    "label": "Samostatná vstupní pole",
+                    "description": "Zobrazí dvě samostatná vstupní pole pro datum a čas namísto jednoho kombinovaného (které nemusí být podporováno v některých prohlížečích)"
+                },
+                "flatUi": {
+                    "label": "Zjednodušené rozhraní",
+                    "description": "Odstraní stíny a výškové efekty u vstupních polí a tlačítek"
+                },
+                "timezoneStickyHeaders": {
+                    "label": "Záhlaví skupin časových pásem",
+                    "description": "Zobrazit fixované záhlaví skupin (např. America, Europe) v rozevíracím seznamu pro výběr časového pásma."
+                },
+                "hourCycle": {
+                    "label": "Časový formát",
+                    "description": "Změňte způsob, jakým se v aplikaci zobrazuje čas, včetně formátovaného vstupního pole a náhledů.",
+                    "options": {
+                        "default": "Standard vašeho jazyka",
+                        "h12": "12-hodinový",
+                        "h24": "24-hodinový"
+                    }
+                },
+                "firstDayOfWeek": {
+                    "label": "První den v týdnu",
+                    "description": "Změňte, který den by měl být považován za první den v týdnu v kalendáři vstupního pole data.",
+                    "options": {
+                        "default": "Standard vašeho jazyka"
+                    }
+                },
+                "advancedSettings": "Rozšířená nastavení vstupu"
+            },
+            "timeSync": {
+                "title": "Synchronizace času",
+                "status": {
+                    "syncing": "Váš systémový čas se právě synchronizuje s našimi servery, vyčkejte prosím.",
+                    "accurate": "Váš systémový čas je přesný.",
+                    "potentiallyWrong": "Váš systémový čas může být nepřesný.",
+                    "value": "Rozdíl mezi časem na vašem počítači a časem serveru je {offset}."
+                },
+                "details": "Podrobnosti",
+                "syncButtonLabel": "Synchronizovat",
+                "roundTripDuration": "Doba přenosu tam a zpět",
+                "t0": "Časové razítko klienta při odeslání požadavku",
+                "t1": "Časové razítko serveru při přijetí požadavku",
+                "t2": "Časové razítko serveru při odeslání odpovědi",
+                "t3": "Časové razítko klienta při přijetí odpovědi",
+                "timestampValue": "{value} s",
+                "offsetAmount": "{offset} ms",
+                "networkOffsetCell": "Zjištěný posun (přes síť)"
+            },
+            "localSettings": {
+                "title": "Lokální nastavení"
+            },
+            "credits": {
+                "title": "Zásluhy",
+                "developedBy": "Vytvořili <t1></t1>",
+                "using": "Použitím <t1></t1>",
+                "fontAwesomeFree": "Font Awesome Free",
+                "laravel": "Laravel",
+                "vueJs": "Vue.js",
+                "dateFns": "date-fns",
+                "vueTippy": "VueTippy",
+                "chrono": "chrono",
+                "hammerTimeCss": "HammerTimeCSS",
+                "translatedBy": "Přeložili <t1></t1>",
+                "openSourceSoftware": "Otevřený software",
+                "viewSourceCode": "Zobrazit zdrojový kód",
+                "notAffiliated": "Tento projekt není nijak přidružen k společnosti Discord.",
+                "status": "Stav služby"
+            },
+            "themeButton": {
+                "dark": "Tmavý motiv",
+                "light": "Světlý motiv",
+                "system": "Použít motiv systému"
+            }
+        },
+        "designEditor": {
+            "title": "Editor vzhledu",
+            "description": "Pomocí políček v tabulce níže můžete upravit mnoho aspektů vzhledu webu. Názvy proměnných vycházejí z identifikátorů v kódu, a proto nejsou přeloženy. Hodnoty budou resetovány po obnovení stránky.",
+            "designPageLink": "Stránka se vzhledem",
+            "exportInfo": "Své změny můžete exportovat do souboru UserStyle, který lze použít s rozšířením, jako je <t1>Stylus</t1>, k trvalému přizpůsobení vzhledu aplikace. Upozorňujeme však, že tyto proměnné se mohou kdykoli změnit, což bude vyžadovat manuální aktualizaci vašich vlastních stylů.",
+            "export": "Exportovat jako UserStyle",
+            "variableColumnHeader": "Proměnná v CSS",
+            "valueColumnHeader": "Hodnota"
+        }
+    },
+    "legal": {
+        "translations": {
+            "title": "Přeložený obsah",
+            "text": "Tento projekt obsahuje překlady od dobrovolných překladatelů a dalších členů komunity. Tyto překlady jsou poskytovány uživatelům pro jejich pohodlí a nemusí být vždy zcela aktuální. Ve všech ohledech je považována za platnou <t1>verze v původním jazyce</t1> této stránky."
+        },
+        "lastUpdated": "Poslední aktualizace: <t1></t1>",
+        "privacy": {
+            "heading": "Zásady ochrany osobních údajů",
+            "operator": "<t0></t0> (dále jen \"my\", \"nás\", \"náš\" nebo \"vývojář\") provozuje webové stránky HammerTime (dále jen \"stránky\") a HammerTimeBot (dále jen \"bot\" nebo \"aplikace\"), pod společným názvem projekt HammerTime (dále jen \"projekt\"). Tato stránka vás informuje o našich zásadách týkajících se shromažďování, používání a zveřejňování osobních údajů, které získáváme od uživatelů projektu (dále jen \"vy\", \"uživatel\" nebo pod společným názvem \"uživatelé\").",
+            "notAffiliated": "Ačkoli název \"HammerTime\" (nebo také \"název projektu\") je odvozen od dřívějšího názvu \"Hammer & Chisel\" společnosti Discord, Inc. (dále jen \"Discord\")<t1></t1>, projekt není žádným způsobem, v žádné podobě ani formě přidružen k společnosti Discord, ani k umělci M.C. Hammer, v jehož písni<t3></t3> se tato fráze výrazně objevuje. Vývojář nevlastní žádnou ochrannou známku ani autorská práva k názvu projektu.",
+            "infoCollection": {
+                "heading": "Shromažďování a využití informací",
+                "pii": "Při používání projektu vás nežádáme ani nenabádáme k poskytnutí jakýchkoli údajů umožňující zjištění totožnosti (také \"PII\", \"osobní údaje\"), které by mohly být použity k vaší identifikaci jako jednotlivce. Mezi osobní údaje mimo jiné patří: vaše jméno, datum narození, rodné číslo, lokační údaje, telefonní číslo.",
+                "auth": "Přihlašování probíhá skrze rozhraní OAuth 2 API společnosti Discord (dále jen \"API\"), které je rovněž zabezpečeno pomocí protokolu HTTPS. Během procesu ověřování OAuth naše stránky neobdržují vaše uživatelské jméno ani heslo, pouze token, který používáme k ověření identity uživatele skrze API. Z výkonnostních důvodů ukládáme základní informace poskytované rozhraním API (to jest ID uživatele, aktuální uživatelské jméno, zobrazované jméno, odkaz na avatar) lokálně.",
+                "removal": "Pokud deaktivujete svůj Discord účet, tyto informace nebudou automaticky z naší databáze odstraněny, proto nás nezapomeňte kontaktovat, pokud chcete své údaje odstranit."
+            },
+            "logData": {
+                "heading": "Protokolová data",
+                "browserInfo": "Shromažďujeme informace, které váš prohlížeč odešle při každé návštěvě našich stránek (tzv. \"protokolová data\"). Tyto protokolová data mohou zahrnovat informace, jako je například IP adresa vašeho počítače, operační systém, typ prohlížeče, verze prohlížeče, stránky našeho webu, které navštívíte, čas a datum vaší návštěvy.",
+                "thirdParty": "Tyto protokolová data ukládáme pouze na našem serveru a nesdílíme je s žádnou třetí stranou. Protokolová data používáme pro diagnostické účely a na výslovné vyžádání je poskytneme příslušným orgánům činným v trestním řízení. Uchováváme je na dobu až 14 dnů a poté je likvidujeme.",
+                "debugging": "Bot od uživatelů prostřednictvím Discord klienta přijímá interakce, které zahrnují lomítkové příkazy a příkazy v kontextové nabídce (také \"akce\", \"příkaz\" nebo pod společným názvem \"příkazy\"). Lomítkové příkazy můžou navíc být vykonávány s pomocí uživatelem zadaných strukturovaných dvojic klíč-hodnota (dále jen \"možnosti\"). Bot zaznamenává vykonávání příkazů pro účely ladění, konkrétně: uživatelské jméno na Discordu a identifikátor Snowflake (dále jen \"ID\") uživatele, informaci o tom, který příkaz provedl, název příkazu (včetně všech možností), a ID Serveru, na kterém byl daný příkaz proveden. Tyto údaje jsou uloženy na serveru projektu na dobu až 30 dnů a jsou zpřístupněny pouze vývojáři.",
+                "noPii": "Při spouštění příkazů se prosím vyvarujte uvádění jakýchkoli osobních údajů, protože některé informace mohou být uchovány v našem aplikačním protokolu. Pokud tato situace nastane a vyžaduje náš zásah, kontaktujte nás prosím prostřednictvím postupů uvedených na konci tohoto dokumentu."
+            },
+            "performance": {
+                "heading": "Performance Monitoring",
+                "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
+                "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
+                "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
+                "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
+                "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+            },
+            "optOut": {
+                "heading": "Opt Out of Performance Monitoring",
+                "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
+                "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
+                "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
+                "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
+                "label": "Do not record performance traces of my visits",
+                "statusOptedOut": "You are currently opted out on this device.",
+                "statusNotOptedOut": "You are currently not opted out on this device.",
+                "saved": "Your choice was saved."
+            },
+            "telemetry": {
+                "heading": "Telemetrie a statistiky",
+                "statsCollection": "Za účelem vyhodnocování využívání bota a následného ovlivňování vývojových rozhodnutí (např. přidávání či odebírání funkcí) může být shromažďován specifický soubor údajů o příkazech a jejich používání (tzv. telemetrie). Telemetrie je omezena na informaci o tom, který příkaz a jaké možnosti byly použity a kdy k jejich použití došlo, bez jakýchkoli identifikátorů (tudíž nikdy nezahrnuje ID serverů ani uživatelů, ani žádné hodnoty zadané uživatelem, a je zcela anonymní). Telemetrie je uchovávána neomezeně dlouho a statistiky z ní odvozené jsou určeny k veřejnému zobrazování a sdílení v souhrnné podobě.",
+                "telemetryOptOut": "Používáním projektu uživatelé souhlasí se sběrem telemetrie ve výchozím nastavení. Pokud si uživatel přeje odhlásit se ze sběru telemetrie, může tak učinit prostřednictvím příslušné volby na stránce <t1></t1>."
+            },
+            "cookies": {
+                "heading": "Cookies",
+                "intro": "Cookies jsou soubory s malým množstvím dat. Webová stránka je odesílá do vašeho prohlížeče a ten je ukládá na pevný disk vašeho zařízení.",
+                "disable": "Cookies používáme k uchovávání informací. Váš prohlížeč můžete nastavit tak, aby všechny soubory cookie odmítal, nebo aby vás upozornil, když má být cookie odeslána. Pokud nepovolíte přijímání cookies, některé části našeho webu můžou pro vás přestat být dostupné či funkční.",
+                "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+                "session": "Pro přihlášené uživatele používáme trvalou cookie, která uchovává stav přihlášení napříč relacemi prohlížeče na dobu 30 dnů. Chcete-li zabránit dalšímu uchovávání tohoto stavu, můžete se buď odhlásit, nebo smazat cookies uložené naším webem."
+            },
+            "rights": {
+                "heading": "Your Rights",
+                "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
+                "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+            },
+            "objection": {
+                "heading": "Right to Object",
+                "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+            },
+            "security": {
+                "heading": "Zabezpečení",
+                "noGuarantee": "Zabezpečení vašich osobních údajů je pro nás důležité, avšak mějte prosím na paměti, že žádná metoda přenosu dat přes internet ani metoda elektronického ukládání není stoprocentně bezpečná. Ačkoli usilujeme o použití komerčně uznávaných prostředků k ochraně vašich osobních údajů, nemůžeme zaručit jejich absolutní bezpečnost.",
+                "httpsCloudFlare": "Web využívá HTTPS s moderními šifrovacími sadami TLS k ochraně integrity a bezpečnému přenosu dat mezi prohlížečem a naším webem. Vzhledem k tomu, že používáme reverzní proxy službu CloudFlare, část dat odesílaných na náš web prochází skrze jejich servery. CloudFlare se řídí vlastními <t1>zásadami ochrany osobních údajů</t1>.",
+                "breachNotify": "V případě narušení bezpečnosti budou všichni uživatelé informováni do 24 hodin od zjištění prostřednictvím oznámení zveřejněného na tomto webu, v odpovědích zasílaných botem a formou oznámení na Discord serveru podpory bota."
+            }
+        },
+        "terms": {
+            "heading": "Smluvní podmínky",
+            "license": "Veškerý zdrojový kód projektu je na GitHubu poskytován „tak, jak stojí a leží“, bez jakékoli záruky či odpovědnosti. Úplné licenční podmínky naleznete v <t1>licenci MIT</t1>, jejíž kopie je dostupná v každém repozitáři. Podmínky uvedené níže se vztahují na verzi projektu hostovanou vývojářem (dále jako \"instance\") a zde uvedená omezení nesmí být chápána jako omezení používání zdrojového kódu projektu.",
+            "noAbuse": "Nesmíte nastavovat automatizace, které by opakovaně spouštěly příkazy prostřednictvím instance. Bot není určen k používání automatizovanými nástroji, jako jsou jiní boti, nebo jakýmkoli softwarem navrženým k napodobování legitimní uživatelské aktivity. Namísto spoléhání se na výstupy našeho bota pro účely automatizace se prosím obraťte na dokumentaci programovacího jazyka použitého vaším botem, zejména pokud jde o generování a práci s UNIX časovými razítky.",
+            "fuckWeb3": "Tato instance nesmí být používána k podpoře tréninku generativních modelů umělé inteligence ani k usnadňování jakýchkoli událostí či transakcí souvisejících s nezaměnitelnými tokeny (tzv. \"NFT\") nebo jakoukoli kryptoměnou (např. Ethereum, Bitcoin).",
+            "accessRevocation": "Váš přístup k instanci může být odebrán z jakéhokoli důvodu (včetně žádného) dle uvážení vývojáře. Důvody mohou zahrnovat mimo jiné: porušení těchto podmínek, úmyslné zneužití funkcí instance, vyhrožování násilím vůči vývojáři nebo jakémukoli přispěvateli projektu, nebo použití instance k škodlivým účelům."
+        },
+        "changes": {
+            "heading": "Změny a revize",
+            "effectiveFrom": "Smluvní podmínky a Zásady ochrany osobních údajů (pod společným názvem \"Dokumenty\") jsou platné ke dni jejich poslední aktualizace a zůstávají v platnosti až do případných budoucích změn, které nabývají účinnosti okamžitě po jejich zveřejnění na této stránce.",
+            "rightToChange": "Vyhrazujeme si právo tyto dokumenty kdykoli aktualizovat nebo změnit bez předchozího upozornění, a proto vám doporučujeme tuto stránku pravidelně kontrolovat. Pokračováním v používání projektu po zveřejnění jakýchkoli změn na této stránce potvrzujete, že změny berete na vědomí a souhlasíte s tím, že se zavazujete upravenými dokumenty řídit.",
+            "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+        },
+        "contact": {
+            "heading": "Kontakt",
+            "whereToContact": "Máte-li jakékoli dotazy k těmto dokumentům nebo chcete-li požádat o výmaz jakýchkoli osobních údajů, které uchováváme, kontaktujte nás prosím prostřednictvím <t1>Discord serveru bota</t1> nebo skrze některou z metod uvedených na <t3>webu vývojáře</t3>."
+        }
+    },
+    "profile": {
+        "title": "Můj účet",
+        "intro": "Tato stránka vám umožňuje spravovat informace o vašem účtu týkající se přímo tohoto webu. Pokud hledáte, kde změnit výchozí nastavení a další nastavení pro naši aplikaci na Discordu, navštivte stránku <t1>Nastavení aplikace</t1>.",
+        "information": {
+            "heading": "Informace účtu",
+            "description": "Aktualizujte informace vašeho účtu.",
+            "displayName": "Zobrazované jméno",
+            "hiddenFormats": "Formáty skryté z tabulky pro výběr",
+            "saveSuccess": "Váš profil byl úspěšně aktualizován."
+        },
+        "accounts": {
+            "heading": "Propojené účty",
+            "description": "Se svým účtem HammerTime můžete propojit několik účtů a všechny je spravovat na jednom místě. Základní informace o uživateli zobrazované zde se automaticky aktualizují pokaždé, když načtete tuto stránku, maximálně jednou za hodinu.",
+            "discord": "Discord účty",
+            "crowdin": "Crowdin účty",
+            "noConnectedAccounts": "V současné době nemáte propojené žádné účty",
+            "linkAdditional": {
+                "heading": "Propojení dalších účtů",
+                "description": "Použitím tlačítek níže můžete propojit další účty se svým stávajícím účtem HammerTime.",
+                "discord": {
+                    "description": "Pokud se změnil váš avatar nebo zobrazované jméno, tuto funkci můžete rovněž použít k aktualizaci těchto informací pro jakýkoli z již propojených Discord účtů.",
+                    "authorize": "Autorizovat Discord účet"
+                },
+                "crowdin": {
+                    "description": "Pokud jste překladatelem tohoto projektu, propojení vašeho Crowdin účtu vám umožní upravit, jak se vaše jméno zobrazí v seznamu zásluh. Propojení zároveň slouží jako dodatečná úroveň k ověření, že tyto účty patří vám, kdybyste se připojili na Discord server tohoto projektu.",
+                    "authorize": "Autorizovat Crowdin účet"
+                }
+            }
+        },
+        "apiKeys": {
+            "heading": "Klíče API",
+            "description": "Klíče API umožňují programům generovat časová razítka a měnit nastavení aplikace pro jeden z vašich propojených účtů Discordu. Řídí se nastavením tohoto účtu stejně jako příkazy aplikace.",
+            "none": "Zatím jste nevytvořili žádné klíče API.",
+            "limitReached": "Můžete mít maximálně {max} API klíčů; pokud chcete vytvořit nový, musíte jeden zrušit.",
+            "newKey": {
+                "heading": "Váš nový klíč API \"{name}\"",
+                "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
+            },
+            "create": {
+                "heading": "Vytvořit klíč API",
+                "name": "Jméno",
+                "namePlaceholder": "K čemu to bude sloužit?",
+                "account": "Acts as Discord account",
+                "scopes": "Oprávnění",
+                "expiry": "Vyprší",
+                "neverExpires": "Nikdy",
+                "expiresInDays": "{count, plural, one {# den} few {# dny} other {# dní}}",
+                "submit": "Vytvořit klíč"
+            },
+            "scopes": {
+                "timestamps:create": "Vygenerovat časová razítka",
+                "settings:read": "Přečíst nastavení aplikace",
+                "settings:write": "Změnit nastavení aplikace"
+            },
+            "list": {
+                "actsAs": "Acts as: {accountName}",
+                "createdAt": "Vytvořeno: {createdAt}",
+                "lastUsedAt": "Poslední použití: {lastUsedAt}",
+                "neverUsed": "Nikdy nepoužito",
+                "expiresAt": "Platnost do: {expiresAt}",
+                "expired": "Vypršel",
+                "rotate": "Rotate",
+                "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
+                "revoke": "Zrušit",
+                "revokeConfirm": "Zrušit \"{name}\"? Programy, které jej používají, přestanou okamžitě fungovat."
+            }
+        },
+        "creditOverrides": {
+            "heading": "Poděkování překladatelům",
+            "description": "Upravte si svůj profil v seznamu poděkování překladatelům pro každý jazyk, ke kterému přispíváte.",
+            "updateMethodLabel": "Způsob aktualizace",
+            "updateMethodDescription": "Kopírování z jiného jazyka nevyžaduje ruční schválení",
+            "updateMethodCopyLabel": "Kopírovat z jiného jazyka",
+            "updateMethodEditLabel": "Zadat jednotlivé hodnoty",
+            "creditSourceLanguage": "Jazyk, ze kterého se má kopírovat",
+            "displayName": "Zobrazované jméno",
+            "avatarProvider": "Avatar",
+            "avatarProviders": {
+                "discord": "Discord",
+                "gravatar": "Gravatar",
+                "libravatar": "Libravatar",
+                "crowdin": "Crowdin"
+            },
+            "gravatarEmail": "E-mailová adresa",
+            "gravatarDescription": "<t1>Gravatar</t1> vám umožňuje používat jeden avatar na více webových stránkách, které tuto službu podporují. Vaše e-mailová adresa bude uložena jako MD5 hash.",
+            "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+            "avatarAccount": "Účet",
+            "url": "Odkaz",
+            "visibility": "Viditelnost",
+            "submit": "Odeslat ke schválení",
+            "saveSuccess": "Odesláno ke schválení",
+            "saveHideSuccess": "Viditelnost aktualizována",
+            "copySuccess": "Údaje zkopírovány",
+            "cancel": "Zrušit změny",
+            "statusPrefix": "Stav",
+            "status": {
+                "approved": "Schváleno",
+                "inReview": "Ověřuje se",
+                "rejected": "Zamítnuto"
+            },
+            "currentlyApproved": "Aktuálně schválené hodnoty",
+            "reApprovalWarning": "Jakákoli změna kromě nastavení viditelnosti bude vyžadovat ruční schválení. Žádost o schválení můžete kdykoli zrušit na této stránce.",
+            "deleteOverride": "Odstranit přepis",
+            "deleteOverrideConfirm": "Opravdu chcete odstranit přepsané hodnoty svého profilu poděkování překladatelům? Hodnoty se navrátí k výchozím údajům ze služby Crowdin.",
+            "approvedValues": {
+                "displayName": "Jméno",
+                "avatarProvider": "Poskytovatel avataru",
+                "avatarId": "Avatar ID",
+                "url": "URL profilu",
+                "visible": "Viditelný",
+                "hidden": "Skrytý"
+            }
+        },
+        "deletion": {
+            "heading": "Smazání účtu",
+            "description": "Po smazání vašeho účtu budou všechny jeho údaje a související obsah trvale odstraněny. Před smazáním účtu si prosím stáhněte veškerá data nebo informace, které si přejete ponechat.",
+            "deleteButton": "Smazat účet",
+            "confirmDialog": {
+                "header": "Opravdu chcete svůj účet smazat?",
+                "body": "Po smazání vašeho účtu budou všechny jeho údaje a související obsah trvale odstraněny."
+            }
+        }
+    },
+    "timestampPicker": {
+        "howTo": "Vyberte datum, zkopírujte požadované časové razítko ze sloupce {syntaxColName} a vložte ho kamkoli do zprávy v chatu. Výsledkem bude dynamické časové razítko, které se každému zobrazí podle jeho časového pásma.",
+        "picker": {
+            "label": {
+                "date": "Datum",
+                "time": "Čas",
+                "dateAndTime": "Datum a čas",
+                "timezone": "Časové pásmo",
+                "naturalLanguageInput": "Vstup pro @time",
+                "modeOffset": "Absolutní posun",
+                "modeZoneName": "Časové pásmo"
+            },
+            "button": {
+                "jumpToToday": "Přejít na aktuální měsíc",
+                "contextRange": "<t0></t0>–<t2></t2>"
+            },
+            "tooltip": {
+                "setToCurrent": "Nastavit na aktuální čas",
+                "lock": "Uzamknout časové razítko pomocí URL",
+                "unlock": "Odemknout časové razítko",
+                "previousYear": "Předchozí rok",
+                "previousMonth": "Předchozí měsíc",
+                "previousDecade": "Předchozí desetiletí",
+                "nextMonth": "Následující měsíc",
+                "nextYear": "Následující rok",
+                "nextDecade": "Příští desetiletí"
+            },
+            "validation": {
+                "naturalLanguageParseError": "Nepodařilo se zpracovat vstup v přirozené řeči"
+            }
+        },
+        "table": {
+            "syntaxColumn": "Zápis v chatu",
+            "resultColumn": "Ukázkový výstup",
+            "editFormats": "Přizpůsobit formáty",
+            "resetFormats": "Obnovit výchozí nastavení",
+            "hideFormat": "Skrýt tento formát",
+            "showFormat": "Zobrazit tento formát",
+            "unhideInProfile": "Odkryjte v nastavení profilu"
+        },
+        "faq": {
+            "title": "Často kladené dotazy",
+            "description": "Tato sekce je prozatím k dispozici pouze v angličtině a do značné míry vychází z obsahu <t1>našeho Discord serveru</t1>. Některé odkazy nemusí fungovat tak, jak by měly, pokud nejste členem."
+        },
+        "usefulLinks": {
+            "lead": "Užitečné pro vás mohou být také tyto:",
+            "server": {
+                "header": "Oficální server HammerTime",
+                "p": "Diskutujte o webu, otestujte si zápis a navrhujte funkce"
+            },
+            "bot": {
+                "header": "Aplikace HammerTime",
+                "p": "Generujte časová razítka přímo na Discordu pomocí lomítkových příkazů"
+            },
+            "oldSite": {
+                "header": "Starý web HammerTime",
+                "p": "Původní web projektu, který je stále dostupný až do odvolání"
+            },
+            "textColor": {
+                "header": "Generátor <t1>barevného</t1> textu od vývojáře Rebane",
+                "p": "Jednoduchá aplikace, která vytváří barevné zprávy Discord pomocí barevných kódů ANSI"
+            },
+            "subreddit": {
+                "p": "Komunita pořádající týdenní výzvy pro nedoceněnou závodní hru, která inspirovala vznik tohoto projektu"
+            },
+            "competitors": {
+                "lead": {
+                    "p1": "Věděli jste, že HammerTime není jediný nástroj pro generování časových razítek?",
+                    "p2": "Můžete si prohlédnout i tyto další generátory časových razítek pro Discord a najít ten, který vám vyhovuje nejlépe:"
+                }
+            }
+        }
     }
-  }
 }

@@ -14,102 +14,102 @@ name: Publish container images
 # Each architecture is built natively on its own runner (no qemu emulation, which is far too slow for a Rust release build),
 # pushed as <sha7>-<arch>, then merged into one multi-arch manifest list.
 on:
-  push:
-    branches: [ laravel-rust ]
-  workflow_dispatch:
+    push:
+        branches: [laravel-rust]
+    workflow_dispatch:
 
 # There is deliberately no concurrency group on this workflow: a newer push may cancel the tests of an older commit (see build.yml), which
 # then publishes nothing, but once the image jobs have started they always run to the end, so a commit never ends up with only some of
 # its images (one architecture built, the other cancelled, or tags added to only some manifests).
 
 permissions:
-  contents: read
-  packages: write
+    contents: read
+    packages: write
 
 jobs:
-  build:
-    name: 'Format, clippy, advisories and tests'
-    uses: ./.github/workflows/build.yml
+    build:
+        name: 'Format, clippy, advisories and tests'
+        uses: ./.github/workflows/build.yml
 
-  bake:
-    name: 'Bake ${{ matrix.arch }}'
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 60
-    strategy:
-      fail-fast: true
-      matrix:
-        include:
-          - arch: amd64
-            runner: ubuntu-24.04
-          - arch: arm64
-            runner: ubuntu-24.04-arm
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    bake:
+        name: 'Bake ${{ matrix.arch }}'
+        runs-on: ${{ matrix.runner }}
+        timeout-minutes: 60
+        strategy:
+            fail-fast: true
+            matrix:
+                include:
+                    - arch: amd64
+                      runner: ubuntu-24.04
+                    - arch: arm64
+                      runner: ubuntu-24.04-arm
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Work out names and tags
-        id: meta
-        run: |
-          echo "sha=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
-          echo "tag=${GITHUB_SHA:0:7}-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
-          echo "registry=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
-          echo "date=$(git log -1 --format=%cI HEAD)" >> "$GITHUB_OUTPUT"
+            - name: Work out names and tags
+              id: meta
+              run: |
+                  echo "sha=${GITHUB_SHA:0:7}" >> "$GITHUB_OUTPUT"
+                  echo "tag=${GITHUB_SHA:0:7}-${{ matrix.arch }}" >> "$GITHUB_OUTPUT"
+                  echo "registry=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}" >> "$GITHUB_OUTPUT"
+                  echo "date=$(git log -1 --format=%cI HEAD)" >> "$GITHUB_OUTPUT"
 
-      - uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
-        env:
-          REGISTRY: ${{ steps.meta.outputs.registry }}
-          TAGS: ${{ steps.meta.outputs.tag }}
-          GIT_COMMIT_HASH: ${{ steps.meta.outputs.sha }}
-          GIT_COMMIT_DATE: ${{ steps.meta.outputs.date }}
-        with:
-          files: docker/docker-bake.hcl
-          push: true
-          set: |
-            *.platform=linux/${{ matrix.arch }}
-            *.cache-from=type=gha,scope=${{ matrix.arch }}
-            *.cache-to=type=gha,scope=${{ matrix.arch }},mode=max
+            - uses: docker/bake-action@59cb1203cd42bcefd40a1b6d73b589e48c86040e # v7.5.0
+              env:
+                  REGISTRY: ${{ steps.meta.outputs.registry }}
+                  TAGS: ${{ steps.meta.outputs.tag }}
+                  GIT_COMMIT_HASH: ${{ steps.meta.outputs.sha }}
+                  GIT_COMMIT_DATE: ${{ steps.meta.outputs.date }}
+              with:
+                  files: docker/docker-bake.hcl
+                  push: true
+                  set: |
+                      *.platform=linux/${{ matrix.arch }}
+                      *.cache-from=type=gha,scope=${{ matrix.arch }}
+                      *.cache-to=type=gha,scope=${{ matrix.arch }},mode=max
 
-  publish:
-    name: 'Publish multi-arch tags'
-    needs: [build, bake]
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    publish:
+        name: 'Publish multi-arch tags'
+        needs: [build, bake]
+        runs-on: ubuntu-24.04
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
 
-      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
+            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Merge the per-arch images into one multi-arch manifest
-        run: |
-          sha="${GITHUB_SHA:0:7}"
-          for image in sledgehammertime-app sledgehammertime-ssr-rusted; do
-            repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image"
-            docker buildx imagetools create -t "$repo:$sha" "$repo:$sha-amd64" "$repo:$sha-arm64"
-          done
+            - name: Merge the per-arch images into one multi-arch manifest
+              run: |
+                  sha="${GITHUB_SHA:0:7}"
+                  for image in sledgehammertime-app sledgehammertime-ssr-rusted; do
+                    repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image"
+                    docker buildx imagetools create -t "$repo:$sha" "$repo:$sha-amd64" "$repo:$sha-arm64"
+                  done
 
-      # Last registry step: the tag Image Updater follows is only added once the manifest list exists (re-pointing it, no
-      # rebuild), so it never refers to a partial image.
-      - name: Add the sha-<sha7>-rusted tag
-        run: |
-          sha="${GITHUB_SHA:0:7}"
-          [ "$GITHUB_REF_NAME" = laravel-rust ] || { echo "::error::The -rusted tag is only published from laravel-rust"; exit 1; }
-          # Both manifests are checked before either is tagged, so the two images always move to a commit together
-          for image in sledgehammertime-app sledgehammertime-ssr-rusted; do
-            docker buildx imagetools inspect "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image:$sha" > /dev/null
-          done
-          for image in sledgehammertime-app sledgehammertime-ssr-rusted; do
-            repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image"
-            docker buildx imagetools create -t "$repo:sha-$sha-rusted" "$repo:$sha"
-          done
+            # Last registry step: the tag Image Updater follows is only added once the manifest list exists (re-pointing it, no
+            # rebuild), so it never refers to a partial image.
+            - name: Add the sha-<sha7>-rusted tag
+              run: |
+                  sha="${GITHUB_SHA:0:7}"
+                  [ "$GITHUB_REF_NAME" = laravel-rust ] || { echo "::error::The -rusted tag is only published from laravel-rust"; exit 1; }
+                  # Both manifests are checked before either is tagged, so the two images always move to a commit together
+                  for image in sledgehammertime-app sledgehammertime-ssr-rusted; do
+                    docker buildx imagetools inspect "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image:$sha" > /dev/null
+                  done
+                  for image in sledgehammertime-app sledgehammertime-ssr-rusted; do
+                    repo="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image"
+                    docker buildx imagetools create -t "$repo:sha-$sha-rusted" "$repo:$sha"
+                  done

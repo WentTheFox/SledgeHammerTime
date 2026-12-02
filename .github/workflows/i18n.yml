@@ -1,47 +1,47 @@
 name: Translation credits updater
 
 on:
-  push:
-    branches: [ main ]
-  pull_request:
-    branches: [ main ]
+    push:
+        branches: [main]
+    pull_request:
+        branches: [main]
 
 concurrency:
-  group: ci-i18n-${{ github.ref }}
-  cancel-in-progress: true
+    group: ci-i18n-${{ github.ref }}
+    cancel-in-progress: true
 
 jobs:
-  update-i18n-credits:
-    name: 'Update i18n credits'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 5
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    update-i18n-credits:
+        name: 'Update i18n credits'
+        runs-on: ubuntu-24.04
+        timeout-minutes: 5
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
-        with:
-          version: 11
+            - name: Setup pnpm
+              uses: pnpm/action-setup@ea17c68df8912ef543352723c149a84f56e3d413 # v6.1.0
+              with:
+                  version: 11
 
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: '24'
-          cache: 'pnpm'
+            - name: Setup Node.js
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version: '24'
+                  cache: 'pnpm'
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile --ignore-scripts
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile --ignore-scripts
 
-      - name: Re-generate translation credits
-        run: pnpm run generate-translation-credits
-        env:
-          APP_URL: ${{ vars.APP_URL }}
-          APP_CONSOLE_USER_TOKEN: ${{ secrets.APP_CONSOLE_USER_TOKEN }}
+            - name: Re-generate translation credits
+              run: pnpm run generate-translation-credits
+              env:
+                  APP_URL: ${{ vars.APP_URL }}
+                  APP_CONSOLE_USER_TOKEN: ${{ secrets.APP_CONSOLE_USER_TOKEN }}
 
-      - name: Commit changes
-        uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7
-        with:
-          commit_message: "chore(i18n): update translation credits"
-          file_pattern: 'README.md lang/*.json'
+            - name: Commit changes
+              uses: stefanzweifel/git-auto-commit-action@4a55954c782fc1ea30b9056cd3e7a2b40ca8887d # v7
+              with:
+                  commit_message: 'chore(i18n): update translation credits'
+                  file_pattern: 'README.md lang/*.json'

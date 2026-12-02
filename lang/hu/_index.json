@@ -1,658 +1,658 @@
 {
-  "addApp": {
-    "title": "Válaszd ki, hova szeretnéd hozzáadni az appot",
-    "user": {
-      "title": "Hozzáadás a Saját alkalmazások területhez",
-      "description": "Mindenhol használhatod ezt az alakalmazást!"
-    },
-    "guild": {
-      "title": "Hozzáadás szerverhez",
-      "description": "Személyre szabhatod a szerveredet az alkalmazás hozzáadásával"
-    }
-  },
-  "analytics": {
-    "heading": "Oldalmegtekintési Statisztikák",
-    "description": "{count, plural, one {Ez az oldal alapvető statisztikákat tartalmaz (személyazonosító részletek nélkül tárolva és megejelenítve) az alkalmazás összesített oldalmegtekintéseiről az elmúlt # napban.} other {Ez az oldal alapvető statisztikákat tartalmaz (személyazonosító részletek nélkül tárolva és megejelenítve) az alkalmazás összesített oldalmegtekintéseiről az elmúlt # napban.}}",
-    "collectionMethod": "Az adatokat a szerver gyűjti, egy korlátozott listán szereplő oldalakra küldött válaszok alapján. Az oldalmegtekintések egyenként tárolódnak, de egy háttérfolyamat napi szinten összegzi őket.",
-    "lastUpdated": "Az oldal tartalma gyorsítótárból kerül betöltésre a szerver terhelésének csökkentése érdekében. A most látható adatok <t1></t1> frissültek.",
-    "charts": {
-      "dailyTotal": "Napi összes oldalmegtekintés",
-      "breakdown": "Oldalmegtekintések lebontása",
-      "byPage": "Oldalak szerint",
-      "byLanguage": "Nyelvek szerint"
-    },
-    "values": {
-      "unknown": "Ismeretlen"
-    }
-  },
-  "api": {
-    "heading": "API hozzáférés",
-    "description": "Időbélyegek létrehozása és az alkalmazás beállításainak módosítása a saját programjaidból. Minden végpont egy app parancshoz tartozik, és a kérések a kulcs létrehozásakor megadott Discord fiók beállításait követik.",
-    "overview": {
-      "baseUrl": "Alap URL",
-      "reference": "Interaktív kézikönyv",
-      "spec": "OpenAPI specifikáció"
-    },
-    "keys": {
-      "loginPrompt": "Jelentkezz be az API-kulcsok létrehozásához. Ezek a kulcsok a profilodhoz kapcsolt Discord-fiókok egyikeként működnek."
-    },
-    "usage": {
-      "heading": "Az API használata",
-      "authentication": "Minden kérésnél az Authorization header-ben kell küldened a kulcsodat.",
-      "example": "Ez a mai nap 18:30-as időbélyegét adja vissza a mentett időzónádban. A példákban szereplő kulcs kitalált, használd a sajátodat:",
-      "limits": "A lekérdezések kulcsanként korlátozottak. Minden válasz RateLimit header-jéből megtudhatod, hol tartasz, a 429-es válasz pedig Retry-After header-t tartalmaz.",
-      "statistics": "A futtatásokat úgy számolja a rendszer, mint az app parancsait, és a válaszban szerepel, hogy melyik futtatásról van szó, kivéve, ha az alkalmazás beállításaiban kikapcsoltad a telemetriát."
-    },
-    "permissions": {
-      "heading": "Jogosultságok",
-      "description": "Egy kulcs rendelkezik azokkal a jogosultságokkal, amelyekkel létrehozták, és az oldal további része ezekre a kódokra hivatkozik.",
-      "me": "Bármelyik kulcs jogosultságaitól függetlenül meghívhatja a(z) <t1></t1> végpontot, ami visszaadja, milyen jogosultságokkal rendelkezik.",
-      "columns": {
-        "permission": "Jogosultság",
-        "allows": "Lehetővé tesz"
-      },
-      "scopes": {
-        "timestamps:create": "Időbélyegek létrehozása az időbélyeg-végpontok és az MCP tool-ok segítségével, a kulcs által képviselt Discord-fiók használatával.",
-        "settings:read": "Az adott fiók app beállításainak olvasása.",
-        "settings:write": "A fiók app beállításainak módosítása, csak az elküldött mezők."
-      }
-    },
-    "reference": {
-      "heading": "Végpontok listája",
-      "description": "Minden végpont a szükséges mezőkkel és a visszaadott válaszokkal együtt. Ezeket az API-kiszolgáló OpenAPI-specifikációjából olvassa be, így mindig megegyeznek a futó verzióval.",
-      "errors": "Hibák",
-      "errorsDescription": "Minden hibaüzenetnek ilyen body-ja van. A státusz kód jelzi, hogy milyen típusú hibáról van szó, az error.code pedig a pontos okot.",
-      "optional": "nem kötelező",
-      "unavailable": "A lista jelenleg nem tölthető be. Az interaktív hivatkozás ugyanazokat az információkat tartalmazza.",
-      "permission": "Jogosultság",
-      "anyKey": "Bármely érvényes kulcs",
-      "noKey": "Nincs szükség kulcsra",
-      "requestBody": "Kérés body-ja (JSON)",
-      "responses": "Válaszok",
-      "nullable": "Lehet null"
-    },
-    "mcp": {
-      "heading": "Az MCP-kiszolgáló használata",
-      "description": "Az MCP-kiszolgáló a Streamable HTTP-átviteli protokollt és ugyanazokat a kulcsokat használja. Parancsonként egy tool-t és a beállításokat kínálja, és kizárólag azokat a tool-okat, amelyekre a kulcsod jogosultságai kiterjednek.",
-      "url": "Kiszolgáló webcíme",
-      "placeholderKey": "Az alábbi példákban szereplő kulcs kitalált, nem fog működni. Cseréld ki a saját kulcsodra!",
-      "claudeCode": "A következő paranccsal tudod hozzáadni a Claude Code-hoz:",
-      "otherClients": "Más kliensek hasonló konfigurációt alkalmaznak, az URL-címmel és egy Authorization header-rel:"
-    }
-  },
-  "botInfo": {
-    "heading": "Discord-alkalmazás",
-    "description": "A HammerTime App slash és környezeti menü parancsokkal segít könnyen kimásolható időbélyeg kódokat beszerezni a Discord felületén belül.",
-    "customizeSettingsGuest": "A működése részben testreszabható <t1>bejelentkezés</t1> után az <t3>App Beállítások</t3> oldal meglátogatásával (az oldalsávban a felhasználónevedre kattintva is elérhető).",
-    "customizeSettingsAuthenticated": "A működése részben testreszabható az <t1>App Beállítások</t1> oldal meglátogatásával (az oldalsávban a felhasználónevedre kattintva is elérhető).",
-    "addAppLead": "Add hozzá az appot a szerveredhez vagy a fiókodhoz, és amikor időbélyegre van szükséged, használd azt a böngésző helyett.",
-    "appDiscoveryLead": "Az alkalmazás megtalálható a Discord App Discovery oldalán, amelyet itt nézhetsz meg:",
-    "appDiscoveryCta": "Megtekintés az App Discovery-n",
-    "shareableLink": "Az alábbi linket is megoszthatod másokkal, amivel bármilyen zavaró tényező nélkül hozzá tudják adni az appot:",
-    "webhookDeliveryStats": {
-      "title": "Webhook Kezelési Idő",
-      "description": "{count, plural, one {Az alkalmazás a Discord HTTP Interactions végpontján keresztül működik, ami azt jelenti, hogy minden választ szigorú időkorláton belül kell visszaküldeni. Az alábbiakban látható, hogy az elmúlt # óra alatt milyen gyorsan reagált az alkalmazás, és milyen gyakran voltak sikertelenek a válaszok.} other {Az alkalmazás a Discord HTTP Interactions végpontján keresztül működik, ami azt jelenti, hogy minden választ szigorú időkorláton belül kell visszaküldeni. Az alábbiakban látható, hogy az elmúlt # óra alatt milyen gyorsan reagált az alkalmazás, és milyen gyakran voltak sikertelenek a válaszok.}}",
-      "noData": "Még nincs rögzített kezelési adat.",
-      "latencyChartTitle": "Válaszidő",
-      "latencyAvgLabel": "Átlag",
-      "latencyP95Label": "Legroszabb 5%",
-      "latencyMedianLabel": "Medián",
-      "latencyLimitLabel": "Discord válasz időkeret",
-      "healthChartTitle": "App állapota",
-      "successRateLabel": "Sikerességi arány"
-    },
-    "commandsReference": {
-      "title": "Parancsok listája",
-      "description": "Lentebb találsz egy listát az összes parancsról és a paramétereikről. Ez az oldal jelenleg a parancs futtatása közben a Discord felületen látható leírásokkal azonos, de a jövőben további információval és példákkal bővülhet.",
-      "commandType": "Típus",
-      "commandTypeNames": {
-        "1": "slash parancs",
-        "2": "felhasználó környezeti menü parancs",
-        "3": "üzenet környezeti menü parancs"
-      },
-      "totalExecutions": "Futtatások száma összesen (amita elkezdtük számolni)",
-      "shortDescription": "Rövid Leírás",
-      "commandOptions": "Paraméterek",
-      "requiredOption": "Kötelező",
-      "removedOption": "Megszűnt",
-      "optionType": "Típus",
-      "optionTypes": {
-        "1": "Al-parancs",
-        "2": "Al-parancs Csoport",
-        "3": "Karakterlánc",
-        "4": "Egész Szám",
-        "5": "Logikai Érték",
-        "6": "Felhasználó",
-        "7": "Csatorna",
-        "8": "Szerepkör",
-        "9": "Megemlíthető",
-        "10": "Szám",
-        "11": "Csatolt Fájl"
-      },
-      "totalUses": "Használatok száma összesen (amita elkezdtük számolni)",
-      "values": "Értékek",
-      "valuesBetween": "<t0></t0>–<t2></t2>",
-      "minValue": "Minimum érték",
-      "maxValue": "Maximum érték",
-      "length": "Hossz",
-      "lengthBetween": "<t0></t0>–<t2></t2>",
-      "minLength": "Minimum hossz",
-      "maxLength": "Maximum hossz",
-      "choices": "Lehetséges értékek:",
-      "usageGraphNoData": "Nem találhatóak friss használati adatok",
-      "usageSources": {
-        "discord-bot": "Discord-alkalmazás",
-        "api": "API",
-        "mcp": "MCP"
-      },
-      "additionalDescription": {
-        "commands": {
-          "in": "Legalább egy módosítandó időegység megadása kötelező",
-          "ago": "Legalább egy módosítandó időegység megadása kötelező",
-          "add": "Legalább egy módosítandó időegység megadása kötelező",
-          "subtract": "Legalább egy módosítandó időegység megadása kötelező",
-          "Message Sent": "Visszaadja az üzenet elküldésének időpontját jelző időbélyeg kódját",
-          "Message Last Edited": "Visszaadja az üzenet utolsó szerkesztésének időpontját jelző időbélyeg kódját",
-          "Extract Timestamps": "Visszaadja az üzenetben található összes dinamikus időbélyeg kódját"
+    "addApp": {
+        "title": "Válaszd ki, hova szeretnéd hozzáadni az appot",
+        "user": {
+            "title": "Hozzáadás a Saját alkalmazások területhez",
+            "description": "Mindenhol használhatod ezt az alakalmazást!"
+        },
+        "guild": {
+            "title": "Hozzáadás szerverhez",
+            "description": "Személyre szabhatod a szerveredet az alkalmazás hozzáadásával"
         }
-      }
-    }
-  },
-  "botSettings": {
-    "title": "App Beálítások",
-    "description": "Alább láthatod a jelenlegi beállításaidat a HammerTime App-ban, minden összekapcsolt fiókodhoz.",
-    "learnMore": "Nem tudod, mi ez az app, vagy kíváncsi vagy mit tud? Látogasd meg a <t1>Discord App</t1> linket további információért.",
-    "advancedSettings": {
-      "toggleText": "Haladó beállítások"
     },
-    "defaultOption": "Alapértelmezett",
-    "fields": {
-      "timezone": {
-        "displayName": "Időzóna"
-      },
-      "format": {
-        "displayName": "Formátum"
-      },
-      "formatMinimalReply": {
-        "displayName": "Csak előnézet a válaszban a formátum opció használatakor"
-      },
-      "columns": {
-        "displayName": "Oszlopok"
-      },
-      "ephemeral": {
-        "displayName": "Ideiglenes"
-      },
-      "header": {
-        "displayName": "Fejléc"
-      },
-      "boldPreview": {
-        "displayName": "Előnézet formázása félkövéren"
-      },
-      "defaultAtHour": {
-        "displayName": "Alapértelmezett \"{hourOptionName}\" paraméter az /{atCommandName} parancshoz"
-      },
-      "defaultAtMinute": {
-        "displayName": "Alapértelmezett \"{minuteOptionName}\" paraméter az /{atCommandName} parancshoz"
-      },
-      "defaultAtSecond": {
-        "displayName": "Alapértelmezett \"{secondOptionName}\" paraméter az /{atCommandName} parancshoz"
-      },
-      "telemetry": {
-        "displayName": "Telemetria gyűjtésének engedélyezése",
-        "explanation": "Ez teljesen opcionális, és nincs hatással arra, hogy tudod-e használni az appot. További információ itt: <t1></t1>."
-      },
-      "defaultAt12Hour": {
-        "displayName": "Alapértelmezett \"{hourOptionName}\" paraméter az /{at12CommandName} parancshoz"
-      }
-    },
-    "saveSuccess": "A beállításaid sikeresen mentésre kerültek."
-  },
-  "design": {
-    "title": "Arculatterv"
-  },
-  "global": {
-    "seoDescription": "Generálj időpont jelölőket a Discord üzeneteidhez",
-    "changeLanguage": "Nyelv változtatás",
-    "notFound": {
-      "heading": "Oldal Nem Található",
-      "content": "Nincs itt semmi látnivaló.",
-      "suggestions": {
-        "heading": "Keresel valamit?",
-        "description": "Itt van néhány oldal, amely segíthet:",
-        "picker": "Időbélyeg kiválasztó",
-        "botInfoDescription": "Információk a Discord alkalmazásról és az elérhető parancsokról",
-        "discordCta": "Úgy gondolod, hiányzik valami? Csatlakozz a Discord szerverhez, és jelezd nekünk.",
-        "discordButton": "Csatlakozz a Discord szerverhez"
-      }
-    },
-    "maintenanceMode": {
-      "heading": "Karbantartás Mód",
-      "content": {
-        "pleaseWait": "Az alkalmazás épp frissül, kérlek próbálkozz újra pár másodperc múlva.",
-        "joinSupportServer": "Ha a probléma pár perc után is fennáll, kérlek csatlakozz a Discord támogatási szerverhez és jelezd felénk.",
-        "contactDeveloper": "Ha a probléma pár perc után is fennáll, kérlek vedd fel a kapcsolatot a fejlesztővel és jelezd felé."
-      },
-      "autoReload": "Az oldal <t1></t1> automatikusan újra fog tölteni",
-      "reloadButton": "Kézi újratöltés",
-      "supportServerButton": "Támogatási Szerver",
-      "contactDeveloperButton": "Kapcsolatfelvétel a fejlesztővel",
-      "statusPageButton": "Állapotoldal"
-    },
-    "incompleteTranslations": "A fordítások hiányosak",
-    "contributeTranslations": "Közreműködés",
-    "timezoneBadge": {
-      "currently": "Jelenleg használatban",
-      "atPickedDate": "A kiválasztott időpontban használt",
-      "currentlyAndAtPickedDate": "Jelenleg és a kiválasztott időpontban használt"
-    },
-    "copyToClipboard": "Vágólapra másolás",
-    "copiedToClipboard": "Vágólapra másolva!",
-    "jsDisabled": {
-      "title": "JavaScript szükséges",
-      "body": "A böngésződ vagy nem támogatja a JavaScript-et vagy jelenleg ki van kapcsolva. Egyes böngészők biztonsági okokból alapértelmezetten kikapcsolják, viszont ennek az alkalmazásnak szüksége van rá. Kérlek engedélyezd és töltsd újra az oldalt, vagy használj egy másik böngészőt."
-    },
-    "privacyUpdated": {
-      "title": "Az Adatvédelmi irányelvek frissültek.",
-      "body": "Mostantól teljesítménymérést végzünk a hibák és a lassú oldalak megtalálásához. Ezt az <t1>Adatvédelmi irányelvekben</t1> kikapcsolhatja."
-    },
-    "requestFailed": {
-      "title": "Valami hiba történt.",
-      "body": "Ha a hiba ismétlődik, a probléma jelentésekor adja meg ezt a hivatkozási azonosítót:"
-    },
-    "readOnly": {
-      "title": "Csak olvasható mód.",
-      "body": "Minden továbbra is megtekinthető, de a módosítások, például a beállítások mentése vagy a bejelentkezés jelenleg nem lehetségesek."
-    },
-    "nav": {
-      "menu": "Menü",
-      "botSettings": "App Beálítások",
-      "profile": "Profil",
-      "api": "API",
-      "legal": "Jogi Információk",
-      "analytics": "Statisztikák"
-    },
-    "sidebar": {
-      "inputSettings": {
-        "title": "Beviteli beállítások",
-        "naturalLanguageInput": {
-          "label": "@time beviteli mező",
-          "description": "Lehetővé teszi a kiválasztott időbélyeg változtatását természetes nyelven (pl. „5 óra múlva”) egy külön szabadszöveges beviteli mező segítségével. Hasonlóan működik az új Discord @time jelölőhöz. Csak korlátozott számú nyelvek támogatottak."
+    "analytics": {
+        "heading": "Oldalmegtekintési Statisztikák",
+        "description": "{count, plural, one {Ez az oldal alapvető statisztikákat tartalmaz (személyazonosító részletek nélkül tárolva és megejelenítve) az alkalmazás összesített oldalmegtekintéseiről az elmúlt # napban.} other {Ez az oldal alapvető statisztikákat tartalmaz (személyazonosító részletek nélkül tárolva és megejelenítve) az alkalmazás összesített oldalmegtekintéseiről az elmúlt # napban.}}",
+        "collectionMethod": "Az adatokat a szerver gyűjti, egy korlátozott listán szereplő oldalakra küldött válaszok alapján. Az oldalmegtekintések egyenként tárolódnak, de egy háttérfolyamat napi szinten összegzi őket.",
+        "lastUpdated": "Az oldal tartalma gyorsítótárból kerül betöltésre a szerver terhelésének csökkentése érdekében. A most látható adatok <t1></t1> frissültek.",
+        "charts": {
+            "dailyTotal": "Napi összes oldalmegtekintés",
+            "breakdown": "Oldalmegtekintések lebontása",
+            "byPage": "Oldalak szerint",
+            "byLanguage": "Nyelvek szerint"
         },
-        "customDateInput": {
-          "label": "Egyéni dátum beviteli mező",
-          "description": "Lecseréli a böngésző alapértelmezett dátum beviteli mezőjét egy egyénire."
-        },
-        "customTimeInput": {
-          "label": "Egyéni idő beviteli mező",
-          "description": "Lecseréli a böngésző alapértelmezett idő beviteli mezőjét egy egyénire. Ez kifejezetten hasznos, ha gondot okoz az idő kiválasztása mobil böngészőkben."
-        },
-        "separateInputs": {
-          "label": "Külön beviteli mezők",
-          "description": "Két különböző mezőt jelenít meg a dátumnak és az időnek egy összevont helyett (ami néhány böngészőben nem támogatott)"
-        },
-        "flatUi": {
-          "label": "Felület kilapítása",
-          "description": "Kikapcsolja az árnyék és magasság hatásokat a beviteli mezőkön és gombokon"
-        },
-        "timezoneStickyHeaders": {
-          "label": "Időzóna csoport fejlécek",
-          "description": "Ragadós csoport gejlécek (pl. America, Europe) megjelenítése az időzóna kiválasztó legördülő listában."
-        },
-        "hourCycle": {
-          "label": "Időformátum",
-          "description": "Megváltoztatja az idő megejelenítését, beleértve az egyéni idő bevitelt és az előnézeteket.",
-          "options": {
-            "default": "Nyelvi alapértelmezés",
-            "h12": "12 órás",
-            "h24": "24 órás"
-          }
-        },
-        "firstDayOfWeek": {
-          "label": "Hét első napja",
-          "description": "Megváltoztatja, hogy a hét melyik napja lesz elsőként kezelve az egyéni dátum beviteli mező naptárjában.",
-          "options": {
-            "default": "Nyelvi alapértelmezés"
-          }
-        },
-        "advancedSettings": "Haladó beviteli beállítások"
-      },
-      "timeSync": {
-        "title": "Idő Szinkronizáció",
-        "status": {
-          "syncing": "A rendszeridőt épp szinkronizáljuk a szerveridővel, kérlek várj.",
-          "accurate": "A rendszeridőd pontos.",
-          "potentiallyWrong": "A rendszeridőd lehet, hogy pontatlan.",
-          "value": "A rendszer és a szerver idő közötti különbség {offset}."
-        },
-        "details": "Részletek",
-        "syncButtonLabel": "Szinkronizálás",
-        "roundTripDuration": "Oda-vissza útidő",
-        "t0": "Az kliens időbélyege a kérés küldésekor",
-        "t1": "Az szerver időbélyege a kérés érkezésekor",
-        "t2": "Az szerver időbélyege a válasz küldésekor",
-        "t3": "Az kliens időbélyege a válasz érkezésekor",
-        "timestampValue": "{value} mp.",
-        "offsetAmount": "{offset} ezred mp.",
-        "networkOffsetCell": "Érzékelt eltolás (hálózat alapján)"
-      },
-      "localSettings": {
-        "title": "Helyi Beállítások"
-      },
-      "credits": {
-        "title": "Névjegy",
-        "developedBy": "Fejlesztette: <t1></t1>",
-        "using": "Ezek felhasználásával: <t1></t1>",
-        "fontAwesomeFree": "Font Awesome Free",
-        "laravel": "Laravel",
-        "vueJs": "Vue.js",
-        "dateFns": "date-fns",
-        "vueTippy": "VueTippy",
-        "chrono": "chrono",
-        "hammerTimeCss": "HammerTimeCSS",
-        "translatedBy": "Fordítók: <t1></t1>",
-        "openSourceSoftware": "Nyílt forráskódú szoftver",
-        "viewSourceCode": "Forráskód megtekintése",
-        "notAffiliated": "A projektnek semmilyen kapcsolata nincs a Discord-al.",
-        "status": "Szolgáltatás állapota"
-      },
-      "themeButton": {
-        "dark": "Sötét Téma",
-        "light": "Világos Téma",
-        "system": "Rendszertéma Használata"
-      }
-    },
-    "designEditor": {
-      "title": "Arculattervező",
-      "description": "Az alábbi táblázatban levő beviteli mezőkkel befolyásolhatod az oldal kinézetét. A változók nevei a kódban szereplő azonostókból vannak származtatva, így nincsenek lefordítva sem. A változtatások az oldal újratöltésekor elvesznek.",
-      "designPageLink": "Arculat Oldal",
-      "exportInfo": "Kiexportálhatod a módosításaidat egy UserStyle fájlba, amivel a <t1>Stylus</t1> vagy hasonló bővítmént használva az alkalmazás kinézete maradandóan módosítható. Fontos viszont, hogy ezek a változók bármikor megváltozhatnak, ami miatt kézi frissítésre lehet szükség.",
-      "export": "Exportálás UserStyle-ként",
-      "variableColumnHeader": "CSS Változó",
-      "valueColumnHeader": "Érték"
-    }
-  },
-  "legal": {
-    "translations": {
-      "title": "Fordított Tartalom",
-      "text": "Ez a projekt önkéntes fordítók és a közösség más tagjai által készített fordításokat tartalmaz. Ezek a fordítások a felhasználók kényelmét szolgálják, és nem mindig teljesen naprakészek. Minden esetben az oldal <t1>eredeti nyelvi változata</t1> tekintendő hatályosnak."
-    },
-    "lastUpdated": "Utóljára frissítve: <t1></t1>",
-    "privacy": {
-      "heading": "Adatvédelmi irányelvek",
-      "operator": "<t0></t0> (továbbiakban \"mi\", \"miénk\" vagy \"Fejlesztő\") üzemelteti a HammerTime weboldalt (továbbiakban \"Webhely\") és a HammerTimeBotot (továbbiakban \"Bot\" vagy \"Alkalmazás\"), együttesen a HammerTime Projektet (továbbiakban \"Projekt\"). Ez az oldal tájékoztatja Önt a Projekt felhasználóitól (\"Ön\", \"Felhasználó\", vagy együttesen \"Felhasználók\") kapott Személyes Adatok gyűjtésére, felhasználására és közzétételére vonatkozó irányelveinkről.",
-      "notAffiliated": "Bár a \"HammerTime\" név (\"Projektnév\") a Discord, Inc. (\"Discord\")<t1></t1> korábbi \"Hammer & Chisel\" nevéből származik, a Projekt semmilyen módon vagy formában nem kötődik a Discordhoz, sem M.C. Hammerhez, akinek a dalában<t3></t3> ez a kifejezés kiemelkedően szerepel. A Fejlesztő nem rendelkezik a Projektnévre vonatkozó védjeggyel vagy szerzői joggal.",
-      "infoCollection": {
-        "heading": "Információgyűjtés és -felhasználás",
-        "pii": "A Projekt használata során nem kérjük és nem is ösztönözzük Önt arra, hogy olyan személyazonosításra alkalmas információkat (\"PII\", \"Személyes adatok\") adjon meg nekünk, amelyek alapján Önt, mint személyt, azonosítani lehetne. A személyes adatok közé tartozhatnak többek között: az Ön neve, születési dátuma, személyazonosító okmány száma, tartózkodási helye, telefonszáma.",
-        "auth": "A bejelentkezés a Discord OAuth 2 API (\"API\") segítségével történik, amely szintén HTTPS használatával biztosított. Az OAuth-hitelesítési folyamat során a Webhely nem kapja meg a felhasználónevet vagy jelszót, csak egy tokent, amely az API segítségével a felhasználó személyazonosságának ellenőrzésére használható. Gyorsasági okokból az API által biztosított alapvető információkat (felhasználói azonosító, aktuális felhasználónév, megjelenített név, avatár link) helyben tároljuk.",
-        "removal": "Ezek az információk nem kerülnek automatikusan eltávolításra az adatbázisunkból amikor Ön deaktiválja a Discord fiókját, ezért mindenképpen vegye fel velünk a kapcsolatot, ha szeretné, hogy az adataidat eltávolítsuk."
-      },
-      "logData": {
-        "heading": "Naplóadatok",
-        "browserInfo": "Gyűjtjük azokat az információkat, amelyeket az Ön böngészője küld, amikor meglátogatja a Webhelyünket (\"Naplóadatok\"). Ezek a Naplóadatok olyan információkat tartalmazhatnak, mint a számítógép IP-címe, operációs rendszere, böngésző típusa, böngésző verziója, a Webhelyünk meglátogatott oldalai, a látogatás időpontja és dátuma.",
-        "thirdParty": "Ezeket a naplóadatokat csak a szerverünkön tároljuk, és nem osztjuk meg harmadik féllel. A naplóadatokat diagnosztikai célokra használjuk, és kifejezett kérés esetén megosztjuk a hatósági szervekkel. Az adatokat legfeljebb 14 napig tároljuk, mielőtt megsemmisítjük.",
-        "debugging": "A Bot a Discord kliensen keresztül interakciókat fogadhat a Felhasználóktól, amelyek magukban foglalják a slash parancsokat és a környezeti menü parancsaokat (továbbiakban \"Művelet\", \"Parancs\", vagy együttesen \"Parancsok\"). A slash parancsok ezen felül a Felhasználó által megadott strukturált kulcs-érték párokkal (továbbiakban \"Paraméterek\") is végrehajthatók. A Bot hibakeresési célokra rögzíti a Parancsok végrehajtását, nevezetesen: a Parancsot végrehajtó Felhasználó Discord felhasználónevét és Snowflake azonosítóját (továbbiakban \"ID\"), a Parancs nevét (beleértve az összes Paramétert) és annak a szervernek az ID-ját, amelyen a Parancsot végrehajtották. Ezeket az adatokat a Projekt szerverén legfeljebb 30 napig tároljuk, és csak a Fejlesztő számára hozzáférhetőek.",
-        "noPii": "A parancsok végrehajtásakor kerülje a személyes adatok megadását. Egyes információk továbbra is megmaradhatnak az Alkalmazás naplójában, ezért kérjük, ha beavatkozásunkra van szükség, értesítsen minket a jelen dokumentum végén leírt módszerek egyikén."
-      },
-      "performance": {
-        "heading": "Teljesítményfigyelés",
-        "intro": "A hibák és a lassú oldalak megtalálása érdekében teljesítménynyomokat rögzítünk: rövid feljegyzéseket arról, hogyan lett kezelve egy, a Webhelyre irányuló kérés.",
-        "serverTraces": "A Webhelyre irányuló kérés nyoma tartalmazza a lekért oldal címét (a lekérdezési karakterlánccal együtt), a böngésző típusát (user agent), az időzítéseket, az érintett adatbázis-lekérdezések szerkezetét (amely rekordazonosítókat is tartalmazhat), valamint azt, hogy a kérést bejelentkezett felhasználó küldte-e (de azt nem, hogy melyik). A hitelesítő adatokra emlékeztető lekérdezési paraméterek értékei (például kódok, tokenek és kulcsok) tárolás előtt le lesznek cserélve, az IP-címek pedig nem szerepelnek a nyomokban.",
-        "legalBasis": "Ezt a Webhely működésének és gyorsaságának fenntartásához fűződő jogos érdekünk alapján tesszük (<t1>GDPR 6. cikk (1) bekezdés f) pont</t1>).",
-        "reporting": "Ha egy kérés sikertelen, a nyomának hivatkozási azonosítója (trace ID) megjelenik egy üzenetben, hogy a probléma jelentésekor megadhassa.",
-        "retention": "A nyomokat 14 napig őrizzük, majd automatikusan töröljük. Kizárólag a saját szerverünkön tároljuk őket, csak a Fejlesztő olvashatja őket, és nem osztjuk meg harmadik féllel. Mivel az egyes nyomok a lejáratuk előtt nem törölhetők, a törlésükre irányuló kérést a nyomok lejárata teljesíti."
-      },
-      "optOut": {
-        "heading": "A teljesítményfigyelés kikapcsolása",
-        "intro": "A teljesítményfigyelést bármikor kikapcsolhatja az alábbi űrlap segítségével. Amíg a figyelés ki van kapcsolva, a látogatásairól nem rögzítünk teljesítménynyomokat a szerverünkön.",
-        "cookie": "A választását egy süti őrzi az eszközén. A süti lejárata minden alkalommal megújul, amikor a Webhely egy oldalát megnyitja, miközben a figyelés ki van kapcsolva, a sütik törlése pedig törli a választását.",
-        "cookieLongest": "A süti a böngészője által engedélyezett leghosszabb ideig marad ezen az eszközön.",
-        "cookieExpiry": "A süti a böngészője által engedélyezett leghosszabb ideig marad ezen az eszközön, ami jelenleg azt jelenti, hogy <t1></t1> jár le.",
-        "label": "Ne rögzítsenek teljesítménynyomokat a látogatásaimról",
-        "statusOptedOut": "Ezen az eszközön jelenleg ki van kapcsolva a teljesítményfigyelés.",
-        "statusNotOptedOut": "Ezen az eszközön jelenleg be van kapcsolva a teljesítményfigyelés.",
-        "saved": "A választása el lett mentve."
-      },
-      "telemetry": {
-        "heading": "Telemetria és statisztikák",
-        "statsCollection": "A bot használatának felmérése és ezáltal a fejlesztési döntések (pl. a funkciók hozzáadása/eltávolítása) segítése érdekében a parancsokról és azok használatáról meghatározott adatok kerülhetnek gyűjtésre (\"Telemetria\"). A Telemetriai információk arra korlátozódnak, hogy melyik parancsot és opciót használták, illetve mikor használták, bármiféle azonosító információ nélkül (ezért soha nem tartalmaznak szerver- vagy felhasználói ID-t, sem a felhasználó által megadott értékeket, és teljesen anonimak). A telemetriát korlátlan ideig tároljuk, és a belőle származó statisztikákat összesített formában kívánjuk megjeleníteni és nyilvánosan megosztani.",
-        "telemetryOptOut": "A Projekt használatával a Felhasználók alapértelmezetten beleegyeznek a Telemetria gyűjtésébe. Ha a Felhasználó nem kíván hozzájárnulni a Telemetria gyűjtéséhez, akkor a <t1></t1> oldalon található megfelelő opcióval jelezheti ezt."
-      },
-      "cookies": {
-        "heading": "Sütik",
-        "intro": "A sütik kis mennyiségű adatot tartalmazó fájlok. A sütiket egy weboldal küldi el az Ön böngészőjének, és a számítógépe merevlemezén vanna tárolva.",
-        "disable": "A \"sütiket\" információ megőrzésére használjuk. Ön utasíthatja böngészőjét, hogy utasítsa el az összes sütit, vagy jelezze, ha mi sütit küldünk. Viszont, ha nem fogadja el a sütiket, előfordulhat, hogy nem tudja használni Webhely egyes részeit.",
-        "optOut": "Ha kikapcsolja a teljesítményfigyelést, a választását megjegyző sütit a böngészője által engedélyezett leghosszabb ideig tároljuk az eszközén, mivel a lejárata megújul, valahányszor megnyitja a Webhely egy oldalát.",
-        "session": "Bejelentkezett felhasználók számára egy maradandó süti segítségével 30 napig megjegyzésre kerül a bejelentkezett státusz a böngésző munkamenetek között. Ha nem szeretne bejeletkezve maradni, akkor kijelentkezhet, vagy törölheti a Webhelyünk által beállított sütiket."
-      },
-      "rights": {
-        "heading": "Az Ön jogai",
-        "intro": "Jogában áll tőlünk másolatot kérni az Önről tárolt személyes adatokról, kérni azok helyesbítését vagy törlését, korlátozni azok kezelését, és hordozható formátumban megkapni azokat. Ezen jogai gyakorlásához vegye fel velünk a kapcsolatot a jelen dokumentum végén leírt módokon.",
-        "complaint": "Jogában áll továbbá panaszt benyújtani egy adatvédelmi felügyeleti hatósághoz, például a lakóhelye vagy munkahelye szerinti országban. Az <t1>Európai Adatvédelmi Testület</t1> felsorolja az uniós tagállamok hatóságait."
-      },
-      "objection": {
-        "heading": "Tiltakozáshoz való jog",
-        "text": "Ha a személyes adatait jogos érdekeink alapján kezeljük, amelybe a teljesítményfigyelés is beletartozik, Önnek joga van bármikor tiltakozni a saját helyzetével kapcsolatos okokból. Ezt a teljesítményfigyelés kikapcsolásával (lásd fent) vagy velünk való kapcsolatfelvétellel teheti meg."
-      },
-      "security": {
-        "heading": "Biztonság",
-        "noGuarantee": "Személyes adatainak biztonsága fontos számunkra, de ne feledje, hogy egyetlen, az interneten keresztül történő továbbítási vagy elektronikus tárolási módszer sem 100%-ig biztonságos. Bár törekszünk arra, hogy kereskedelmi szempontból elfogadható eszközöket alkalmazzunk az Ön Személyes adatainak védelme érdekében, nem tudjuk garantálni azok abszolút biztonságát.",
-        "httpsCloudFlare": "A Webhely HTTPS-t használ, amely modern TLS titkosítással védi a böngésző és a Webhely közötti adatátvitel integritását és biztonságos szállítását. Ugyanakkor a CloudFlare fordított proxy szolgáltatását használjuk, ami azt jelenti, hogy a Webhelyünkre küldött adatok egy része az ő szervereiken halad át. A CloudFlare saját <t1>adatvédelmi irányelvek</t1> alapján működik.",
-        "breachNotify": "Biztonsági incidens esetén minden felhasználó a felfedezéstől számított 24 órán belül értesítést kap a weboldalon közzétett értesítésben, a Bot által közzétett válaszokban és a Bot Discord támogatási szerverén közzétett bejelentésen keresztül."
-      }
-    },
-    "terms": {
-      "heading": "Általános Szerződési Feltételek",
-      "license": "A Projekt teljes forráskódja a GitHubon található, ahogy van, mindenféle garancia vagy felelősség nélkül. A teljes licencfeltételekér lásd az <t1>MIT licencet</t1>, amelynek egy példánya megtalálható az egyes repository-kban. Az alábbiakban ismertetett feltételek a Projektnek a Fejlesztő által üzemeltetett változatára (\"Példány\") vonatkoznak, és az abban foglalt korlátozások nem tekinthetők a Projekt forráskódjának felhasználására vonatkozó korlátozásoknak.",
-      "noAbuse": "Nem állíthat be automatizálásokat a Parancsok ismételt futtatására a Példányon keresztül. Ez a Bot nem arra szolgál, hogy automatizált eszközök, például más botok vagy más, a valós felhasználói tevékenység utánzására szolgáló szoftverek használják. Ahelyett, hogy automatizálási célokból a Botunk kimenetére hagyatkozna, kérjük, hivatkozzon a botja által használt programozási nyelv dokumentációjára a UNIX időbélyegek generálását és manipulálását illetően.",
-      "fuckWeb3": "Ez a Példány nem használható a generatív mesterséges intelligencia (AI) modellek képzési folyamatának támogatására, sem pedig a nem-fungible tokenekkel (\"NFT-k\") vagy a kriptovaluták bármely formájával (pl. Ethereum, Bitcoin) kapcsolatos események és/vagy tranzakciók elősegítésére.",
-      "accessRevocation": "Az Ön hozzáférése a Példányhoz a Fejlesztő belátása szerint bármilyen okból (vagy akár ok nélküli is) visszavonható. A lehetésges okok közé tartozhat többek között: a jelen feltételek megsértése, a Példány funkcióival való szándékos visszaélés, a Fejlesztő vagy a Projekt bármely közreműködője elleni erőszakos fenyegetés, a Példány rosszindulatú célokra való használata."
-    },
-    "changes": {
-      "heading": "Változások és újabb verziók",
-      "effectiveFrom": "Az Általános Szerződési Feltételek és az Adatvédelmi irányelvek, együttesen \"Dokumentumok\", az utolsó frissítésük időpontjától érvényesek, és továbbra is hatályban maradnak, kivéve a rendelkezések jövőbeni módosításait, amelyek az ezen az oldalon történő közzétételt követően azonnal hatályba lépnek.",
-      "rightToChange": "Fenntartjuk a jogot, hogy ezeket a Dokumentumokat bármikor frissítsük vagy módosítsuk, ezért rendszeresen ellenőrizze ezt az oldalt. A Projekt további használata azt követően, hogy a Dokumentumok bármely módosítását közzétesszük ezen az oldalon, a módosítások tudomásul vételének, valamint a módosított Dokumentumok betartásához való hozzájárulásának minősül.",
-      "willNotify": "Ha a jelen Dokumentumokat érdemben módosítjuk, erről a weboldalunkon elhelyezett jól látható értesítéssel tájékoztatjuk Önt, amely a frissítés után legfeljebb két hétig látható (hacsak korábban el nem tünteti), valamint a Bot Discord támogatói szerverén közzétett bejelentéssel."
-    },
-    "contact": {
-      "heading": "Kapcsolatfelvétel",
-      "whereToContact": "Ha bármilyen kérdése van ezekkel a Dokumentumokkal kapcsolatban, vagy kérni szeretné az általunk tárolt PII eltávolítását, kérjük, lépjen kapcsolatba velünk <t1>a Bot Discord szerverén</t1> keresztül vagy a <t3>Fejlesztő weboldalán</t3> felsorolt módszerek bármelyikén."
-    }
-  },
-  "profile": {
-    "title": "Profil",
-    "intro": "A profil oldal lehetővé teszi a wbeoldallal kapcsolatos fiók inkormációid kezelését. Ha azt keresed, hogy hol tudod a Discord app alapértelmezett értékeit vagy más beállításait módosítani, látgass el az <t1>App Beálítások</t1> oldalra.",
-    "information": {
-      "heading": "Profilinformációk",
-      "description": "Frissítsd a fiókod profilinformációit.",
-      "displayName": "Megjelenített Név",
-      "hiddenFormats": "Táblázatból elrejtett formátumok",
-      "saveSuccess": "A profilod sikeresen frissítésre került."
-    },
-    "accounts": {
-      "heading": "Kapcsolt fiókok",
-      "description": "Több fiókot is összekapcsolhatsz a HammerTime fiókoddal, hogy egy helyen tudd kezelni őket. Az itt megejelenített alapvető felhasználói adatok automatikusan frissülnek legfeljebb óránként amikor betöltöd ezt az oldalt.",
-      "discord": "Discord Fiókok",
-      "crowdin": "Crowdin Fiókok",
-      "noConnectedAccounts": "Jelenleg nincs összekapcsolt fiókod",
-      "linkAdditional": {
-        "heading": "További Fiókok Összekapcsolása",
-        "description": "Az alábbi gombok segítségével további fiókokat kapcsolhatsz össze a jelenlegi HammerTime fiókoddal.",
-        "discord": {
-          "description": "Ha a profilképed vagy a megjelenített neved megváltozott, akkor bármelyik korábban összekapcsolt Discord fiókodnál frissítheted is ezt az információt.",
-          "authorize": "Discord fiók összekapcsolása"
-        },
-        "crowdin": {
-          "description": "Ha fordíttója vagy a projektnek, a Crowdin-fiókod összekapcsolásával testreszabhatod, hogy a neved hogyan jelenjen meg a projekt névjegyében, és egy másodlagos igazolásként is szolgál, hogy ezek a fiókok hozzád tartoznak, ha csatlakozol a projekt Discord-szerveréhez.",
-          "authorize": "Crowdin fiók összekapcsolása"
+        "values": {
+            "unknown": "Ismeretlen"
         }
-      }
     },
-    "apiKeys": {
-      "heading": "API kulcsok",
-      "description": "Az API-kulcsok segítségével a programok időbélyegeket generálhatnak, és módosíthatják az egyik összekapcsolt Discord-fiókod app beállításait. Ezek az adott fiók beállításait követik, ugyanúgy, mint az app parancsai.",
-      "none": "Még nem hoztál létre API-kulcsokat.",
-      "limitReached": "Legfeljebb {max} API-kulcsod lehet. Vonj vissza egyet, ha létre szeretnél hozni egy másikat.",
-      "newKey": {
-        "heading": "Az új API-kulcsod: „{name}”",
-        "warning": "Másold ki most, mert többé nem jelenik meg. Bárki, aki rendelkezik ezzel a kulccsal, a számodra megadott jogosultságok keretein belül úgy járhat el, mintha az a Discord-fiók lenne, amelyhez a kulcsot létrehozták."
-      },
-      "create": {
-        "heading": "API-kulcs létrehozása",
-        "name": "Név",
-        "namePlaceholder": "Mire lesz használva?",
-        "account": "Hozzárendelt Discord fiók",
-        "scopes": "Jogosultságok",
-        "expiry": "Lejárati idő",
-        "neverExpires": "Soha",
-        "expiresInDays": "{count, plural, one {# nap} other {# nap}}",
-        "submit": "Kulcs létrehozása"
-      },
-      "scopes": {
-        "timestamps:create": "Időbélyegek generálása",
-        "settings:read": "Az app beállításainak megtekintése",
-        "settings:write": "Az app beállításainak módosítása"
-      },
-      "list": {
-        "actsAs": "{accountName} fiókként cselekszik",
-        "createdAt": "Létrehozás ideje: {createdAt}",
-        "lastUsedAt": "Utolsó használat: {lastUsedAt}",
-        "neverUsed": "Sosem volt használva",
-        "expiresAt": "Lejárat: {expiresAt}",
-        "expired": "Lejárt",
-        "rotate": "Újragenerálás",
-        "rotateConfirm": "Újragenerálod a(z) „{name}” kulcsot? Egy új kulcsot kapsz ugyanazokkal a beállításokkal, az aktuális pedig azonnal hatályát veszti.",
-        "revoke": "Visszavonás",
-        "revokeConfirm": "Visszavoinod a(z) „{name}” kulcsot? Az ezt használó programok működésére azonnal hatással lesz."
-      }
-    },
-    "creditOverrides": {
-      "heading": "Fordítói névjegyek",
-      "description": "Testreszabhatod, hogyan jelensz meg a fordítási névjegyekben minden olyan nyelv esetében, ahol közreműködtél.",
-      "updateMethodLabel": "Frissítés módja",
-      "updateMethodDescription": "A másik nyelvről másolás nem igényel kézi ellenőrzést",
-      "updateMethodCopyLabel": "Másik nyelvről másolás",
-      "updateMethodEditLabel": "Különálló értékek megadása",
-      "creditSourceLanguage": "Forrás nyelv",
-      "displayName": "Megjelenített Név",
-      "avatarProvider": "Profilkép",
-      "avatarProviders": {
-        "discord": "Discord",
-        "gravatar": "Gravatar",
-        "libravatar": "Libravatar",
-        "crowdin": "Crowdin"
-      },
-      "gravatarEmail": "E-mail cím",
-      "gravatarDescription": "A <t1>Gravatar</t1> lehetővé teszi, hogy egyetlen profilképet használj minden olyan weboldalon, ahol támogatott. Az e-mail címed MD5-ös hash-ként kerül elmentésre.",
-      "libravatarDescription": "A <t1>Libravatar</t1> a Gravatar ingyenes és nyílt forráskódú alternatívája, amely lehetővé teszi, hogy egyetlen profilképet használjon az azt támogató több weboldalon. Az e-mail-címe MD5-hash formájában lesz elmentve.",
-      "avatarAccount": "Fiók",
-      "url": "Link",
-      "visibility": "Láthatóság",
-      "submit": "Beküldés jóváhagyásra",
-      "saveSuccess": "Jóváhagyásra beküldve",
-      "saveHideSuccess": "Láhatóság frissítve",
-      "copySuccess": "Névjegy átmásolva",
-      "cancel": "Változtatások visszavonása",
-      "statusPrefix": "Állapot",
-      "status": {
-        "approved": "Jóváhagyva",
-        "inReview": "Ellenőrzés alatt",
-        "rejected": "Elutasítva"
-      },
-      "currentlyApproved": "Jelenleg jóváhagyott értékek",
-      "reApprovalWarning": "A láthatóságon kívül bármi más megváltoztatása kézi jóváhagyást igényel. A jóváhagyási kérelmet bármikor visszavonhatod erről az oldalról.",
-      "deleteOverride": "Felulírások eltávolítása",
-      "deleteOverrideConfirm": "Biztos, hogy el akarod távolítani a fordítási névjegyed felülírásait? A névjegy vissza fog állni az alapértelmezett Crowdin adatokra.",
-      "approvedValues": {
-        "displayName": "Név",
-        "avatarProvider": "Profilkép szolgáltató",
-        "avatarId": "Profilkép azonosító",
-        "url": "Profil URL",
-        "visible": "Látható",
-        "hidden": "Rejtett"
-      }
-    },
-    "deletion": {
-      "heading": "Fiók törlése",
-      "description": "A fiókja törlése után annak minden erőforrása és adata véglegesen törlődik. A fiókja törlése előtt töltse le azokat az adatokat vagy információkat, amelyeket meg szeretne őrizni.",
-      "deleteButton": "Fiók törlése",
-      "confirmDialog": {
-        "header": "Biztosan törölni szeretné a fiókját?",
-        "body": "A fiókja törlése után annak minden erőforrása és adata véglegesen törlődik."
-      }
-    }
-  },
-  "timestampPicker": {
-    "howTo": "Válassz egy dátumot, másold ki a kívánt jelölőt a {syntaxColName} oszlopból, majd másold be bárhova egy üzenetbe. Az eredmény egy dinamikus időbélyeg lesz, ami mindenkinek máshogy fog megjelenni a saját időzónájuktól függően.",
-    "picker": {
-      "label": {
-        "date": "Dátum",
-        "time": "Idő",
-        "dateAndTime": "Dátum és idő",
-        "timezone": "Időzóna",
-        "naturalLanguageInput": "@time bevitel",
-        "modeOffset": "Abszolút Eltolás",
-        "modeZoneName": "Zóna Név"
-      },
-      "button": {
-        "jumpToToday": "Ugrás az aktuális hónapra",
-        "contextRange": "<t0></t0>–<t2></t2>"
-      },
-      "tooltip": {
-        "setToCurrent": "Aktuális idő beállítása",
-        "lock": "Időbélyeg rögzítése URL-el",
-        "unlock": "Időbélyeg feloldása",
-        "previousYear": "Előző év",
-        "previousMonth": "Előző hónap",
-        "previousDecade": "Előző évtized",
-        "nextMonth": "Következő hónap",
-        "nextYear": "Következő év",
-        "nextDecade": "Következő évtized"
-      },
-      "validation": {
-        "naturalLanguageParseError": "Nem értelmezhető a természetes nyelvi bevitel"
-      }
-    },
-    "table": {
-      "syntaxColumn": "Üzenet formája",
-      "resultColumn": "Példa megjelenés",
-      "editFormats": "Formátumok testreszabása",
-      "resetFormats": "Alaphelyzetbe állítás",
-      "hideFormat": "Formátum elrejtése",
-      "showFormat": "Formátum megjelenítése",
-      "unhideInProfile": "Megjelenítés a profilbeállításokban"
-    },
-    "faq": {
-      "title": "Gyakran Ismételt Kérdések",
-      "description": "Ez a rész egyelőre csak angol nyelven érhető el, és nagyrészt <t1>a Discord szerverünk</t1> tartalmán alapul. Egyes linkek lehet, hogy nen működnek, csak ha tagja vagy."
-    },
-    "usefulLinks": {
-      "lead": "Ezeket is hasznosnak találhatod:",
-      "server": {
-        "header": "Hivatalos HammerTime Szerver",
-        "p": "Csevegj a weboldalról, próbáld ki a kódokat és javasolj funkciókat"
-      },
-      "bot": {
-        "header": "HammerTime alkalmazás",
-        "p": "Generálj időbélyegeket slash parancsok használatával"
-      },
-      "oldSite": {
-        "header": "HammerTime Régi Weboldal",
-        "p": "A projekt régi weboldala, amely további értesítésig még mindig elérhető"
-      },
-      "textColor": {
-        "header": "Rebane <t1>Színezett</t1> Szöveg Generálója",
-        "p": "Egy egyszerű oldal, ami ANSI színkódokkal színezett Discord üzeneteket készít"
-      },
-      "subreddit": {
-        "p": "Egy alulértékelt autóversenyzős játék közössége, mely heti kihívások házigazdája, és a projekt létrejöttét ihlette"
-      },
-      "competitors": {
-        "lead": {
-          "p1": "Tudtad, hogy a HammerTime nem az egyetlen eszköz időbélyegek generálására?",
-          "p2": "Érdemes megnézned ezeket a más Discord időbélyeg generátorokat, hogy megtaláld a számodra legmegfelelőbbet:"
+    "api": {
+        "heading": "API hozzáférés",
+        "description": "Időbélyegek létrehozása és az alkalmazás beállításainak módosítása a saját programjaidból. Minden végpont egy app parancshoz tartozik, és a kérések a kulcs létrehozásakor megadott Discord fiók beállításait követik.",
+        "overview": {
+            "baseUrl": "Alap URL",
+            "reference": "Interaktív kézikönyv",
+            "spec": "OpenAPI specifikáció"
+        },
+        "keys": {
+            "loginPrompt": "Jelentkezz be az API-kulcsok létrehozásához. Ezek a kulcsok a profilodhoz kapcsolt Discord-fiókok egyikeként működnek."
+        },
+        "usage": {
+            "heading": "Az API használata",
+            "authentication": "Minden kérésnél az Authorization header-ben kell küldened a kulcsodat.",
+            "example": "Ez a mai nap 18:30-as időbélyegét adja vissza a mentett időzónádban. A példákban szereplő kulcs kitalált, használd a sajátodat:",
+            "limits": "A lekérdezések kulcsanként korlátozottak. Minden válasz RateLimit header-jéből megtudhatod, hol tartasz, a 429-es válasz pedig Retry-After header-t tartalmaz.",
+            "statistics": "A futtatásokat úgy számolja a rendszer, mint az app parancsait, és a válaszban szerepel, hogy melyik futtatásról van szó, kivéve, ha az alkalmazás beállításaiban kikapcsoltad a telemetriát."
+        },
+        "permissions": {
+            "heading": "Jogosultságok",
+            "description": "Egy kulcs rendelkezik azokkal a jogosultságokkal, amelyekkel létrehozták, és az oldal további része ezekre a kódokra hivatkozik.",
+            "me": "Bármelyik kulcs jogosultságaitól függetlenül meghívhatja a(z) <t1></t1> végpontot, ami visszaadja, milyen jogosultságokkal rendelkezik.",
+            "columns": {
+                "permission": "Jogosultság",
+                "allows": "Lehetővé tesz"
+            },
+            "scopes": {
+                "timestamps:create": "Időbélyegek létrehozása az időbélyeg-végpontok és az MCP tool-ok segítségével, a kulcs által képviselt Discord-fiók használatával.",
+                "settings:read": "Az adott fiók app beállításainak olvasása.",
+                "settings:write": "A fiók app beállításainak módosítása, csak az elküldött mezők."
+            }
+        },
+        "reference": {
+            "heading": "Végpontok listája",
+            "description": "Minden végpont a szükséges mezőkkel és a visszaadott válaszokkal együtt. Ezeket az API-kiszolgáló OpenAPI-specifikációjából olvassa be, így mindig megegyeznek a futó verzióval.",
+            "errors": "Hibák",
+            "errorsDescription": "Minden hibaüzenetnek ilyen body-ja van. A státusz kód jelzi, hogy milyen típusú hibáról van szó, az error.code pedig a pontos okot.",
+            "optional": "nem kötelező",
+            "unavailable": "A lista jelenleg nem tölthető be. Az interaktív hivatkozás ugyanazokat az információkat tartalmazza.",
+            "permission": "Jogosultság",
+            "anyKey": "Bármely érvényes kulcs",
+            "noKey": "Nincs szükség kulcsra",
+            "requestBody": "Kérés body-ja (JSON)",
+            "responses": "Válaszok",
+            "nullable": "Lehet null"
+        },
+        "mcp": {
+            "heading": "Az MCP-kiszolgáló használata",
+            "description": "Az MCP-kiszolgáló a Streamable HTTP-átviteli protokollt és ugyanazokat a kulcsokat használja. Parancsonként egy tool-t és a beállításokat kínálja, és kizárólag azokat a tool-okat, amelyekre a kulcsod jogosultságai kiterjednek.",
+            "url": "Kiszolgáló webcíme",
+            "placeholderKey": "Az alábbi példákban szereplő kulcs kitalált, nem fog működni. Cseréld ki a saját kulcsodra!",
+            "claudeCode": "A következő paranccsal tudod hozzáadni a Claude Code-hoz:",
+            "otherClients": "Más kliensek hasonló konfigurációt alkalmaznak, az URL-címmel és egy Authorization header-rel:"
         }
-      }
+    },
+    "botInfo": {
+        "heading": "Discord-alkalmazás",
+        "description": "A HammerTime App slash és környezeti menü parancsokkal segít könnyen kimásolható időbélyeg kódokat beszerezni a Discord felületén belül.",
+        "customizeSettingsGuest": "A működése részben testreszabható <t1>bejelentkezés</t1> után az <t3>App Beállítások</t3> oldal meglátogatásával (az oldalsávban a felhasználónevedre kattintva is elérhető).",
+        "customizeSettingsAuthenticated": "A működése részben testreszabható az <t1>App Beállítások</t1> oldal meglátogatásával (az oldalsávban a felhasználónevedre kattintva is elérhető).",
+        "addAppLead": "Add hozzá az appot a szerveredhez vagy a fiókodhoz, és amikor időbélyegre van szükséged, használd azt a böngésző helyett.",
+        "appDiscoveryLead": "Az alkalmazás megtalálható a Discord App Discovery oldalán, amelyet itt nézhetsz meg:",
+        "appDiscoveryCta": "Megtekintés az App Discovery-n",
+        "shareableLink": "Az alábbi linket is megoszthatod másokkal, amivel bármilyen zavaró tényező nélkül hozzá tudják adni az appot:",
+        "webhookDeliveryStats": {
+            "title": "Webhook Kezelési Idő",
+            "description": "{count, plural, one {Az alkalmazás a Discord HTTP Interactions végpontján keresztül működik, ami azt jelenti, hogy minden választ szigorú időkorláton belül kell visszaküldeni. Az alábbiakban látható, hogy az elmúlt # óra alatt milyen gyorsan reagált az alkalmazás, és milyen gyakran voltak sikertelenek a válaszok.} other {Az alkalmazás a Discord HTTP Interactions végpontján keresztül működik, ami azt jelenti, hogy minden választ szigorú időkorláton belül kell visszaküldeni. Az alábbiakban látható, hogy az elmúlt # óra alatt milyen gyorsan reagált az alkalmazás, és milyen gyakran voltak sikertelenek a válaszok.}}",
+            "noData": "Még nincs rögzített kezelési adat.",
+            "latencyChartTitle": "Válaszidő",
+            "latencyAvgLabel": "Átlag",
+            "latencyP95Label": "Legroszabb 5%",
+            "latencyMedianLabel": "Medián",
+            "latencyLimitLabel": "Discord válasz időkeret",
+            "healthChartTitle": "App állapota",
+            "successRateLabel": "Sikerességi arány"
+        },
+        "commandsReference": {
+            "title": "Parancsok listája",
+            "description": "Lentebb találsz egy listát az összes parancsról és a paramétereikről. Ez az oldal jelenleg a parancs futtatása közben a Discord felületen látható leírásokkal azonos, de a jövőben további információval és példákkal bővülhet.",
+            "commandType": "Típus",
+            "commandTypeNames": {
+                "1": "slash parancs",
+                "2": "felhasználó környezeti menü parancs",
+                "3": "üzenet környezeti menü parancs"
+            },
+            "totalExecutions": "Futtatások száma összesen (amita elkezdtük számolni)",
+            "shortDescription": "Rövid Leírás",
+            "commandOptions": "Paraméterek",
+            "requiredOption": "Kötelező",
+            "removedOption": "Megszűnt",
+            "optionType": "Típus",
+            "optionTypes": {
+                "1": "Al-parancs",
+                "2": "Al-parancs Csoport",
+                "3": "Karakterlánc",
+                "4": "Egész Szám",
+                "5": "Logikai Érték",
+                "6": "Felhasználó",
+                "7": "Csatorna",
+                "8": "Szerepkör",
+                "9": "Megemlíthető",
+                "10": "Szám",
+                "11": "Csatolt Fájl"
+            },
+            "totalUses": "Használatok száma összesen (amita elkezdtük számolni)",
+            "values": "Értékek",
+            "valuesBetween": "<t0></t0>–<t2></t2>",
+            "minValue": "Minimum érték",
+            "maxValue": "Maximum érték",
+            "length": "Hossz",
+            "lengthBetween": "<t0></t0>–<t2></t2>",
+            "minLength": "Minimum hossz",
+            "maxLength": "Maximum hossz",
+            "choices": "Lehetséges értékek:",
+            "usageGraphNoData": "Nem találhatóak friss használati adatok",
+            "usageSources": {
+                "discord-bot": "Discord-alkalmazás",
+                "api": "API",
+                "mcp": "MCP"
+            },
+            "additionalDescription": {
+                "commands": {
+                    "in": "Legalább egy módosítandó időegység megadása kötelező",
+                    "ago": "Legalább egy módosítandó időegység megadása kötelező",
+                    "add": "Legalább egy módosítandó időegység megadása kötelező",
+                    "subtract": "Legalább egy módosítandó időegység megadása kötelező",
+                    "Message Sent": "Visszaadja az üzenet elküldésének időpontját jelző időbélyeg kódját",
+                    "Message Last Edited": "Visszaadja az üzenet utolsó szerkesztésének időpontját jelző időbélyeg kódját",
+                    "Extract Timestamps": "Visszaadja az üzenetben található összes dinamikus időbélyeg kódját"
+                }
+            }
+        }
+    },
+    "botSettings": {
+        "title": "App Beálítások",
+        "description": "Alább láthatod a jelenlegi beállításaidat a HammerTime App-ban, minden összekapcsolt fiókodhoz.",
+        "learnMore": "Nem tudod, mi ez az app, vagy kíváncsi vagy mit tud? Látogasd meg a <t1>Discord App</t1> linket további információért.",
+        "advancedSettings": {
+            "toggleText": "Haladó beállítások"
+        },
+        "defaultOption": "Alapértelmezett",
+        "fields": {
+            "timezone": {
+                "displayName": "Időzóna"
+            },
+            "format": {
+                "displayName": "Formátum"
+            },
+            "formatMinimalReply": {
+                "displayName": "Csak előnézet a válaszban a formátum opció használatakor"
+            },
+            "columns": {
+                "displayName": "Oszlopok"
+            },
+            "ephemeral": {
+                "displayName": "Ideiglenes"
+            },
+            "header": {
+                "displayName": "Fejléc"
+            },
+            "boldPreview": {
+                "displayName": "Előnézet formázása félkövéren"
+            },
+            "defaultAtHour": {
+                "displayName": "Alapértelmezett \"{hourOptionName}\" paraméter az /{atCommandName} parancshoz"
+            },
+            "defaultAtMinute": {
+                "displayName": "Alapértelmezett \"{minuteOptionName}\" paraméter az /{atCommandName} parancshoz"
+            },
+            "defaultAtSecond": {
+                "displayName": "Alapértelmezett \"{secondOptionName}\" paraméter az /{atCommandName} parancshoz"
+            },
+            "telemetry": {
+                "displayName": "Telemetria gyűjtésének engedélyezése",
+                "explanation": "Ez teljesen opcionális, és nincs hatással arra, hogy tudod-e használni az appot. További információ itt: <t1></t1>."
+            },
+            "defaultAt12Hour": {
+                "displayName": "Alapértelmezett \"{hourOptionName}\" paraméter az /{at12CommandName} parancshoz"
+            }
+        },
+        "saveSuccess": "A beállításaid sikeresen mentésre kerültek."
+    },
+    "design": {
+        "title": "Arculatterv"
+    },
+    "global": {
+        "seoDescription": "Generálj időpont jelölőket a Discord üzeneteidhez",
+        "changeLanguage": "Nyelv változtatás",
+        "notFound": {
+            "heading": "Oldal Nem Található",
+            "content": "Nincs itt semmi látnivaló.",
+            "suggestions": {
+                "heading": "Keresel valamit?",
+                "description": "Itt van néhány oldal, amely segíthet:",
+                "picker": "Időbélyeg kiválasztó",
+                "botInfoDescription": "Információk a Discord alkalmazásról és az elérhető parancsokról",
+                "discordCta": "Úgy gondolod, hiányzik valami? Csatlakozz a Discord szerverhez, és jelezd nekünk.",
+                "discordButton": "Csatlakozz a Discord szerverhez"
+            }
+        },
+        "maintenanceMode": {
+            "heading": "Karbantartás Mód",
+            "content": {
+                "pleaseWait": "Az alkalmazás épp frissül, kérlek próbálkozz újra pár másodperc múlva.",
+                "joinSupportServer": "Ha a probléma pár perc után is fennáll, kérlek csatlakozz a Discord támogatási szerverhez és jelezd felénk.",
+                "contactDeveloper": "Ha a probléma pár perc után is fennáll, kérlek vedd fel a kapcsolatot a fejlesztővel és jelezd felé."
+            },
+            "autoReload": "Az oldal <t1></t1> automatikusan újra fog tölteni",
+            "reloadButton": "Kézi újratöltés",
+            "supportServerButton": "Támogatási Szerver",
+            "contactDeveloperButton": "Kapcsolatfelvétel a fejlesztővel",
+            "statusPageButton": "Állapotoldal"
+        },
+        "incompleteTranslations": "A fordítások hiányosak",
+        "contributeTranslations": "Közreműködés",
+        "timezoneBadge": {
+            "currently": "Jelenleg használatban",
+            "atPickedDate": "A kiválasztott időpontban használt",
+            "currentlyAndAtPickedDate": "Jelenleg és a kiválasztott időpontban használt"
+        },
+        "copyToClipboard": "Vágólapra másolás",
+        "copiedToClipboard": "Vágólapra másolva!",
+        "jsDisabled": {
+            "title": "JavaScript szükséges",
+            "body": "A böngésződ vagy nem támogatja a JavaScript-et vagy jelenleg ki van kapcsolva. Egyes böngészők biztonsági okokból alapértelmezetten kikapcsolják, viszont ennek az alkalmazásnak szüksége van rá. Kérlek engedélyezd és töltsd újra az oldalt, vagy használj egy másik böngészőt."
+        },
+        "privacyUpdated": {
+            "title": "Az Adatvédelmi irányelvek frissültek.",
+            "body": "Mostantól teljesítménymérést végzünk a hibák és a lassú oldalak megtalálásához. Ezt az <t1>Adatvédelmi irányelvekben</t1> kikapcsolhatja."
+        },
+        "requestFailed": {
+            "title": "Valami hiba történt.",
+            "body": "Ha a hiba ismétlődik, a probléma jelentésekor adja meg ezt a hivatkozási azonosítót:"
+        },
+        "readOnly": {
+            "title": "Csak olvasható mód.",
+            "body": "Minden továbbra is megtekinthető, de a módosítások, például a beállítások mentése vagy a bejelentkezés jelenleg nem lehetségesek."
+        },
+        "nav": {
+            "menu": "Menü",
+            "botSettings": "App Beálítások",
+            "profile": "Profil",
+            "api": "API",
+            "legal": "Jogi Információk",
+            "analytics": "Statisztikák"
+        },
+        "sidebar": {
+            "inputSettings": {
+                "title": "Beviteli beállítások",
+                "naturalLanguageInput": {
+                    "label": "@time beviteli mező",
+                    "description": "Lehetővé teszi a kiválasztott időbélyeg változtatását természetes nyelven (pl. „5 óra múlva”) egy külön szabadszöveges beviteli mező segítségével. Hasonlóan működik az új Discord @time jelölőhöz. Csak korlátozott számú nyelvek támogatottak."
+                },
+                "customDateInput": {
+                    "label": "Egyéni dátum beviteli mező",
+                    "description": "Lecseréli a böngésző alapértelmezett dátum beviteli mezőjét egy egyénire."
+                },
+                "customTimeInput": {
+                    "label": "Egyéni idő beviteli mező",
+                    "description": "Lecseréli a böngésző alapértelmezett idő beviteli mezőjét egy egyénire. Ez kifejezetten hasznos, ha gondot okoz az idő kiválasztása mobil böngészőkben."
+                },
+                "separateInputs": {
+                    "label": "Külön beviteli mezők",
+                    "description": "Két különböző mezőt jelenít meg a dátumnak és az időnek egy összevont helyett (ami néhány böngészőben nem támogatott)"
+                },
+                "flatUi": {
+                    "label": "Felület kilapítása",
+                    "description": "Kikapcsolja az árnyék és magasság hatásokat a beviteli mezőkön és gombokon"
+                },
+                "timezoneStickyHeaders": {
+                    "label": "Időzóna csoport fejlécek",
+                    "description": "Ragadós csoport gejlécek (pl. America, Europe) megjelenítése az időzóna kiválasztó legördülő listában."
+                },
+                "hourCycle": {
+                    "label": "Időformátum",
+                    "description": "Megváltoztatja az idő megejelenítését, beleértve az egyéni idő bevitelt és az előnézeteket.",
+                    "options": {
+                        "default": "Nyelvi alapértelmezés",
+                        "h12": "12 órás",
+                        "h24": "24 órás"
+                    }
+                },
+                "firstDayOfWeek": {
+                    "label": "Hét első napja",
+                    "description": "Megváltoztatja, hogy a hét melyik napja lesz elsőként kezelve az egyéni dátum beviteli mező naptárjában.",
+                    "options": {
+                        "default": "Nyelvi alapértelmezés"
+                    }
+                },
+                "advancedSettings": "Haladó beviteli beállítások"
+            },
+            "timeSync": {
+                "title": "Idő Szinkronizáció",
+                "status": {
+                    "syncing": "A rendszeridőt épp szinkronizáljuk a szerveridővel, kérlek várj.",
+                    "accurate": "A rendszeridőd pontos.",
+                    "potentiallyWrong": "A rendszeridőd lehet, hogy pontatlan.",
+                    "value": "A rendszer és a szerver idő közötti különbség {offset}."
+                },
+                "details": "Részletek",
+                "syncButtonLabel": "Szinkronizálás",
+                "roundTripDuration": "Oda-vissza útidő",
+                "t0": "Az kliens időbélyege a kérés küldésekor",
+                "t1": "Az szerver időbélyege a kérés érkezésekor",
+                "t2": "Az szerver időbélyege a válasz küldésekor",
+                "t3": "Az kliens időbélyege a válasz érkezésekor",
+                "timestampValue": "{value} mp.",
+                "offsetAmount": "{offset} ezred mp.",
+                "networkOffsetCell": "Érzékelt eltolás (hálózat alapján)"
+            },
+            "localSettings": {
+                "title": "Helyi Beállítások"
+            },
+            "credits": {
+                "title": "Névjegy",
+                "developedBy": "Fejlesztette: <t1></t1>",
+                "using": "Ezek felhasználásával: <t1></t1>",
+                "fontAwesomeFree": "Font Awesome Free",
+                "laravel": "Laravel",
+                "vueJs": "Vue.js",
+                "dateFns": "date-fns",
+                "vueTippy": "VueTippy",
+                "chrono": "chrono",
+                "hammerTimeCss": "HammerTimeCSS",
+                "translatedBy": "Fordítók: <t1></t1>",
+                "openSourceSoftware": "Nyílt forráskódú szoftver",
+                "viewSourceCode": "Forráskód megtekintése",
+                "notAffiliated": "A projektnek semmilyen kapcsolata nincs a Discord-al.",
+                "status": "Szolgáltatás állapota"
+            },
+            "themeButton": {
+                "dark": "Sötét Téma",
+                "light": "Világos Téma",
+                "system": "Rendszertéma Használata"
+            }
+        },
+        "designEditor": {
+            "title": "Arculattervező",
+            "description": "Az alábbi táblázatban levő beviteli mezőkkel befolyásolhatod az oldal kinézetét. A változók nevei a kódban szereplő azonostókból vannak származtatva, így nincsenek lefordítva sem. A változtatások az oldal újratöltésekor elvesznek.",
+            "designPageLink": "Arculat Oldal",
+            "exportInfo": "Kiexportálhatod a módosításaidat egy UserStyle fájlba, amivel a <t1>Stylus</t1> vagy hasonló bővítmént használva az alkalmazás kinézete maradandóan módosítható. Fontos viszont, hogy ezek a változók bármikor megváltozhatnak, ami miatt kézi frissítésre lehet szükség.",
+            "export": "Exportálás UserStyle-ként",
+            "variableColumnHeader": "CSS Változó",
+            "valueColumnHeader": "Érték"
+        }
+    },
+    "legal": {
+        "translations": {
+            "title": "Fordított Tartalom",
+            "text": "Ez a projekt önkéntes fordítók és a közösség más tagjai által készített fordításokat tartalmaz. Ezek a fordítások a felhasználók kényelmét szolgálják, és nem mindig teljesen naprakészek. Minden esetben az oldal <t1>eredeti nyelvi változata</t1> tekintendő hatályosnak."
+        },
+        "lastUpdated": "Utóljára frissítve: <t1></t1>",
+        "privacy": {
+            "heading": "Adatvédelmi irányelvek",
+            "operator": "<t0></t0> (továbbiakban \"mi\", \"miénk\" vagy \"Fejlesztő\") üzemelteti a HammerTime weboldalt (továbbiakban \"Webhely\") és a HammerTimeBotot (továbbiakban \"Bot\" vagy \"Alkalmazás\"), együttesen a HammerTime Projektet (továbbiakban \"Projekt\"). Ez az oldal tájékoztatja Önt a Projekt felhasználóitól (\"Ön\", \"Felhasználó\", vagy együttesen \"Felhasználók\") kapott Személyes Adatok gyűjtésére, felhasználására és közzétételére vonatkozó irányelveinkről.",
+            "notAffiliated": "Bár a \"HammerTime\" név (\"Projektnév\") a Discord, Inc. (\"Discord\")<t1></t1> korábbi \"Hammer & Chisel\" nevéből származik, a Projekt semmilyen módon vagy formában nem kötődik a Discordhoz, sem M.C. Hammerhez, akinek a dalában<t3></t3> ez a kifejezés kiemelkedően szerepel. A Fejlesztő nem rendelkezik a Projektnévre vonatkozó védjeggyel vagy szerzői joggal.",
+            "infoCollection": {
+                "heading": "Információgyűjtés és -felhasználás",
+                "pii": "A Projekt használata során nem kérjük és nem is ösztönözzük Önt arra, hogy olyan személyazonosításra alkalmas információkat (\"PII\", \"Személyes adatok\") adjon meg nekünk, amelyek alapján Önt, mint személyt, azonosítani lehetne. A személyes adatok közé tartozhatnak többek között: az Ön neve, születési dátuma, személyazonosító okmány száma, tartózkodási helye, telefonszáma.",
+                "auth": "A bejelentkezés a Discord OAuth 2 API (\"API\") segítségével történik, amely szintén HTTPS használatával biztosított. Az OAuth-hitelesítési folyamat során a Webhely nem kapja meg a felhasználónevet vagy jelszót, csak egy tokent, amely az API segítségével a felhasználó személyazonosságának ellenőrzésére használható. Gyorsasági okokból az API által biztosított alapvető információkat (felhasználói azonosító, aktuális felhasználónév, megjelenített név, avatár link) helyben tároljuk.",
+                "removal": "Ezek az információk nem kerülnek automatikusan eltávolításra az adatbázisunkból amikor Ön deaktiválja a Discord fiókját, ezért mindenképpen vegye fel velünk a kapcsolatot, ha szeretné, hogy az adataidat eltávolítsuk."
+            },
+            "logData": {
+                "heading": "Naplóadatok",
+                "browserInfo": "Gyűjtjük azokat az információkat, amelyeket az Ön böngészője küld, amikor meglátogatja a Webhelyünket (\"Naplóadatok\"). Ezek a Naplóadatok olyan információkat tartalmazhatnak, mint a számítógép IP-címe, operációs rendszere, böngésző típusa, böngésző verziója, a Webhelyünk meglátogatott oldalai, a látogatás időpontja és dátuma.",
+                "thirdParty": "Ezeket a naplóadatokat csak a szerverünkön tároljuk, és nem osztjuk meg harmadik féllel. A naplóadatokat diagnosztikai célokra használjuk, és kifejezett kérés esetén megosztjuk a hatósági szervekkel. Az adatokat legfeljebb 14 napig tároljuk, mielőtt megsemmisítjük.",
+                "debugging": "A Bot a Discord kliensen keresztül interakciókat fogadhat a Felhasználóktól, amelyek magukban foglalják a slash parancsokat és a környezeti menü parancsaokat (továbbiakban \"Művelet\", \"Parancs\", vagy együttesen \"Parancsok\"). A slash parancsok ezen felül a Felhasználó által megadott strukturált kulcs-érték párokkal (továbbiakban \"Paraméterek\") is végrehajthatók. A Bot hibakeresési célokra rögzíti a Parancsok végrehajtását, nevezetesen: a Parancsot végrehajtó Felhasználó Discord felhasználónevét és Snowflake azonosítóját (továbbiakban \"ID\"), a Parancs nevét (beleértve az összes Paramétert) és annak a szervernek az ID-ját, amelyen a Parancsot végrehajtották. Ezeket az adatokat a Projekt szerverén legfeljebb 30 napig tároljuk, és csak a Fejlesztő számára hozzáférhetőek.",
+                "noPii": "A parancsok végrehajtásakor kerülje a személyes adatok megadását. Egyes információk továbbra is megmaradhatnak az Alkalmazás naplójában, ezért kérjük, ha beavatkozásunkra van szükség, értesítsen minket a jelen dokumentum végén leírt módszerek egyikén."
+            },
+            "performance": {
+                "heading": "Teljesítményfigyelés",
+                "intro": "A hibák és a lassú oldalak megtalálása érdekében teljesítménynyomokat rögzítünk: rövid feljegyzéseket arról, hogyan lett kezelve egy, a Webhelyre irányuló kérés.",
+                "serverTraces": "A Webhelyre irányuló kérés nyoma tartalmazza a lekért oldal címét (a lekérdezési karakterlánccal együtt), a böngésző típusát (user agent), az időzítéseket, az érintett adatbázis-lekérdezések szerkezetét (amely rekordazonosítókat is tartalmazhat), valamint azt, hogy a kérést bejelentkezett felhasználó küldte-e (de azt nem, hogy melyik). A hitelesítő adatokra emlékeztető lekérdezési paraméterek értékei (például kódok, tokenek és kulcsok) tárolás előtt le lesznek cserélve, az IP-címek pedig nem szerepelnek a nyomokban.",
+                "legalBasis": "Ezt a Webhely működésének és gyorsaságának fenntartásához fűződő jogos érdekünk alapján tesszük (<t1>GDPR 6. cikk (1) bekezdés f) pont</t1>).",
+                "reporting": "Ha egy kérés sikertelen, a nyomának hivatkozási azonosítója (trace ID) megjelenik egy üzenetben, hogy a probléma jelentésekor megadhassa.",
+                "retention": "A nyomokat 14 napig őrizzük, majd automatikusan töröljük. Kizárólag a saját szerverünkön tároljuk őket, csak a Fejlesztő olvashatja őket, és nem osztjuk meg harmadik féllel. Mivel az egyes nyomok a lejáratuk előtt nem törölhetők, a törlésükre irányuló kérést a nyomok lejárata teljesíti."
+            },
+            "optOut": {
+                "heading": "A teljesítményfigyelés kikapcsolása",
+                "intro": "A teljesítményfigyelést bármikor kikapcsolhatja az alábbi űrlap segítségével. Amíg a figyelés ki van kapcsolva, a látogatásairól nem rögzítünk teljesítménynyomokat a szerverünkön.",
+                "cookie": "A választását egy süti őrzi az eszközén. A süti lejárata minden alkalommal megújul, amikor a Webhely egy oldalát megnyitja, miközben a figyelés ki van kapcsolva, a sütik törlése pedig törli a választását.",
+                "cookieLongest": "A süti a böngészője által engedélyezett leghosszabb ideig marad ezen az eszközön.",
+                "cookieExpiry": "A süti a böngészője által engedélyezett leghosszabb ideig marad ezen az eszközön, ami jelenleg azt jelenti, hogy <t1></t1> jár le.",
+                "label": "Ne rögzítsenek teljesítménynyomokat a látogatásaimról",
+                "statusOptedOut": "Ezen az eszközön jelenleg ki van kapcsolva a teljesítményfigyelés.",
+                "statusNotOptedOut": "Ezen az eszközön jelenleg be van kapcsolva a teljesítményfigyelés.",
+                "saved": "A választása el lett mentve."
+            },
+            "telemetry": {
+                "heading": "Telemetria és statisztikák",
+                "statsCollection": "A bot használatának felmérése és ezáltal a fejlesztési döntések (pl. a funkciók hozzáadása/eltávolítása) segítése érdekében a parancsokról és azok használatáról meghatározott adatok kerülhetnek gyűjtésre (\"Telemetria\"). A Telemetriai információk arra korlátozódnak, hogy melyik parancsot és opciót használták, illetve mikor használták, bármiféle azonosító információ nélkül (ezért soha nem tartalmaznak szerver- vagy felhasználói ID-t, sem a felhasználó által megadott értékeket, és teljesen anonimak). A telemetriát korlátlan ideig tároljuk, és a belőle származó statisztikákat összesített formában kívánjuk megjeleníteni és nyilvánosan megosztani.",
+                "telemetryOptOut": "A Projekt használatával a Felhasználók alapértelmezetten beleegyeznek a Telemetria gyűjtésébe. Ha a Felhasználó nem kíván hozzájárnulni a Telemetria gyűjtéséhez, akkor a <t1></t1> oldalon található megfelelő opcióval jelezheti ezt."
+            },
+            "cookies": {
+                "heading": "Sütik",
+                "intro": "A sütik kis mennyiségű adatot tartalmazó fájlok. A sütiket egy weboldal küldi el az Ön böngészőjének, és a számítógépe merevlemezén vanna tárolva.",
+                "disable": "A \"sütiket\" információ megőrzésére használjuk. Ön utasíthatja böngészőjét, hogy utasítsa el az összes sütit, vagy jelezze, ha mi sütit küldünk. Viszont, ha nem fogadja el a sütiket, előfordulhat, hogy nem tudja használni Webhely egyes részeit.",
+                "optOut": "Ha kikapcsolja a teljesítményfigyelést, a választását megjegyző sütit a böngészője által engedélyezett leghosszabb ideig tároljuk az eszközén, mivel a lejárata megújul, valahányszor megnyitja a Webhely egy oldalát.",
+                "session": "Bejelentkezett felhasználók számára egy maradandó süti segítségével 30 napig megjegyzésre kerül a bejelentkezett státusz a böngésző munkamenetek között. Ha nem szeretne bejeletkezve maradni, akkor kijelentkezhet, vagy törölheti a Webhelyünk által beállított sütiket."
+            },
+            "rights": {
+                "heading": "Az Ön jogai",
+                "intro": "Jogában áll tőlünk másolatot kérni az Önről tárolt személyes adatokról, kérni azok helyesbítését vagy törlését, korlátozni azok kezelését, és hordozható formátumban megkapni azokat. Ezen jogai gyakorlásához vegye fel velünk a kapcsolatot a jelen dokumentum végén leírt módokon.",
+                "complaint": "Jogában áll továbbá panaszt benyújtani egy adatvédelmi felügyeleti hatósághoz, például a lakóhelye vagy munkahelye szerinti országban. Az <t1>Európai Adatvédelmi Testület</t1> felsorolja az uniós tagállamok hatóságait."
+            },
+            "objection": {
+                "heading": "Tiltakozáshoz való jog",
+                "text": "Ha a személyes adatait jogos érdekeink alapján kezeljük, amelybe a teljesítményfigyelés is beletartozik, Önnek joga van bármikor tiltakozni a saját helyzetével kapcsolatos okokból. Ezt a teljesítményfigyelés kikapcsolásával (lásd fent) vagy velünk való kapcsolatfelvétellel teheti meg."
+            },
+            "security": {
+                "heading": "Biztonság",
+                "noGuarantee": "Személyes adatainak biztonsága fontos számunkra, de ne feledje, hogy egyetlen, az interneten keresztül történő továbbítási vagy elektronikus tárolási módszer sem 100%-ig biztonságos. Bár törekszünk arra, hogy kereskedelmi szempontból elfogadható eszközöket alkalmazzunk az Ön Személyes adatainak védelme érdekében, nem tudjuk garantálni azok abszolút biztonságát.",
+                "httpsCloudFlare": "A Webhely HTTPS-t használ, amely modern TLS titkosítással védi a böngésző és a Webhely közötti adatátvitel integritását és biztonságos szállítását. Ugyanakkor a CloudFlare fordított proxy szolgáltatását használjuk, ami azt jelenti, hogy a Webhelyünkre küldött adatok egy része az ő szervereiken halad át. A CloudFlare saját <t1>adatvédelmi irányelvek</t1> alapján működik.",
+                "breachNotify": "Biztonsági incidens esetén minden felhasználó a felfedezéstől számított 24 órán belül értesítést kap a weboldalon közzétett értesítésben, a Bot által közzétett válaszokban és a Bot Discord támogatási szerverén közzétett bejelentésen keresztül."
+            }
+        },
+        "terms": {
+            "heading": "Általános Szerződési Feltételek",
+            "license": "A Projekt teljes forráskódja a GitHubon található, ahogy van, mindenféle garancia vagy felelősség nélkül. A teljes licencfeltételekér lásd az <t1>MIT licencet</t1>, amelynek egy példánya megtalálható az egyes repository-kban. Az alábbiakban ismertetett feltételek a Projektnek a Fejlesztő által üzemeltetett változatára (\"Példány\") vonatkoznak, és az abban foglalt korlátozások nem tekinthetők a Projekt forráskódjának felhasználására vonatkozó korlátozásoknak.",
+            "noAbuse": "Nem állíthat be automatizálásokat a Parancsok ismételt futtatására a Példányon keresztül. Ez a Bot nem arra szolgál, hogy automatizált eszközök, például más botok vagy más, a valós felhasználói tevékenység utánzására szolgáló szoftverek használják. Ahelyett, hogy automatizálási célokból a Botunk kimenetére hagyatkozna, kérjük, hivatkozzon a botja által használt programozási nyelv dokumentációjára a UNIX időbélyegek generálását és manipulálását illetően.",
+            "fuckWeb3": "Ez a Példány nem használható a generatív mesterséges intelligencia (AI) modellek képzési folyamatának támogatására, sem pedig a nem-fungible tokenekkel (\"NFT-k\") vagy a kriptovaluták bármely formájával (pl. Ethereum, Bitcoin) kapcsolatos események és/vagy tranzakciók elősegítésére.",
+            "accessRevocation": "Az Ön hozzáférése a Példányhoz a Fejlesztő belátása szerint bármilyen okból (vagy akár ok nélküli is) visszavonható. A lehetésges okok közé tartozhat többek között: a jelen feltételek megsértése, a Példány funkcióival való szándékos visszaélés, a Fejlesztő vagy a Projekt bármely közreműködője elleni erőszakos fenyegetés, a Példány rosszindulatú célokra való használata."
+        },
+        "changes": {
+            "heading": "Változások és újabb verziók",
+            "effectiveFrom": "Az Általános Szerződési Feltételek és az Adatvédelmi irányelvek, együttesen \"Dokumentumok\", az utolsó frissítésük időpontjától érvényesek, és továbbra is hatályban maradnak, kivéve a rendelkezések jövőbeni módosításait, amelyek az ezen az oldalon történő közzétételt követően azonnal hatályba lépnek.",
+            "rightToChange": "Fenntartjuk a jogot, hogy ezeket a Dokumentumokat bármikor frissítsük vagy módosítsuk, ezért rendszeresen ellenőrizze ezt az oldalt. A Projekt további használata azt követően, hogy a Dokumentumok bármely módosítását közzétesszük ezen az oldalon, a módosítások tudomásul vételének, valamint a módosított Dokumentumok betartásához való hozzájárulásának minősül.",
+            "willNotify": "Ha a jelen Dokumentumokat érdemben módosítjuk, erről a weboldalunkon elhelyezett jól látható értesítéssel tájékoztatjuk Önt, amely a frissítés után legfeljebb két hétig látható (hacsak korábban el nem tünteti), valamint a Bot Discord támogatói szerverén közzétett bejelentéssel."
+        },
+        "contact": {
+            "heading": "Kapcsolatfelvétel",
+            "whereToContact": "Ha bármilyen kérdése van ezekkel a Dokumentumokkal kapcsolatban, vagy kérni szeretné az általunk tárolt PII eltávolítását, kérjük, lépjen kapcsolatba velünk <t1>a Bot Discord szerverén</t1> keresztül vagy a <t3>Fejlesztő weboldalán</t3> felsorolt módszerek bármelyikén."
+        }
+    },
+    "profile": {
+        "title": "Profil",
+        "intro": "A profil oldal lehetővé teszi a wbeoldallal kapcsolatos fiók inkormációid kezelését. Ha azt keresed, hogy hol tudod a Discord app alapértelmezett értékeit vagy más beállításait módosítani, látgass el az <t1>App Beálítások</t1> oldalra.",
+        "information": {
+            "heading": "Profilinformációk",
+            "description": "Frissítsd a fiókod profilinformációit.",
+            "displayName": "Megjelenített Név",
+            "hiddenFormats": "Táblázatból elrejtett formátumok",
+            "saveSuccess": "A profilod sikeresen frissítésre került."
+        },
+        "accounts": {
+            "heading": "Kapcsolt fiókok",
+            "description": "Több fiókot is összekapcsolhatsz a HammerTime fiókoddal, hogy egy helyen tudd kezelni őket. Az itt megejelenített alapvető felhasználói adatok automatikusan frissülnek legfeljebb óránként amikor betöltöd ezt az oldalt.",
+            "discord": "Discord Fiókok",
+            "crowdin": "Crowdin Fiókok",
+            "noConnectedAccounts": "Jelenleg nincs összekapcsolt fiókod",
+            "linkAdditional": {
+                "heading": "További Fiókok Összekapcsolása",
+                "description": "Az alábbi gombok segítségével további fiókokat kapcsolhatsz össze a jelenlegi HammerTime fiókoddal.",
+                "discord": {
+                    "description": "Ha a profilképed vagy a megjelenített neved megváltozott, akkor bármelyik korábban összekapcsolt Discord fiókodnál frissítheted is ezt az információt.",
+                    "authorize": "Discord fiók összekapcsolása"
+                },
+                "crowdin": {
+                    "description": "Ha fordíttója vagy a projektnek, a Crowdin-fiókod összekapcsolásával testreszabhatod, hogy a neved hogyan jelenjen meg a projekt névjegyében, és egy másodlagos igazolásként is szolgál, hogy ezek a fiókok hozzád tartoznak, ha csatlakozol a projekt Discord-szerveréhez.",
+                    "authorize": "Crowdin fiók összekapcsolása"
+                }
+            }
+        },
+        "apiKeys": {
+            "heading": "API kulcsok",
+            "description": "Az API-kulcsok segítségével a programok időbélyegeket generálhatnak, és módosíthatják az egyik összekapcsolt Discord-fiókod app beállításait. Ezek az adott fiók beállításait követik, ugyanúgy, mint az app parancsai.",
+            "none": "Még nem hoztál létre API-kulcsokat.",
+            "limitReached": "Legfeljebb {max} API-kulcsod lehet. Vonj vissza egyet, ha létre szeretnél hozni egy másikat.",
+            "newKey": {
+                "heading": "Az új API-kulcsod: „{name}”",
+                "warning": "Másold ki most, mert többé nem jelenik meg. Bárki, aki rendelkezik ezzel a kulccsal, a számodra megadott jogosultságok keretein belül úgy járhat el, mintha az a Discord-fiók lenne, amelyhez a kulcsot létrehozták."
+            },
+            "create": {
+                "heading": "API-kulcs létrehozása",
+                "name": "Név",
+                "namePlaceholder": "Mire lesz használva?",
+                "account": "Hozzárendelt Discord fiók",
+                "scopes": "Jogosultságok",
+                "expiry": "Lejárati idő",
+                "neverExpires": "Soha",
+                "expiresInDays": "{count, plural, one {# nap} other {# nap}}",
+                "submit": "Kulcs létrehozása"
+            },
+            "scopes": {
+                "timestamps:create": "Időbélyegek generálása",
+                "settings:read": "Az app beállításainak megtekintése",
+                "settings:write": "Az app beállításainak módosítása"
+            },
+            "list": {
+                "actsAs": "{accountName} fiókként cselekszik",
+                "createdAt": "Létrehozás ideje: {createdAt}",
+                "lastUsedAt": "Utolsó használat: {lastUsedAt}",
+                "neverUsed": "Sosem volt használva",
+                "expiresAt": "Lejárat: {expiresAt}",
+                "expired": "Lejárt",
+                "rotate": "Újragenerálás",
+                "rotateConfirm": "Újragenerálod a(z) „{name}” kulcsot? Egy új kulcsot kapsz ugyanazokkal a beállításokkal, az aktuális pedig azonnal hatályát veszti.",
+                "revoke": "Visszavonás",
+                "revokeConfirm": "Visszavoinod a(z) „{name}” kulcsot? Az ezt használó programok működésére azonnal hatással lesz."
+            }
+        },
+        "creditOverrides": {
+            "heading": "Fordítói névjegyek",
+            "description": "Testreszabhatod, hogyan jelensz meg a fordítási névjegyekben minden olyan nyelv esetében, ahol közreműködtél.",
+            "updateMethodLabel": "Frissítés módja",
+            "updateMethodDescription": "A másik nyelvről másolás nem igényel kézi ellenőrzést",
+            "updateMethodCopyLabel": "Másik nyelvről másolás",
+            "updateMethodEditLabel": "Különálló értékek megadása",
+            "creditSourceLanguage": "Forrás nyelv",
+            "displayName": "Megjelenített Név",
+            "avatarProvider": "Profilkép",
+            "avatarProviders": {
+                "discord": "Discord",
+                "gravatar": "Gravatar",
+                "libravatar": "Libravatar",
+                "crowdin": "Crowdin"
+            },
+            "gravatarEmail": "E-mail cím",
+            "gravatarDescription": "A <t1>Gravatar</t1> lehetővé teszi, hogy egyetlen profilképet használj minden olyan weboldalon, ahol támogatott. Az e-mail címed MD5-ös hash-ként kerül elmentésre.",
+            "libravatarDescription": "A <t1>Libravatar</t1> a Gravatar ingyenes és nyílt forráskódú alternatívája, amely lehetővé teszi, hogy egyetlen profilképet használjon az azt támogató több weboldalon. Az e-mail-címe MD5-hash formájában lesz elmentve.",
+            "avatarAccount": "Fiók",
+            "url": "Link",
+            "visibility": "Láthatóság",
+            "submit": "Beküldés jóváhagyásra",
+            "saveSuccess": "Jóváhagyásra beküldve",
+            "saveHideSuccess": "Láhatóság frissítve",
+            "copySuccess": "Névjegy átmásolva",
+            "cancel": "Változtatások visszavonása",
+            "statusPrefix": "Állapot",
+            "status": {
+                "approved": "Jóváhagyva",
+                "inReview": "Ellenőrzés alatt",
+                "rejected": "Elutasítva"
+            },
+            "currentlyApproved": "Jelenleg jóváhagyott értékek",
+            "reApprovalWarning": "A láthatóságon kívül bármi más megváltoztatása kézi jóváhagyást igényel. A jóváhagyási kérelmet bármikor visszavonhatod erről az oldalról.",
+            "deleteOverride": "Felulírások eltávolítása",
+            "deleteOverrideConfirm": "Biztos, hogy el akarod távolítani a fordítási névjegyed felülírásait? A névjegy vissza fog állni az alapértelmezett Crowdin adatokra.",
+            "approvedValues": {
+                "displayName": "Név",
+                "avatarProvider": "Profilkép szolgáltató",
+                "avatarId": "Profilkép azonosító",
+                "url": "Profil URL",
+                "visible": "Látható",
+                "hidden": "Rejtett"
+            }
+        },
+        "deletion": {
+            "heading": "Fiók törlése",
+            "description": "A fiókja törlése után annak minden erőforrása és adata véglegesen törlődik. A fiókja törlése előtt töltse le azokat az adatokat vagy információkat, amelyeket meg szeretne őrizni.",
+            "deleteButton": "Fiók törlése",
+            "confirmDialog": {
+                "header": "Biztosan törölni szeretné a fiókját?",
+                "body": "A fiókja törlése után annak minden erőforrása és adata véglegesen törlődik."
+            }
+        }
+    },
+    "timestampPicker": {
+        "howTo": "Válassz egy dátumot, másold ki a kívánt jelölőt a {syntaxColName} oszlopból, majd másold be bárhova egy üzenetbe. Az eredmény egy dinamikus időbélyeg lesz, ami mindenkinek máshogy fog megjelenni a saját időzónájuktól függően.",
+        "picker": {
+            "label": {
+                "date": "Dátum",
+                "time": "Idő",
+                "dateAndTime": "Dátum és idő",
+                "timezone": "Időzóna",
+                "naturalLanguageInput": "@time bevitel",
+                "modeOffset": "Abszolút Eltolás",
+                "modeZoneName": "Zóna Név"
+            },
+            "button": {
+                "jumpToToday": "Ugrás az aktuális hónapra",
+                "contextRange": "<t0></t0>–<t2></t2>"
+            },
+            "tooltip": {
+                "setToCurrent": "Aktuális idő beállítása",
+                "lock": "Időbélyeg rögzítése URL-el",
+                "unlock": "Időbélyeg feloldása",
+                "previousYear": "Előző év",
+                "previousMonth": "Előző hónap",
+                "previousDecade": "Előző évtized",
+                "nextMonth": "Következő hónap",
+                "nextYear": "Következő év",
+                "nextDecade": "Következő évtized"
+            },
+            "validation": {
+                "naturalLanguageParseError": "Nem értelmezhető a természetes nyelvi bevitel"
+            }
+        },
+        "table": {
+            "syntaxColumn": "Üzenet formája",
+            "resultColumn": "Példa megjelenés",
+            "editFormats": "Formátumok testreszabása",
+            "resetFormats": "Alaphelyzetbe állítás",
+            "hideFormat": "Formátum elrejtése",
+            "showFormat": "Formátum megjelenítése",
+            "unhideInProfile": "Megjelenítés a profilbeállításokban"
+        },
+        "faq": {
+            "title": "Gyakran Ismételt Kérdések",
+            "description": "Ez a rész egyelőre csak angol nyelven érhető el, és nagyrészt <t1>a Discord szerverünk</t1> tartalmán alapul. Egyes linkek lehet, hogy nen működnek, csak ha tagja vagy."
+        },
+        "usefulLinks": {
+            "lead": "Ezeket is hasznosnak találhatod:",
+            "server": {
+                "header": "Hivatalos HammerTime Szerver",
+                "p": "Csevegj a weboldalról, próbáld ki a kódokat és javasolj funkciókat"
+            },
+            "bot": {
+                "header": "HammerTime alkalmazás",
+                "p": "Generálj időbélyegeket slash parancsok használatával"
+            },
+            "oldSite": {
+                "header": "HammerTime Régi Weboldal",
+                "p": "A projekt régi weboldala, amely további értesítésig még mindig elérhető"
+            },
+            "textColor": {
+                "header": "Rebane <t1>Színezett</t1> Szöveg Generálója",
+                "p": "Egy egyszerű oldal, ami ANSI színkódokkal színezett Discord üzeneteket készít"
+            },
+            "subreddit": {
+                "p": "Egy alulértékelt autóversenyzős játék közössége, mely heti kihívások házigazdája, és a projekt létrejöttét ihlette"
+            },
+            "competitors": {
+                "lead": {
+                    "p1": "Tudtad, hogy a HammerTime nem az egyetlen eszköz időbélyegek generálására?",
+                    "p2": "Érdemes megnézned ezeket a más Discord időbélyeg generátorokat, hogy megtaláld a számodra legmegfelelőbbet:"
+                }
+            }
+        }
     }
-  }
 }

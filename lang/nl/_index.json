@@ -1,658 +1,658 @@
 {
-  "addApp": {
-    "title": "Selecteer waar u de app wilt toevoegen",
-    "user": {
-      "title": "Toevoegen aan mijn apps",
-      "description": "Gebruik deze app overal!"
-    },
-    "guild": {
-      "title": "Toevoegen aan server",
-      "description": "Pas je server aan door deze app toe te voegen"
-    }
-  },
-  "analytics": {
-    "heading": "Paginaweergave statistieken",
-    "description": "{count, plural, one {Deze pagina bevat basisstatistieken (zowel opgeslagen als weergegeven zonder persoonlijk identificeerbare details) voor totale paginaweergaven in de app van de laatste dag.} other {Deze pagina bevat basisstatistieken (zowel opgeslagen en weergegeven zonder persoonlijk identificeerbare details) voor totale paginaweergaven in de app in de laatste # dagen.}}",
-    "collectionMethod": "De gegevens worden aan de serverkant verzameld, op basis van reacties die naar een beperkte set pagina's worden gestuurd. De bekeken pagina's worden individueel geregistreerd, maar dagelijks verzameld door een achtergrondproces.",
-    "lastUpdated": "De informatie op deze pagina wordt voor een korte periode in de cache geplaatst om de belasting van de server te verminderen. De gegevens zijn voor het laatst bijgewerkt op <t1></t1>.",
-    "charts": {
-      "dailyTotal": "Totaal aantal pagina weergaven per dag",
-      "breakdown": "Opgesplitste pagina weergaves",
-      "byPage": "Per pagina",
-      "byLanguage": "Per taal"
-    },
-    "values": {
-      "unknown": "Onbekend"
-    }
-  },
-  "api": {
-    "heading": "API Toegang",
-    "description": "Genereer tijdstempels en verander app instellingen vanuit je eigen programma. Elk eindpunt komt overeen met een app commando. Verzoeken volgen de instellingen van het Discord account waarvoor de sleutel gemaakt is.",
-    "overview": {
-      "baseUrl": "Basis-URL",
-      "reference": "Interactieve referentie",
-      "spec": "OpenAPI specificaties"
-    },
-    "keys": {
-      "loginPrompt": "Log in om API-sleutels aan te maken. De sleutels gedragen zich als een Discord account wat aan je profiel is gelinkt."
-    },
-    "usage": {
-      "heading": "Gebruik de API",
-      "authentication": "Stuur je sleutel als bearer token in de Authorization header van elk verzoek.",
-      "example": "Dit retourneert de tijdstempel voor 18.30 uur vandaag in de door u opgeslagen tijdzone. De sleutel in de voorbeelden is verzonnen; gebruik uw eigen sleutel:",
-      "limits": "Aanvragen worden beperkt per sleutel. De RateLimit headers van elk antwoord vertelt je waar je staat, en een 429 antwoord komt met een Retry-After header.",
-      "statistics": "Runs worden op dezelfde manier geteld als app-commandos. In het antwoord wordt vermeld om welke run het ging, tenzij je de telemetrie in de app-instellingen hebt uitgeschakeld."
-    },
-    "permissions": {
-      "heading": "Rechten",
-      "description": "Een sleutel heeft de rechten waarmee het is gemaakt en de rest van deze pagina verwijst naar hen door middel van deze codes.",
-      "me": "Elke sleutel kan <t1></t1> aanroepen om te achterhalen welke rechten hij heeft, ongeacht de bijbehorende rechten.",
-      "columns": {
-        "permission": "Rechten",
-        "allows": "Staat toe"
-      },
-      "scopes": {
-        "timestamps:create": "Het genereren van tijdstempels met behulp van de tijdstempel-endpoints en MCP-tools, waarbij de sleutel optreedt als het verbonden Discord-account.",
-        "settings:read": "Lees de app instellingen van dat account.",
-        "settings:write": "Wijzig de app instellingen van dat account, alleen de velden die worden verzonden."
-      }
-    },
-    "reference": {
-      "heading": "Endpoint referentie",
-      "description": "Elk eindpunt met de velden die het vereist en de antwoorden die het geeft. Dit wordt ontleend aan de OpenAPI-specificatie van de API-server, zodat het altijd overeenkomt met de versie die momenteel in gebruik is.",
-      "errors": "Fouten",
-      "errorsDescription": "Elke foutmelding bevat deze inhoud. De statuscode geeft aan om wat voor soort fout het gaat, en `error.code` geeft de precieze oorzaak aan.",
-      "optional": "optioneel",
-      "unavailable": "De referentie kan op dit moment niet worden geladen. De interactieve referentie bevat dezelfde informatie.",
-      "permission": "Rechten",
-      "anyKey": "Elke geldige sleutel",
-      "noKey": "Geen sleutel nodig",
-      "requestBody": "Request body (JSON)",
-      "responses": "Reacties",
-      "nullable": "Can be null"
-    },
-    "mcp": {
-      "heading": "Gebruik van de MCP-server",
-      "description": "De MCP-server maakt gebruik van het Streamable HTTP-transport en dezelfde sleutels. De server biedt één tool per opdracht plus instellingen, en uitsluitend de tools waarvoor de machtigingen van uw sleutel toestemming toe verlenen.",
-      "url": "Server URL",
-      "placeholderKey": "De sleutel in de onderstaande voorbeelden is verzonnen; deze werkt niet. Vervang deze door één van uw eigen sleutels.",
-      "claudeCode": "Voeg het toe aan Claude Code met:",
-      "otherClients": "Andere clients gebruiken een vergelijkbare configuratie, met de URL en een Authorization header:"
-    }
-  },
-  "botInfo": {
-    "heading": "Discord app",
-    "description": "Met de HammerTime App kun je makkelijk tijdstempel codes genereren en kopiëren. Allemaal vanuit de Discord gebruikersinterface door middel van slash- en context menu commands.",
-    "customizeSettingsGuest": "Sommige functies kunnen ook worden aangepast door <t1>in te loggen</t1> en de <t3>App instellingen</t3> pagina te bezoeken (of klik op je gebruikersnaam in de sidebar).",
-    "customizeSettingsAuthenticated": "Sommige functies kunnen ook worden aangepast door de <t1>App instellingen</t1> pagina te bezoeken (of klik op je gebruikersnaam in de sidebar).",
-    "addAppLead": "Voeg de app toe aan je server of account en gebruik deze wanneer je een tijdstempel nodig hebt maar je geen zin hebt om de browser te openen.",
-    "appDiscoveryLead": "De app is te vinden op de Appgids pagina van Discord:",
-    "appDiscoveryCta": "Bekijk in de Appgids",
-    "shareableLink": "Je kan ook onderstaande link met anderen delen om de app zonder omwegen toe te voegen:",
-    "webhookDeliveryStats": {
-      "title": "Webhook levertijden",
-      "description": "{count, plural, one {De app draait achter de HTTP-interacties Endpoint van Discord, wat betekent dat elk antwoord binnen een strikt tijdsbestek moet worden teruggestuurd. Hieronder staat hoe snel het heeft gereageerd en hoe vaak deze reacties het laatste uur hebben gefaald.} other {De app draait achter de HTTP-interacties Endpoint van Discord, wat betekent dat elk antwoord binnen een strikt tijdsbestek moet worden teruggestuurd. Hieronder staat hoe snel het heeft gereageerd en hoe vaak deze reacties hebben gefaald gedurende de laatste # uren.}}",
-      "noData": "Er zijn nog geen leveringsgegevens geregistreerd.",
-      "latencyChartTitle": "Reactietijd",
-      "latencyAvgLabel": "Gemiddelde",
-      "latencyP95Label": "95e percentiel",
-      "latencyMedianLabel": "Mediaan",
-      "latencyLimitLabel": "Discord reactielimiet",
-      "healthChartTitle": "App status",
-      "successRateLabel": "Succes percentage"
-    },
-    "commandsReference": {
-      "title": "Commands naslagwerk",
-      "description": "Hieronder vind je een lijst met alle commands en bijhorende opties. Ze hebben hier dezelfde omschrijving als die je ziet in Discord bij het uitvoeren van het command. Mogelijk wordt dit later uitgebreid.",
-      "commandType": "Type",
-      "commandTypeNames": {
-        "1": "slash command",
-        "2": "user context menu command",
-        "3": "bericht context menu command"
-      },
-      "totalExecutions": "Aantal keren uitgevoerd (sinds start telling)",
-      "shortDescription": "Korte omschrijving",
-      "commandOptions": "Opties",
-      "requiredOption": "Verplicht",
-      "removedOption": "Verwijderd",
-      "optionType": "Type",
-      "optionTypes": {
-        "1": "Sub-command",
-        "2": "Sub-command Group",
-        "3": "Tekst",
-        "4": "Heel getal",
-        "5": "Waar of niet waar",
-        "6": "Gebruiker",
-        "7": "Channel",
-        "8": "Role",
-        "9": "Mentionable",
-        "10": "Nummer",
-        "11": "Attachment"
-      },
-      "totalUses": "Aantal keren uitgevoerd (sinds start telling)",
-      "values": "Waarden",
-      "valuesBetween": "<t0></t0>–<t2></t2>",
-      "minValue": "Minimumwaarde",
-      "maxValue": "Maximum value",
-      "length": "Lengte",
-      "lengthBetween": "<t0></t0>–<t2></t2>",
-      "minLength": "Minimale lengte",
-      "maxLength": "Maximum length",
-      "choices": "Mogelijke waarden:",
-      "usageGraphNoData": "Geen recente gebruiksgegevens gevonden",
-      "usageSources": {
-        "discord-bot": "Discord app",
-        "api": "API",
-        "mcp": "MCP"
-      },
-      "additionalDescription": {
-        "commands": {
-          "in": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
-          "ago": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
-          "add": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
-          "subtract": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
-          "Message Sent": "Geeft de tijdstempel voor het tijdstip waarop een bericht verstuurd is",
-          "Message Last Edited": "Specificeer de tijd syntaxis voor de tijd wanneer een bericht laatst was aangepast",
-          "Extract Timestamps": "Geeft een lijst weer van alle dynamische tijdstempels die in een specifiek bericht zijn gevonden"
+    "addApp": {
+        "title": "Selecteer waar u de app wilt toevoegen",
+        "user": {
+            "title": "Toevoegen aan mijn apps",
+            "description": "Gebruik deze app overal!"
+        },
+        "guild": {
+            "title": "Toevoegen aan server",
+            "description": "Pas je server aan door deze app toe te voegen"
         }
-      }
-    }
-  },
-  "botSettings": {
-    "title": "App-instellingen",
-    "description": "Hieronder kun je je huidige instellingen zien in de HammerTime app voor elk verbonden account.",
-    "learnMore": "Niet zeker wat de app doet? Of nieuwsgierig wat hij kan doen? Bezoek de <t1>Discord App</t1> link om meer te leren.",
-    "advancedSettings": {
-      "toggleText": "Geavanceerde instellingen"
     },
-    "defaultOption": "Standaard",
-    "fields": {
-      "timezone": {
-        "displayName": "Tijdzone"
-      },
-      "format": {
-        "displayName": "Format"
-      },
-      "formatMinimalReply": {
-        "displayName": "Preview-only antwoord bij gebruik van formaat optie"
-      },
-      "columns": {
-        "displayName": "Columns"
-      },
-      "ephemeral": {
-        "displayName": "Antwoord alleen zichtbaar voor jou"
-      },
-      "header": {
-        "displayName": "Koptekst"
-      },
-      "boldPreview": {
-        "displayName": "Voorbeeld vetgedrukt maken"
-      },
-      "defaultAtHour": {
-        "displayName": "Standaard \"{hourOptionName}\" waarde voor /{atCommandName} command"
-      },
-      "defaultAtMinute": {
-        "displayName": "Standaard \"{minuteOptionName}\" waarde voor /{atCommandName} command"
-      },
-      "defaultAtSecond": {
-        "displayName": "Standaard \"{secondOptionName}\" waarde voor /{atCommandName} command"
-      },
-      "telemetry": {
-        "displayName": "Telemetrieverzameling toestaan",
-        "explanation": "Dit is volledig optioneel en heeft geen effect op het gebruik van de bot. Zie de <t1></t1> pagina voor meer informatie."
-      },
-      "defaultAt12Hour": {
-        "displayName": "Standaard \"{hourOptionName}\" waarde voor /{at12CommandName} command"
-      }
-    },
-    "saveSuccess": "Je instellingen zijn succesvol opgeslagen."
-  },
-  "design": {
-    "title": "Ontwerptaal"
-  },
-  "global": {
-    "seoDescription": "Genereer tijdstempels voor Discord chatberichten",
-    "changeLanguage": "Wijzig taal",
-    "notFound": {
-      "heading": "Pagina Niet Gevonden",
-      "content": "Niets te zien hier.",
-      "suggestions": {
-        "heading": "Ergens naar op zoek?",
-        "description": "Hier zijn enkele pagina's die wellicht kunnen helpen:",
-        "picker": "Tijdstempel Kiezer",
-        "botInfoDescription": "Informatie over de Discord app en de beschikbare commando’s",
-        "discordCta": "Denk je dat er iets ontbreekt? Word dan lid van de Discord server en laat het ons weten.",
-        "discordButton": "Word lid van de Discord server"
-      }
-    },
-    "maintenanceMode": {
-      "heading": "Onderhoudsmodus",
-      "content": {
-        "pleaseWait": "De applicatie wordt momenteel bijgewerkt, probeer het over een paar seconden opnieuw.",
-        "joinSupportServer": "Als het probleem langer dan een paar minuten aanhoudt, laat het ons dan weten in de support server op Discord.",
-        "contactDeveloper": "Als het probleem langer dan een paar minuten aanhoudt, neem dan contact op met de ontwikkelaar."
-      },
-      "autoReload": "De pagina wordt automatisch herladen <t1></t1>",
-      "reloadButton": "Handmatig herladen",
-      "supportServerButton": "Support Server",
-      "contactDeveloperButton": "Contacteer ontwikkelaar",
-      "statusPageButton": "Status pagina"
-    },
-    "incompleteTranslations": "Vertalingen zijn onvolledig",
-    "contributeTranslations": "Draag bij",
-    "timezoneBadge": {
-      "currently": "Momenteel waargenomen",
-      "atPickedDate": "Waargenomen op de gekozen tijd",
-      "currentlyAndAtPickedDate": "Momenteel waargenomen & op de gekozen tijd"
-    },
-    "copyToClipboard": "Kopiëren naar klembord",
-    "copiedToClipboard": "Naar klembord gekopieerd!",
-    "jsDisabled": {
-      "title": "JavaScript is noodzakelijk",
-      "body": "Uw browser ondersteunt JavaScript niet of het is momenteel uitgeschakeld. Sommige browsers deactiveren JavaScript standaard om veiligheidsredenen, maar het is noodzakelijk voor de werking van deze webapplicatie. Activeer JavaScript en ververs de pagina of gebruik een andere browser."
-    },
-    "privacyUpdated": {
-      "title": "Privacybeleid bijgewerkt.",
-      "body": "Vanaf nu meten we de prestaties om problemen en langzame pagina's te vinden. Je kunt je afmelden in het <t1>Privacybeleid</t1>."
-    },
-    "requestFailed": {
-      "title": "Er is iets fout gegaan.",
-      "body": "Mocht dit blijven gebeuren, vermeld dan deze referentie wanneer u het probleem rapporteert:"
-    },
-    "readOnly": {
-      "title": "Alleen-lezen modus.",
-      "body": "Alles kan nog bekeken worden, maar wijzigingen zoals instellingen opslaan of inloggen zijn momenteel niet mogelijk."
-    },
-    "nav": {
-      "menu": "Menu",
-      "botSettings": "App-instellingen",
-      "profile": "Profiel",
-      "api": "API",
-      "legal": "Juridische informatie",
-      "analytics": "Statistieken"
-    },
-    "sidebar": {
-      "inputSettings": {
-        "title": "Invoerinstellingen",
-        "naturalLanguageInput": {
-          "label": "@time invoerveld",
-          "description": "Maak het mogelijk om de geselecteerde tijdstempel te manipuleren met natuurlijke taal (bijv. \"over 5 uur\") via een extra vrije tekstinvoer. Vergelijkbaar met de nieuwe Discord @time tag. Slechts een beperkt aantal talen wordt ondersteund."
+    "analytics": {
+        "heading": "Paginaweergave statistieken",
+        "description": "{count, plural, one {Deze pagina bevat basisstatistieken (zowel opgeslagen als weergegeven zonder persoonlijk identificeerbare details) voor totale paginaweergaven in de app van de laatste dag.} other {Deze pagina bevat basisstatistieken (zowel opgeslagen en weergegeven zonder persoonlijk identificeerbare details) voor totale paginaweergaven in de app in de laatste # dagen.}}",
+        "collectionMethod": "De gegevens worden aan de serverkant verzameld, op basis van reacties die naar een beperkte set pagina's worden gestuurd. De bekeken pagina's worden individueel geregistreerd, maar dagelijks verzameld door een achtergrondproces.",
+        "lastUpdated": "De informatie op deze pagina wordt voor een korte periode in de cache geplaatst om de belasting van de server te verminderen. De gegevens zijn voor het laatst bijgewerkt op <t1></t1>.",
+        "charts": {
+            "dailyTotal": "Totaal aantal pagina weergaven per dag",
+            "breakdown": "Opgesplitste pagina weergaves",
+            "byPage": "Per pagina",
+            "byLanguage": "Per taal"
         },
-        "customDateInput": {
-          "label": "Aangepaste datum input",
-          "description": "Vervang de standaard datum input door een aangepaste variant."
-        },
-        "customTimeInput": {
-          "label": "Aangepaste tijd input",
-          "description": "Vervang de standaard tijd input door een aangepaste variant. Dit is vooral handig als je problemen hebt met het selecteren van de tijd op mobiele apparaten."
-        },
-        "separateInputs": {
-          "label": "Gescheiden inputs",
-          "description": "Toon twee gescheiden inputs voor datum en tijd in plaats van één gecombineerde (sommige browsers ondersteunen de gecombineerde input niet)"
-        },
-        "flatUi": {
-          "label": "Platte interface gebruiken",
-          "description": "Zet schaduw- en hoogte effecten uit op inputs en knoppen"
-        },
-        "timezoneStickyHeaders": {
-          "label": "Kopteksten voor groepen van tijdzones",
-          "description": "Laat kopteksten zien voor groepen van tijdzones (bijv. \"America\" of \"Europe\") in het dropdown selectiemenu van de tijdzones."
-        },
-        "hourCycle": {
-          "label": "Tijdnotatie",
-          "description": "Wijzig de manier hoe tijd is weergegeven in de gehele app, inclusief het tijdinvoer veld en voorbeeld resultaten.",
-          "options": {
-            "default": "Taal standaard",
-            "h12": "12-uurs",
-            "h24": "24-uurs"
-          }
-        },
-        "firstDayOfWeek": {
-          "label": "Eerste dag van de week",
-          "description": "Verander welke dag moet worden beschouwd als de eerste dag van de week in de kalender van de aangepaste datuminvoer.",
-          "options": {
-            "default": "Taal standaard"
-          }
-        },
-        "advancedSettings": "Geavanceerde input instellingen"
-      },
-      "timeSync": {
-        "title": "Tijdsynchronisatie",
-        "status": {
-          "syncing": "Uw systeemklok wordt momenteel gesynchroniseerd met onze servers. Een moment geduld a.u.b.",
-          "accurate": "Uw systeemklok is accuraat.",
-          "potentiallyWrong": "Het kan zijn dat uw systeemklok fout is.",
-          "value": "Het verschil tussen uw lokale tijd en de servertijd is {offset}."
-        },
-        "details": "Details",
-        "syncButtonLabel": "Synchroniseer",
-        "roundTripDuration": "Heen-en-terugtijd",
-        "t0": "De tijdstempel van de client op het moment van het verzenden van het verzoek",
-        "t1": "De tijdstempel van de server bij ontvangst van het verzoek",
-        "t2": "De tijdstempel van de server bij het verzenden van de respons",
-        "t3": "De tijdstempel van de client bij ontvangst van de respons",
-        "timestampValue": "{value} s",
-        "offsetAmount": "{offset} ms",
-        "networkOffsetCell": "Gedetecteerd verschil (via Netwerk)"
-      },
-      "localSettings": {
-        "title": "Lokale Instellingen"
-      },
-      "credits": {
-        "title": "Met dank aan",
-        "developedBy": "Ontwikkeld door <t1></t1>",
-        "using": "Met behulp van <t1></t1>",
-        "fontAwesomeFree": "Font Awesome Free",
-        "laravel": "Laravel",
-        "vueJs": "Vue.js",
-        "dateFns": "date-fns",
-        "vueTippy": "VueTippy",
-        "chrono": "chrono",
-        "hammerTimeCss": "HammerTimeCSS",
-        "translatedBy": "Vertalingen door <t1></t1>",
-        "openSourceSoftware": "Open-source software",
-        "viewSourceCode": "Bekijk de source code",
-        "notAffiliated": "Dit project is niet geassocieerd met Discord.",
-        "status": "Servicestatus"
-      },
-      "themeButton": {
-        "dark": "Donker Thema",
-        "light": "Licht Thema",
-        "system": "Systeemthema gebruiken"
-      }
-    },
-    "designEditor": {
-      "title": "Ontwerp-editor",
-      "description": "U kunt veel aspecten van het uiterlijk van de website aanpassen met behulp van de invoervelden in de onderstaande tabel. Variabelenamen zijn gebaseerd op identificatoren in de code en kunnen daarom niet worden vertaald. Waarden worden teruggezet bij het vernieuwen van de pagina.",
-      "designPageLink": "Ontwerp Pagina",
-      "exportInfo": "U kunt uw aanpassingen exporteren naar een UserStyle-bestand, dat kan worden gebruikt met een extensie zoals <t1>Stylus</t1> om het uiterlijk van de app permanent aan te passen. Houd er echter rekening mee dat deze variabelen op elk moment kunnen veranderen, waardoor u uw aangepaste stijlen handmatig moet bijwerken.",
-      "export": "Exporteren als UserStyle",
-      "variableColumnHeader": "CSS Variabele",
-      "valueColumnHeader": "Waarde"
-    }
-  },
-  "legal": {
-    "translations": {
-      "title": "Vertaalde inhoud",
-      "text": "Dit project bevat vertalingen van vrijwillige vertalers en andere leden van de community. Deze vertalingen zijn gemaakt voor gebruiksgemak en zijn mogelijk niet altijd up-to-date. De <t1>originele taal</t1> van deze pagina wordt altijd als geldig beschouwd."
-    },
-    "lastUpdated": "Laatst bijgewerkt op: <t1></t1>",
-    "privacy": {
-      "heading": "Privacybeleid",
-      "operator": "<t0></t0> (\"ons\", \"wij\", \"onze\", of \"ontwikkelaar\") beheert de HammerTime website (de \"site\"), en HammerTimeBot (de \"Bot\", of \"App\"), gezamenlijk het HammerTime Project (het \"Project\"). Deze pagina informeert u over ons beleid betreffende het verzamelen, gebruiken en openbaar maken van Persoonlijke Informatie die wij ontvangen van gebruikers van het Project (\"u\", \"Gebruiker\", of gezamenlijk \"Gebruikers\").",
-      "notAffiliated": "Hoewel de naam \"HammerTime\" (\"Projectnaam\") is afgeleid van de voormalige naam \"Hammer & Chisel\" van Discord, Inc. (\"Discord\") <t1></t1> is het project op geen enkele manier verbonden met Discord, noch met M.C. Hammer, wiens lied<t3></t3> deze zin prominent bevat. De ontwikkelaar heeft geen handelsmerk of auteursrecht van de Projectnaam.",
-      "infoCollection": {
-        "heading": "Verzamelen en gebruiken van informatie",
-        "pii": "Tijdens het gebruik van det Project vragen of moedigen wij u niet aan om ons enige Persoonlijk Identificeerbare Informatie (\"PII\", \"Persoonlijke Informatie\") te verstrekken die gebruikt kan worden om u als individu te identificeren. PII kan bestaan uit, maar is niet beperkt tot: uw naam, geboortedatum, nationale indentificatienummers, locatie, telefoonnummer.",
-        "auth": "Aanmelden gebeurt met behulp van Discord's OAuth 2 API (\"API\") die ook beveiligd is met HTTPS. Tijdens het OAuth-verificatieproces ontangt onze site niet de gebruikersnaam of het wachtwoord, maar alleen een token dat kan worden gebruikt om de identiteit van de gebruiker te verifiëren met behulp van deze API. Voor prestatieredenen slaan wij de door de API verstrekte basisinformatie (gebruikers-ID, huidige gebruikersnaam, weergavenaam, avater-link) lokaal op.",
-        "removal": "Deze gegevens worden niet automatisch uit onze database verwijderd wanneer u uw Discord-account deactiveert; neem daarom contact met ons op als u wilt dat uw gegevens worden verwijderd."
-      },
-      "logData": {
-        "heading": "Logdata",
-        "browserInfo": "Wij verzamelen informatie die uw browser verstuurt telkens wanneer u onze website bezoekt (loggegevens). Deze loggegevens kunnen onder meer bestaan uit informatie zoals het IP-adres van up computer, het besturingssysteem, het type browser, de borwserversie, de pagina's van onze website die u bezoekt en de tijd en datum van uw bezoek.",
-        "thirdParty": "Deze loggegevens worden uitsluitend op onze server opgeslagen en worden niet met derden gedeeld. Loggegevens worden gebruikt door diagnostische doeleinden en worden, indien daar uitdrukkelijk om wordt verzocht, aan wetshandhavingsinstanties verstrekt. Ze worden maximaal 14 dagen bewaard en daarna verwijderd.",
-        "debugging": "De bot kan interacties van gebruikers ontvangen via de Discord-client, waaronder slash-opdrachten en contextmenupopodrachten (actie, command of gezamenlijk opdrachten). Slash-opdrachten kunnen bovendien worden uitgevoerd met door de gebruiker opgegeven gestructureerde sleutel-waardeparen (opties). De bot registreert de uitvoering van commando's ten behoeve van foutopsoring, namelijk: de Discord-gebruikersnaam en de Sowflake-identificatie (ID) van de gebruiker die het commando heeft uitgevoerd, de naam van het commando (inclusief alle opties) en de ID van de server waarop het commando is uitgevoerd. Deze gegevens worden maximaal 30 dagen opgeslagen op de projectserver en zijn uitsluitend toegankelijk voor de ontwikkelaar.",
-        "noPii": "Bij het uitvoeren van opdrachten dient u te vermijden dat u persoonlijke gegevens opneemt. Bepaalde gegevens kunnen nog steeds in ons applicatielogboek worden bewaard; neem daarom contact met ons op via de methoden die aan het einde van dit document worden beschreven om ons op de hoogte te stellen indien onze tussenkomst vereist is."
-      },
-      "performance": {
-        "heading": "Prestatie monitoring",
-        "intro": "Om fouten en trage pagina’s op te sporen, registreren wij prestatiegegevens: dit zijn korte verslagen van de manier waarop een verzoek aan de website is verwerkt.",
-        "serverTraces": "Een trace van een verzoek aan de website bevat het adres van de opgevraagde pagina (inclusief de bijbehorende query-string), het browsertype (user agent), tijdstippen, de structuur van de betrokken databasequery’s (waarin identificatiegegevens van records kunnen voorkomen) en of het verzoek afkomstig was van een ingelogde gebruiker (maar niet welke). De waarden van queryparameters die op inloggegevens lijken (zoals codes, tokens en sleutels) worden voordat ze worden opgeslagen vervangen, en IP-adressen worden niet in de logbestanden opgenomen.",
-        "legalBasis": "Wij doen dit op grond van ons gerechtvaardigd belang om de website goed en snel te laten functioneren (<t1>Artikel 6, lid 1, onder f), van de AVG</t1>).",
-        "reporting": "Wanneer een verzoek mislukt, wordt de referentie (trace-ID) van de bijbehorende trace in een melding weergegeven, zodat u deze kunt vermelden wanneer u het probleem meldt.",
-        "retention": "Traces worden voor 14 dagen bewaard en vervolgens automatisch verwijderd. Ze worden uitsluitend op onze eigen server opgeslagen, kunnen alleen door de ontwikkelaar worden ingezien en worden niet met derden gedeeld. Aangezien individuele traces niet kunnen worden verwijderd voordat hun bewaartermijn is verstreken, wordt een verzoek tot verwijdering ingewilligd op het moment dat de bewaartermijn afloopt."
-      },
-      "optOut": {
-        "heading": "Afmelden voor prestatiebewaking",
-        "intro": "U kunt zich te allen tijde afmelden voor prestatiebewaking via het onderstaande formulier. Zolang u bent afgemeld, worden er geen prestatiegegevens van uw bezoeken op onze server vastgelegd.",
-        "cookie": "Uw keuze wordt opgeslagen in een cookie op uw apparaat. De geldigheidsduur ervan wordt telkens verlengd wanneer u een pagina van de website opent terwijl u zich hebt afgemeld, het wissen van uw cookies leidt tot het verwijderen van uw keuze.",
-        "cookieLongest": "De cookie staat op uw apparaat voor de maximale tijd die uw browser toestaat.",
-        "cookieExpiry": "De cookie staat op uw apparaat voor de maximale tijd die uw browser toestaat, wat betekend dat het verloopt <t1></t1>/.",
-        "label": "Leg geen prestatiegegevens van mijn bezoeken vast",
-        "statusOptedOut": "Op dit apparaat hebt u zich momenteel afgemeld.",
-        "statusNotOptedOut": "U hebt zich op dit apparaat momenteel niet afgemeld.",
-        "saved": "Uw keuze is opgeslagen."
-      },
-      "telemetry": {
-        "heading": "Telemetrie en statistieken",
-        "statsCollection": "Om het gebruik van de bot te evalueren en op basis daarvan beslissingen over de ontwikkeling te nemen (bijvoorbeeld het toevoegen of verwijderen van functies), kan een specifieke set gegevens over commando's en het gebruik daarvan worden verzameld (telemetrie). Telemetriegegevens beperken zich tot welke opdracht en opties zijn gebruikt en wanneer deze zijn gebruikt, zonder enige identificerende informatie (deze gegevens bevatten dus nooit server- of gebruikers-ID's, noch door de gebruiker opgegeven waarden, en zijn volledig anoniem). Telemetriegegevens worden voor onbepaalde tijd opgeslagen en de daaruit afgeleide statistieken zijn bedoeld om in geagregeerde vorm openbaar te worden weergegeven en gedeeld.",
-        "telemetryOptOut": "Door gebruik te maken van het Project gaan gebruikers automatisch akkoord met het verzamelen van telemetriegegevens. Indien een gebruiker zich wil afmelden voor het verzamelen van telemetriegegevens, kan hij of zij zijn of haar voorkeur aangeven via de optie op de <t1></t1> pagina."
-      },
-      "cookies": {
-        "heading": "Cookies",
-        "intro": "Cookies zijn bestanden met een kleine hoeveelheid aan gegevens. Cookies worden vanaf een website naar uw browser gestuurd en opgeslagen op de harde schijf van up computer.",
-        "disable": "We gebruiken \"cookies\" om informatie op te slaan. Je kan je zoekmachine aanpassen om geen cookies op te slaan of om een melding te ontvangen wanneer ze worden gebruikt. Maar als je de cookies niet accepteert, is er een mogelijkheid dat je sommige delen van de website niet kan gebruiken.",
-        "optOut": "Indien u zich afmeldt voor prestatiebewaking, wordt er een cookie op uw apparaat opgeslagen waarin uw keuze wordt vastgelegd, en dit wordt opgeslagen voor de maximale periode die uw browser toestaat, aangezien de geldigheidsduur ervan telkens wordt verlengd wanneer u een pagina van de website opent.",
-        "session": "Voor ingelogde gebruikers wordt er een blijvende cookie gebruikt om de ingelogde status in browsersessies gedurende 30 dagen te onthouden. Als u niet meer wil herinnerd worden, kunt u zich afmelden of de door onze Site Ingestelde cookies wissen."
-      },
-      "rights": {
-        "heading": "Uw rechten",
-        "intro": "U heeft het recht om ons te vragen om een kopie van de persoonlijke gegevens die wij over u bewaren, om het te laten corrigeren of wissen, om de verwerking ervan te beperken en om het in draagbare vorm te ontvangen. Om deze rechten te gebruiken, neem contact met ons op via de methoden die aan het eind van dit document beschreven zijn.",
-        "complaint": "U hebt tevens het recht om een klacht in te dienen bij een toezichthoudende autoriteit voor gegevensbescherming, bijvoorbeeld in het land waar u woont of werkt. Op de website van het <t1>Europees Comité voor gegevensbescherming</t1> vindt u een overzicht van de autoriteiten van de EU-lidstaten."
-      },
-      "objection": {
-        "heading": "Recht van bezwaar",
-        "text": "Wanneer wij uw persoonsgegevens verwerken op basis van onze gerechtvaardigde belangen, waaronder prestatiebewaking, heeft u het recht om te allen tijde bezwaar te maken op grond van redenen die verband houden met uw specifieke situatie. U kunt dit doen door u af te melden voor prestatiebewaking (zie hierboven), of door contact met ons op te nemen."
-      },
-      "security": {
-        "heading": "Beveiliging",
-        "noGuarantee": "De beveiliging van uw persoonlijke informatie is belangrijk voor ons, maar onthoud dat er geen manier van overdracht via het internet of methode van elektronische opslag 100% veilig is. Terwijl we ernaar streven om commercieel aanvaardbare middelen te gebruiken om uw persoonlijke gegevens te beschermen persoonlijke informatie te beschermen, kunnen wij geen absolute veiligheid ervan garanderen.",
-        "httpsCloudFlare": "De site maakt gebruik van HTTPS met moderne TLS-versleutelingssuites om de integriteit en veilige overdracht van gegevens tussen de browser en onze site te beschermen. We maken echter gebruik van de reverse proxy-service van CloudFlare, wat betekent dat een deel van de gegevens die naar onze site worden verzonden, via hun servers loopt. CloudFlare hanteert een eigen <t1>privacybeleid</t1>.",
-        "breachNotify": "In het geval van een inbreuk op de beveiliging zullen alle gebruikers binnen de 24 uur na de ontdekking hiervan op de hoogte worden gesteld via een bericht op deze website, in antwoorden die door de bot zijn geplaatst en via een aankondiging in de Discord ondersteuningsserver van de bot."
-      }
-    },
-    "terms": {
-      "heading": "Voorwaarden",
-      "license": "Alle broncodes van het project wordt aangeboden op GitHub zoals het is, zonder enige garantie of aansprakelijkheid. Voor de licentievoorwaarden, kunt u kijken naar <t1>MIT licentie</t1>, waarvan een kopie te vinden is in elke repository. De voorwaarden hieronder zijn van toepassing op de versie van het project gehost door de ontwikkelaar (\"Instance\") en de beperkingen die hierin opgeleg worden moeten niet behandeld worden als beperkingen op het gebruik van de project broncode.",
-      "noAbuse": "U mag geen automatiseringen instellen om herhaaldelijk opdrachten uit te voeren via de Instance. Deze Bot is niet bedoeld voor gebruik door geautomatiseerde tools, zoals andere bots, of andere software die is ontworpen om legitieme gebruikersactiviteiten na te bootsen. In plaats van te vertrouwen op de uitvoer van onze Bot voor automatiseringsdoeleinden, raadpleegt u de documentatie van de programmeertaal die uw bot gebruikt over het genereren en manipuleren van UNIX-tijdstempels.",
-      "fuckWeb3": "Deze Instantie zal niet worden gebruikt om te helpen bij het proces van het trainen van generatieve AI-modellen, noch om te helpen bij gebeurtenissen en/of transacties met betrekking tot niet-fungibele tokens (\"NFT's\") of enige vorm van cryptocurrency (bijv. Ethereum, Bitcoin).",
-      "accessRevocation": "Uw toegang tot  de Instantie kan worden ingetrokken om welke reden dan ook (inclusief geen reden) naar goeddunken van de Ontwikkelaar. Redenen kunner zijn maar zijn niet gelimiteerd tot: schending van deze voorwaarden, opzettelijk misbruik van de functies van de Instantie, bedreigingen met geweld tegen de Ontwikkelaar of een van de Projectmedewerkers, gebruik van de Instantie voor kwaadwillige doeleinden."
-    },
-    "changes": {
-      "heading": "Wijzigingen & herzieningen",
-      "effectiveFrom": "De Algemene voorwaarden en het Privacybeleid, gezmanlijk de \"Documenten\", zijn van kracht vanaf de datum waarop ze voor het laatst zijn bijgewerkt en blijven van kracht, behalve met betrekking tot eventuele toekomstige wijzigingen in de bepalingen, die onmiddelijk van kracht zijn nadat ze op deze pagina zijn geplaatst.",
-      "rightToChange": "Wij behouden het recht om deze Documenten ten alle tijde bij te werken of te wijzigen en u dient deze pagina regelmatig te controleren. Als u het Project blijft gebruiken nadat wij wijzigingen aan de Documenten op deze pagina hebben geplaatst, betekent dit dat u de wijzigingen erkent en ermee instemt u er aan te houden en gebonden te zijn door de gewijzigde Documenten.",
-      "willNotify": "Indien wij wezenlijke wijzigingen aanbrengen in deze documenten, zullen wij u hiervan op de hoogte stellen door een opvallende mededeling op onze website te plaatsen, die tot twee weken na de update zichtbaar blijft (tenzij u deze eerder wegklikt), en door een aankondiging te plaatsen op de Discord-ondersteuningsserver van de bot."
-    },
-    "contact": {
-      "heading": "Contacteer ons",
-      "whereToContact": "Als u vragen heeft over deze Documenten of wilt vragen om een van de PII die wij opslaan te verwijderen, naam dan contact met ons op via <t1>de Discord server van de Bot</t1> of via een van de methoden die op <t3>de website van de Ontwikkelaar</t3> vermeld staan."
-    }
-  },
-  "profile": {
-    "title": "Profiel",
-    "intro": "De profielpagina laat u toe om uw accountinformatie te beheren die specifiek betrekking heeft op de website. Als u op zoek bent naar waar u de standaardinstellingen en andere instellingen voor de Discordapp kunt wijzigen, ga naar de pagina voor <t1>App-instellingen</t1>.",
-    "information": {
-      "heading": "Profielinformatie",
-      "description": "Werk uw accounts profielinformatie bij.",
-      "displayName": "Weergavenaam",
-      "hiddenFormats": "Verberg formaten",
-      "saveSuccess": "Uw profiel is succesvol bijgewerkt."
-    },
-    "accounts": {
-      "heading": "Gekoppelde accounts",
-      "description": "Je kunt meerdere accounts koppelen aan je HammerTime account om ze allemaal op één plek te kunnen beheren. De hier getoonde gebruikersinformatie wordt bij het laden van deze pagina hoogstens één keer per uur automatisch bijgewerkt.",
-      "discord": "Discord Accounts",
-      "crowdin": "Crowdin Accounts",
-      "noConnectedAccounts": "Er zijn op het moment geen accounts verbonden",
-      "linkAdditional": {
-        "heading": "Extra accounts koppelen",
-        "description": "Gebruik de onderstaande knoppen om extra accounts aan je huidige HammerTime-account te koppelen.",
-        "discord": {
-          "description": "Als je profielfoto of naam veranderd is, kun je deze ook gebruiken om die informatie bij te werken voor een al gelinkte Discord-account.",
-          "authorize": "Discord account autoriseren"
-        },
-        "crowdin": {
-          "description": "Indien u een vertaler bent voor het project, kunt u door uw Crowdin account te koppelen zelf bepalen hoe uw naam in de vertaalvermeldingen wordt weergegeven. Dit dient bovendien als een externe verificatie dat deze accounts van u zijn, mocht u lid worden van de Discord-server van het project.",
-          "authorize": "Crowdin account autoriseren"
+        "values": {
+            "unknown": "Onbekend"
         }
-      }
     },
-    "apiKeys": {
-      "heading": "API-sleutels",
-      "description": "API-sleutels laten programma's tijdstempels genereren en de app instellingen van één van je gekoppelde Discord-accounts wijzigen. Ze volgen de instellingen van het account op dezelfde manier als de app commando's het doen.",
-      "none": "Je hebt nog geen API-sleutels aangemaakt.",
-      "limitReached": "Je kan maximaal {max} API-sleutels hebben, verwijder er één om een andere te creëren.",
-      "newKey": {
-        "heading": "Je nieuwe API-sleutel \"{name}\"",
-        "warning": "Kopieer het nu, het zal niet meer getoond worden. Iedereen met deze sleutel kan optreden als het Discord account waarvoor het is gemaakt, binnen de permissies die je het hebt gegeven."
-      },
-      "create": {
-        "heading": "Maak een API-sleutel",
-        "name": "Naam",
-        "namePlaceholder": "Waar zal het voor gebruikt worden?",
-        "account": "Treed op als Discord account",
-        "scopes": "Rechten",
-        "expiry": "Verloopt",
-        "neverExpires": "Nooit",
-        "expiresInDays": "{count, plural, one {# dag} other {# dagen}}",
-        "submit": "Maak sleutel"
-      },
-      "scopes": {
-        "timestamps:create": "Genereer tijdstempels",
-        "settings:read": "Lees de app instellingen",
-        "settings:write": "Wijzig de app instellingen"
-      },
-      "list": {
-        "actsAs": "Treed op als: {accountName}",
-        "createdAt": "Aangemaakt: {createdAt}",
-        "lastUsedAt": "Laatst gebruikt: {lastUsedAt}",
-        "neverUsed": "Nooit gebruikt",
-        "expiresAt": "Verloopt: {expiresAt}",
-        "expired": "Verlopen",
-        "rotate": "Vernieuw",
-        "rotateConfirm": "Vernieuw \"{name}\"? Je krijgt een nieuwe sleutel met dezelfde instellingen. De huidige sleutel stopt onmiddellijk met werken.",
-        "revoke": "Intrekken",
-        "revokeConfirm": "\"{name}\" intrekken? Programma’s die hiervan gebruikmaken, zullen onmiddellijk stoppen met werken."
-      }
-    },
-    "creditOverrides": {
-      "heading": "Vertaling credits",
-      "description": "Stel zelf in hoe u wordt vermeld in de vertaalvermeldingen voor elke taal waaraan u hebt bijgedragen.",
-      "updateMethodLabel": "Update-methode",
-      "updateMethodDescription": "Bij het overnemen uit een andere taal is geen handmatige controle vereist",
-      "updateMethodCopyLabel": "Kopieer van een andere taal",
-      "updateMethodEditLabel": "Geef afzonderlijke waarden op",
-      "creditSourceLanguage": "Taal waaruit je wilt kopiëren",
-      "displayName": "Weergavenaam",
-      "avatarProvider": "Avatar",
-      "avatarProviders": {
-        "discord": "Discord",
-        "gravatar": "Gravatar",
-        "libravatar": "Libravatar",
-        "crowdin": "Crowdin"
-      },
-      "gravatarEmail": "E-mailadres",
-      "gravatarDescription": "<t1>Via Gravatar</t1> kunt u één enkele avatar gebruiken op meerdere websites die deze functie ondersteunen. Uw e-mailadres wordt opgeslagen als een MD5-hash.",
-      "libravatarDescription": "<t1>Libravatar</t1> is een gratis en open-source alternatief voor Gravatar waarmee je een avatar kunt gebruiken op meerdere websites die dit ondersteunen. Je e-mailadres wordt opgeslagen als een MD5 hash.",
-      "avatarAccount": "Account",
-      "url": "Link",
-      "visibility": "Zichtbaarheid",
-      "submit": "Indienen voor goedkeuring",
-      "saveSuccess": "Ingediend voor goedkeuring",
-      "saveHideSuccess": "Zichtbaarheid bijgewerkt",
-      "copySuccess": "Credits gekopieerd",
-      "cancel": "Annuleer wijzigingen",
-      "statusPrefix": "Status",
-      "status": {
-        "approved": "Goedgekeurd",
-        "inReview": "In behandeling",
-        "rejected": "Afgewezen"
-      },
-      "currentlyApproved": "Momenteel goedgekeurde waarden",
-      "reApprovalWarning": "Als u iets anders dan de zichtbaarheid wijzigt, is een handmatige beoordeling vereist. U kunt het beoordelingsverzoek op elk moment vanaf deze pagina intrekken.",
-      "deleteOverride": "Overschrijving ongedaan maken",
-      "deleteOverrideConfirm": "Weet u zeker dat u uw aangepaste vertaalcredits wilt verwijderen? Uw invoer wordt dan teruggezet naar de standaardgegevens van Crowdin.",
-      "approvedValues": {
-        "displayName": "Naam",
-        "avatarProvider": "Avatar provider",
-        "avatarId": "Avatar-ID",
-        "url": "Profiel-URL",
-        "visible": "Zichtbaar",
-        "hidden": "Verborgen"
-      }
-    },
-    "deletion": {
-      "heading": "Account verwijderen",
-      "description": "Zodra je account wordt verwijderd, worden al je gegevens permanent verwijderd. Download voordat je je account verwijdert eerst de gegevens die je wil bewaren.",
-      "deleteButton": "Account verwijderen",
-      "confirmDialog": {
-        "header": "Weet je zeker dat je je account wilt verwijderen?",
-        "body": "Zodra je account is verwijderd, worden alle gegevens permanent verwijderd."
-      }
-    }
-  },
-  "timestampPicker": {
-    "howTo": "Kies een datum, kopieer de gewenste tijdsaanduiding van de {syntaxColName} kolom en plak deze dan ergens in een chatbericht. Het resultaat zal een dynamische tijdsaanduiding zijn die voor iedereen anders wordt weergegeven, gebaseerd op hun eigen tijdzone.",
-    "picker": {
-      "label": {
-        "date": "Datum",
-        "time": "Tijd",
-        "dateAndTime": "Datum en tijd",
-        "timezone": "Tijdzone",
-        "naturalLanguageInput": "@time invoer",
-        "modeOffset": "Absoluut tijdsverschil",
-        "modeZoneName": "Tijdzone Naam"
-      },
-      "button": {
-        "jumpToToday": "Ga naar huidige maand",
-        "contextRange": "<t0></t0>–<t2></t2>"
-      },
-      "tooltip": {
-        "setToCurrent": "Zet naar huidige tijd",
-        "lock": "Tijdsaanduiding vergrendelen via de URL",
-        "unlock": "Tijdsaanduiding ontgrendelen",
-        "previousYear": "Vorig jaar",
-        "previousMonth": "Vorige maand",
-        "previousDecade": "Vorige decennium",
-        "nextMonth": "Volgende maand",
-        "nextYear": "Volgend jaar",
-        "nextDecade": "Volgende decennium"
-      },
-      "validation": {
-        "naturalLanguageParseError": "Natuurlijke taalinvoer kon niet worden verwerkt"
-      }
-    },
-    "table": {
-      "syntaxColumn": "Chat syntaxis",
-      "resultColumn": "Voorbeeld resultaat",
-      "editFormats": "Pas de indeling aan",
-      "resetFormats": "Herstel naar standaard",
-      "hideFormat": "Verberg deze indeling",
-      "showFormat": "Laat deze indeling zien",
-      "unhideInProfile": "Verberg in profiel instellingen"
-    },
-    "faq": {
-      "title": "Meest gestelde vragen",
-      "description": "Dit gebied is alleen in het Engels voor nu, en de inhoud is zwaar gebaseerd op content van <t1>onze Discord server</t1>. Sommige linkjes kunnen niet werken zoals verwacht ten zij je een lid ervan bent."
-    },
-    "usefulLinks": {
-      "lead": "Dit is mogelijk ook handig:",
-      "server": {
-        "header": "Officiële HammerTime server",
-        "p": "Bespreek de website, test de syntaxis en stel nieuwe functies voor"
-      },
-      "bot": {
-        "header": "HammerTime App",
-        "p": "Genereer tijdstempels in Discord door middel van slash-opdrachten"
-      },
-      "oldSite": {
-        "header": "HammerTime Oude Website",
-        "p": "De oude website van dit project. Beschikbaar tot anders wordt vermeld"
-      },
-      "textColor": {
-        "header": "Rebane's <t1>gekleurde</t1> tekst generator",
-        "p": "Een eenvoudige app die gekleurde Discord-berichten maakt met behulp van ANSI-kleurcodes"
-      },
-      "subreddit": {
-        "p": "De community die wekelijkse uitdagingen organiseert voor een ondergewaardeerde race-game die de inspiratie vormde voor dit project"
-      },
-      "competitors": {
-        "lead": {
-          "p1": "Wist u dat HammerTime niet de enige tool is voor het genereren van tijdstempels?",
-          "p2": "Misschien wilt u deze andere Discord-tijdstempel generatoren eens bekijken om er een te vinden die het beste bij u past:"
+    "api": {
+        "heading": "API Toegang",
+        "description": "Genereer tijdstempels en verander app instellingen vanuit je eigen programma. Elk eindpunt komt overeen met een app commando. Verzoeken volgen de instellingen van het Discord account waarvoor de sleutel gemaakt is.",
+        "overview": {
+            "baseUrl": "Basis-URL",
+            "reference": "Interactieve referentie",
+            "spec": "OpenAPI specificaties"
+        },
+        "keys": {
+            "loginPrompt": "Log in om API-sleutels aan te maken. De sleutels gedragen zich als een Discord account wat aan je profiel is gelinkt."
+        },
+        "usage": {
+            "heading": "Gebruik de API",
+            "authentication": "Stuur je sleutel als bearer token in de Authorization header van elk verzoek.",
+            "example": "Dit retourneert de tijdstempel voor 18.30 uur vandaag in de door u opgeslagen tijdzone. De sleutel in de voorbeelden is verzonnen; gebruik uw eigen sleutel:",
+            "limits": "Aanvragen worden beperkt per sleutel. De RateLimit headers van elk antwoord vertelt je waar je staat, en een 429 antwoord komt met een Retry-After header.",
+            "statistics": "Runs worden op dezelfde manier geteld als app-commandos. In het antwoord wordt vermeld om welke run het ging, tenzij je de telemetrie in de app-instellingen hebt uitgeschakeld."
+        },
+        "permissions": {
+            "heading": "Rechten",
+            "description": "Een sleutel heeft de rechten waarmee het is gemaakt en de rest van deze pagina verwijst naar hen door middel van deze codes.",
+            "me": "Elke sleutel kan <t1></t1> aanroepen om te achterhalen welke rechten hij heeft, ongeacht de bijbehorende rechten.",
+            "columns": {
+                "permission": "Rechten",
+                "allows": "Staat toe"
+            },
+            "scopes": {
+                "timestamps:create": "Het genereren van tijdstempels met behulp van de tijdstempel-endpoints en MCP-tools, waarbij de sleutel optreedt als het verbonden Discord-account.",
+                "settings:read": "Lees de app instellingen van dat account.",
+                "settings:write": "Wijzig de app instellingen van dat account, alleen de velden die worden verzonden."
+            }
+        },
+        "reference": {
+            "heading": "Endpoint referentie",
+            "description": "Elk eindpunt met de velden die het vereist en de antwoorden die het geeft. Dit wordt ontleend aan de OpenAPI-specificatie van de API-server, zodat het altijd overeenkomt met de versie die momenteel in gebruik is.",
+            "errors": "Fouten",
+            "errorsDescription": "Elke foutmelding bevat deze inhoud. De statuscode geeft aan om wat voor soort fout het gaat, en `error.code` geeft de precieze oorzaak aan.",
+            "optional": "optioneel",
+            "unavailable": "De referentie kan op dit moment niet worden geladen. De interactieve referentie bevat dezelfde informatie.",
+            "permission": "Rechten",
+            "anyKey": "Elke geldige sleutel",
+            "noKey": "Geen sleutel nodig",
+            "requestBody": "Request body (JSON)",
+            "responses": "Reacties",
+            "nullable": "Can be null"
+        },
+        "mcp": {
+            "heading": "Gebruik van de MCP-server",
+            "description": "De MCP-server maakt gebruik van het Streamable HTTP-transport en dezelfde sleutels. De server biedt één tool per opdracht plus instellingen, en uitsluitend de tools waarvoor de machtigingen van uw sleutel toestemming toe verlenen.",
+            "url": "Server URL",
+            "placeholderKey": "De sleutel in de onderstaande voorbeelden is verzonnen; deze werkt niet. Vervang deze door één van uw eigen sleutels.",
+            "claudeCode": "Voeg het toe aan Claude Code met:",
+            "otherClients": "Andere clients gebruiken een vergelijkbare configuratie, met de URL en een Authorization header:"
         }
-      }
+    },
+    "botInfo": {
+        "heading": "Discord app",
+        "description": "Met de HammerTime App kun je makkelijk tijdstempel codes genereren en kopiëren. Allemaal vanuit de Discord gebruikersinterface door middel van slash- en context menu commands.",
+        "customizeSettingsGuest": "Sommige functies kunnen ook worden aangepast door <t1>in te loggen</t1> en de <t3>App instellingen</t3> pagina te bezoeken (of klik op je gebruikersnaam in de sidebar).",
+        "customizeSettingsAuthenticated": "Sommige functies kunnen ook worden aangepast door de <t1>App instellingen</t1> pagina te bezoeken (of klik op je gebruikersnaam in de sidebar).",
+        "addAppLead": "Voeg de app toe aan je server of account en gebruik deze wanneer je een tijdstempel nodig hebt maar je geen zin hebt om de browser te openen.",
+        "appDiscoveryLead": "De app is te vinden op de Appgids pagina van Discord:",
+        "appDiscoveryCta": "Bekijk in de Appgids",
+        "shareableLink": "Je kan ook onderstaande link met anderen delen om de app zonder omwegen toe te voegen:",
+        "webhookDeliveryStats": {
+            "title": "Webhook levertijden",
+            "description": "{count, plural, one {De app draait achter de HTTP-interacties Endpoint van Discord, wat betekent dat elk antwoord binnen een strikt tijdsbestek moet worden teruggestuurd. Hieronder staat hoe snel het heeft gereageerd en hoe vaak deze reacties het laatste uur hebben gefaald.} other {De app draait achter de HTTP-interacties Endpoint van Discord, wat betekent dat elk antwoord binnen een strikt tijdsbestek moet worden teruggestuurd. Hieronder staat hoe snel het heeft gereageerd en hoe vaak deze reacties hebben gefaald gedurende de laatste # uren.}}",
+            "noData": "Er zijn nog geen leveringsgegevens geregistreerd.",
+            "latencyChartTitle": "Reactietijd",
+            "latencyAvgLabel": "Gemiddelde",
+            "latencyP95Label": "95e percentiel",
+            "latencyMedianLabel": "Mediaan",
+            "latencyLimitLabel": "Discord reactielimiet",
+            "healthChartTitle": "App status",
+            "successRateLabel": "Succes percentage"
+        },
+        "commandsReference": {
+            "title": "Commands naslagwerk",
+            "description": "Hieronder vind je een lijst met alle commands en bijhorende opties. Ze hebben hier dezelfde omschrijving als die je ziet in Discord bij het uitvoeren van het command. Mogelijk wordt dit later uitgebreid.",
+            "commandType": "Type",
+            "commandTypeNames": {
+                "1": "slash command",
+                "2": "user context menu command",
+                "3": "bericht context menu command"
+            },
+            "totalExecutions": "Aantal keren uitgevoerd (sinds start telling)",
+            "shortDescription": "Korte omschrijving",
+            "commandOptions": "Opties",
+            "requiredOption": "Verplicht",
+            "removedOption": "Verwijderd",
+            "optionType": "Type",
+            "optionTypes": {
+                "1": "Sub-command",
+                "2": "Sub-command Group",
+                "3": "Tekst",
+                "4": "Heel getal",
+                "5": "Waar of niet waar",
+                "6": "Gebruiker",
+                "7": "Channel",
+                "8": "Role",
+                "9": "Mentionable",
+                "10": "Nummer",
+                "11": "Attachment"
+            },
+            "totalUses": "Aantal keren uitgevoerd (sinds start telling)",
+            "values": "Waarden",
+            "valuesBetween": "<t0></t0>–<t2></t2>",
+            "minValue": "Minimumwaarde",
+            "maxValue": "Maximum value",
+            "length": "Lengte",
+            "lengthBetween": "<t0></t0>–<t2></t2>",
+            "minLength": "Minimale lengte",
+            "maxLength": "Maximum length",
+            "choices": "Mogelijke waarden:",
+            "usageGraphNoData": "Geen recente gebruiksgegevens gevonden",
+            "usageSources": {
+                "discord-bot": "Discord app",
+                "api": "API",
+                "mcp": "MCP"
+            },
+            "additionalDescription": {
+                "commands": {
+                    "in": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
+                    "ago": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
+                    "add": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
+                    "subtract": "Je moet minstens één tijdonderdeel specificeren om het te veranderen",
+                    "Message Sent": "Geeft de tijdstempel voor het tijdstip waarop een bericht verstuurd is",
+                    "Message Last Edited": "Specificeer de tijd syntaxis voor de tijd wanneer een bericht laatst was aangepast",
+                    "Extract Timestamps": "Geeft een lijst weer van alle dynamische tijdstempels die in een specifiek bericht zijn gevonden"
+                }
+            }
+        }
+    },
+    "botSettings": {
+        "title": "App-instellingen",
+        "description": "Hieronder kun je je huidige instellingen zien in de HammerTime app voor elk verbonden account.",
+        "learnMore": "Niet zeker wat de app doet? Of nieuwsgierig wat hij kan doen? Bezoek de <t1>Discord App</t1> link om meer te leren.",
+        "advancedSettings": {
+            "toggleText": "Geavanceerde instellingen"
+        },
+        "defaultOption": "Standaard",
+        "fields": {
+            "timezone": {
+                "displayName": "Tijdzone"
+            },
+            "format": {
+                "displayName": "Format"
+            },
+            "formatMinimalReply": {
+                "displayName": "Preview-only antwoord bij gebruik van formaat optie"
+            },
+            "columns": {
+                "displayName": "Columns"
+            },
+            "ephemeral": {
+                "displayName": "Antwoord alleen zichtbaar voor jou"
+            },
+            "header": {
+                "displayName": "Koptekst"
+            },
+            "boldPreview": {
+                "displayName": "Voorbeeld vetgedrukt maken"
+            },
+            "defaultAtHour": {
+                "displayName": "Standaard \"{hourOptionName}\" waarde voor /{atCommandName} command"
+            },
+            "defaultAtMinute": {
+                "displayName": "Standaard \"{minuteOptionName}\" waarde voor /{atCommandName} command"
+            },
+            "defaultAtSecond": {
+                "displayName": "Standaard \"{secondOptionName}\" waarde voor /{atCommandName} command"
+            },
+            "telemetry": {
+                "displayName": "Telemetrieverzameling toestaan",
+                "explanation": "Dit is volledig optioneel en heeft geen effect op het gebruik van de bot. Zie de <t1></t1> pagina voor meer informatie."
+            },
+            "defaultAt12Hour": {
+                "displayName": "Standaard \"{hourOptionName}\" waarde voor /{at12CommandName} command"
+            }
+        },
+        "saveSuccess": "Je instellingen zijn succesvol opgeslagen."
+    },
+    "design": {
+        "title": "Ontwerptaal"
+    },
+    "global": {
+        "seoDescription": "Genereer tijdstempels voor Discord chatberichten",
+        "changeLanguage": "Wijzig taal",
+        "notFound": {
+            "heading": "Pagina Niet Gevonden",
+            "content": "Niets te zien hier.",
+            "suggestions": {
+                "heading": "Ergens naar op zoek?",
+                "description": "Hier zijn enkele pagina's die wellicht kunnen helpen:",
+                "picker": "Tijdstempel Kiezer",
+                "botInfoDescription": "Informatie over de Discord app en de beschikbare commando’s",
+                "discordCta": "Denk je dat er iets ontbreekt? Word dan lid van de Discord server en laat het ons weten.",
+                "discordButton": "Word lid van de Discord server"
+            }
+        },
+        "maintenanceMode": {
+            "heading": "Onderhoudsmodus",
+            "content": {
+                "pleaseWait": "De applicatie wordt momenteel bijgewerkt, probeer het over een paar seconden opnieuw.",
+                "joinSupportServer": "Als het probleem langer dan een paar minuten aanhoudt, laat het ons dan weten in de support server op Discord.",
+                "contactDeveloper": "Als het probleem langer dan een paar minuten aanhoudt, neem dan contact op met de ontwikkelaar."
+            },
+            "autoReload": "De pagina wordt automatisch herladen <t1></t1>",
+            "reloadButton": "Handmatig herladen",
+            "supportServerButton": "Support Server",
+            "contactDeveloperButton": "Contacteer ontwikkelaar",
+            "statusPageButton": "Status pagina"
+        },
+        "incompleteTranslations": "Vertalingen zijn onvolledig",
+        "contributeTranslations": "Draag bij",
+        "timezoneBadge": {
+            "currently": "Momenteel waargenomen",
+            "atPickedDate": "Waargenomen op de gekozen tijd",
+            "currentlyAndAtPickedDate": "Momenteel waargenomen & op de gekozen tijd"
+        },
+        "copyToClipboard": "Kopiëren naar klembord",
+        "copiedToClipboard": "Naar klembord gekopieerd!",
+        "jsDisabled": {
+            "title": "JavaScript is noodzakelijk",
+            "body": "Uw browser ondersteunt JavaScript niet of het is momenteel uitgeschakeld. Sommige browsers deactiveren JavaScript standaard om veiligheidsredenen, maar het is noodzakelijk voor de werking van deze webapplicatie. Activeer JavaScript en ververs de pagina of gebruik een andere browser."
+        },
+        "privacyUpdated": {
+            "title": "Privacybeleid bijgewerkt.",
+            "body": "Vanaf nu meten we de prestaties om problemen en langzame pagina's te vinden. Je kunt je afmelden in het <t1>Privacybeleid</t1>."
+        },
+        "requestFailed": {
+            "title": "Er is iets fout gegaan.",
+            "body": "Mocht dit blijven gebeuren, vermeld dan deze referentie wanneer u het probleem rapporteert:"
+        },
+        "readOnly": {
+            "title": "Alleen-lezen modus.",
+            "body": "Alles kan nog bekeken worden, maar wijzigingen zoals instellingen opslaan of inloggen zijn momenteel niet mogelijk."
+        },
+        "nav": {
+            "menu": "Menu",
+            "botSettings": "App-instellingen",
+            "profile": "Profiel",
+            "api": "API",
+            "legal": "Juridische informatie",
+            "analytics": "Statistieken"
+        },
+        "sidebar": {
+            "inputSettings": {
+                "title": "Invoerinstellingen",
+                "naturalLanguageInput": {
+                    "label": "@time invoerveld",
+                    "description": "Maak het mogelijk om de geselecteerde tijdstempel te manipuleren met natuurlijke taal (bijv. \"over 5 uur\") via een extra vrije tekstinvoer. Vergelijkbaar met de nieuwe Discord @time tag. Slechts een beperkt aantal talen wordt ondersteund."
+                },
+                "customDateInput": {
+                    "label": "Aangepaste datum input",
+                    "description": "Vervang de standaard datum input door een aangepaste variant."
+                },
+                "customTimeInput": {
+                    "label": "Aangepaste tijd input",
+                    "description": "Vervang de standaard tijd input door een aangepaste variant. Dit is vooral handig als je problemen hebt met het selecteren van de tijd op mobiele apparaten."
+                },
+                "separateInputs": {
+                    "label": "Gescheiden inputs",
+                    "description": "Toon twee gescheiden inputs voor datum en tijd in plaats van één gecombineerde (sommige browsers ondersteunen de gecombineerde input niet)"
+                },
+                "flatUi": {
+                    "label": "Platte interface gebruiken",
+                    "description": "Zet schaduw- en hoogte effecten uit op inputs en knoppen"
+                },
+                "timezoneStickyHeaders": {
+                    "label": "Kopteksten voor groepen van tijdzones",
+                    "description": "Laat kopteksten zien voor groepen van tijdzones (bijv. \"America\" of \"Europe\") in het dropdown selectiemenu van de tijdzones."
+                },
+                "hourCycle": {
+                    "label": "Tijdnotatie",
+                    "description": "Wijzig de manier hoe tijd is weergegeven in de gehele app, inclusief het tijdinvoer veld en voorbeeld resultaten.",
+                    "options": {
+                        "default": "Taal standaard",
+                        "h12": "12-uurs",
+                        "h24": "24-uurs"
+                    }
+                },
+                "firstDayOfWeek": {
+                    "label": "Eerste dag van de week",
+                    "description": "Verander welke dag moet worden beschouwd als de eerste dag van de week in de kalender van de aangepaste datuminvoer.",
+                    "options": {
+                        "default": "Taal standaard"
+                    }
+                },
+                "advancedSettings": "Geavanceerde input instellingen"
+            },
+            "timeSync": {
+                "title": "Tijdsynchronisatie",
+                "status": {
+                    "syncing": "Uw systeemklok wordt momenteel gesynchroniseerd met onze servers. Een moment geduld a.u.b.",
+                    "accurate": "Uw systeemklok is accuraat.",
+                    "potentiallyWrong": "Het kan zijn dat uw systeemklok fout is.",
+                    "value": "Het verschil tussen uw lokale tijd en de servertijd is {offset}."
+                },
+                "details": "Details",
+                "syncButtonLabel": "Synchroniseer",
+                "roundTripDuration": "Heen-en-terugtijd",
+                "t0": "De tijdstempel van de client op het moment van het verzenden van het verzoek",
+                "t1": "De tijdstempel van de server bij ontvangst van het verzoek",
+                "t2": "De tijdstempel van de server bij het verzenden van de respons",
+                "t3": "De tijdstempel van de client bij ontvangst van de respons",
+                "timestampValue": "{value} s",
+                "offsetAmount": "{offset} ms",
+                "networkOffsetCell": "Gedetecteerd verschil (via Netwerk)"
+            },
+            "localSettings": {
+                "title": "Lokale Instellingen"
+            },
+            "credits": {
+                "title": "Met dank aan",
+                "developedBy": "Ontwikkeld door <t1></t1>",
+                "using": "Met behulp van <t1></t1>",
+                "fontAwesomeFree": "Font Awesome Free",
+                "laravel": "Laravel",
+                "vueJs": "Vue.js",
+                "dateFns": "date-fns",
+                "vueTippy": "VueTippy",
+                "chrono": "chrono",
+                "hammerTimeCss": "HammerTimeCSS",
+                "translatedBy": "Vertalingen door <t1></t1>",
+                "openSourceSoftware": "Open-source software",
+                "viewSourceCode": "Bekijk de source code",
+                "notAffiliated": "Dit project is niet geassocieerd met Discord.",
+                "status": "Servicestatus"
+            },
+            "themeButton": {
+                "dark": "Donker Thema",
+                "light": "Licht Thema",
+                "system": "Systeemthema gebruiken"
+            }
+        },
+        "designEditor": {
+            "title": "Ontwerp-editor",
+            "description": "U kunt veel aspecten van het uiterlijk van de website aanpassen met behulp van de invoervelden in de onderstaande tabel. Variabelenamen zijn gebaseerd op identificatoren in de code en kunnen daarom niet worden vertaald. Waarden worden teruggezet bij het vernieuwen van de pagina.",
+            "designPageLink": "Ontwerp Pagina",
+            "exportInfo": "U kunt uw aanpassingen exporteren naar een UserStyle-bestand, dat kan worden gebruikt met een extensie zoals <t1>Stylus</t1> om het uiterlijk van de app permanent aan te passen. Houd er echter rekening mee dat deze variabelen op elk moment kunnen veranderen, waardoor u uw aangepaste stijlen handmatig moet bijwerken.",
+            "export": "Exporteren als UserStyle",
+            "variableColumnHeader": "CSS Variabele",
+            "valueColumnHeader": "Waarde"
+        }
+    },
+    "legal": {
+        "translations": {
+            "title": "Vertaalde inhoud",
+            "text": "Dit project bevat vertalingen van vrijwillige vertalers en andere leden van de community. Deze vertalingen zijn gemaakt voor gebruiksgemak en zijn mogelijk niet altijd up-to-date. De <t1>originele taal</t1> van deze pagina wordt altijd als geldig beschouwd."
+        },
+        "lastUpdated": "Laatst bijgewerkt op: <t1></t1>",
+        "privacy": {
+            "heading": "Privacybeleid",
+            "operator": "<t0></t0> (\"ons\", \"wij\", \"onze\", of \"ontwikkelaar\") beheert de HammerTime website (de \"site\"), en HammerTimeBot (de \"Bot\", of \"App\"), gezamenlijk het HammerTime Project (het \"Project\"). Deze pagina informeert u over ons beleid betreffende het verzamelen, gebruiken en openbaar maken van Persoonlijke Informatie die wij ontvangen van gebruikers van het Project (\"u\", \"Gebruiker\", of gezamenlijk \"Gebruikers\").",
+            "notAffiliated": "Hoewel de naam \"HammerTime\" (\"Projectnaam\") is afgeleid van de voormalige naam \"Hammer & Chisel\" van Discord, Inc. (\"Discord\") <t1></t1> is het project op geen enkele manier verbonden met Discord, noch met M.C. Hammer, wiens lied<t3></t3> deze zin prominent bevat. De ontwikkelaar heeft geen handelsmerk of auteursrecht van de Projectnaam.",
+            "infoCollection": {
+                "heading": "Verzamelen en gebruiken van informatie",
+                "pii": "Tijdens het gebruik van det Project vragen of moedigen wij u niet aan om ons enige Persoonlijk Identificeerbare Informatie (\"PII\", \"Persoonlijke Informatie\") te verstrekken die gebruikt kan worden om u als individu te identificeren. PII kan bestaan uit, maar is niet beperkt tot: uw naam, geboortedatum, nationale indentificatienummers, locatie, telefoonnummer.",
+                "auth": "Aanmelden gebeurt met behulp van Discord's OAuth 2 API (\"API\") die ook beveiligd is met HTTPS. Tijdens het OAuth-verificatieproces ontangt onze site niet de gebruikersnaam of het wachtwoord, maar alleen een token dat kan worden gebruikt om de identiteit van de gebruiker te verifiëren met behulp van deze API. Voor prestatieredenen slaan wij de door de API verstrekte basisinformatie (gebruikers-ID, huidige gebruikersnaam, weergavenaam, avater-link) lokaal op.",
+                "removal": "Deze gegevens worden niet automatisch uit onze database verwijderd wanneer u uw Discord-account deactiveert; neem daarom contact met ons op als u wilt dat uw gegevens worden verwijderd."
+            },
+            "logData": {
+                "heading": "Logdata",
+                "browserInfo": "Wij verzamelen informatie die uw browser verstuurt telkens wanneer u onze website bezoekt (loggegevens). Deze loggegevens kunnen onder meer bestaan uit informatie zoals het IP-adres van up computer, het besturingssysteem, het type browser, de borwserversie, de pagina's van onze website die u bezoekt en de tijd en datum van uw bezoek.",
+                "thirdParty": "Deze loggegevens worden uitsluitend op onze server opgeslagen en worden niet met derden gedeeld. Loggegevens worden gebruikt door diagnostische doeleinden en worden, indien daar uitdrukkelijk om wordt verzocht, aan wetshandhavingsinstanties verstrekt. Ze worden maximaal 14 dagen bewaard en daarna verwijderd.",
+                "debugging": "De bot kan interacties van gebruikers ontvangen via de Discord-client, waaronder slash-opdrachten en contextmenupopodrachten (actie, command of gezamenlijk opdrachten). Slash-opdrachten kunnen bovendien worden uitgevoerd met door de gebruiker opgegeven gestructureerde sleutel-waardeparen (opties). De bot registreert de uitvoering van commando's ten behoeve van foutopsoring, namelijk: de Discord-gebruikersnaam en de Sowflake-identificatie (ID) van de gebruiker die het commando heeft uitgevoerd, de naam van het commando (inclusief alle opties) en de ID van de server waarop het commando is uitgevoerd. Deze gegevens worden maximaal 30 dagen opgeslagen op de projectserver en zijn uitsluitend toegankelijk voor de ontwikkelaar.",
+                "noPii": "Bij het uitvoeren van opdrachten dient u te vermijden dat u persoonlijke gegevens opneemt. Bepaalde gegevens kunnen nog steeds in ons applicatielogboek worden bewaard; neem daarom contact met ons op via de methoden die aan het einde van dit document worden beschreven om ons op de hoogte te stellen indien onze tussenkomst vereist is."
+            },
+            "performance": {
+                "heading": "Prestatie monitoring",
+                "intro": "Om fouten en trage pagina’s op te sporen, registreren wij prestatiegegevens: dit zijn korte verslagen van de manier waarop een verzoek aan de website is verwerkt.",
+                "serverTraces": "Een trace van een verzoek aan de website bevat het adres van de opgevraagde pagina (inclusief de bijbehorende query-string), het browsertype (user agent), tijdstippen, de structuur van de betrokken databasequery’s (waarin identificatiegegevens van records kunnen voorkomen) en of het verzoek afkomstig was van een ingelogde gebruiker (maar niet welke). De waarden van queryparameters die op inloggegevens lijken (zoals codes, tokens en sleutels) worden voordat ze worden opgeslagen vervangen, en IP-adressen worden niet in de logbestanden opgenomen.",
+                "legalBasis": "Wij doen dit op grond van ons gerechtvaardigd belang om de website goed en snel te laten functioneren (<t1>Artikel 6, lid 1, onder f), van de AVG</t1>).",
+                "reporting": "Wanneer een verzoek mislukt, wordt de referentie (trace-ID) van de bijbehorende trace in een melding weergegeven, zodat u deze kunt vermelden wanneer u het probleem meldt.",
+                "retention": "Traces worden voor 14 dagen bewaard en vervolgens automatisch verwijderd. Ze worden uitsluitend op onze eigen server opgeslagen, kunnen alleen door de ontwikkelaar worden ingezien en worden niet met derden gedeeld. Aangezien individuele traces niet kunnen worden verwijderd voordat hun bewaartermijn is verstreken, wordt een verzoek tot verwijdering ingewilligd op het moment dat de bewaartermijn afloopt."
+            },
+            "optOut": {
+                "heading": "Afmelden voor prestatiebewaking",
+                "intro": "U kunt zich te allen tijde afmelden voor prestatiebewaking via het onderstaande formulier. Zolang u bent afgemeld, worden er geen prestatiegegevens van uw bezoeken op onze server vastgelegd.",
+                "cookie": "Uw keuze wordt opgeslagen in een cookie op uw apparaat. De geldigheidsduur ervan wordt telkens verlengd wanneer u een pagina van de website opent terwijl u zich hebt afgemeld, het wissen van uw cookies leidt tot het verwijderen van uw keuze.",
+                "cookieLongest": "De cookie staat op uw apparaat voor de maximale tijd die uw browser toestaat.",
+                "cookieExpiry": "De cookie staat op uw apparaat voor de maximale tijd die uw browser toestaat, wat betekend dat het verloopt <t1></t1>/.",
+                "label": "Leg geen prestatiegegevens van mijn bezoeken vast",
+                "statusOptedOut": "Op dit apparaat hebt u zich momenteel afgemeld.",
+                "statusNotOptedOut": "U hebt zich op dit apparaat momenteel niet afgemeld.",
+                "saved": "Uw keuze is opgeslagen."
+            },
+            "telemetry": {
+                "heading": "Telemetrie en statistieken",
+                "statsCollection": "Om het gebruik van de bot te evalueren en op basis daarvan beslissingen over de ontwikkeling te nemen (bijvoorbeeld het toevoegen of verwijderen van functies), kan een specifieke set gegevens over commando's en het gebruik daarvan worden verzameld (telemetrie). Telemetriegegevens beperken zich tot welke opdracht en opties zijn gebruikt en wanneer deze zijn gebruikt, zonder enige identificerende informatie (deze gegevens bevatten dus nooit server- of gebruikers-ID's, noch door de gebruiker opgegeven waarden, en zijn volledig anoniem). Telemetriegegevens worden voor onbepaalde tijd opgeslagen en de daaruit afgeleide statistieken zijn bedoeld om in geagregeerde vorm openbaar te worden weergegeven en gedeeld.",
+                "telemetryOptOut": "Door gebruik te maken van het Project gaan gebruikers automatisch akkoord met het verzamelen van telemetriegegevens. Indien een gebruiker zich wil afmelden voor het verzamelen van telemetriegegevens, kan hij of zij zijn of haar voorkeur aangeven via de optie op de <t1></t1> pagina."
+            },
+            "cookies": {
+                "heading": "Cookies",
+                "intro": "Cookies zijn bestanden met een kleine hoeveelheid aan gegevens. Cookies worden vanaf een website naar uw browser gestuurd en opgeslagen op de harde schijf van up computer.",
+                "disable": "We gebruiken \"cookies\" om informatie op te slaan. Je kan je zoekmachine aanpassen om geen cookies op te slaan of om een melding te ontvangen wanneer ze worden gebruikt. Maar als je de cookies niet accepteert, is er een mogelijkheid dat je sommige delen van de website niet kan gebruiken.",
+                "optOut": "Indien u zich afmeldt voor prestatiebewaking, wordt er een cookie op uw apparaat opgeslagen waarin uw keuze wordt vastgelegd, en dit wordt opgeslagen voor de maximale periode die uw browser toestaat, aangezien de geldigheidsduur ervan telkens wordt verlengd wanneer u een pagina van de website opent.",
+                "session": "Voor ingelogde gebruikers wordt er een blijvende cookie gebruikt om de ingelogde status in browsersessies gedurende 30 dagen te onthouden. Als u niet meer wil herinnerd worden, kunt u zich afmelden of de door onze Site Ingestelde cookies wissen."
+            },
+            "rights": {
+                "heading": "Uw rechten",
+                "intro": "U heeft het recht om ons te vragen om een kopie van de persoonlijke gegevens die wij over u bewaren, om het te laten corrigeren of wissen, om de verwerking ervan te beperken en om het in draagbare vorm te ontvangen. Om deze rechten te gebruiken, neem contact met ons op via de methoden die aan het eind van dit document beschreven zijn.",
+                "complaint": "U hebt tevens het recht om een klacht in te dienen bij een toezichthoudende autoriteit voor gegevensbescherming, bijvoorbeeld in het land waar u woont of werkt. Op de website van het <t1>Europees Comité voor gegevensbescherming</t1> vindt u een overzicht van de autoriteiten van de EU-lidstaten."
+            },
+            "objection": {
+                "heading": "Recht van bezwaar",
+                "text": "Wanneer wij uw persoonsgegevens verwerken op basis van onze gerechtvaardigde belangen, waaronder prestatiebewaking, heeft u het recht om te allen tijde bezwaar te maken op grond van redenen die verband houden met uw specifieke situatie. U kunt dit doen door u af te melden voor prestatiebewaking (zie hierboven), of door contact met ons op te nemen."
+            },
+            "security": {
+                "heading": "Beveiliging",
+                "noGuarantee": "De beveiliging van uw persoonlijke informatie is belangrijk voor ons, maar onthoud dat er geen manier van overdracht via het internet of methode van elektronische opslag 100% veilig is. Terwijl we ernaar streven om commercieel aanvaardbare middelen te gebruiken om uw persoonlijke gegevens te beschermen persoonlijke informatie te beschermen, kunnen wij geen absolute veiligheid ervan garanderen.",
+                "httpsCloudFlare": "De site maakt gebruik van HTTPS met moderne TLS-versleutelingssuites om de integriteit en veilige overdracht van gegevens tussen de browser en onze site te beschermen. We maken echter gebruik van de reverse proxy-service van CloudFlare, wat betekent dat een deel van de gegevens die naar onze site worden verzonden, via hun servers loopt. CloudFlare hanteert een eigen <t1>privacybeleid</t1>.",
+                "breachNotify": "In het geval van een inbreuk op de beveiliging zullen alle gebruikers binnen de 24 uur na de ontdekking hiervan op de hoogte worden gesteld via een bericht op deze website, in antwoorden die door de bot zijn geplaatst en via een aankondiging in de Discord ondersteuningsserver van de bot."
+            }
+        },
+        "terms": {
+            "heading": "Voorwaarden",
+            "license": "Alle broncodes van het project wordt aangeboden op GitHub zoals het is, zonder enige garantie of aansprakelijkheid. Voor de licentievoorwaarden, kunt u kijken naar <t1>MIT licentie</t1>, waarvan een kopie te vinden is in elke repository. De voorwaarden hieronder zijn van toepassing op de versie van het project gehost door de ontwikkelaar (\"Instance\") en de beperkingen die hierin opgeleg worden moeten niet behandeld worden als beperkingen op het gebruik van de project broncode.",
+            "noAbuse": "U mag geen automatiseringen instellen om herhaaldelijk opdrachten uit te voeren via de Instance. Deze Bot is niet bedoeld voor gebruik door geautomatiseerde tools, zoals andere bots, of andere software die is ontworpen om legitieme gebruikersactiviteiten na te bootsen. In plaats van te vertrouwen op de uitvoer van onze Bot voor automatiseringsdoeleinden, raadpleegt u de documentatie van de programmeertaal die uw bot gebruikt over het genereren en manipuleren van UNIX-tijdstempels.",
+            "fuckWeb3": "Deze Instantie zal niet worden gebruikt om te helpen bij het proces van het trainen van generatieve AI-modellen, noch om te helpen bij gebeurtenissen en/of transacties met betrekking tot niet-fungibele tokens (\"NFT's\") of enige vorm van cryptocurrency (bijv. Ethereum, Bitcoin).",
+            "accessRevocation": "Uw toegang tot  de Instantie kan worden ingetrokken om welke reden dan ook (inclusief geen reden) naar goeddunken van de Ontwikkelaar. Redenen kunner zijn maar zijn niet gelimiteerd tot: schending van deze voorwaarden, opzettelijk misbruik van de functies van de Instantie, bedreigingen met geweld tegen de Ontwikkelaar of een van de Projectmedewerkers, gebruik van de Instantie voor kwaadwillige doeleinden."
+        },
+        "changes": {
+            "heading": "Wijzigingen & herzieningen",
+            "effectiveFrom": "De Algemene voorwaarden en het Privacybeleid, gezmanlijk de \"Documenten\", zijn van kracht vanaf de datum waarop ze voor het laatst zijn bijgewerkt en blijven van kracht, behalve met betrekking tot eventuele toekomstige wijzigingen in de bepalingen, die onmiddelijk van kracht zijn nadat ze op deze pagina zijn geplaatst.",
+            "rightToChange": "Wij behouden het recht om deze Documenten ten alle tijde bij te werken of te wijzigen en u dient deze pagina regelmatig te controleren. Als u het Project blijft gebruiken nadat wij wijzigingen aan de Documenten op deze pagina hebben geplaatst, betekent dit dat u de wijzigingen erkent en ermee instemt u er aan te houden en gebonden te zijn door de gewijzigde Documenten.",
+            "willNotify": "Indien wij wezenlijke wijzigingen aanbrengen in deze documenten, zullen wij u hiervan op de hoogte stellen door een opvallende mededeling op onze website te plaatsen, die tot twee weken na de update zichtbaar blijft (tenzij u deze eerder wegklikt), en door een aankondiging te plaatsen op de Discord-ondersteuningsserver van de bot."
+        },
+        "contact": {
+            "heading": "Contacteer ons",
+            "whereToContact": "Als u vragen heeft over deze Documenten of wilt vragen om een van de PII die wij opslaan te verwijderen, naam dan contact met ons op via <t1>de Discord server van de Bot</t1> of via een van de methoden die op <t3>de website van de Ontwikkelaar</t3> vermeld staan."
+        }
+    },
+    "profile": {
+        "title": "Profiel",
+        "intro": "De profielpagina laat u toe om uw accountinformatie te beheren die specifiek betrekking heeft op de website. Als u op zoek bent naar waar u de standaardinstellingen en andere instellingen voor de Discordapp kunt wijzigen, ga naar de pagina voor <t1>App-instellingen</t1>.",
+        "information": {
+            "heading": "Profielinformatie",
+            "description": "Werk uw accounts profielinformatie bij.",
+            "displayName": "Weergavenaam",
+            "hiddenFormats": "Verberg formaten",
+            "saveSuccess": "Uw profiel is succesvol bijgewerkt."
+        },
+        "accounts": {
+            "heading": "Gekoppelde accounts",
+            "description": "Je kunt meerdere accounts koppelen aan je HammerTime account om ze allemaal op één plek te kunnen beheren. De hier getoonde gebruikersinformatie wordt bij het laden van deze pagina hoogstens één keer per uur automatisch bijgewerkt.",
+            "discord": "Discord Accounts",
+            "crowdin": "Crowdin Accounts",
+            "noConnectedAccounts": "Er zijn op het moment geen accounts verbonden",
+            "linkAdditional": {
+                "heading": "Extra accounts koppelen",
+                "description": "Gebruik de onderstaande knoppen om extra accounts aan je huidige HammerTime-account te koppelen.",
+                "discord": {
+                    "description": "Als je profielfoto of naam veranderd is, kun je deze ook gebruiken om die informatie bij te werken voor een al gelinkte Discord-account.",
+                    "authorize": "Discord account autoriseren"
+                },
+                "crowdin": {
+                    "description": "Indien u een vertaler bent voor het project, kunt u door uw Crowdin account te koppelen zelf bepalen hoe uw naam in de vertaalvermeldingen wordt weergegeven. Dit dient bovendien als een externe verificatie dat deze accounts van u zijn, mocht u lid worden van de Discord-server van het project.",
+                    "authorize": "Crowdin account autoriseren"
+                }
+            }
+        },
+        "apiKeys": {
+            "heading": "API-sleutels",
+            "description": "API-sleutels laten programma's tijdstempels genereren en de app instellingen van één van je gekoppelde Discord-accounts wijzigen. Ze volgen de instellingen van het account op dezelfde manier als de app commando's het doen.",
+            "none": "Je hebt nog geen API-sleutels aangemaakt.",
+            "limitReached": "Je kan maximaal {max} API-sleutels hebben, verwijder er één om een andere te creëren.",
+            "newKey": {
+                "heading": "Je nieuwe API-sleutel \"{name}\"",
+                "warning": "Kopieer het nu, het zal niet meer getoond worden. Iedereen met deze sleutel kan optreden als het Discord account waarvoor het is gemaakt, binnen de permissies die je het hebt gegeven."
+            },
+            "create": {
+                "heading": "Maak een API-sleutel",
+                "name": "Naam",
+                "namePlaceholder": "Waar zal het voor gebruikt worden?",
+                "account": "Treed op als Discord account",
+                "scopes": "Rechten",
+                "expiry": "Verloopt",
+                "neverExpires": "Nooit",
+                "expiresInDays": "{count, plural, one {# dag} other {# dagen}}",
+                "submit": "Maak sleutel"
+            },
+            "scopes": {
+                "timestamps:create": "Genereer tijdstempels",
+                "settings:read": "Lees de app instellingen",
+                "settings:write": "Wijzig de app instellingen"
+            },
+            "list": {
+                "actsAs": "Treed op als: {accountName}",
+                "createdAt": "Aangemaakt: {createdAt}",
+                "lastUsedAt": "Laatst gebruikt: {lastUsedAt}",
+                "neverUsed": "Nooit gebruikt",
+                "expiresAt": "Verloopt: {expiresAt}",
+                "expired": "Verlopen",
+                "rotate": "Vernieuw",
+                "rotateConfirm": "Vernieuw \"{name}\"? Je krijgt een nieuwe sleutel met dezelfde instellingen. De huidige sleutel stopt onmiddellijk met werken.",
+                "revoke": "Intrekken",
+                "revokeConfirm": "\"{name}\" intrekken? Programma’s die hiervan gebruikmaken, zullen onmiddellijk stoppen met werken."
+            }
+        },
+        "creditOverrides": {
+            "heading": "Vertaling credits",
+            "description": "Stel zelf in hoe u wordt vermeld in de vertaalvermeldingen voor elke taal waaraan u hebt bijgedragen.",
+            "updateMethodLabel": "Update-methode",
+            "updateMethodDescription": "Bij het overnemen uit een andere taal is geen handmatige controle vereist",
+            "updateMethodCopyLabel": "Kopieer van een andere taal",
+            "updateMethodEditLabel": "Geef afzonderlijke waarden op",
+            "creditSourceLanguage": "Taal waaruit je wilt kopiëren",
+            "displayName": "Weergavenaam",
+            "avatarProvider": "Avatar",
+            "avatarProviders": {
+                "discord": "Discord",
+                "gravatar": "Gravatar",
+                "libravatar": "Libravatar",
+                "crowdin": "Crowdin"
+            },
+            "gravatarEmail": "E-mailadres",
+            "gravatarDescription": "<t1>Via Gravatar</t1> kunt u één enkele avatar gebruiken op meerdere websites die deze functie ondersteunen. Uw e-mailadres wordt opgeslagen als een MD5-hash.",
+            "libravatarDescription": "<t1>Libravatar</t1> is een gratis en open-source alternatief voor Gravatar waarmee je een avatar kunt gebruiken op meerdere websites die dit ondersteunen. Je e-mailadres wordt opgeslagen als een MD5 hash.",
+            "avatarAccount": "Account",
+            "url": "Link",
+            "visibility": "Zichtbaarheid",
+            "submit": "Indienen voor goedkeuring",
+            "saveSuccess": "Ingediend voor goedkeuring",
+            "saveHideSuccess": "Zichtbaarheid bijgewerkt",
+            "copySuccess": "Credits gekopieerd",
+            "cancel": "Annuleer wijzigingen",
+            "statusPrefix": "Status",
+            "status": {
+                "approved": "Goedgekeurd",
+                "inReview": "In behandeling",
+                "rejected": "Afgewezen"
+            },
+            "currentlyApproved": "Momenteel goedgekeurde waarden",
+            "reApprovalWarning": "Als u iets anders dan de zichtbaarheid wijzigt, is een handmatige beoordeling vereist. U kunt het beoordelingsverzoek op elk moment vanaf deze pagina intrekken.",
+            "deleteOverride": "Overschrijving ongedaan maken",
+            "deleteOverrideConfirm": "Weet u zeker dat u uw aangepaste vertaalcredits wilt verwijderen? Uw invoer wordt dan teruggezet naar de standaardgegevens van Crowdin.",
+            "approvedValues": {
+                "displayName": "Naam",
+                "avatarProvider": "Avatar provider",
+                "avatarId": "Avatar-ID",
+                "url": "Profiel-URL",
+                "visible": "Zichtbaar",
+                "hidden": "Verborgen"
+            }
+        },
+        "deletion": {
+            "heading": "Account verwijderen",
+            "description": "Zodra je account wordt verwijderd, worden al je gegevens permanent verwijderd. Download voordat je je account verwijdert eerst de gegevens die je wil bewaren.",
+            "deleteButton": "Account verwijderen",
+            "confirmDialog": {
+                "header": "Weet je zeker dat je je account wilt verwijderen?",
+                "body": "Zodra je account is verwijderd, worden alle gegevens permanent verwijderd."
+            }
+        }
+    },
+    "timestampPicker": {
+        "howTo": "Kies een datum, kopieer de gewenste tijdsaanduiding van de {syntaxColName} kolom en plak deze dan ergens in een chatbericht. Het resultaat zal een dynamische tijdsaanduiding zijn die voor iedereen anders wordt weergegeven, gebaseerd op hun eigen tijdzone.",
+        "picker": {
+            "label": {
+                "date": "Datum",
+                "time": "Tijd",
+                "dateAndTime": "Datum en tijd",
+                "timezone": "Tijdzone",
+                "naturalLanguageInput": "@time invoer",
+                "modeOffset": "Absoluut tijdsverschil",
+                "modeZoneName": "Tijdzone Naam"
+            },
+            "button": {
+                "jumpToToday": "Ga naar huidige maand",
+                "contextRange": "<t0></t0>–<t2></t2>"
+            },
+            "tooltip": {
+                "setToCurrent": "Zet naar huidige tijd",
+                "lock": "Tijdsaanduiding vergrendelen via de URL",
+                "unlock": "Tijdsaanduiding ontgrendelen",
+                "previousYear": "Vorig jaar",
+                "previousMonth": "Vorige maand",
+                "previousDecade": "Vorige decennium",
+                "nextMonth": "Volgende maand",
+                "nextYear": "Volgend jaar",
+                "nextDecade": "Volgende decennium"
+            },
+            "validation": {
+                "naturalLanguageParseError": "Natuurlijke taalinvoer kon niet worden verwerkt"
+            }
+        },
+        "table": {
+            "syntaxColumn": "Chat syntaxis",
+            "resultColumn": "Voorbeeld resultaat",
+            "editFormats": "Pas de indeling aan",
+            "resetFormats": "Herstel naar standaard",
+            "hideFormat": "Verberg deze indeling",
+            "showFormat": "Laat deze indeling zien",
+            "unhideInProfile": "Verberg in profiel instellingen"
+        },
+        "faq": {
+            "title": "Meest gestelde vragen",
+            "description": "Dit gebied is alleen in het Engels voor nu, en de inhoud is zwaar gebaseerd op content van <t1>onze Discord server</t1>. Sommige linkjes kunnen niet werken zoals verwacht ten zij je een lid ervan bent."
+        },
+        "usefulLinks": {
+            "lead": "Dit is mogelijk ook handig:",
+            "server": {
+                "header": "Officiële HammerTime server",
+                "p": "Bespreek de website, test de syntaxis en stel nieuwe functies voor"
+            },
+            "bot": {
+                "header": "HammerTime App",
+                "p": "Genereer tijdstempels in Discord door middel van slash-opdrachten"
+            },
+            "oldSite": {
+                "header": "HammerTime Oude Website",
+                "p": "De oude website van dit project. Beschikbaar tot anders wordt vermeld"
+            },
+            "textColor": {
+                "header": "Rebane's <t1>gekleurde</t1> tekst generator",
+                "p": "Een eenvoudige app die gekleurde Discord-berichten maakt met behulp van ANSI-kleurcodes"
+            },
+            "subreddit": {
+                "p": "De community die wekelijkse uitdagingen organiseert voor een ondergewaardeerde race-game die de inspiratie vormde voor dit project"
+            },
+            "competitors": {
+                "lead": {
+                    "p1": "Wist u dat HammerTime niet de enige tool is voor het genereren van tijdstempels?",
+                    "p2": "Misschien wilt u deze andere Discord-tijdstempel generatoren eens bekijken om er een te vinden die het beste bij u past:"
+                }
+            }
+        }
     }
-  }
 }

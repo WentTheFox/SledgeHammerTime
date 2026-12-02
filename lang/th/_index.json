@@ -1,658 +1,658 @@
 {
-  "addApp": {
-    "title": "เลือกว่าคุณจะเพิ่มแอปพลิเคชันนี้ไว้ที่ใด",
-    "user": {
-      "title": "เพิ่มไปยังแอปของฉัน",
-      "description": "ใช้แอปนี้ทุกที่!"
-    },
-    "guild": {
-      "title": "เพิ่มไปยังเซิร์ฟเวอร์",
-      "description": "ปรับแต่งเซิร์ฟเวอร์ของคุณโดยเพิ่มแอปนี้"
-    }
-  },
-  "analytics": {
-    "heading": "สถิติการดูหน้าเว็บไซต์",
-    "description": "{count, plural, other {หน้านี้ประกอบด้วยข้อมูลการวิเคราะห์พื้นฐาน (ทั้งที่เก็บไว้และแสดงโดยไม่มีการระบุข้อมูลส่วนบุคคล) สำหรับจำนวนการเข้าชมหน้าทั้งหมดในแอปในช่วง # วันที่ผ่านมา}}",
-    "collectionMethod": "ข้อมูลถูกเก็บรวบรวมไว้ที่เซิร์ฟเวอร์ โดยอาศัยการตอบกลับจากชุดหน้าเว็บที่ถูกจำกัดไว้ จำนวนครั้งที่หน้าเว็บถูกดูจะถูกบันทึกไว้เป็นรายบุคคล แต่จะถูกรวบรวมเป็นรายวันทั้งหมดโดยระบบเบื้องหลังในเซิร์ฟเวอร์",
-    "lastUpdated": "ข้อมูลบนหน้านี้ถูกเก็บไว้ชั่วคราวเพื่อลดภาระของเซิร์ฟเวอร์ ข้อมูลที่คุณเห็นได้รับการอัปเดตครั้งล่าสุดเมื่อ<t1></t1>",
-    "charts": {
-      "dailyTotal": "จำนวนการเข้าชมหน้าทั้งหมดต่อวัน",
-      "breakdown": "แยกรายการยอดการดูหน้าเว็บ",
-      "byPage": "แยกตามหน้า",
-      "byLanguage": "แยกด้วยภาษา"
-    },
-    "values": {
-      "unknown": "ไม่ทราบ"
-    }
-  },
-  "api": {
-    "heading": "API Access",
-    "description": "Generate timestamps and change your app settings from your own programs. Every endpoint matches an app command, and requests follow the settings of the Discord account the key was created for.",
-    "overview": {
-      "baseUrl": "Base URL",
-      "reference": "Interactive reference",
-      "spec": "OpenAPI specification"
-    },
-    "keys": {
-      "loginPrompt": "Log in to create API keys. The keys act as one of the Discord accounts linked to your profile."
-    },
-    "usage": {
-      "heading": "Using the API",
-      "authentication": "Send your key as a bearer token in the Authorization header of every request.",
-      "example": "This returns the timestamp for 18:30 today in your saved time zone. The key in the examples is made up, use your own:",
-      "limits": "Requests are rate limited per key. The RateLimit headers of every response tell you where you stand, and a 429 response comes with a Retry-After header.",
-      "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
-    },
-    "permissions": {
-      "heading": "Permissions",
-      "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
-      "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
-      "columns": {
-        "permission": "Permission",
-        "allows": "Allows"
-      },
-      "scopes": {
-        "timestamps:create": "Generating timestamps with the timestamp endpoints and MCP tools, as the Discord account the key acts as.",
-        "settings:read": "Reading the app settings of that account.",
-        "settings:write": "Changing the app settings of that account, only the fields that are sent."
-      }
-    },
-    "reference": {
-      "heading": "Endpoint reference",
-      "description": "Every endpoint with the fields it takes and the responses it gives. This is read from the OpenAPI specification of the API server, so it always matches the version that is running.",
-      "errors": "Errors",
-      "errorsDescription": "Every error response has this body. The status code tells what kind of error it is, and error.code the exact reason.",
-      "optional": "optional",
-      "unavailable": "The reference could not be loaded right now. The interactive reference has the same information.",
-      "permission": "Permission",
-      "anyKey": "Any valid key",
-      "noKey": "No key needed",
-      "requestBody": "Request body (JSON)",
-      "responses": "Responses",
-      "nullable": "Can be null"
-    },
-    "mcp": {
-      "heading": "Using the MCP server",
-      "description": "The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key's permissions allow.",
-      "url": "Server URL",
-      "placeholderKey": "The key in the examples below is made up, it will not work. Replace it with one of your own keys.",
-      "claudeCode": "Add it to Claude Code with:",
-      "otherClients": "Other clients take a similar configuration, with the URL and an Authorization header:"
-    }
-  },
-  "botInfo": {
-    "heading": "แอป Discord",
-    "description": "แอป HammerTime ช่วยให้คุณได้รหัสประทับเวลาแบบคัดลอกง่ายจากภายใน Discord โดยใช้คำสั่งแสลชและเมนู",
-    "customizeSettingsGuest": "คุณสามารถปรับแต่งฟังก์ชันบางอย่างได้โดยการ<t1>เข้าสู่ระบบ</t1> จากนั้นไปที่หน้า<t3>การตั้งค่าแอป</t3> (สามารถเข้าถึงได้โดยคลิกชื่อผู้ใช้ของคุณในแถบด้านข้าง)",
-    "customizeSettingsAuthenticated": "คุณสามารถปรับแต่งฟังก์ชันบางอย่างได้โดยไปที่หน้า<t1>การตั้งค่าแอป</t1> (สามารถเข้าถึงได้โดยคลิกชื่อผู้ใช้ของคุณในแถบด้านข้าง)",
-    "addAppLead": "เพิ่มแอปไปที่เซิร์ฟเวอร์หรือบัญชีของคุณและใช้งานเมื่อใดก็ตามที่คุณต้องการข้อมูลประทับเวลา แต่ไม่อยากเปิดเบราว์เซอร์",
-    "appDiscoveryLead": "คุณสามารถพบแอปนี้ได้ที่หน้า App Discovery ของ Discord ซึ่งคุณสามารถตรวจสอบได้ที่นี่:",
-    "appDiscoveryCta": "ดูบน App Discovery",
-    "shareableLink": "คุณยังสามารถแชร์ลิงก์ด้านล่างกับผู้อื่นได้ ซึ่งจะทำให้พวกเขาเพิ่มแอปได้โดยไม่มีสิ่งรบกวนเพิ่มเติม:",
-    "webhookDeliveryStats": {
-      "title": "ระยะเวลาของการส่ง Webhook",
-      "description": "{count, plural, other {แอปนี้ทำงานผ่าน HTTP Interactions Endpoint ของ Discord ซึ่งหมายความว่าทุกคำตอบต้องถูกส่งกลับภายในกรอบเวลาที่กำหนดอย่างเคร่งครัด ด้านล่างนี้คือความเร็วในการตอบสนองของแอป และความถี่ที่การตอบสนองเหล่านั้นล้มเหลว ในช่วง # ชั่วโมงที่ผ่านมา}}",
-      "noData": "ยังไม่มีข้อมูลการส่งที่บันทึกไว้",
-      "latencyChartTitle": "ระยะเวลาตอบสนอง",
-      "latencyAvgLabel": "ค่าเฉลี่ย",
-      "latencyP95Label": "เปอร์เซ็นไทล์ที่ 95",
-      "latencyMedianLabel": "ค่ามัธยฐาน",
-      "latencyLimitLabel": "ขีดจำกัดเวลาในการตอบกลับ Discord",
-      "healthChartTitle": "สถานะของแอป",
-      "successRateLabel": "อัตราความสำเร็จ"
-    },
-    "commandsReference": {
-      "title": "คำสั่งอ้างอิง",
-      "description": "ด้านล่างนี้คือรายการคำสั่งทั้งหมดพร้อมตัวเลือกสำหรับการอ้างอิงของคุณ ขณะนี้หน้านี้แสดงคำอธิบายแบบเดียวกับที่คุณจะเห็นใน Discord ขณะที่คุณกำลังรันคำสั่ง แต่คำอธิบายอาจขยายเพิ่มเติมด้วยข้อมูลและตัวอย่างเพิ่มเติมในภายหลัง",
-      "commandType": "ชนิด",
-      "commandTypeNames": {
-        "1": "คำสั่งสแลช",
-        "2": "user context menu command",
-        "3": "คำสั่งเมนูของข้อความ"
-      },
-      "totalExecutions": "จำนวนครั้งทั้งหมดที่มีการเรียกใช้งาน (นับตั้งแต่เริ่มเก็บข้อมูล)",
-      "shortDescription": "คำอธิบายโดยย่อ",
-      "commandOptions": "ตัวเลือก",
-      "requiredOption": "จำเป็น",
-      "removedOption": "ลบแล้ว",
-      "optionType": "ชนิด",
-      "optionTypes": {
-        "1": "คำสั่งย่อย",
-        "2": "กลุ่มคำสั่งย่อย",
-        "3": "ข้อความ",
-        "4": "จำนวนเต็ม",
-        "5": "ถูกหรือผิด",
-        "6": "ผู้ใช้",
-        "7": "ช่อง",
-        "8": "บทบาท",
-        "9": "สามารถแท็กได้",
-        "10": "ตัวเลข",
-        "11": "ไฟล์แนบ"
-      },
-      "totalUses": "จำนวนครั้งทั้งหมดที่มีการใช้งาน (นับตั้งแต่เริ่มเก็บข้อมูล)",
-      "values": "ค่า",
-      "valuesBetween": "<t0></t0>–<t2></t2>",
-      "minValue": "ค่าต่ำสุด",
-      "maxValue": "ค่าสูงสุด",
-      "length": "ความยาว",
-      "lengthBetween": "<t0></t0>–<t2></t2>",
-      "minLength": "ความยาวต่ำสุด",
-      "maxLength": "ความยาวสูงสุด",
-      "choices": "ค่าที่เป็นไปได้",
-      "usageGraphNoData": "ไม่พบข้อมูลการใช้งานล่าสุด",
-      "usageSources": {
-        "discord-bot": "Discord app",
-        "api": "API",
-        "mcp": "MCP"
-      },
-      "additionalDescription": {
-        "commands": {
-          "in": "คุณจะต้องระบุส่วนประกอบเวลาอย่างน้อยหนึ่งส่วนเพื่อจะให้เปลี่ยนแปลง",
-          "ago": "คุณจะต้องระบุส่วนประกอบเวลาอย่างน้อยหนึ่งส่วนเพื่อจะให้เปลี่ยนแปลง",
-          "add": "คุณจะต้องระบุส่วนประกอบเวลาอย่างน้อยหนึ่งส่วนเพื่อจะให้เปลี่ยนแปลง",
-          "subtract": "คุณจะต้องระบุส่วนประกอบเวลาอย่างน้อยหนึ่งส่วนเพื่อจะให้เปลี่ยนแปลง",
-          "Message Sent": "จัดเตรียมรูปแบบการประทับเวลาสำหรับเวลาที่ส่งข้อความ",
-          "Message Last Edited": "ระบุรูปแบบเวลาประทับสำหรับเวลาที่ข้อความได้รับการแก้ไขครั้งล่าสุด",
-          "Extract Timestamps": "ให้รายชื่อของค่าประทับเวลาแบบไดนามิกทั้งหมดที่พบในข้อความที่ระบุ"
+    "addApp": {
+        "title": "เลือกว่าคุณจะเพิ่มแอปพลิเคชันนี้ไว้ที่ใด",
+        "user": {
+            "title": "เพิ่มไปยังแอปของฉัน",
+            "description": "ใช้แอปนี้ทุกที่!"
+        },
+        "guild": {
+            "title": "เพิ่มไปยังเซิร์ฟเวอร์",
+            "description": "ปรับแต่งเซิร์ฟเวอร์ของคุณโดยเพิ่มแอปนี้"
         }
-      }
-    }
-  },
-  "botSettings": {
-    "title": "การตั้งค่าแอปพลิเคชั่น",
-    "description": "ด้านล่างนี้คุณสามารถดูการตั้งค่าปัจจุบันของคุณในแอป HammerTime สำหรับแต่ละบัญชีที่เชื่อมต่ออยู่",
-    "learnMore": "ไม่แน่ใจว่าแอปนี้คืออะไร หรืออยากรู้ว่ามันทำอะไรได้บ้างใช่ไหม?\nไปที่ลิงก์ <t1>Discord App</t1> เพื่อเรียนรู้เพิ่มเติม",
-    "advancedSettings": {
-      "toggleText": "การตั้งค่าขั้นสูง"
     },
-    "defaultOption": "ค่าเริ่มต้น",
-    "fields": {
-      "timezone": {
-        "displayName": "เขตเวลา"
-      },
-      "format": {
-        "displayName": "รูปแบบ"
-      },
-      "formatMinimalReply": {
-        "displayName": "การตอบกลับแบบแสดงตัวอย่างเท่านั้น จะเกิดขึ้นเมื่อใช้ตัวเลือกการจัดรูปแบบ"
-      },
-      "columns": {
-        "displayName": "คอลัมน์"
-      },
-      "ephemeral": {
-        "displayName": "ชั่วคราว"
-      },
-      "header": {
-        "displayName": "ส่วนหัว"
-      },
-      "boldPreview": {
-        "displayName": "แสดงตัวอย่างเป็นตัวหนา"
-      },
-      "defaultAtHour": {
-        "displayName": "ค่าเริ่มต้น \"{hourOptionName}\" สำหรับคำสั่ง /{atCommandName}"
-      },
-      "defaultAtMinute": {
-        "displayName": "ค่าเริ่มต้น \"{minuteOptionName}\" สำหรับคำสั่ง /{atCommandName}"
-      },
-      "defaultAtSecond": {
-        "displayName": "ค่าเริ่มต้น \"{secondOptionName}\" สำหรับคำสั่ง /{atCommandName}"
-      },
-      "telemetry": {
-        "displayName": "อนุญาตให้เก็บข้อมูลการใช้งาน",
-        "explanation": "สิ่งนี้เป็นตัวเลือกเสริมทั้งหมด และไม่มีผลต่อความสามารถในการใช้งานบอทของคุณ ดูรายละเอียดเพิ่มเติมได้ที่หน้า <t1></t1>"
-      },
-      "defaultAt12Hour": {
-        "displayName": "ค่าเริ่มต้น \"{hourOptionName}\" สำหรับคำสั่ง /{at12CommandName}"
-      }
-    },
-    "saveSuccess": "การตั้งค่าของคุณถูกบันทึกเรียบร้อยแล้ว"
-  },
-  "design": {
-    "title": "ภาษาการออกแบบ"
-  },
-  "global": {
-    "seoDescription": "สร้างตัวบอกเวลาสำหรับข้อความแชทใน Discord",
-    "changeLanguage": "เปลี่ยนภาษา",
-    "notFound": {
-      "heading": "ไม่พบหน้า",
-      "content": "ไม่มีอะไรให้ดูที่นี่",
-      "suggestions": {
-        "heading": "กำลังมองหาอะไรบางอย่างอยู่ใช่ไหม?",
-        "description": "นื่คือบางหน้าเว็บเพจที่อาจจะช่วยคุณได้",
-        "picker": "ตัวเลือกระบุเวลา",
-        "botInfoDescription": "ข้อมูลเกี่ยวกับแอป Discord และคำสั่งที่มีให้ใช้",
-        "discordCta": "คิดว่ามีอะไรขาดไปหรือไม่? เข้าร่วมเซิร์ฟเวอร์ Discord และแจ้งให้เราทราบ",
-        "discordButton": "เข้าร่วมเซิร์ฟเวอร์ Discord"
-      }
-    },
-    "maintenanceMode": {
-      "heading": "โหมดการบำรุงรักษา",
-      "content": {
-        "pleaseWait": "แอปพลิเคชันกำลังอยู่ในระหว่างการอัปเดต กรุณาลองใหม่อีกครั้งในไม่กี่วินาที",
-        "joinSupportServer": "ถ้ายังมีปัญหาอยู่มากกว่า 5 นาที กรุณาควรเข้าร่วมเซิร์ฟเวอร์ Discord และแจ้งให้พวกเราทราบ",
-        "contactDeveloper": "ถ้ายังมีปัญหาอยู่มากกว่า 5 นาที กรุณาควรแจ้งผู้พัฒนาเว็บไซต์และแจ้งให้พวกเขารู้"
-      },
-      "autoReload": "หน้านี้จะโหลดใหม่โดยอัตโนมัติ <t1></t1>",
-      "reloadButton": "โหลดใหม่หน้าเพจนี้ด้วยตนเอง",
-      "supportServerButton": "เซิร์ฟเวอร์สนับสนุน",
-      "contactDeveloperButton": "ติดต่อผู้พัฒนา",
-      "statusPageButton": "หน้าแสดงสถานะแอพพลิเคชั่น"
-    },
-    "incompleteTranslations": "ภาษานี้ยังมีการแปลภาษาไม่สมบูรณ์",
-    "contributeTranslations": "สนับสนุน",
-    "timezoneBadge": {
-      "currently": "เขตเวลาที่กำลังใช้อยู่ตอนนี้",
-      "atPickedDate": "มีผลใช้อยู่ ณ เวลาที่เลือก",
-      "currentlyAndAtPickedDate": "มีผลใช้อยู่ทั้งปัจจุบันและเวลาที่เลือก"
-    },
-    "copyToClipboard": "คัดลอกไปยังคลิปบอร์ด",
-    "copiedToClipboard": "คัดลอกไปยังคลิปบอร์ดแล้ว!",
-    "jsDisabled": {
-      "title": "เว็บไซต์นี้จำเป็นต้องใช้ JavaScript",
-      "body": "เบราว์เซอร์ของคุณอาจจะไม่รองรับ JavaScript หรือ JavaScript ถูกปิดอยู่ตอนนี้ บางเบราว์เซอร์ปิดการใช้ JavaScript โดยเริ่มต้นเพราะเหตุผลของความปลอดภัยแต่เว็บไซต์นี้จำเป็นที่จะใช้ JavaScript โปรดกรุณาเปิด JavaScript, รีเฟรชเว็บไซต์และลองอีกครั้งหรือใช้เบราว์เซอร์อื่นแทน"
-    },
-    "privacyUpdated": {
-      "title": "Privacy Policy updated.",
-      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
-    },
-    "requestFailed": {
-      "title": "Something went wrong.",
-      "body": "If it keeps happening, include this reference when you report the problem:"
-    },
-    "readOnly": {
-      "title": "Read-only mode.",
-      "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
-    },
-    "nav": {
-      "menu": "Menu",
-      "botSettings": "การตั้งค่าแอปพลิเคชั่น",
-      "profile": "โปรไฟล์",
-      "api": "API",
-      "legal": "ข้อมูลทางกฎหมาย",
-      "analytics": "สถิติ"
-    },
-    "sidebar": {
-      "inputSettings": {
-        "title": "การตั้งค่าการป้อนข้อมูล",
-        "naturalLanguageInput": {
-          "label": "อนุญาตให้ป้อนข้อมูลใน @time",
-          "description": "อนุญาตให้จัดการกับเวลาที่เลือกไว้ด้วยภาษาธรรมชาติ (เช่น \"ใน 5 ชั่วโมง\") ผ่านช่องป้อนข้อความเพิ่มเติม คล้ายกับแท็ก @time ใหม่ใน Discord รองรับเพียงจำนวนภาษาที่จำกัดเท่านั้น"
+    "analytics": {
+        "heading": "สถิติการดูหน้าเว็บไซต์",
+        "description": "{count, plural, other {หน้านี้ประกอบด้วยข้อมูลการวิเคราะห์พื้นฐาน (ทั้งที่เก็บไว้และแสดงโดยไม่มีการระบุข้อมูลส่วนบุคคล) สำหรับจำนวนการเข้าชมหน้าทั้งหมดในแอปในช่วง # วันที่ผ่านมา}}",
+        "collectionMethod": "ข้อมูลถูกเก็บรวบรวมไว้ที่เซิร์ฟเวอร์ โดยอาศัยการตอบกลับจากชุดหน้าเว็บที่ถูกจำกัดไว้ จำนวนครั้งที่หน้าเว็บถูกดูจะถูกบันทึกไว้เป็นรายบุคคล แต่จะถูกรวบรวมเป็นรายวันทั้งหมดโดยระบบเบื้องหลังในเซิร์ฟเวอร์",
+        "lastUpdated": "ข้อมูลบนหน้านี้ถูกเก็บไว้ชั่วคราวเพื่อลดภาระของเซิร์ฟเวอร์ ข้อมูลที่คุณเห็นได้รับการอัปเดตครั้งล่าสุดเมื่อ<t1></t1>",
+        "charts": {
+            "dailyTotal": "จำนวนการเข้าชมหน้าทั้งหมดต่อวัน",
+            "breakdown": "แยกรายการยอดการดูหน้าเว็บ",
+            "byPage": "แยกตามหน้า",
+            "byLanguage": "แยกด้วยภาษา"
         },
-        "customDateInput": {
-          "label": "การป้อนวันที่แบบกำหนดเอง",
-          "description": "เปลี่ยนวันที่เริ่มต้นจากเบราว์เซอร์ให้เป็นสิ่งที่คุณกำหนดเอง"
-        },
-        "customTimeInput": {
-          "label": "การป้อนเวลาแบบกำหนดเอง",
-          "description": "เปลี่ยนเวลาเริ่มต้นของเบราว์เซอร์ให้เป็นสิ่งที่คุณกำหนดเอง มันสามารถช่วยได้ถ้าคุณมีปัญหาในการเลือกเวลาบนเบราว์เซอร์มือถือ"
-        },
-        "separateInputs": {
-          "label": "แยกอินพุต",
-          "description": "แสดงอินพุตแยกเป็นวันและเวลาแทนที่จะรวมเป็นหนึ่ง (บางเบราเซอร์อาจไม่รองรับฟีเจอร์นี้)"
-        },
-        "flatUi": {
-          "label": "อินเทอร์เฟซแบบเรียบง่าย",
-          "description": "ปิดการใช้งานเอฟเฟกต์เงาและความสูงบนช่องข้อความและปุ่ม"
-        },
-        "timezoneStickyHeaders": {
-          "label": "รวมโซนเวลาไว้เป็นกลุ่มในหัวข้อ",
-          "description": "แสดงหัวข้อกลุ่มแบบติด (เช่น อเมริกา, ยุโรป) ในเมนูแบบเลื่อนลงสำหรับเลือกเขตเวลา"
-        },
-        "hourCycle": {
-          "label": "รูปแบบเวลา",
-          "description": "ปรับเปลี่ยนรูปแบบการแสดงเวลาในแอปทั้งหมด รวมถึงส่วนการป้อนเวลาแบบกำหนดเองและส่วนแสดงตัวอย่าง",
-          "options": {
-            "default": "ตามภาษาที่กำหนดไว้",
-            "h12": "12 ชั่วโมง",
-            "h24": "24 ชั่วโมง"
-          }
-        },
-        "firstDayOfWeek": {
-          "label": "วันแรกของสัปดาห์",
-          "description": "เปลี่ยนวันที่ควรถือเป็นวันแรกของสัปดาห์ในปฏิทินของการป้อนวันที่กำหนดเอง",
-          "options": {
-            "default": "ตามภาษาที่กำหนดไว้"
-          }
-        },
-        "advancedSettings": "การตั้งค่าการป้อนข้อมูลเวลาขั้นสูง"
-      },
-      "timeSync": {
-        "title": "การปรับนาฬิกาให้ตรงกัน",
-        "status": {
-          "syncing": "นาฬิกาของคุณกำลังซิงค์กับเซิร์ฟเวอร์ของเรา โปรดรอสักครู่",
-          "accurate": "ระบบนาฬิกาของคุณถูกต้อง",
-          "potentiallyWrong": "นาฬิกาของคุณอาจจะคลาดเคลื่อน",
-          "value": "ความแตกต่างระหว่างเวลาท้องถิ่นและเวลาเซิร์ฟเวอร์คือ {offset}"
-        },
-        "details": "รายละเอียด",
-        "syncButtonLabel": "ซิงโครไนซ์",
-        "roundTripDuration": "ระยะเวลาการไป-กลับ",
-        "t0": "เวลาตราประทับของไคลเอนต์ขณะส่งคำขอ",
-        "t1": "เวลาตราประทับของเซิร์ฟเวอร์ขณะรับคำขอ",
-        "t2": "เวลาตราประทับของเซิร์ฟเวอร์ขณะส่งการตอบกลับ",
-        "t3": "เวลาตราประทับของไคลเอนต์ขณะรับการตอบกลับ",
-        "timestampValue": "{value} วินาที",
-        "offsetAmount": "{offset} มิลลิวินาที",
-        "networkOffsetCell": "ตรวจพบการคลาดเคลื่อนของเวลา (ผ่านเครือข่าย)"
-      },
-      "localSettings": {
-        "title": "การตั้งค่าเฉพาะบุคคล"
-      },
-      "credits": {
-        "title": "เครดิต",
-        "developedBy": "สร้างโดย <t1></t1>",
-        "using": "ได้ใช้ <t1></t1>",
-        "fontAwesomeFree": "เวอร์ชันฟรีของชุดไอคอนและฟอนต์",
-        "laravel": "Laravel",
-        "vueJs": "Vue.js",
-        "dateFns": "date-fns",
-        "vueTippy": "VueTippy",
-        "chrono": "chrono",
-        "hammerTimeCss": "HammerTimeCSS",
-        "translatedBy": "แปลโดย <t1></t1>",
-        "openSourceSoftware": "ซอฟต์แวร์แบบโอเพ่นซอร์ส",
-        "viewSourceCode": "ดูรหัสต้นฉบับ",
-        "notAffiliated": "เว็บไซต์ไม่ได้สร้างหรือเกี่ยวข้องกับ Discord แต่อย่างใด",
-        "status": "สถานะบริการ"
-      },
-      "themeButton": {
-        "dark": "ธีมมืด",
-        "light": "ธีมสว่าง",
-        "system": "ใช้ธีมของระบบ"
-      }
-    },
-    "designEditor": {
-      "title": "ตัวแก้ไขการออกแบบ",
-      "description": "คุณสามารถปรับเปลี่ยนลักษณะต่างๆ ของเว็บไซต์ได้โดยใช้ข้อมูลอินพุตในตารางด้านล่าง ชื่อตัวแปรจะอิงตามตัวระบุในโค้ด ดังนั้นจึงไม่สามารถแปลได้ ค่าต่างๆ จะถูกรีเซ็ตเมื่อรีเฟรชหน้าต่างนี้",
-      "designPageLink": "หน้าการออกแบบ",
-      "exportInfo": "คุณสามารถส่งออกการเปลี่ยนแปลงของคุณไปยังไฟล์รูปแบบ UserStyle ซึ่งสามารถใช้ร่วมกับส่วนขยาย เช่น <t1>Stylus</t1> เพื่อปรับแต่งรูปลักษณ์ของแอปอย่างถาวร อย่างไรก็ตาม โปรดทราบว่าตัวแปรเหล่านี้อาจเปลี่ยนแปลงได้ตลอดเวลา ดังนั้นคุณจะต้องอัปเดตรูปแบบที่กำหนดเองด้วยตนเอง",
-      "export": "ส่งออกแบบUserStyle",
-      "variableColumnHeader": "ตัวแปร CSS",
-      "valueColumnHeader": "ค่า"
-    }
-  },
-  "legal": {
-    "translations": {
-      "title": "เนื้อหาที่ถูกแปลแล้ว",
-      "text": "โปรเจ็กต์นี้มีการแปลภาษาโดยผู้แปลอาสาและสมาชิกคนอื่น ๆ ในชุมชน การแปลเหล่านี้จัดทำขึ้นเพื่อความสะดวกของผู้ใช้ และอาจไม่อัปเดตตามต้นฉบับเสมอไป\nในทุกกรณี ให้ถือว่า <t1>เวอร์ชั่นภาษาต้นฉบับ</t1> ของหน้านี้เป็นฉบับที่มีผลบังคับใช้อย่างเป็นทางการ"
-    },
-    "lastUpdated": "อัปเดทล่าสุด: <t1></t1>",
-    "privacy": {
-      "heading": "นโยบายความเป็นส่วนตัว",
-      "operator": "<t0></t0> (“เรา”, “ผู้พัฒนา”, หรือ “ของเรา”) เป็นผู้ดำเนินงานเว็บไซต์ HammerTime (หรือ “ไซต์”) และ HammerTimeBot (“บอท” หรือ “แอป”) ซึ่งรวมกันเรียกว่า โปรเจ็ค HammerTime (“โปรเจ็ค”)\nหน้านี้จัดทำขึ้นเพื่อแจ้งให้คุณทราบถึงนโยบายของเราเกี่ยวกับการเก็บรวบรวม การใช้ และการเปิดเผยข้อมูลส่วนบุคคลที่เราได้รับจากผู้ใช้ของโปรเจ็ค (“คุณ”, “ผู้ใช้”, หรือรวมกันคือ “ผู้ใช้งาน”)",
-      "notAffiliated": "แม้ว่า ชื่อ “HammerTime” (“ชื่อโปรเจ็กต์”) จะได้แรงบันดาลใจมาจากชื่อเดิม “Hammer & Chisel” ของบริษัท Discord, Inc. (“Discord”)<t1></t1>\nแต่โปรเจ็กต์นี้ ไม่มีความเกี่ยวข้อง ไม่อยู่ภายใต้ความร่วมมือ หรือการเชื่อมโยงใด ๆ กับทั้ง Discord และ M.C. Hammer ซึ่งเป็นศิลปินที่มีเพลง<t3></t3>ซึ่งมีวลีนี้ปรากฏอย่างโดดเด่น\nผู้พัฒนา ไม่ได้ถือสิทธิ์เครื่องหมายการค้า หรือ ลิขสิทธิ์ใด ๆ เหนือชื่อของโปรเจ็กต์นี้",
-      "infoCollection": {
-        "heading": "การเก็บรวบรวมและการใช้งานข้อมูล",
-        "pii": "ขณะใช้งานโปรเจ็กต์นี้ เรา จะไม่ร้องขอหรือสนับสนุน ให้คุณให้ข้อมูลส่วนบุคคลที่สามารถระบุตัวตนของคุณได้ (“ข้อมูลส่วนบุคคล” หรือ “PII”) PII ข้อมูลส่วนบุคคลอาจรวมถึง: ชื่อของคุณ, วันเกิด, หมายเลขประจำตัวประชาชน, ตำแหน่งที่อยู่, หรือหมายเลขโทรศัพท์",
-        "auth": "การลงชื่อเข้าใช้ดำเนินการผ่าน Discord’s OAuth 2 API (“API”) ซึ่งมีการรักษาความปลอดภัยด้วย HTTPS เช่นกัน ในระหว่างกระบวนการยืนยันตัวตนผ่าน OAuth เว็บไซต์ของเรา จะไม่ได้รับชื่อผู้ใช้หรือรหัสผ่าน แต่จะได้รับเพียงโทเค็นที่ใช้สำหรับตรวจสอบตัวตนของผู้ใช้ผ่าน API นี้เท่านั้น เพื่อประสิทธิภาพในการทำงาน เราจะจัดเก็บข้อมูลพื้นฐานบางส่วนที่ได้จาก API ไว้ในระบบชั่วคราว เช่น (รหัสผู้ใช้,ชื่อผู้ใช้ปัจจุบัน,ชื่อที่แสดง และ ลิงก์รูปโปรไฟล์)",
-        "removal": "ข้อมูลเหล่านี้จะ ไม่ถูกลบออกจากฐานข้อมูลของเราโดยอัตโนมัติ หากคุณปิดใช้งานบัญชี Discord ของคุณ\nดังนั้น หากคุณต้องการให้เราลบข้อมูลของคุณ โปรดติดต่อเราโดยตรง เพื่อดำเนินการลบข้อมูลดังกล่าว"
-      },
-      "logData": {
-        "heading": "ข้อมูลบันทึก",
-        "browserInfo": "เราจะเก็บข้อมูลที่เบราว์เซอร์ของคุณส่งมาเมื่อคุณเข้าชมเว็บไซต์ของเรา (“ข้อมูลบันทึก”) ข้อมูลบันทึกนี้อาจประกอบด้วยข้อมูล เช่น ที่อยู่ IP ของคอมพิวเตอร์ของคุณ, ระบบปฏิบัติการ, ประเภทและเวอร์ชันของเบราว์เซอร์, หน้าที่คุณเข้าชมในเว็บไซต์ของเรา, รวมถึง เวลาและวันที่ที่คุณเข้าชม",
-        "thirdParty": "ข้อมูลบันทึกนี้จะถูกจัดเก็บไว้เฉพาะภายในเซิร์ฟเวอร์ของเราเท่านั้น และจะ ไม่ถูกเปิดเผยหรือแบ่งปันให้กับบุคคลภายนอก ข้อมูลดังกล่าวจะถูกใช้เพื่อ วัตถุประสงค์ในการวิเคราะห์และแก้ไขปัญหาทางเทคนิคเท่านั้น และจะถูกเปิดเผยต่อ หน่วยงานบังคับใช้กฎหมาย ก็ต่อเมื่อมีการร้องขออย่างเป็นทางการเท่านั้น\nข้อมูลบันทึกจะถูกเก็บรักษาไว้ ไม่เกิน 14 วัน ก่อนที่จะถูกลบออกจากระบบ",
-        "debugging": "บอทสามารถรับการโต้ตอบจากผู้ใช้ผ่านไคลเอนต์ Discord ได้ ซึ่งรวมถึงคำสั่งแบบ สแลช และ คำสั่งจากเมนู (“การกระทำ”, “คำสั่ง” หรือรวมเรียกว่า “คำสั่งต่างๆ”) คำสั่งแบบสแลช อาจมีการใช้ ตัวเลือก ซึ่งเป็นข้อมูลแบบคู่คีย์-ค่าที่ผู้ใช้ระบุเพิ่มเติม (\"ตัวเลือก\")บอทจะบันทึกการใช้งานคำสั่งไว้เพื่อวัตถุประสงค์ในการดีบักเท่านั้น โดยบันทึกข้อมูลดังต่อไปนี้:ชื่อผู้ใช้ Discord และ รหัสตัวเลขเฉพาะ (\"ID\") ของผู้ที่เรียกใช้คำสั่งชื่อของคำสั่ง (รวมถึงตัวเลือกทั้งหมดที่ใช้) ไอดีของเซิร์ฟเวอร์ ที่มีการเรียกใช้คำสั่งนั้น ข้อมูลเหล่านี้จะถูกจัดเก็บไว้ในเซิร์ฟเวอร์ของโปรเจ็กต์เป็นระยะเวลา ไม่เกิน 30 วันและสามารถเข้าถึงได้เฉพาะโดย นักพัฒนาเท่านั้น",
-        "noPii": "เมื่อคุณเรียกใช้คำสั่ง ควรหลีกเลี่ยงการใส่ข้อมูลส่วนบุคคลใด ๆ ลงไป\nเนื่องจากข้อมูลบางส่วนอาจถูกเก็บไว้ใน บันทึกการทำงานของแอปพลิเคชัน หากคุณต้องการให้เราช่วยลบหรือจัดการข้อมูลดังกล่าว โปรดติดต่อเราผ่านช่องทางที่ระบุไว้ในตอนท้ายของเอกสารนี้"
-      },
-      "performance": {
-        "heading": "Performance Monitoring",
-        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
-        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
-        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
-        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
-        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
-      },
-      "optOut": {
-        "heading": "Opt Out of Performance Monitoring",
-        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
-        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
-        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
-        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
-        "label": "Do not record performance traces of my visits",
-        "statusOptedOut": "You are currently opted out on this device.",
-        "statusNotOptedOut": "You are currently not opted out on this device.",
-        "saved": "Your choice was saved."
-      },
-      "telemetry": {
-        "heading": "ข้อมูลการใช้งานและสถิติ",
-        "statsCollection": "เพื่อประเมินรูปแบบการใช้งานของบอท และใช้เป็นแนวทางในการตัดสินใจพัฒนา (เช่น การเพิ่มหรือลบฟีเจอร์) ระบบอาจเก็บข้อมูลเฉพาะชุดหนึ่งเกี่ยวกับคำสั่งและการใช้งานของคำสั่งเหล่านั้น (“ข้อมูลการใช้งาน”)\nข้อมูลการใช้งานจะถูกจำกัดเฉพาะ ชื่อคำสั่งและตัวเลือกที่ถูกใช้งาน รวมถึง เวลาที่มีการใช้งาน เท่านั้น โดย จะไม่มีข้อมูลที่สามารถระบุตัวตนได้ (เช่น รหัสเซิร์ฟเวอร์หรือรหัสผู้ใช้ และ จะไม่บันทึกค่าที่ผู้ใช้กรอกใด ๆ ทำให้ข้อมูลนี้ ไม่สามารถระบุตัวบุคคลได้อย่างสมบูรณ์) ข้อมูลการใช้งานจะถูกจัดเก็บไว้โดยไม่มีกำหนดเวลา และสถิติที่ได้จากข้อมูลเหล่านี้อาจถูกนำมา แสดงผลหรือเผยแพร่ต่อสาธารณะในรูปแบบสรุปรวม",
-        "telemetryOptOut": "โดยการใช้งานโปรเจ็กต์นี้ ผู้ใช้จะถือว่ายินยอมให้มีการเก็บข้อมูลการใช้งานเป็นค่าเริ่มต้น\nหากผู้ใช้ต้องการ ปฏิเสธหรือยกเลิกการเก็บข้อมูลการใช้งานสามารถระบุความต้องการของตนได้ผ่านตัวเลือกที่เหมาะสมบนหน้า <t1></t1>"
-      },
-      "cookies": {
-        "heading": "คุกกี้",
-        "intro": "คุกกี้ คือ ไฟล์ที่มีข้อมูลขนาดเล็ก ซึ่งถูกส่งจากเว็บไซต์ไปยังเบราว์เซอร์ของคุณ และถูกจัดเก็บไว้ในฮาร์ดไดรฟ์บนคอมพิวเตอร์ของคุณ",
-        "disable": "เราใช้ “คุกกี้” เพื่อเก็บรักษาข้อมูลบางอย่าง\nคุณสามารถตั้งค่าเบราว์เซอร์ของคุณให้ ปฏิเสธคุกกี้ทั้งหมด หรือให้ แจ้งเตือนเมื่อมีการส่งคุกกี้ ได้\nอย่างไรก็ตาม หากคุณไม่ยอมรับการใช้คุกกี้ บางส่วนของเว็บไซต์ของเราอาจไม่สามารถใช้งานได้",
-        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
-        "session": "สำหรับผู้ใช้ที่เข้าสู่ระบบแล้ว เว็บไซต์จะใช้ คุกกี้แบบถาวร เพื่อจดจำสถานะการเข้าสู่ระบบต่อเนื่องระหว่างการใช้งานเบราว์เซอร์เป็นเวลา 30 วัน\nหากคุณไม่ต้องการให้ระบบจำการเข้าสู่ระบบอีกต่อไป คุณสามารถ ออกจากระบบ หรือ ล้างคุกกี้ ที่เว็บไซต์ของเราตั้งค่าไว้ได้"
-      },
-      "rights": {
-        "heading": "Your Rights",
-        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
-        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
-      },
-      "objection": {
-        "heading": "Right to Object",
-        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
-      },
-      "security": {
-        "heading": "ความปลอดภัย",
-        "noGuarantee": "ความปลอดภัยของข้อมูลส่วนบุคคลของคุณเป็นสิ่งสำคัญสำหรับเรา\nอย่างไรก็ตาม โปรดจำไว้ว่า ไม่มีวิธีการส่งข้อมูลผ่านอินเทอร์เน็ตหรือการจัดเก็บข้อมูลทางอิเล็กทรอนิกส์ใดที่ปลอดภัยได้ 100%\nแม้ว่าเราจะพยายามใช้วิธีการที่ยอมรับได้ในเชิงพาณิชย์เพื่อปกป้องข้อมูลส่วนบุคคลของคุณ แต่เราไม่สามารถรับประกันความปลอดภัยได้อย่างสมบูรณ์",
-        "httpsCloudFlare": "เว็บไซต์นี้ใช้ HTTPS พร้อมกับชุดการเข้ารหัส TLS สมัยใหม่ เพื่อปกป้องความสมบูรณ์และความปลอดภัยของข้อมูลระหว่างเบราว์เซอร์ของคุณกับเว็บไซต์ของเรา\nอย่างไรก็ตาม เราใช้บริการ Reverse Proxy ของ CloudFlare ซึ่งหมายความว่าข้อมูลบางส่วนที่ส่งมายังเว็บไซต์ของเราอาจผ่านเซิร์ฟเวอร์ของ CloudFlare ก่อน\nทั้งนี้ CloudFlare ดำเนินการภายใต้นโยบายความเป็นส่วนตัวของตนเอง<t1>นโยบายความเป็นส่วนตัว</t1>",
-        "breachNotify": "ในกรณีที่เกิดเหตุการณ์ละเมิดความปลอดภัยผู้ใช้ทุกคนจะได้รับการแจ้งเตือนภายใน 24 ชั่วโมงหลังจากการตรวจพบเหตุการณ์โดยจะมีการประกาศผ่านช่องทางต่อไปนี้ ประกาศแจ้งบนเว็บไซต์นี้,การตอบกลับที่โพสต์โดยบอท และประกาศในเซิร์ฟเวอร์สนับสนุน Discord ของบอท"
-      }
-    },
-    "terms": {
-      "heading": "ข้อกำหนดและเงื่อนไข",
-      "license": "ซอร์สโค้ดทั้งหมดของโปรเจ็กต์นี้ถูกเผยแพร่บน GitHub ตามสภาพที่เป็นอยู่ โดยไม่มีการรับประกันหรือความรับผิดใด ๆ ทั้งสิ้น\nสำหรับเงื่อนไขการอนุญาตใช้งานฉบับเต็ม โปรดดูที่ <t1>ใบอนุญาต MIT</t1> ซึ่งมีสำเนาอยู่ในแต่ละพื้นที่เก็บซอร์สโค้ด\nเงื่อนไขที่ระบุไว้ด้านล่างนี้ ใช้กับเวอร์ชันของโปรเจ็กต์ที่โฮสต์โดยนักพัฒนา (“อินสแตนซ์”) เท่านั้น และข้อจำกัดที่กำหนดไว้ในที่นี้ ไม่ถือเป็นข้อจำกัดในการใช้งานซอร์สโค้ดของโปรเจ็กต์",
-      "noAbuse": "คุณไม่ต้องตั้งค่าระบบอัตโนมัติ เพื่อให้รันคำสั่งต่าง ๆ ผ่านอินสแตนซ์ ซ้ำ ๆ\nบอทนี้ ไม่ได้ถูกออกแบบมาให้ใช้งานร่วมกับเครื่องมืออัตโนมัติอื่น เช่น บอทตัวอื่น หรือซอฟต์แวร์ใด ๆ ที่สร้างขึ้นเพื่อเลียนแบบพฤติกรรมของผู้ใช้จริง\nหากคุณต้องการสร้างหรือจัดการข้อมูลโดยอัตโนมัติ ควรอ้างอิงจาก เอกสารของภาษาการเขียนโปรแกรมที่คุณใช้สำหรับบอทของคุณแทน\nโดยเฉพาะเมื่อคุณต้องการ สร้างหรือจัดการค่าเวลารูปแบบ UNIX timestamps ควรศึกษาวิธีการจากเอกสารของภาษานั้น ๆ โดยตรง",
-      "fuckWeb3": "อินสแตนซ์นี้ ต้องไม่ถูกนำไปใช้เพื่อช่วยในกระบวนการฝึกสอนโมเดลปัญญาประดิษฐ์เชิงสร้างสรรค์\nรวมถึงต้องไม่ถูกใช้เพื่ออำนวยความสะดวกในการจัดกิจกรรมหรือการทำธุรกรรมที่เกี่ยวข้องกับโทเค็นที่ไม่สามารถทดแทนกันได้ (NFTs) หรือ สกุลเงินดิจิทัลใด ๆ เช่น (Ethereum,Bitcoin)",
-      "accessRevocation": "การเข้าถึง อินสแตนซ์ ของคุณอาจถูกเพิกถอนด้วยเหตุผลใดก็ตาม (หรือไม่มีเหตุผลเลยก็ได้) ขึ้นอยู่กับดุลยพินิจของนักพัฒนา เหตุผลที่อาจทำให้ถูกเพิกถอนรวมถึงแต่ไม่จำกัดเพียง:การละเมิดข้อตกลงเหล่านี้ การใช้งานฟีเจอร์ของ อินสแตนซ์ ในทางที่ไม่เหมาะสมหรือเจตนาร้าย การข่มขู่หรือใช้ความรุนแรงต่อผู้พัฒนาหรือผู้ร่วมพัฒนาโปรเจ็กต์ และการใช้ อินสแตนซ์ เพื่อวัตถุประสงค์ที่เป็นอันตราย"
-    },
-    "changes": {
-      "heading": "การเปลี่ยนแปลงและการแก้ไข",
-      "effectiveFrom": "ข้อกำหนดและเงื่อนไข และนโยบายความเป็นส่วนตัว ซึ่งรวมเรียกว่า “เอกสาร” มีผลบังคับใช้ตั้งแต่วันที่อัปเดตล่าสุด และจะยังคงมีผลต่อไป เว้นแต่จะมีการเปลี่ยนแปลงในส่วนใดในอนาคต ซึ่งการเปลี่ยนแปลงนั้นจะมีผลทันทีหลังจากที่ถูกประกาศบนหน้านี้",
-      "rightToChange": "เราขอสงวนสิทธิ์ในการอัปเดตหรือแก้ไขเอกสารเหล่านี้ได้ทุกเมื่อ และคุณควรตรวจสอบหน้านี้เป็นระยะ ๆ\nการที่คุณยังคงใช้งานโปรเจ็กต์หลังจากที่เราได้เผยแพร่การแก้ไขใด ๆ ของเอกสารเหล่านี้บนหน้านี้ จะถือว่าคุณได้รับทราบการเปลี่ยนแปลงนั้นแล้ว และยินยอมที่จะปฏิบัติตามและผูกพันตามเอกสารที่ได้รับการแก้ไขแล้ว",
-      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
-    },
-    "contact": {
-      "heading": "ติดต่อเรา",
-      "whereToContact": "หากคุณมีคำถามใด ๆ เกี่ยวกับเอกสารเหล่านี้ หรือประสงค์จะขอให้ลบข้อมูลส่วนบุคคล ที่เราจัดเก็บไว้ โปรดติดต่อเราผ่านทาง <t1>เซิร์ฟเวอร์ Discord ของบอท</t1> หรือผ่านช่องทางอื่น ๆ ที่ระบุไว้บน <t3>เว็บไซต์ของนักพัฒนา</t3>"
-    }
-  },
-  "profile": {
-    "title": "โปรไฟล์",
-    "intro": "หน้าโปรไฟล์ช่วยให้คุณจัดการข้อมูลบัญชีของคุณที่เกี่ยวข้องกับเว็บไซต์โดยเฉพาะ\nหากคุณต้องการเปลี่ยนค่าพื้นฐานหรือการตั้งค่าอื่น ๆ สำหรับแอป Discord โปรดไปที่หน้า <t1>การตั้งค่าแอป</t1>",
-    "information": {
-      "heading": "ข้อมูลโปรไฟล์",
-      "description": "อัปเดตข้อมูลโปรไฟล์บัญชีของคุณ",
-      "displayName": "ชื่อที่ใช้แสดง",
-      "hiddenFormats": "รูปแบบเวลาต่างๆ ที่ถูกซ่อนจากตารางตัวอย่าง",
-      "saveSuccess": "โปรไฟล์ของคุณได้รับการอัปเดตเรียบร้อยแล้ว"
-    },
-    "accounts": {
-      "heading": "บัญชีที่เชื่อมต่อ",
-      "description": "คุณสามารถเชื่อมโยงบัญชีหลายบัญชีเข้ากับบัญชี HammerTime ของคุณได้เพื่อให้สามารถจัดการได้ในที่เดียว ข้อมูลผู้ใช้พื้นฐานที่แสดงไว้ที่นี่จะได้รับการอัปเดตโดยอัตโนมัติอย่างน้อยที่สุดหนึ่งครั้งต่อชั่วโมงเมื่อคุณโหลดหน้านี้",
-      "discord": "บัญชี Discord",
-      "crowdin": "บัญชี Crowdin",
-      "noConnectedAccounts": "ขณะนี้คุณยังไม่มีบัญชีที่เชื่อมต่ออยู่",
-      "linkAdditional": {
-        "heading": "เชื่อมโยงบัญชีเพิ่มเติม",
-        "description": "ใช้ปุ่มด้านล่างเพื่อเชื่อมต่อบัญชีเพิ่มเติมกับบัญชี HammerTime ของคุณ",
-        "discord": {
-          "description": "หากรูปโปรไฟล์หรือชื่อที่แสดงของคุณมีการเปลี่ยนแปลง คุณสามารถใช้ฟังก์ชันนี้เพื่ออัปเดตข้อมูลนั้นให้กับบัญชี Discord ใด ๆ ที่เชื่อมโยงไว้แล้วได้เช่นกัน",
-          "authorize": "อนุญาตบัญชี Discord"
-        },
-        "crowdin": {
-          "description": "หากคุณเป็นผู้แปลสำหรับโปรเจ็กต์นี้ การเชื่อมโยงบัญชี Crowdin ของคุณจะช่วยให้คุณสามารถปรับแต่งชื่อของคุณในส่วนเครดิตของการแปลในเครดิตและยังทำหน้าที่เป็นระดับการยืนยันเพิ่มเติม เพื่อยืนยันว่าบัญชีเหล่านี้เป็นของคุณจริง หากคุณเข้าร่วมเซิร์ฟเวอร์ Discord ของโปรเจ็กต์",
-          "authorize": "อนุญาตบัญชี Crowdin"
+        "values": {
+            "unknown": "ไม่ทราบ"
         }
-      }
     },
-    "apiKeys": {
-      "heading": "API Keys",
-      "description": "API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account's settings, the same way the app commands do.",
-      "none": "You have not created any API keys yet.",
-      "limitReached": "You can have at most {max} API keys, revoke one to create another.",
-      "newKey": {
-        "heading": "Your new API key \"{name}\"",
-        "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
-      },
-      "create": {
-        "heading": "Create an API key",
-        "name": "ชื่อ",
-        "namePlaceholder": "What will it be used for?",
-        "account": "Acts as Discord account",
-        "scopes": "Permissions",
-        "expiry": "Expires",
-        "neverExpires": "Never",
-        "expiresInDays": "{count, plural, other {# วัน}}",
-        "submit": "Create key"
-      },
-      "scopes": {
-        "timestamps:create": "Generate timestamps",
-        "settings:read": "Read the app settings",
-        "settings:write": "Change the app settings"
-      },
-      "list": {
-        "actsAs": "Acts as: {accountName}",
-        "createdAt": "Created: {createdAt}",
-        "lastUsedAt": "Last used: {lastUsedAt}",
-        "neverUsed": "Never used",
-        "expiresAt": "Expires: {expiresAt}",
-        "expired": "Expired",
-        "rotate": "Rotate",
-        "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
-        "revoke": "Revoke",
-        "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
-      }
-    },
-    "creditOverrides": {
-      "heading": "เครดิตการแปล:",
-      "description": "ปรับแต่งวิธีที่ชื่อของคุณปรากฏในเครดิตการแปลสำหรับแต่ละภาษาที่คุณเป็นผู้มีส่วนร่วม",
-      "updateMethodLabel": "วิธีการอัปเดต",
-      "updateMethodDescription": "การคัดลอกเครดิตจากภาษาอื่นไม่จำเป็นต้องมีการตรวจสอบจากผู้ดูแล",
-      "updateMethodCopyLabel": "คัดลอกเครดิตจากภาษาอื่น",
-      "updateMethodEditLabel": "ระบุค่าในแต่ละรายการ",
-      "creditSourceLanguage": "ภาษาที่จะคัดลอกเครดิต",
-      "displayName": "ชื่อที่ใช้แสดง",
-      "avatarProvider": "รูปโปรไฟล์",
-      "avatarProviders": {
-        "discord": "Discord",
-        "gravatar": "Gravatar",
-        "libravatar": "Libravatar",
-        "crowdin": "Crowdin"
-      },
-      "gravatarEmail": "อีเมล",
-      "gravatarDescription": "<t1>Gravatar</t1>ช่วยให้คุณใช้รูปประจำตัวเดียวกันบนเว็บไซต์หลายแห่งที่รองรับบริการนี้ อีเมลของคุณจะถูกบันทึกเป็นรหัสแฮช MD5",
-      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
-      "avatarAccount": "บัญชี",
-      "url": "ลิงค์",
-      "visibility": "การเปิดเผย",
-      "submit": "ส่งเพื่อขออนุมัติ",
-      "saveSuccess": "ได้ส่งเพื่อขออนุมัติแล้ว",
-      "saveHideSuccess": "ได้เปลี่ยนการมองเห็นแล้ว",
-      "copySuccess": "คัดลอกเครดิตเรียบร้อยแล้ว",
-      "cancel": "ยกเลิกการเปลี่ยนแปลง",
-      "statusPrefix": "สถานะ",
-      "status": {
-        "approved": "ได้รับการอนุมัติ",
-        "inReview": "กำลังตรวจสอบ",
-        "rejected": "ถูกปฏิเสธ"
-      },
-      "currentlyApproved": "ค่าที่ได้รับการอนุมัติ ณ ตอนนี้",
-      "reApprovalWarning": "การเปลี่ยนแปลงใดๆ นอกเหนือจากการตั้งค่าการมองเห็น จะต้องได้รับการตรวจสอบโดยเจ้าหน้าที่ คุณสามารถยกเลิกคำขอการตรวจสอบได้ตลอดเวลาจากหน้านี้",
-      "deleteOverride": "ลบข้อมูลที่แทนที่ชื่อของคุณ",
-      "deleteOverrideConfirm": "คุณแน่ใจหรือไม่ว่าต้องการลบการแทนที่ชื่อเครดิตการแปลของคุณ? ข้อมูลชื่อของคุณจะกลับไปเป็นข้อมูลเริ่มต้นจาก Crowdin",
-      "approvedValues": {
-        "displayName": "ชื่อ",
-        "avatarProvider": "ระบบที่จะให้รูปโปรไฟล์",
-        "avatarId": "ไอดีรูปโปรไฟล์",
-        "url": "URL ของโปรไฟล์",
-        "visible": "มองเห็นได้",
-        "hidden": "ซ่อน"
-      }
-    },
-    "deletion": {
-      "heading": "การลบบัญชี",
-      "description": "เมื่อบัญชีของคุณถูกลบ ข้อมูลและทรัพยากรทั้งหมดที่เกี่ยวข้องกับบัญชีนั้นจะถูกลบอย่างถาวร ก่อนที่จะทำการลบบัญชี โปรดดาวน์โหลดข้อมูลหรือรายละเอียดใด ๆ ที่คุณต้องการเก็บไว้ก่อน",
-      "deleteButton": "ลบบัญชีผู้ใช้",
-      "confirmDialog": {
-        "header": "คุณแน่ใจหรือไม่ว่าต้องการลบบัญชีของคุณ?",
-        "body": "เมื่อบัญชีของคุณถูกลบแล้ว ทรัพยากรและข้อมูลทั้งหมดจะถูกลบอย่างถาวร"
-      }
-    }
-  },
-  "timestampPicker": {
-    "howTo": "เลือกวันที่ จากนั้นคัดลอกเวลาที่ต้องการจากคอลัมน์ {syntaxColName} แล้ววางที่ใดก็ได้ในข้อความแชท ผลลัพธ์จะเป็นไทม์สแตมป์แบบไดนามิกที่จะแสดงแตกต่างกันสำหรับแต่ละคนตามโซนเวลาของพวกเขาเอง",
-    "picker": {
-      "label": {
-        "date": "วันที่",
-        "time": "เวลา",
-        "dateAndTime": "วันและเวลา",
-        "timezone": "เขตเวลา",
-        "naturalLanguageInput": "ช่องป้อน @time",
-        "modeOffset": "ส่วนต่างโซนเวลาแบบกำหนดเอง",
-        "modeZoneName": "ชื่อเขตเวลา"
-      },
-      "button": {
-        "jumpToToday": "ไปที่เดือนปัจจุบัน",
-        "contextRange": "<t0></t0>–<t2></t2>"
-      },
-      "tooltip": {
-        "setToCurrent": "ตั้งค่าเป็นเวลาปัจจุบัน",
-        "lock": "ล็อคเวลาโดยใช้ URL",
-        "unlock": "ปลดล็อควันเวลา",
-        "previousYear": "ปีที่แล้ว",
-        "previousMonth": "เดือนที่แล้ว",
-        "previousDecade": "ทศวรรษก่อนหน้า",
-        "nextMonth": "เดือนถัดไป",
-        "nextYear": "ปีหน้า",
-        "nextDecade": "ทศวรรษต่อไป"
-      },
-      "validation": {
-        "naturalLanguageParseError": "ไม่สามารถวิเคราะห์ภาษาธรรมชาตินี้ได้"
-      }
-    },
-    "table": {
-      "syntaxColumn": "ไวยากรณ์ของแชท",
-      "resultColumn": "ตัวอย่างผลลัพธ์",
-      "editFormats": "ปรับแต่งรูปแบบเวลา",
-      "resetFormats": "ตั้งค่ากลับเป็นค่าเริ่มต้น",
-      "hideFormat": "ซ่อนรูปแบบเวลานี้",
-      "showFormat": "แสดงรูปแบบเวลานี้",
-      "unhideInProfile": "ยกเลิกการซ่อนรูปแบบเวลานี้ในการตั้งค่าโปรไฟล์"
-    },
-    "faq": {
-      "title": "คำถามที่พบบ่อย",
-      "description": "ส่วนข้อความนี้จะใช้ภาษาอังกฤษเท่านั้นในตอนนี้ และอิงจากเนื้อหา<t1>ในเซิร์ฟเวอร์ Discord ของเรา</t1>เป็นอย่างมาก บางลิงก์อาจไม่ทำงานตามที่คาดหวังหากคุณไม่ใช่สมาชิกของเซิร์ฟเวอร์"
-    },
-    "usefulLinks": {
-      "lead": "คุณอาจจะพบว่าสิ่งพวกนี้มีประโยชน์สำหรับคุณ",
-      "server": {
-        "header": "เซิร์ฟเวอร์ HammerTime อย่างเป็นทางการ",
-        "p": "พูดคุยเกี่ยวกับเว็บไซต์ ทดสอบโค้ด หรือ แนะนำฟีเจอร์ใหม่ๆ"
-      },
-      "bot": {
-        "header": "แอปพลิเคชัน HammerTime",
-        "p": "สร้างการประทับเวลาภายใน Discord โดยใช้คำสั่งสแลช"
-      },
-      "oldSite": {
-        "header": "เว็บไซต์ HammerTime เวอร์ชันเก่า",
-        "p": "เว็บไซต์เวอร์ชันเก่าของโปรเจ็กต์ ซึ่งจะยังคงเปิดให้ใช้งานจนกว่าจะมีการแจ้งให้ทราบ"
-      },
-      "textColor": {
-        "header": "Rebane <t1>สีสันต่างๆ</t1> ตัวสร้างข้อความ",
-        "p": "แอปแบบง่าย ๆ ที่ใช้สร้างข้อความสีสำหรับ Discord โดยอาศัย รหัสสี ANSI"
-      },
-      "subreddit": {
-        "p": "ชุมชนที่จัดกิจกรรม ท้าทายประจำสัปดาห์ สำหรับเกมแข่งรถที่ไม่ได้รับความนิยมมากนัก แต่เป็นแรงบันดาลใจในการสร้างโปรเจ็กต์นี้"
-      },
-      "competitors": {
-        "lead": {
-          "p1": "คุณรู้หรือไม่ว่า HammerTime ไม่ใช่เครื่องมือเดียวที่ใช้สร้างประทับเวลา",
-          "p2": "คุณอาจจะต้องการดูตัวสร้างประทับเวลา Discord เพื่อหาสิ่งที่เหมาะสมกับคุณมากที่สุด"
+    "api": {
+        "heading": "API Access",
+        "description": "Generate timestamps and change your app settings from your own programs. Every endpoint matches an app command, and requests follow the settings of the Discord account the key was created for.",
+        "overview": {
+            "baseUrl": "Base URL",
+            "reference": "Interactive reference",
+            "spec": "OpenAPI specification"
+        },
+        "keys": {
+            "loginPrompt": "Log in to create API keys. The keys act as one of the Discord accounts linked to your profile."
+        },
+        "usage": {
+            "heading": "Using the API",
+            "authentication": "Send your key as a bearer token in the Authorization header of every request.",
+            "example": "This returns the timestamp for 18:30 today in your saved time zone. The key in the examples is made up, use your own:",
+            "limits": "Requests are rate limited per key. The RateLimit headers of every response tell you where you stand, and a 429 response comes with a Retry-After header.",
+            "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
+        },
+        "permissions": {
+            "heading": "Permissions",
+            "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
+            "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
+            "columns": {
+                "permission": "Permission",
+                "allows": "Allows"
+            },
+            "scopes": {
+                "timestamps:create": "Generating timestamps with the timestamp endpoints and MCP tools, as the Discord account the key acts as.",
+                "settings:read": "Reading the app settings of that account.",
+                "settings:write": "Changing the app settings of that account, only the fields that are sent."
+            }
+        },
+        "reference": {
+            "heading": "Endpoint reference",
+            "description": "Every endpoint with the fields it takes and the responses it gives. This is read from the OpenAPI specification of the API server, so it always matches the version that is running.",
+            "errors": "Errors",
+            "errorsDescription": "Every error response has this body. The status code tells what kind of error it is, and error.code the exact reason.",
+            "optional": "optional",
+            "unavailable": "The reference could not be loaded right now. The interactive reference has the same information.",
+            "permission": "Permission",
+            "anyKey": "Any valid key",
+            "noKey": "No key needed",
+            "requestBody": "Request body (JSON)",
+            "responses": "Responses",
+            "nullable": "Can be null"
+        },
+        "mcp": {
+            "heading": "Using the MCP server",
+            "description": "The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key's permissions allow.",
+            "url": "Server URL",
+            "placeholderKey": "The key in the examples below is made up, it will not work. Replace it with one of your own keys.",
+            "claudeCode": "Add it to Claude Code with:",
+            "otherClients": "Other clients take a similar configuration, with the URL and an Authorization header:"
         }
-      }
+    },
+    "botInfo": {
+        "heading": "แอป Discord",
+        "description": "แอป HammerTime ช่วยให้คุณได้รหัสประทับเวลาแบบคัดลอกง่ายจากภายใน Discord โดยใช้คำสั่งแสลชและเมนู",
+        "customizeSettingsGuest": "คุณสามารถปรับแต่งฟังก์ชันบางอย่างได้โดยการ<t1>เข้าสู่ระบบ</t1> จากนั้นไปที่หน้า<t3>การตั้งค่าแอป</t3> (สามารถเข้าถึงได้โดยคลิกชื่อผู้ใช้ของคุณในแถบด้านข้าง)",
+        "customizeSettingsAuthenticated": "คุณสามารถปรับแต่งฟังก์ชันบางอย่างได้โดยไปที่หน้า<t1>การตั้งค่าแอป</t1> (สามารถเข้าถึงได้โดยคลิกชื่อผู้ใช้ของคุณในแถบด้านข้าง)",
+        "addAppLead": "เพิ่มแอปไปที่เซิร์ฟเวอร์หรือบัญชีของคุณและใช้งานเมื่อใดก็ตามที่คุณต้องการข้อมูลประทับเวลา แต่ไม่อยากเปิดเบราว์เซอร์",
+        "appDiscoveryLead": "คุณสามารถพบแอปนี้ได้ที่หน้า App Discovery ของ Discord ซึ่งคุณสามารถตรวจสอบได้ที่นี่:",
+        "appDiscoveryCta": "ดูบน App Discovery",
+        "shareableLink": "คุณยังสามารถแชร์ลิงก์ด้านล่างกับผู้อื่นได้ ซึ่งจะทำให้พวกเขาเพิ่มแอปได้โดยไม่มีสิ่งรบกวนเพิ่มเติม:",
+        "webhookDeliveryStats": {
+            "title": "ระยะเวลาของการส่ง Webhook",
+            "description": "{count, plural, other {แอปนี้ทำงานผ่าน HTTP Interactions Endpoint ของ Discord ซึ่งหมายความว่าทุกคำตอบต้องถูกส่งกลับภายในกรอบเวลาที่กำหนดอย่างเคร่งครัด ด้านล่างนี้คือความเร็วในการตอบสนองของแอป และความถี่ที่การตอบสนองเหล่านั้นล้มเหลว ในช่วง # ชั่วโมงที่ผ่านมา}}",
+            "noData": "ยังไม่มีข้อมูลการส่งที่บันทึกไว้",
+            "latencyChartTitle": "ระยะเวลาตอบสนอง",
+            "latencyAvgLabel": "ค่าเฉลี่ย",
+            "latencyP95Label": "เปอร์เซ็นไทล์ที่ 95",
+            "latencyMedianLabel": "ค่ามัธยฐาน",
+            "latencyLimitLabel": "ขีดจำกัดเวลาในการตอบกลับ Discord",
+            "healthChartTitle": "สถานะของแอป",
+            "successRateLabel": "อัตราความสำเร็จ"
+        },
+        "commandsReference": {
+            "title": "คำสั่งอ้างอิง",
+            "description": "ด้านล่างนี้คือรายการคำสั่งทั้งหมดพร้อมตัวเลือกสำหรับการอ้างอิงของคุณ ขณะนี้หน้านี้แสดงคำอธิบายแบบเดียวกับที่คุณจะเห็นใน Discord ขณะที่คุณกำลังรันคำสั่ง แต่คำอธิบายอาจขยายเพิ่มเติมด้วยข้อมูลและตัวอย่างเพิ่มเติมในภายหลัง",
+            "commandType": "ชนิด",
+            "commandTypeNames": {
+                "1": "คำสั่งสแลช",
+                "2": "user context menu command",
+                "3": "คำสั่งเมนูของข้อความ"
+            },
+            "totalExecutions": "จำนวนครั้งทั้งหมดที่มีการเรียกใช้งาน (นับตั้งแต่เริ่มเก็บข้อมูล)",
+            "shortDescription": "คำอธิบายโดยย่อ",
+            "commandOptions": "ตัวเลือก",
+            "requiredOption": "จำเป็น",
+            "removedOption": "ลบแล้ว",
+            "optionType": "ชนิด",
+            "optionTypes": {
+                "1": "คำสั่งย่อย",
+                "2": "กลุ่มคำสั่งย่อย",
+                "3": "ข้อความ",
+                "4": "จำนวนเต็ม",
+                "5": "ถูกหรือผิด",
+                "6": "ผู้ใช้",
+                "7": "ช่อง",
+                "8": "บทบาท",
+                "9": "สามารถแท็กได้",
+                "10": "ตัวเลข",
+                "11": "ไฟล์แนบ"
+            },
+            "totalUses": "จำนวนครั้งทั้งหมดที่มีการใช้งาน (นับตั้งแต่เริ่มเก็บข้อมูล)",
+            "values": "ค่า",
+            "valuesBetween": "<t0></t0>–<t2></t2>",
+            "minValue": "ค่าต่ำสุด",
+            "maxValue": "ค่าสูงสุด",
+            "length": "ความยาว",
+            "lengthBetween": "<t0></t0>–<t2></t2>",
+            "minLength": "ความยาวต่ำสุด",
+            "maxLength": "ความยาวสูงสุด",
+            "choices": "ค่าที่เป็นไปได้",
+            "usageGraphNoData": "ไม่พบข้อมูลการใช้งานล่าสุด",
+            "usageSources": {
+                "discord-bot": "Discord app",
+                "api": "API",
+                "mcp": "MCP"
+            },
+            "additionalDescription": {
+                "commands": {
+                    "in": "คุณจะต้องระบุส่วนประกอบเวลาอย่างน้อยหนึ่งส่วนเพื่อจะให้เปลี่ยนแปลง",
+                    "ago": "คุณจะต้องระบุส่วนประกอบเวลาอย่างน้อยหนึ่งส่วนเพื่อจะให้เปลี่ยนแปลง",
+                    "add": "คุณจะต้องระบุส่วนประกอบเวลาอย่างน้อยหนึ่งส่วนเพื่อจะให้เปลี่ยนแปลง",
+                    "subtract": "คุณจะต้องระบุส่วนประกอบเวลาอย่างน้อยหนึ่งส่วนเพื่อจะให้เปลี่ยนแปลง",
+                    "Message Sent": "จัดเตรียมรูปแบบการประทับเวลาสำหรับเวลาที่ส่งข้อความ",
+                    "Message Last Edited": "ระบุรูปแบบเวลาประทับสำหรับเวลาที่ข้อความได้รับการแก้ไขครั้งล่าสุด",
+                    "Extract Timestamps": "ให้รายชื่อของค่าประทับเวลาแบบไดนามิกทั้งหมดที่พบในข้อความที่ระบุ"
+                }
+            }
+        }
+    },
+    "botSettings": {
+        "title": "การตั้งค่าแอปพลิเคชั่น",
+        "description": "ด้านล่างนี้คุณสามารถดูการตั้งค่าปัจจุบันของคุณในแอป HammerTime สำหรับแต่ละบัญชีที่เชื่อมต่ออยู่",
+        "learnMore": "ไม่แน่ใจว่าแอปนี้คืออะไร หรืออยากรู้ว่ามันทำอะไรได้บ้างใช่ไหม?\nไปที่ลิงก์ <t1>Discord App</t1> เพื่อเรียนรู้เพิ่มเติม",
+        "advancedSettings": {
+            "toggleText": "การตั้งค่าขั้นสูง"
+        },
+        "defaultOption": "ค่าเริ่มต้น",
+        "fields": {
+            "timezone": {
+                "displayName": "เขตเวลา"
+            },
+            "format": {
+                "displayName": "รูปแบบ"
+            },
+            "formatMinimalReply": {
+                "displayName": "การตอบกลับแบบแสดงตัวอย่างเท่านั้น จะเกิดขึ้นเมื่อใช้ตัวเลือกการจัดรูปแบบ"
+            },
+            "columns": {
+                "displayName": "คอลัมน์"
+            },
+            "ephemeral": {
+                "displayName": "ชั่วคราว"
+            },
+            "header": {
+                "displayName": "ส่วนหัว"
+            },
+            "boldPreview": {
+                "displayName": "แสดงตัวอย่างเป็นตัวหนา"
+            },
+            "defaultAtHour": {
+                "displayName": "ค่าเริ่มต้น \"{hourOptionName}\" สำหรับคำสั่ง /{atCommandName}"
+            },
+            "defaultAtMinute": {
+                "displayName": "ค่าเริ่มต้น \"{minuteOptionName}\" สำหรับคำสั่ง /{atCommandName}"
+            },
+            "defaultAtSecond": {
+                "displayName": "ค่าเริ่มต้น \"{secondOptionName}\" สำหรับคำสั่ง /{atCommandName}"
+            },
+            "telemetry": {
+                "displayName": "อนุญาตให้เก็บข้อมูลการใช้งาน",
+                "explanation": "สิ่งนี้เป็นตัวเลือกเสริมทั้งหมด และไม่มีผลต่อความสามารถในการใช้งานบอทของคุณ ดูรายละเอียดเพิ่มเติมได้ที่หน้า <t1></t1>"
+            },
+            "defaultAt12Hour": {
+                "displayName": "ค่าเริ่มต้น \"{hourOptionName}\" สำหรับคำสั่ง /{at12CommandName}"
+            }
+        },
+        "saveSuccess": "การตั้งค่าของคุณถูกบันทึกเรียบร้อยแล้ว"
+    },
+    "design": {
+        "title": "ภาษาการออกแบบ"
+    },
+    "global": {
+        "seoDescription": "สร้างตัวบอกเวลาสำหรับข้อความแชทใน Discord",
+        "changeLanguage": "เปลี่ยนภาษา",
+        "notFound": {
+            "heading": "ไม่พบหน้า",
+            "content": "ไม่มีอะไรให้ดูที่นี่",
+            "suggestions": {
+                "heading": "กำลังมองหาอะไรบางอย่างอยู่ใช่ไหม?",
+                "description": "นื่คือบางหน้าเว็บเพจที่อาจจะช่วยคุณได้",
+                "picker": "ตัวเลือกระบุเวลา",
+                "botInfoDescription": "ข้อมูลเกี่ยวกับแอป Discord และคำสั่งที่มีให้ใช้",
+                "discordCta": "คิดว่ามีอะไรขาดไปหรือไม่? เข้าร่วมเซิร์ฟเวอร์ Discord และแจ้งให้เราทราบ",
+                "discordButton": "เข้าร่วมเซิร์ฟเวอร์ Discord"
+            }
+        },
+        "maintenanceMode": {
+            "heading": "โหมดการบำรุงรักษา",
+            "content": {
+                "pleaseWait": "แอปพลิเคชันกำลังอยู่ในระหว่างการอัปเดต กรุณาลองใหม่อีกครั้งในไม่กี่วินาที",
+                "joinSupportServer": "ถ้ายังมีปัญหาอยู่มากกว่า 5 นาที กรุณาควรเข้าร่วมเซิร์ฟเวอร์ Discord และแจ้งให้พวกเราทราบ",
+                "contactDeveloper": "ถ้ายังมีปัญหาอยู่มากกว่า 5 นาที กรุณาควรแจ้งผู้พัฒนาเว็บไซต์และแจ้งให้พวกเขารู้"
+            },
+            "autoReload": "หน้านี้จะโหลดใหม่โดยอัตโนมัติ <t1></t1>",
+            "reloadButton": "โหลดใหม่หน้าเพจนี้ด้วยตนเอง",
+            "supportServerButton": "เซิร์ฟเวอร์สนับสนุน",
+            "contactDeveloperButton": "ติดต่อผู้พัฒนา",
+            "statusPageButton": "หน้าแสดงสถานะแอพพลิเคชั่น"
+        },
+        "incompleteTranslations": "ภาษานี้ยังมีการแปลภาษาไม่สมบูรณ์",
+        "contributeTranslations": "สนับสนุน",
+        "timezoneBadge": {
+            "currently": "เขตเวลาที่กำลังใช้อยู่ตอนนี้",
+            "atPickedDate": "มีผลใช้อยู่ ณ เวลาที่เลือก",
+            "currentlyAndAtPickedDate": "มีผลใช้อยู่ทั้งปัจจุบันและเวลาที่เลือก"
+        },
+        "copyToClipboard": "คัดลอกไปยังคลิปบอร์ด",
+        "copiedToClipboard": "คัดลอกไปยังคลิปบอร์ดแล้ว!",
+        "jsDisabled": {
+            "title": "เว็บไซต์นี้จำเป็นต้องใช้ JavaScript",
+            "body": "เบราว์เซอร์ของคุณอาจจะไม่รองรับ JavaScript หรือ JavaScript ถูกปิดอยู่ตอนนี้ บางเบราว์เซอร์ปิดการใช้ JavaScript โดยเริ่มต้นเพราะเหตุผลของความปลอดภัยแต่เว็บไซต์นี้จำเป็นที่จะใช้ JavaScript โปรดกรุณาเปิด JavaScript, รีเฟรชเว็บไซต์และลองอีกครั้งหรือใช้เบราว์เซอร์อื่นแทน"
+        },
+        "privacyUpdated": {
+            "title": "Privacy Policy updated.",
+            "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+        },
+        "requestFailed": {
+            "title": "Something went wrong.",
+            "body": "If it keeps happening, include this reference when you report the problem:"
+        },
+        "readOnly": {
+            "title": "Read-only mode.",
+            "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
+        },
+        "nav": {
+            "menu": "Menu",
+            "botSettings": "การตั้งค่าแอปพลิเคชั่น",
+            "profile": "โปรไฟล์",
+            "api": "API",
+            "legal": "ข้อมูลทางกฎหมาย",
+            "analytics": "สถิติ"
+        },
+        "sidebar": {
+            "inputSettings": {
+                "title": "การตั้งค่าการป้อนข้อมูล",
+                "naturalLanguageInput": {
+                    "label": "อนุญาตให้ป้อนข้อมูลใน @time",
+                    "description": "อนุญาตให้จัดการกับเวลาที่เลือกไว้ด้วยภาษาธรรมชาติ (เช่น \"ใน 5 ชั่วโมง\") ผ่านช่องป้อนข้อความเพิ่มเติม คล้ายกับแท็ก @time ใหม่ใน Discord รองรับเพียงจำนวนภาษาที่จำกัดเท่านั้น"
+                },
+                "customDateInput": {
+                    "label": "การป้อนวันที่แบบกำหนดเอง",
+                    "description": "เปลี่ยนวันที่เริ่มต้นจากเบราว์เซอร์ให้เป็นสิ่งที่คุณกำหนดเอง"
+                },
+                "customTimeInput": {
+                    "label": "การป้อนเวลาแบบกำหนดเอง",
+                    "description": "เปลี่ยนเวลาเริ่มต้นของเบราว์เซอร์ให้เป็นสิ่งที่คุณกำหนดเอง มันสามารถช่วยได้ถ้าคุณมีปัญหาในการเลือกเวลาบนเบราว์เซอร์มือถือ"
+                },
+                "separateInputs": {
+                    "label": "แยกอินพุต",
+                    "description": "แสดงอินพุตแยกเป็นวันและเวลาแทนที่จะรวมเป็นหนึ่ง (บางเบราเซอร์อาจไม่รองรับฟีเจอร์นี้)"
+                },
+                "flatUi": {
+                    "label": "อินเทอร์เฟซแบบเรียบง่าย",
+                    "description": "ปิดการใช้งานเอฟเฟกต์เงาและความสูงบนช่องข้อความและปุ่ม"
+                },
+                "timezoneStickyHeaders": {
+                    "label": "รวมโซนเวลาไว้เป็นกลุ่มในหัวข้อ",
+                    "description": "แสดงหัวข้อกลุ่มแบบติด (เช่น อเมริกา, ยุโรป) ในเมนูแบบเลื่อนลงสำหรับเลือกเขตเวลา"
+                },
+                "hourCycle": {
+                    "label": "รูปแบบเวลา",
+                    "description": "ปรับเปลี่ยนรูปแบบการแสดงเวลาในแอปทั้งหมด รวมถึงส่วนการป้อนเวลาแบบกำหนดเองและส่วนแสดงตัวอย่าง",
+                    "options": {
+                        "default": "ตามภาษาที่กำหนดไว้",
+                        "h12": "12 ชั่วโมง",
+                        "h24": "24 ชั่วโมง"
+                    }
+                },
+                "firstDayOfWeek": {
+                    "label": "วันแรกของสัปดาห์",
+                    "description": "เปลี่ยนวันที่ควรถือเป็นวันแรกของสัปดาห์ในปฏิทินของการป้อนวันที่กำหนดเอง",
+                    "options": {
+                        "default": "ตามภาษาที่กำหนดไว้"
+                    }
+                },
+                "advancedSettings": "การตั้งค่าการป้อนข้อมูลเวลาขั้นสูง"
+            },
+            "timeSync": {
+                "title": "การปรับนาฬิกาให้ตรงกัน",
+                "status": {
+                    "syncing": "นาฬิกาของคุณกำลังซิงค์กับเซิร์ฟเวอร์ของเรา โปรดรอสักครู่",
+                    "accurate": "ระบบนาฬิกาของคุณถูกต้อง",
+                    "potentiallyWrong": "นาฬิกาของคุณอาจจะคลาดเคลื่อน",
+                    "value": "ความแตกต่างระหว่างเวลาท้องถิ่นและเวลาเซิร์ฟเวอร์คือ {offset}"
+                },
+                "details": "รายละเอียด",
+                "syncButtonLabel": "ซิงโครไนซ์",
+                "roundTripDuration": "ระยะเวลาการไป-กลับ",
+                "t0": "เวลาตราประทับของไคลเอนต์ขณะส่งคำขอ",
+                "t1": "เวลาตราประทับของเซิร์ฟเวอร์ขณะรับคำขอ",
+                "t2": "เวลาตราประทับของเซิร์ฟเวอร์ขณะส่งการตอบกลับ",
+                "t3": "เวลาตราประทับของไคลเอนต์ขณะรับการตอบกลับ",
+                "timestampValue": "{value} วินาที",
+                "offsetAmount": "{offset} มิลลิวินาที",
+                "networkOffsetCell": "ตรวจพบการคลาดเคลื่อนของเวลา (ผ่านเครือข่าย)"
+            },
+            "localSettings": {
+                "title": "การตั้งค่าเฉพาะบุคคล"
+            },
+            "credits": {
+                "title": "เครดิต",
+                "developedBy": "สร้างโดย <t1></t1>",
+                "using": "ได้ใช้ <t1></t1>",
+                "fontAwesomeFree": "เวอร์ชันฟรีของชุดไอคอนและฟอนต์",
+                "laravel": "Laravel",
+                "vueJs": "Vue.js",
+                "dateFns": "date-fns",
+                "vueTippy": "VueTippy",
+                "chrono": "chrono",
+                "hammerTimeCss": "HammerTimeCSS",
+                "translatedBy": "แปลโดย <t1></t1>",
+                "openSourceSoftware": "ซอฟต์แวร์แบบโอเพ่นซอร์ส",
+                "viewSourceCode": "ดูรหัสต้นฉบับ",
+                "notAffiliated": "เว็บไซต์ไม่ได้สร้างหรือเกี่ยวข้องกับ Discord แต่อย่างใด",
+                "status": "สถานะบริการ"
+            },
+            "themeButton": {
+                "dark": "ธีมมืด",
+                "light": "ธีมสว่าง",
+                "system": "ใช้ธีมของระบบ"
+            }
+        },
+        "designEditor": {
+            "title": "ตัวแก้ไขการออกแบบ",
+            "description": "คุณสามารถปรับเปลี่ยนลักษณะต่างๆ ของเว็บไซต์ได้โดยใช้ข้อมูลอินพุตในตารางด้านล่าง ชื่อตัวแปรจะอิงตามตัวระบุในโค้ด ดังนั้นจึงไม่สามารถแปลได้ ค่าต่างๆ จะถูกรีเซ็ตเมื่อรีเฟรชหน้าต่างนี้",
+            "designPageLink": "หน้าการออกแบบ",
+            "exportInfo": "คุณสามารถส่งออกการเปลี่ยนแปลงของคุณไปยังไฟล์รูปแบบ UserStyle ซึ่งสามารถใช้ร่วมกับส่วนขยาย เช่น <t1>Stylus</t1> เพื่อปรับแต่งรูปลักษณ์ของแอปอย่างถาวร อย่างไรก็ตาม โปรดทราบว่าตัวแปรเหล่านี้อาจเปลี่ยนแปลงได้ตลอดเวลา ดังนั้นคุณจะต้องอัปเดตรูปแบบที่กำหนดเองด้วยตนเอง",
+            "export": "ส่งออกแบบUserStyle",
+            "variableColumnHeader": "ตัวแปร CSS",
+            "valueColumnHeader": "ค่า"
+        }
+    },
+    "legal": {
+        "translations": {
+            "title": "เนื้อหาที่ถูกแปลแล้ว",
+            "text": "โปรเจ็กต์นี้มีการแปลภาษาโดยผู้แปลอาสาและสมาชิกคนอื่น ๆ ในชุมชน การแปลเหล่านี้จัดทำขึ้นเพื่อความสะดวกของผู้ใช้ และอาจไม่อัปเดตตามต้นฉบับเสมอไป\nในทุกกรณี ให้ถือว่า <t1>เวอร์ชั่นภาษาต้นฉบับ</t1> ของหน้านี้เป็นฉบับที่มีผลบังคับใช้อย่างเป็นทางการ"
+        },
+        "lastUpdated": "อัปเดทล่าสุด: <t1></t1>",
+        "privacy": {
+            "heading": "นโยบายความเป็นส่วนตัว",
+            "operator": "<t0></t0> (“เรา”, “ผู้พัฒนา”, หรือ “ของเรา”) เป็นผู้ดำเนินงานเว็บไซต์ HammerTime (หรือ “ไซต์”) และ HammerTimeBot (“บอท” หรือ “แอป”) ซึ่งรวมกันเรียกว่า โปรเจ็ค HammerTime (“โปรเจ็ค”)\nหน้านี้จัดทำขึ้นเพื่อแจ้งให้คุณทราบถึงนโยบายของเราเกี่ยวกับการเก็บรวบรวม การใช้ และการเปิดเผยข้อมูลส่วนบุคคลที่เราได้รับจากผู้ใช้ของโปรเจ็ค (“คุณ”, “ผู้ใช้”, หรือรวมกันคือ “ผู้ใช้งาน”)",
+            "notAffiliated": "แม้ว่า ชื่อ “HammerTime” (“ชื่อโปรเจ็กต์”) จะได้แรงบันดาลใจมาจากชื่อเดิม “Hammer & Chisel” ของบริษัท Discord, Inc. (“Discord”)<t1></t1>\nแต่โปรเจ็กต์นี้ ไม่มีความเกี่ยวข้อง ไม่อยู่ภายใต้ความร่วมมือ หรือการเชื่อมโยงใด ๆ กับทั้ง Discord และ M.C. Hammer ซึ่งเป็นศิลปินที่มีเพลง<t3></t3>ซึ่งมีวลีนี้ปรากฏอย่างโดดเด่น\nผู้พัฒนา ไม่ได้ถือสิทธิ์เครื่องหมายการค้า หรือ ลิขสิทธิ์ใด ๆ เหนือชื่อของโปรเจ็กต์นี้",
+            "infoCollection": {
+                "heading": "การเก็บรวบรวมและการใช้งานข้อมูล",
+                "pii": "ขณะใช้งานโปรเจ็กต์นี้ เรา จะไม่ร้องขอหรือสนับสนุน ให้คุณให้ข้อมูลส่วนบุคคลที่สามารถระบุตัวตนของคุณได้ (“ข้อมูลส่วนบุคคล” หรือ “PII”) PII ข้อมูลส่วนบุคคลอาจรวมถึง: ชื่อของคุณ, วันเกิด, หมายเลขประจำตัวประชาชน, ตำแหน่งที่อยู่, หรือหมายเลขโทรศัพท์",
+                "auth": "การลงชื่อเข้าใช้ดำเนินการผ่าน Discord’s OAuth 2 API (“API”) ซึ่งมีการรักษาความปลอดภัยด้วย HTTPS เช่นกัน ในระหว่างกระบวนการยืนยันตัวตนผ่าน OAuth เว็บไซต์ของเรา จะไม่ได้รับชื่อผู้ใช้หรือรหัสผ่าน แต่จะได้รับเพียงโทเค็นที่ใช้สำหรับตรวจสอบตัวตนของผู้ใช้ผ่าน API นี้เท่านั้น เพื่อประสิทธิภาพในการทำงาน เราจะจัดเก็บข้อมูลพื้นฐานบางส่วนที่ได้จาก API ไว้ในระบบชั่วคราว เช่น (รหัสผู้ใช้,ชื่อผู้ใช้ปัจจุบัน,ชื่อที่แสดง และ ลิงก์รูปโปรไฟล์)",
+                "removal": "ข้อมูลเหล่านี้จะ ไม่ถูกลบออกจากฐานข้อมูลของเราโดยอัตโนมัติ หากคุณปิดใช้งานบัญชี Discord ของคุณ\nดังนั้น หากคุณต้องการให้เราลบข้อมูลของคุณ โปรดติดต่อเราโดยตรง เพื่อดำเนินการลบข้อมูลดังกล่าว"
+            },
+            "logData": {
+                "heading": "ข้อมูลบันทึก",
+                "browserInfo": "เราจะเก็บข้อมูลที่เบราว์เซอร์ของคุณส่งมาเมื่อคุณเข้าชมเว็บไซต์ของเรา (“ข้อมูลบันทึก”) ข้อมูลบันทึกนี้อาจประกอบด้วยข้อมูล เช่น ที่อยู่ IP ของคอมพิวเตอร์ของคุณ, ระบบปฏิบัติการ, ประเภทและเวอร์ชันของเบราว์เซอร์, หน้าที่คุณเข้าชมในเว็บไซต์ของเรา, รวมถึง เวลาและวันที่ที่คุณเข้าชม",
+                "thirdParty": "ข้อมูลบันทึกนี้จะถูกจัดเก็บไว้เฉพาะภายในเซิร์ฟเวอร์ของเราเท่านั้น และจะ ไม่ถูกเปิดเผยหรือแบ่งปันให้กับบุคคลภายนอก ข้อมูลดังกล่าวจะถูกใช้เพื่อ วัตถุประสงค์ในการวิเคราะห์และแก้ไขปัญหาทางเทคนิคเท่านั้น และจะถูกเปิดเผยต่อ หน่วยงานบังคับใช้กฎหมาย ก็ต่อเมื่อมีการร้องขออย่างเป็นทางการเท่านั้น\nข้อมูลบันทึกจะถูกเก็บรักษาไว้ ไม่เกิน 14 วัน ก่อนที่จะถูกลบออกจากระบบ",
+                "debugging": "บอทสามารถรับการโต้ตอบจากผู้ใช้ผ่านไคลเอนต์ Discord ได้ ซึ่งรวมถึงคำสั่งแบบ สแลช และ คำสั่งจากเมนู (“การกระทำ”, “คำสั่ง” หรือรวมเรียกว่า “คำสั่งต่างๆ”) คำสั่งแบบสแลช อาจมีการใช้ ตัวเลือก ซึ่งเป็นข้อมูลแบบคู่คีย์-ค่าที่ผู้ใช้ระบุเพิ่มเติม (\"ตัวเลือก\")บอทจะบันทึกการใช้งานคำสั่งไว้เพื่อวัตถุประสงค์ในการดีบักเท่านั้น โดยบันทึกข้อมูลดังต่อไปนี้:ชื่อผู้ใช้ Discord และ รหัสตัวเลขเฉพาะ (\"ID\") ของผู้ที่เรียกใช้คำสั่งชื่อของคำสั่ง (รวมถึงตัวเลือกทั้งหมดที่ใช้) ไอดีของเซิร์ฟเวอร์ ที่มีการเรียกใช้คำสั่งนั้น ข้อมูลเหล่านี้จะถูกจัดเก็บไว้ในเซิร์ฟเวอร์ของโปรเจ็กต์เป็นระยะเวลา ไม่เกิน 30 วันและสามารถเข้าถึงได้เฉพาะโดย นักพัฒนาเท่านั้น",
+                "noPii": "เมื่อคุณเรียกใช้คำสั่ง ควรหลีกเลี่ยงการใส่ข้อมูลส่วนบุคคลใด ๆ ลงไป\nเนื่องจากข้อมูลบางส่วนอาจถูกเก็บไว้ใน บันทึกการทำงานของแอปพลิเคชัน หากคุณต้องการให้เราช่วยลบหรือจัดการข้อมูลดังกล่าว โปรดติดต่อเราผ่านช่องทางที่ระบุไว้ในตอนท้ายของเอกสารนี้"
+            },
+            "performance": {
+                "heading": "Performance Monitoring",
+                "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
+                "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
+                "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
+                "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
+                "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+            },
+            "optOut": {
+                "heading": "Opt Out of Performance Monitoring",
+                "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
+                "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
+                "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
+                "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
+                "label": "Do not record performance traces of my visits",
+                "statusOptedOut": "You are currently opted out on this device.",
+                "statusNotOptedOut": "You are currently not opted out on this device.",
+                "saved": "Your choice was saved."
+            },
+            "telemetry": {
+                "heading": "ข้อมูลการใช้งานและสถิติ",
+                "statsCollection": "เพื่อประเมินรูปแบบการใช้งานของบอท และใช้เป็นแนวทางในการตัดสินใจพัฒนา (เช่น การเพิ่มหรือลบฟีเจอร์) ระบบอาจเก็บข้อมูลเฉพาะชุดหนึ่งเกี่ยวกับคำสั่งและการใช้งานของคำสั่งเหล่านั้น (“ข้อมูลการใช้งาน”)\nข้อมูลการใช้งานจะถูกจำกัดเฉพาะ ชื่อคำสั่งและตัวเลือกที่ถูกใช้งาน รวมถึง เวลาที่มีการใช้งาน เท่านั้น โดย จะไม่มีข้อมูลที่สามารถระบุตัวตนได้ (เช่น รหัสเซิร์ฟเวอร์หรือรหัสผู้ใช้ และ จะไม่บันทึกค่าที่ผู้ใช้กรอกใด ๆ ทำให้ข้อมูลนี้ ไม่สามารถระบุตัวบุคคลได้อย่างสมบูรณ์) ข้อมูลการใช้งานจะถูกจัดเก็บไว้โดยไม่มีกำหนดเวลา และสถิติที่ได้จากข้อมูลเหล่านี้อาจถูกนำมา แสดงผลหรือเผยแพร่ต่อสาธารณะในรูปแบบสรุปรวม",
+                "telemetryOptOut": "โดยการใช้งานโปรเจ็กต์นี้ ผู้ใช้จะถือว่ายินยอมให้มีการเก็บข้อมูลการใช้งานเป็นค่าเริ่มต้น\nหากผู้ใช้ต้องการ ปฏิเสธหรือยกเลิกการเก็บข้อมูลการใช้งานสามารถระบุความต้องการของตนได้ผ่านตัวเลือกที่เหมาะสมบนหน้า <t1></t1>"
+            },
+            "cookies": {
+                "heading": "คุกกี้",
+                "intro": "คุกกี้ คือ ไฟล์ที่มีข้อมูลขนาดเล็ก ซึ่งถูกส่งจากเว็บไซต์ไปยังเบราว์เซอร์ของคุณ และถูกจัดเก็บไว้ในฮาร์ดไดรฟ์บนคอมพิวเตอร์ของคุณ",
+                "disable": "เราใช้ “คุกกี้” เพื่อเก็บรักษาข้อมูลบางอย่าง\nคุณสามารถตั้งค่าเบราว์เซอร์ของคุณให้ ปฏิเสธคุกกี้ทั้งหมด หรือให้ แจ้งเตือนเมื่อมีการส่งคุกกี้ ได้\nอย่างไรก็ตาม หากคุณไม่ยอมรับการใช้คุกกี้ บางส่วนของเว็บไซต์ของเราอาจไม่สามารถใช้งานได้",
+                "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+                "session": "สำหรับผู้ใช้ที่เข้าสู่ระบบแล้ว เว็บไซต์จะใช้ คุกกี้แบบถาวร เพื่อจดจำสถานะการเข้าสู่ระบบต่อเนื่องระหว่างการใช้งานเบราว์เซอร์เป็นเวลา 30 วัน\nหากคุณไม่ต้องการให้ระบบจำการเข้าสู่ระบบอีกต่อไป คุณสามารถ ออกจากระบบ หรือ ล้างคุกกี้ ที่เว็บไซต์ของเราตั้งค่าไว้ได้"
+            },
+            "rights": {
+                "heading": "Your Rights",
+                "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
+                "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+            },
+            "objection": {
+                "heading": "Right to Object",
+                "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+            },
+            "security": {
+                "heading": "ความปลอดภัย",
+                "noGuarantee": "ความปลอดภัยของข้อมูลส่วนบุคคลของคุณเป็นสิ่งสำคัญสำหรับเรา\nอย่างไรก็ตาม โปรดจำไว้ว่า ไม่มีวิธีการส่งข้อมูลผ่านอินเทอร์เน็ตหรือการจัดเก็บข้อมูลทางอิเล็กทรอนิกส์ใดที่ปลอดภัยได้ 100%\nแม้ว่าเราจะพยายามใช้วิธีการที่ยอมรับได้ในเชิงพาณิชย์เพื่อปกป้องข้อมูลส่วนบุคคลของคุณ แต่เราไม่สามารถรับประกันความปลอดภัยได้อย่างสมบูรณ์",
+                "httpsCloudFlare": "เว็บไซต์นี้ใช้ HTTPS พร้อมกับชุดการเข้ารหัส TLS สมัยใหม่ เพื่อปกป้องความสมบูรณ์และความปลอดภัยของข้อมูลระหว่างเบราว์เซอร์ของคุณกับเว็บไซต์ของเรา\nอย่างไรก็ตาม เราใช้บริการ Reverse Proxy ของ CloudFlare ซึ่งหมายความว่าข้อมูลบางส่วนที่ส่งมายังเว็บไซต์ของเราอาจผ่านเซิร์ฟเวอร์ของ CloudFlare ก่อน\nทั้งนี้ CloudFlare ดำเนินการภายใต้นโยบายความเป็นส่วนตัวของตนเอง<t1>นโยบายความเป็นส่วนตัว</t1>",
+                "breachNotify": "ในกรณีที่เกิดเหตุการณ์ละเมิดความปลอดภัยผู้ใช้ทุกคนจะได้รับการแจ้งเตือนภายใน 24 ชั่วโมงหลังจากการตรวจพบเหตุการณ์โดยจะมีการประกาศผ่านช่องทางต่อไปนี้ ประกาศแจ้งบนเว็บไซต์นี้,การตอบกลับที่โพสต์โดยบอท และประกาศในเซิร์ฟเวอร์สนับสนุน Discord ของบอท"
+            }
+        },
+        "terms": {
+            "heading": "ข้อกำหนดและเงื่อนไข",
+            "license": "ซอร์สโค้ดทั้งหมดของโปรเจ็กต์นี้ถูกเผยแพร่บน GitHub ตามสภาพที่เป็นอยู่ โดยไม่มีการรับประกันหรือความรับผิดใด ๆ ทั้งสิ้น\nสำหรับเงื่อนไขการอนุญาตใช้งานฉบับเต็ม โปรดดูที่ <t1>ใบอนุญาต MIT</t1> ซึ่งมีสำเนาอยู่ในแต่ละพื้นที่เก็บซอร์สโค้ด\nเงื่อนไขที่ระบุไว้ด้านล่างนี้ ใช้กับเวอร์ชันของโปรเจ็กต์ที่โฮสต์โดยนักพัฒนา (“อินสแตนซ์”) เท่านั้น และข้อจำกัดที่กำหนดไว้ในที่นี้ ไม่ถือเป็นข้อจำกัดในการใช้งานซอร์สโค้ดของโปรเจ็กต์",
+            "noAbuse": "คุณไม่ต้องตั้งค่าระบบอัตโนมัติ เพื่อให้รันคำสั่งต่าง ๆ ผ่านอินสแตนซ์ ซ้ำ ๆ\nบอทนี้ ไม่ได้ถูกออกแบบมาให้ใช้งานร่วมกับเครื่องมืออัตโนมัติอื่น เช่น บอทตัวอื่น หรือซอฟต์แวร์ใด ๆ ที่สร้างขึ้นเพื่อเลียนแบบพฤติกรรมของผู้ใช้จริง\nหากคุณต้องการสร้างหรือจัดการข้อมูลโดยอัตโนมัติ ควรอ้างอิงจาก เอกสารของภาษาการเขียนโปรแกรมที่คุณใช้สำหรับบอทของคุณแทน\nโดยเฉพาะเมื่อคุณต้องการ สร้างหรือจัดการค่าเวลารูปแบบ UNIX timestamps ควรศึกษาวิธีการจากเอกสารของภาษานั้น ๆ โดยตรง",
+            "fuckWeb3": "อินสแตนซ์นี้ ต้องไม่ถูกนำไปใช้เพื่อช่วยในกระบวนการฝึกสอนโมเดลปัญญาประดิษฐ์เชิงสร้างสรรค์\nรวมถึงต้องไม่ถูกใช้เพื่ออำนวยความสะดวกในการจัดกิจกรรมหรือการทำธุรกรรมที่เกี่ยวข้องกับโทเค็นที่ไม่สามารถทดแทนกันได้ (NFTs) หรือ สกุลเงินดิจิทัลใด ๆ เช่น (Ethereum,Bitcoin)",
+            "accessRevocation": "การเข้าถึง อินสแตนซ์ ของคุณอาจถูกเพิกถอนด้วยเหตุผลใดก็ตาม (หรือไม่มีเหตุผลเลยก็ได้) ขึ้นอยู่กับดุลยพินิจของนักพัฒนา เหตุผลที่อาจทำให้ถูกเพิกถอนรวมถึงแต่ไม่จำกัดเพียง:การละเมิดข้อตกลงเหล่านี้ การใช้งานฟีเจอร์ของ อินสแตนซ์ ในทางที่ไม่เหมาะสมหรือเจตนาร้าย การข่มขู่หรือใช้ความรุนแรงต่อผู้พัฒนาหรือผู้ร่วมพัฒนาโปรเจ็กต์ และการใช้ อินสแตนซ์ เพื่อวัตถุประสงค์ที่เป็นอันตราย"
+        },
+        "changes": {
+            "heading": "การเปลี่ยนแปลงและการแก้ไข",
+            "effectiveFrom": "ข้อกำหนดและเงื่อนไข และนโยบายความเป็นส่วนตัว ซึ่งรวมเรียกว่า “เอกสาร” มีผลบังคับใช้ตั้งแต่วันที่อัปเดตล่าสุด และจะยังคงมีผลต่อไป เว้นแต่จะมีการเปลี่ยนแปลงในส่วนใดในอนาคต ซึ่งการเปลี่ยนแปลงนั้นจะมีผลทันทีหลังจากที่ถูกประกาศบนหน้านี้",
+            "rightToChange": "เราขอสงวนสิทธิ์ในการอัปเดตหรือแก้ไขเอกสารเหล่านี้ได้ทุกเมื่อ และคุณควรตรวจสอบหน้านี้เป็นระยะ ๆ\nการที่คุณยังคงใช้งานโปรเจ็กต์หลังจากที่เราได้เผยแพร่การแก้ไขใด ๆ ของเอกสารเหล่านี้บนหน้านี้ จะถือว่าคุณได้รับทราบการเปลี่ยนแปลงนั้นแล้ว และยินยอมที่จะปฏิบัติตามและผูกพันตามเอกสารที่ได้รับการแก้ไขแล้ว",
+            "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+        },
+        "contact": {
+            "heading": "ติดต่อเรา",
+            "whereToContact": "หากคุณมีคำถามใด ๆ เกี่ยวกับเอกสารเหล่านี้ หรือประสงค์จะขอให้ลบข้อมูลส่วนบุคคล ที่เราจัดเก็บไว้ โปรดติดต่อเราผ่านทาง <t1>เซิร์ฟเวอร์ Discord ของบอท</t1> หรือผ่านช่องทางอื่น ๆ ที่ระบุไว้บน <t3>เว็บไซต์ของนักพัฒนา</t3>"
+        }
+    },
+    "profile": {
+        "title": "โปรไฟล์",
+        "intro": "หน้าโปรไฟล์ช่วยให้คุณจัดการข้อมูลบัญชีของคุณที่เกี่ยวข้องกับเว็บไซต์โดยเฉพาะ\nหากคุณต้องการเปลี่ยนค่าพื้นฐานหรือการตั้งค่าอื่น ๆ สำหรับแอป Discord โปรดไปที่หน้า <t1>การตั้งค่าแอป</t1>",
+        "information": {
+            "heading": "ข้อมูลโปรไฟล์",
+            "description": "อัปเดตข้อมูลโปรไฟล์บัญชีของคุณ",
+            "displayName": "ชื่อที่ใช้แสดง",
+            "hiddenFormats": "รูปแบบเวลาต่างๆ ที่ถูกซ่อนจากตารางตัวอย่าง",
+            "saveSuccess": "โปรไฟล์ของคุณได้รับการอัปเดตเรียบร้อยแล้ว"
+        },
+        "accounts": {
+            "heading": "บัญชีที่เชื่อมต่อ",
+            "description": "คุณสามารถเชื่อมโยงบัญชีหลายบัญชีเข้ากับบัญชี HammerTime ของคุณได้เพื่อให้สามารถจัดการได้ในที่เดียว ข้อมูลผู้ใช้พื้นฐานที่แสดงไว้ที่นี่จะได้รับการอัปเดตโดยอัตโนมัติอย่างน้อยที่สุดหนึ่งครั้งต่อชั่วโมงเมื่อคุณโหลดหน้านี้",
+            "discord": "บัญชี Discord",
+            "crowdin": "บัญชี Crowdin",
+            "noConnectedAccounts": "ขณะนี้คุณยังไม่มีบัญชีที่เชื่อมต่ออยู่",
+            "linkAdditional": {
+                "heading": "เชื่อมโยงบัญชีเพิ่มเติม",
+                "description": "ใช้ปุ่มด้านล่างเพื่อเชื่อมต่อบัญชีเพิ่มเติมกับบัญชี HammerTime ของคุณ",
+                "discord": {
+                    "description": "หากรูปโปรไฟล์หรือชื่อที่แสดงของคุณมีการเปลี่ยนแปลง คุณสามารถใช้ฟังก์ชันนี้เพื่ออัปเดตข้อมูลนั้นให้กับบัญชี Discord ใด ๆ ที่เชื่อมโยงไว้แล้วได้เช่นกัน",
+                    "authorize": "อนุญาตบัญชี Discord"
+                },
+                "crowdin": {
+                    "description": "หากคุณเป็นผู้แปลสำหรับโปรเจ็กต์นี้ การเชื่อมโยงบัญชี Crowdin ของคุณจะช่วยให้คุณสามารถปรับแต่งชื่อของคุณในส่วนเครดิตของการแปลในเครดิตและยังทำหน้าที่เป็นระดับการยืนยันเพิ่มเติม เพื่อยืนยันว่าบัญชีเหล่านี้เป็นของคุณจริง หากคุณเข้าร่วมเซิร์ฟเวอร์ Discord ของโปรเจ็กต์",
+                    "authorize": "อนุญาตบัญชี Crowdin"
+                }
+            }
+        },
+        "apiKeys": {
+            "heading": "API Keys",
+            "description": "API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account's settings, the same way the app commands do.",
+            "none": "You have not created any API keys yet.",
+            "limitReached": "You can have at most {max} API keys, revoke one to create another.",
+            "newKey": {
+                "heading": "Your new API key \"{name}\"",
+                "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
+            },
+            "create": {
+                "heading": "Create an API key",
+                "name": "ชื่อ",
+                "namePlaceholder": "What will it be used for?",
+                "account": "Acts as Discord account",
+                "scopes": "Permissions",
+                "expiry": "Expires",
+                "neverExpires": "Never",
+                "expiresInDays": "{count, plural, other {# วัน}}",
+                "submit": "Create key"
+            },
+            "scopes": {
+                "timestamps:create": "Generate timestamps",
+                "settings:read": "Read the app settings",
+                "settings:write": "Change the app settings"
+            },
+            "list": {
+                "actsAs": "Acts as: {accountName}",
+                "createdAt": "Created: {createdAt}",
+                "lastUsedAt": "Last used: {lastUsedAt}",
+                "neverUsed": "Never used",
+                "expiresAt": "Expires: {expiresAt}",
+                "expired": "Expired",
+                "rotate": "Rotate",
+                "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
+                "revoke": "Revoke",
+                "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
+            }
+        },
+        "creditOverrides": {
+            "heading": "เครดิตการแปล:",
+            "description": "ปรับแต่งวิธีที่ชื่อของคุณปรากฏในเครดิตการแปลสำหรับแต่ละภาษาที่คุณเป็นผู้มีส่วนร่วม",
+            "updateMethodLabel": "วิธีการอัปเดต",
+            "updateMethodDescription": "การคัดลอกเครดิตจากภาษาอื่นไม่จำเป็นต้องมีการตรวจสอบจากผู้ดูแล",
+            "updateMethodCopyLabel": "คัดลอกเครดิตจากภาษาอื่น",
+            "updateMethodEditLabel": "ระบุค่าในแต่ละรายการ",
+            "creditSourceLanguage": "ภาษาที่จะคัดลอกเครดิต",
+            "displayName": "ชื่อที่ใช้แสดง",
+            "avatarProvider": "รูปโปรไฟล์",
+            "avatarProviders": {
+                "discord": "Discord",
+                "gravatar": "Gravatar",
+                "libravatar": "Libravatar",
+                "crowdin": "Crowdin"
+            },
+            "gravatarEmail": "อีเมล",
+            "gravatarDescription": "<t1>Gravatar</t1>ช่วยให้คุณใช้รูปประจำตัวเดียวกันบนเว็บไซต์หลายแห่งที่รองรับบริการนี้ อีเมลของคุณจะถูกบันทึกเป็นรหัสแฮช MD5",
+            "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+            "avatarAccount": "บัญชี",
+            "url": "ลิงค์",
+            "visibility": "การเปิดเผย",
+            "submit": "ส่งเพื่อขออนุมัติ",
+            "saveSuccess": "ได้ส่งเพื่อขออนุมัติแล้ว",
+            "saveHideSuccess": "ได้เปลี่ยนการมองเห็นแล้ว",
+            "copySuccess": "คัดลอกเครดิตเรียบร้อยแล้ว",
+            "cancel": "ยกเลิกการเปลี่ยนแปลง",
+            "statusPrefix": "สถานะ",
+            "status": {
+                "approved": "ได้รับการอนุมัติ",
+                "inReview": "กำลังตรวจสอบ",
+                "rejected": "ถูกปฏิเสธ"
+            },
+            "currentlyApproved": "ค่าที่ได้รับการอนุมัติ ณ ตอนนี้",
+            "reApprovalWarning": "การเปลี่ยนแปลงใดๆ นอกเหนือจากการตั้งค่าการมองเห็น จะต้องได้รับการตรวจสอบโดยเจ้าหน้าที่ คุณสามารถยกเลิกคำขอการตรวจสอบได้ตลอดเวลาจากหน้านี้",
+            "deleteOverride": "ลบข้อมูลที่แทนที่ชื่อของคุณ",
+            "deleteOverrideConfirm": "คุณแน่ใจหรือไม่ว่าต้องการลบการแทนที่ชื่อเครดิตการแปลของคุณ? ข้อมูลชื่อของคุณจะกลับไปเป็นข้อมูลเริ่มต้นจาก Crowdin",
+            "approvedValues": {
+                "displayName": "ชื่อ",
+                "avatarProvider": "ระบบที่จะให้รูปโปรไฟล์",
+                "avatarId": "ไอดีรูปโปรไฟล์",
+                "url": "URL ของโปรไฟล์",
+                "visible": "มองเห็นได้",
+                "hidden": "ซ่อน"
+            }
+        },
+        "deletion": {
+            "heading": "การลบบัญชี",
+            "description": "เมื่อบัญชีของคุณถูกลบ ข้อมูลและทรัพยากรทั้งหมดที่เกี่ยวข้องกับบัญชีนั้นจะถูกลบอย่างถาวร ก่อนที่จะทำการลบบัญชี โปรดดาวน์โหลดข้อมูลหรือรายละเอียดใด ๆ ที่คุณต้องการเก็บไว้ก่อน",
+            "deleteButton": "ลบบัญชีผู้ใช้",
+            "confirmDialog": {
+                "header": "คุณแน่ใจหรือไม่ว่าต้องการลบบัญชีของคุณ?",
+                "body": "เมื่อบัญชีของคุณถูกลบแล้ว ทรัพยากรและข้อมูลทั้งหมดจะถูกลบอย่างถาวร"
+            }
+        }
+    },
+    "timestampPicker": {
+        "howTo": "เลือกวันที่ จากนั้นคัดลอกเวลาที่ต้องการจากคอลัมน์ {syntaxColName} แล้ววางที่ใดก็ได้ในข้อความแชท ผลลัพธ์จะเป็นไทม์สแตมป์แบบไดนามิกที่จะแสดงแตกต่างกันสำหรับแต่ละคนตามโซนเวลาของพวกเขาเอง",
+        "picker": {
+            "label": {
+                "date": "วันที่",
+                "time": "เวลา",
+                "dateAndTime": "วันและเวลา",
+                "timezone": "เขตเวลา",
+                "naturalLanguageInput": "ช่องป้อน @time",
+                "modeOffset": "ส่วนต่างโซนเวลาแบบกำหนดเอง",
+                "modeZoneName": "ชื่อเขตเวลา"
+            },
+            "button": {
+                "jumpToToday": "ไปที่เดือนปัจจุบัน",
+                "contextRange": "<t0></t0>–<t2></t2>"
+            },
+            "tooltip": {
+                "setToCurrent": "ตั้งค่าเป็นเวลาปัจจุบัน",
+                "lock": "ล็อคเวลาโดยใช้ URL",
+                "unlock": "ปลดล็อควันเวลา",
+                "previousYear": "ปีที่แล้ว",
+                "previousMonth": "เดือนที่แล้ว",
+                "previousDecade": "ทศวรรษก่อนหน้า",
+                "nextMonth": "เดือนถัดไป",
+                "nextYear": "ปีหน้า",
+                "nextDecade": "ทศวรรษต่อไป"
+            },
+            "validation": {
+                "naturalLanguageParseError": "ไม่สามารถวิเคราะห์ภาษาธรรมชาตินี้ได้"
+            }
+        },
+        "table": {
+            "syntaxColumn": "ไวยากรณ์ของแชท",
+            "resultColumn": "ตัวอย่างผลลัพธ์",
+            "editFormats": "ปรับแต่งรูปแบบเวลา",
+            "resetFormats": "ตั้งค่ากลับเป็นค่าเริ่มต้น",
+            "hideFormat": "ซ่อนรูปแบบเวลานี้",
+            "showFormat": "แสดงรูปแบบเวลานี้",
+            "unhideInProfile": "ยกเลิกการซ่อนรูปแบบเวลานี้ในการตั้งค่าโปรไฟล์"
+        },
+        "faq": {
+            "title": "คำถามที่พบบ่อย",
+            "description": "ส่วนข้อความนี้จะใช้ภาษาอังกฤษเท่านั้นในตอนนี้ และอิงจากเนื้อหา<t1>ในเซิร์ฟเวอร์ Discord ของเรา</t1>เป็นอย่างมาก บางลิงก์อาจไม่ทำงานตามที่คาดหวังหากคุณไม่ใช่สมาชิกของเซิร์ฟเวอร์"
+        },
+        "usefulLinks": {
+            "lead": "คุณอาจจะพบว่าสิ่งพวกนี้มีประโยชน์สำหรับคุณ",
+            "server": {
+                "header": "เซิร์ฟเวอร์ HammerTime อย่างเป็นทางการ",
+                "p": "พูดคุยเกี่ยวกับเว็บไซต์ ทดสอบโค้ด หรือ แนะนำฟีเจอร์ใหม่ๆ"
+            },
+            "bot": {
+                "header": "แอปพลิเคชัน HammerTime",
+                "p": "สร้างการประทับเวลาภายใน Discord โดยใช้คำสั่งสแลช"
+            },
+            "oldSite": {
+                "header": "เว็บไซต์ HammerTime เวอร์ชันเก่า",
+                "p": "เว็บไซต์เวอร์ชันเก่าของโปรเจ็กต์ ซึ่งจะยังคงเปิดให้ใช้งานจนกว่าจะมีการแจ้งให้ทราบ"
+            },
+            "textColor": {
+                "header": "Rebane <t1>สีสันต่างๆ</t1> ตัวสร้างข้อความ",
+                "p": "แอปแบบง่าย ๆ ที่ใช้สร้างข้อความสีสำหรับ Discord โดยอาศัย รหัสสี ANSI"
+            },
+            "subreddit": {
+                "p": "ชุมชนที่จัดกิจกรรม ท้าทายประจำสัปดาห์ สำหรับเกมแข่งรถที่ไม่ได้รับความนิยมมากนัก แต่เป็นแรงบันดาลใจในการสร้างโปรเจ็กต์นี้"
+            },
+            "competitors": {
+                "lead": {
+                    "p1": "คุณรู้หรือไม่ว่า HammerTime ไม่ใช่เครื่องมือเดียวที่ใช้สร้างประทับเวลา",
+                    "p2": "คุณอาจจะต้องการดูตัวสร้างประทับเวลา Discord เพื่อหาสิ่งที่เหมาะสมกับคุณมากที่สุด"
+                }
+            }
+        }
     }
-  }
 }

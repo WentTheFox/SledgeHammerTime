@@ -31,6 +31,7 @@
         "@vueuse/core": "^15.0.0",
         "@went.tf/laravel-rust-i18n": "^0.5.0",
         "@went.tf/laravel-rust-ziggy": "^0.1.0",
+        "chart.js": "^4.6.1",
         "chrono-node": "^2.10.3",
         "classnames": "^2.5.1",
         "date-fns": "^4.4.0",
@@ -43,6 +44,7 @@
         "vgpu": "^0.6.0",
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
         "vue": "^3.5.45",
+        "vue-chartjs": "^5.3.4",
         "vue-country-flag-next": "^2.3.2",
         "vue-tippy": "6.7.1"
     },
