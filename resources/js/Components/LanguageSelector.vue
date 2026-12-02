@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { useCrowdinData } from '@/composables/useCrowdinData';
-import { route } from '@/utils/route';
 import CustomFlag from '@/Components/CustomFlag.vue';
 import { currentLanguageInject } from '@/injection-keys';
 import HtButton from '@/Reusable/HtButton.vue';
@@ -8,6 +7,7 @@ import HtLinkButton from '@/Reusable/HtLinkButton.vue';
 import HtProgress from '@/Reusable/HtProgress.vue';
 import type { ProgressBarProps } from '@/Reusable/HtProgressBar.vue';
 import { fallbackTranslationCompletionData } from '@/utils/crowdin';
+import { pathInLanguage } from '@/utils/language-path';
 import { AvailableLanguage, LANGUAGES, LatestLanguageConfigType } from '@/utils/language-settings';
 import { faCaretDown, faCaretUp, faLanguage, faLifeRing } from '@fortawesome/free-solid-svg-icons';
 import { router, usePage } from '@inertiajs/vue3';
@@ -52,7 +52,7 @@ const progressBars = computed<ProgressBarProps[]>(() => {
 const languageHref = (language: AvailableLanguage) => {
     const segment = page.props.languageRoutes?.[language];
 
-    return `${segment ? route('picker.show', { language: segment }) : '/'}${search.value}`;
+    return `${pathInLanguage(page.url, page.props.languageRoutes ?? {}, segment)}${search.value}`;
 };
 
 const contributeUrl = computed(() => {
