@@ -29,6 +29,7 @@
         "@tailwindcss/vite": "^4.3.3",
         "@vueuse/core": "^15.0.0",
         "@went.tf/laravel-rust-i18n": "^0.5.0",
+        "@went.tf/laravel-rust-ziggy": "^0.1.0",
         "chrono-node": "^2.10.3",
         "classnames": "^2.5.1",
         "date-fns": "^4.4.0",

@@ -2831,6 +2831,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "laravel-rust-ziggy"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fab4f20f1b4fb4294df03e3411840cd279afcf6f364f64b223d4ec4c4ca07ce0"
+dependencies = [
+ "laravel-rust",
+ "serde",
+]
+
+[[package]]
 name = "laravel-vite-rust"
 version = "0.1.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3916,6 +3926,7 @@ version = "0.1.0"
 dependencies = [
  "laravel-rust",
  "laravel-rust-i18n",
+ "laravel-rust-ziggy",
  "mimalloc",
  "serde",
  "serde_json",

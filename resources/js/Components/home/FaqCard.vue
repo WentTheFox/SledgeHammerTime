@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from '@/utils/route';
 import HtAlert from '@/Reusable/HtAlert.vue';
 import HtButton from '@/Reusable/HtButton.vue';
 import HtCard from '@/Reusable/HtCard.vue';
@@ -40,7 +41,7 @@ const formatFaqIdentifier = (identifier: number) =>
             <template #text>
                 <Trans i18n-key="timestampPicker.faq.description">
                     <template #t1="slotProps">
-                        <HtExternalLink href="/discord">
+                        <HtExternalLink :href="route('discord.show')">
                             {{ slotProps.text }}
                         </HtExternalLink>
                     </template>

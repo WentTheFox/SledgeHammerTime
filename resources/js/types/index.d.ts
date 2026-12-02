@@ -11,6 +11,8 @@ export type PageProps<T extends Record<string, unknown> = Record<string, unknown
     languageTag?: string;
     /** The home page in the current language, e.g. `/pt-BR` */
     homeUrl?: string;
+    /** The application's URL without a trailing slash, e.g. `https://hammertime.cyou` */
+    appUrl?: string;
     /** The URL segment of every language, keyed by its language tag, e.g. `zh-CN` is served under `zh` */
     languageRoutes?: Record<string, string>;
     developerUrl?: string;

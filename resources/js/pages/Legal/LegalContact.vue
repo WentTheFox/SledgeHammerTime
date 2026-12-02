@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from '@/utils/route';
 import LegalHeading from '@/pages/Legal/LegalHeading.vue';
 import HtCard from '@/Reusable/HtCard.vue';
 import HtExternalLink from '@/Reusable/HtExternalLink.vue';
@@ -23,7 +24,7 @@ const developerContactUrl = computed(() => page.props.developerUrl ?? '');
             <p>
                 <Trans i18n-key="legal.contact.whereToContact">
                     <template #t1="slotProps">
-                        <HtExternalLink href="/discord">
+                        <HtExternalLink :href="route('discord.show')">
                             {{ slotProps.text }}
                         </HtExternalLink>
                     </template>

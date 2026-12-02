@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from '@/utils/route';
 import { currentLanguageInject } from '@/injection-keys';
 import HtAlert from '@/Reusable/HtAlert.vue';
 import { Trans } from '@went.tf/laravel-rust-i18n/inertia/vue';
@@ -25,7 +26,7 @@ const currentLanguage = inject(currentLanguageInject);
         <template #text>
             <Trans i18n-key="legal.translations.text">
                 <template #t1="slotProps">
-                    <Link :href="`/${fallbackLocale}/legal`">
+                    <Link :href="route('static_pages.legal', { language: fallbackLocale })">
                         {{ slotProps.text }}
                     </Link>
                 </template>

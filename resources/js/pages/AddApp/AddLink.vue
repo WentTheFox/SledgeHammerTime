@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from '@/utils/route';
 import { currentLanguageInject } from '@/injection-keys';
 import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { faChevronLeft, faChevronRight } from '@fortawesome/free-solid-svg-icons';
@@ -23,7 +24,7 @@ const currentLanguage = inject(currentLanguageInject);
 
 <template>
     <a
-        :href="`/add-bot/${installType}`"
+        :href="route('add_bot.show', { install_type: installType })"
         :target="openInNewTab ? '_blank' : undefined"
         :rel="openInNewTab ? 'noopener noreferrer' : undefined"
         class="add-link"

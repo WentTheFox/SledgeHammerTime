@@ -37,7 +37,14 @@ export default defineConfig({
         __GIT_COMMIT_DATE__: JSON.stringify(gitCommitDate),
     },
     lint: {
-        ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
+        ignorePatterns: [
+            'public/**',
+            'bootstrap/ssr/**',
+            'storage/**',
+            'target/**',
+            'resources/js/ziggy/**',
+            'resources/js/types/routes.d.ts',
+        ],
         options: { denyWarnings: true, typeAware: true, typeCheck: true },
         overrides: [
             // Ported from the PHP app, whose tests await synchronous calls and whose composables hand out methods
@@ -49,7 +56,8 @@ export default defineConfig({
         printWidth: 120,
         tabWidth: 4,
         singleQuote: true,
-        ignorePatterns: ['**/*.md', 'resources/views/**'],
+        // The route files are generated (`UPDATE_ZIGGY=1 cargo test --test ziggy`) and compared byte for byte by a test
+        ignorePatterns: ['**/*.md', 'resources/views/**', 'resources/js/ziggy/**', 'resources/js/types/routes.d.ts'],
     },
     resolve: {
         alias: { '@img': resolve(import.meta.dirname, 'resources/img') },

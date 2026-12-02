@@ -5,6 +5,7 @@ minimumReleaseAgeExclude:
   - '@wentthefox-forks/*'
   - '@went.tf/hammertime-css'
   - '@went.tf/laravel-rust-i18n'
+  - '@went.tf/laravel-rust-ziggy'
 
   # Vite+ toolchain required by the Laravel Rust scaffold, pinned to exact versions that are still inside the release-age window.
   # Remove these once they have aged out (around 2026-12-08).
@@ -42,9 +43,9 @@ allowBuilds:
   # Optional file watcher for sass --watch, which falls back to polling without it
   '@parcel/watcher': false
   '@vgpu/adapter-node': false
-  webgpu: false
   # A transitive dependency of the OpenTelemetry SDK (docker/otel.cjs); its install script only sets up optional CLI tooling
   protobufjs: false
+  webgpu: false
 
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from '@/utils/route';
 import CustomFlag from '@/Components/CustomFlag.vue';
 import { currentLanguageInject } from '@/injection-keys';
 import HtButton from '@/Reusable/HtButton.vue';
@@ -26,7 +27,11 @@ const sortedLanguages = computed(() =>
 
 const displayContributionHints = computed(() => !noTranslationsNeededLanguages.has(tag()));
 
-const languageHref = (language: AvailableLanguage) => `/${page.props.languageRoutes?.[language] ?? ''}${search.value}`;
+const languageHref = (language: AvailableLanguage) => {
+    const segment = page.props.languageRoutes?.[language];
+
+    return `${segment ? route('picker.show', { language: segment }) : '/'}${search.value}`;
+};
 
 const contributeUrl = computed(() => {
     const projectId = page.props.app?.crowdinProjectId;

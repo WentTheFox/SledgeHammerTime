@@ -1,0 +1,117 @@
+{
+  "routes": {
+    "add_bot.show": {
+      "uris": [
+        "/add-bot/{install_type}",
+        "/{language}/add-bot/{install_type}"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "api.ntp": {
+      "uris": [
+        "/api/ntp"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "api.version": {
+      "uris": [
+        "/api/version"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "discord.show": {
+      "uris": [
+        "/discord",
+        "/{language}/discord"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "localization.show": {
+      "uris": [
+        "/localization"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "picker.show": {
+      "uris": [
+        "/",
+        "/{language}"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "public_files.favicon": {
+      "uris": [
+        "/favicon.ico"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "public_files.robots": {
+      "uris": [
+        "/robots.txt"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "static_pages.add_bot": {
+      "uris": [
+        "/add-bot",
+        "/{language}/add-bot"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "static_pages.legal": {
+      "uris": [
+        "/legal",
+        "/{language}/legal"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "status.show": {
+      "uris": [
+        "/status"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "welcome.show": {
+      "uris": [
+        "/welcome"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    }
+  }
+}

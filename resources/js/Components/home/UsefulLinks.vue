@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { route } from '@/utils/route';
 import UsefulLinkItem from '@/Components/home/UsefulLinkItem.vue';
 import UsefulLinksCard from '@/Components/home/UsefulLinksCard.vue';
 import { usePage } from '@inertiajs/vue3';
@@ -49,7 +50,7 @@ const oldSiteUrl = computed(
         <UsefulLinkItem
             :name="$t('timestampPicker.usefulLinks.server.header')"
             :desc="$t('timestampPicker.usefulLinks.server.p')"
-            href="/discord"
+            :href="route('discord.show')"
             :image="usefulLinksServerLight"
             :dark-image="usefulLinksServerDark"
         />
