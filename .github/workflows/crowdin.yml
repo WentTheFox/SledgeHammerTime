@@ -1,10 +1,8 @@
 name: Crowdin Sync
 
+# Beta syncs with its own Crowdin branch so that the JSON/ICU sources never touch main's strings or translations.
+# It only runs when started by hand (the weekly schedule only ever runs from the default branch).
 on:
-  push:
-    branches: [ main ]
-  schedule:
-    - cron: '0 9 * * 1'
   workflow_dispatch:
 
 jobs:
@@ -22,11 +20,11 @@ jobs:
         with:
           upload_sources: true
           download_translations: true
-          localization_branch_name: i18n_main
-          crowdin_branch_name: main
+          localization_branch_name: i18n_beta
+          crowdin_branch_name: beta
           create_pull_request: true
-          pull_request_title: "chore(i18n): new Crowdin updates"
-          pull_request_base_branch_name: main
+          pull_request_title: "chore(i18n): new Crowdin updates (beta)"
+          pull_request_base_branch_name: beta
           commit_message: "chore(i18n): new Crowdin translations"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
