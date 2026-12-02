@@ -49,6 +49,8 @@ async fn converted_locales_are_served(_app: Application) {
 
     assert_eq!(i18n.resolve_locale(Some("pt-BR,en;q=0.5")), "pt_BR");
     assert_eq!(i18n.resolve_locale(Some("uk")), "uk");
+    assert_eq!(i18n.resolve_locale(Some("sr-Latn-RS,en;q=0.5")), "sr");
+    assert_eq!(i18n.resolve_locale(Some("sr-RS")), "sr");
     assert_eq!(i18n.trans("uk", "global.nav.menu", &[]), "Меню");
     assert_eq!(
         i18n.trans("ru", "profile.apiKeys.create.expiresInDays", &[("count", "3")]),
