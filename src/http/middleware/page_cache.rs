@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
 use crate::config::page_cache::PageCache;
+use crate::config::site::Site;
 use crate::support::locales;
 
 const HTTP_DATE: &str = "%a, %d %b %Y %H:%M:%S GMT";
@@ -36,9 +37,10 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
         return next.run(request).await;
     }
 
+    // Cached HTML names the hashed assets of the build that rendered it, so every build keeps its own pages
     let key = format!(
         "page-html-{}-{}-v{}",
-        settings.build,
+        config.section::<Site>().build,
         locales::for_request(&request),
         settings.version
     );

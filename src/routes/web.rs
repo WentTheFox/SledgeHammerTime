@@ -1,6 +1,6 @@
 use laravel::prelude::*;
 
-use crate::http::handlers::{discord, localization, picker, welcome};
+use crate::http::handlers::{discord, localization, picker, status, welcome};
 use crate::http::middleware::{cache_page, redirect_to_detected_language};
 use crate::support::locales;
 
@@ -14,6 +14,7 @@ pub fn routes(route: &mut Router) {
             }
         });
     });
+    route.get("/status", status::show);
     route.get("/discord", discord::show);
     route.get("/welcome", welcome::show);
     route.get("/localization", localization::show);

@@ -20,6 +20,9 @@ void createInertiaApp({
         return resolvePageComponent(`./pages/${name}.vue`, import.meta.glob<DefineComponent>('./pages/**/*.vue'));
     },
     withApp: (app) => app.use(i18nPlugin),
+}).then(() => {
+    // Lets the post-deploy smoke test (tests/smoke) know the client app is interactive; Vue sets no marker when it hydrates
+    document.getElementById('app')?.setAttribute('data-mounted', 'true');
 });
 
 if (import.meta.env.DEV && typeof document !== 'undefined') {

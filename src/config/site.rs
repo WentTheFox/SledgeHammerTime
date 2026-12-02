@@ -17,6 +17,10 @@ pub struct Site {
     #[env("DISCORD_INVITE_URL")]
     pub discord_invite_url: Option<String>,
 
+    /// The commit the image was built from; the first seven characters are what the deploy checks compare
+    #[env("GIT_COMMIT_HASH", default = "dev")]
+    pub build: String,
+
     #[env("APP_STATUS_PAGE_URL")]
     pub status_page_url: Option<String>,
 }
