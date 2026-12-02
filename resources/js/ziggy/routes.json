@@ -65,6 +65,14 @@
         "HEAD"
       ]
     },
+    "credit_override_reviews.store": {
+      "uris": [
+        "/api/credit-overrides/{proposal}/review"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
     "credit_overrides.cancel_proposal": {
       "uris": [
         "/credit-overrides/{crowdin_user}/{language_code}/proposal"

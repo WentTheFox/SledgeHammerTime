@@ -1,0 +1,130 @@
+use laravel::model::{create, update};
+use laravel::prelude::*;
+use laravel::str::Uuid;
+use serde_json::json;
+
+use crate::models::{DiscordUser, TranslationCreditOverride, TranslationCreditOverrideProposal, User};
+use crate::support::crowdin;
+
+#[derive(Clone, Copy, Debug, serde::Serialize, serde::Deserialize, Enum)]
+#[serde(rename_all = "lowercase")]
+pub enum Decision {
+    Approve,
+    Reject,
+}
+
+/// The Discord account of the reviewer who pressed the button
+#[laravel::input]
+#[validate(anyone)]
+pub struct Approver {
+    #[validate(required)]
+    pub id: Option<i64>,
+}
+
+// The route is behind the bot's token guard
+#[laravel::input]
+#[validate(anyone)]
+pub struct Review {
+    #[validate(required)]
+    pub decision: Option<Decision>,
+    #[validate(required)]
+    pub approver: Option<Approver>,
+}
+
+/// The bot reports a reviewer's decision on a proposed change to the translation credits
+pub async fn store(
+    Params(proposal_id): Params<Uuid>,
+    Valid(review): Valid<Review>,
+) -> laravel::Result<Json<serde_json::Value>> {
+    let (Some(decision), Some(approver)) = (review.decision, review.approver) else {
+        laravel::abort!(422);
+    };
+    let Some(mut proposal) =
+        TranslationCreditOverrideProposal::first_where(TranslationCreditOverrideProposal::id.eq(proposal_id)).await?
+    else {
+        laravel::abort!(404);
+    };
+
+    let reviewer = match DiscordUser::first_where(DiscordUser::id.eq(approver.id.unwrap_or_default())).await? {
+        Some(discord_user) => match discord_user.user_id {
+            Some(user_id) => User::first_where(User::id.eq(user_id)).await?,
+            None => None,
+        },
+        None => None,
+    };
+    let Some(reviewer) = reviewer.filter(|user| user.horizon_access) else {
+        return Ok(Json(
+            json!({ "success": false, "message": "You do not have permission to review credit overrides" }),
+        ));
+    };
+
+    match decision {
+        Decision::Approve => {
+            approve(proposal, &reviewer).await?;
+            crowdin::invalidate_cache().await?;
+        }
+        Decision::Reject => {
+            let (rejected_by, rejected_at) = (reviewer.id, laravel::now());
+            update!(proposal {
+                rejected_by,
+                rejected_at
+            })
+            .await?;
+        }
+    }
+
+    Ok(Json(json!({ "success": true })))
+}
+
+/// An approved proposal becomes the override of its language, and an empty one removes the override
+async fn approve(proposal: TranslationCreditOverrideProposal, reviewer: &User) -> laravel::Result<()> {
+    let existing = TranslationCreditOverride::first_where(
+        TranslationCreditOverride::crowdin_user_id.eq(proposal.crowdin_user_id)
+            & TranslationCreditOverride::language_code.eq(&proposal.language_code),
+    )
+    .await?;
+    let is_blank = proposal.display_name.is_none() && proposal.avatar_url.is_none() && proposal.url.is_none();
+
+    match (existing, is_blank) {
+        (Some(row), true) => row.delete().await?,
+        (None, true) => {}
+        (existing, false) => {
+            let (display_name, avatar_url, url) = (
+                proposal.display_name.clone(),
+                proposal.avatar_url.clone(),
+                proposal.url.clone(),
+            );
+            let (created_by, approved_by, approved_at) = (proposal.proposed_by, reviewer.id, laravel::now());
+
+            match existing {
+                Some(mut row) => {
+                    update!(row {
+                        created_by,
+                        approved_by,
+                        approved_at,
+                        display_name,
+                        avatar_url,
+                        url
+                    })
+                    .await?;
+                }
+                None => {
+                    create!(TranslationCreditOverride {
+                        crowdin_user_id: proposal.crowdin_user_id,
+                        language_code: proposal.language_code.as_str(),
+                        created_by,
+                        approved_by,
+                        approved_at,
+                        display_name,
+                        avatar_url,
+                        url,
+                        ..
+                    })
+                    .await?;
+                }
+            }
+        }
+    }
+
+    proposal.delete().await
+}

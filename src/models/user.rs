@@ -18,6 +18,9 @@ pub struct User {
     pub remember_token: Option<RememberToken>,
     /// The timestamp formats this person hides in the picker
     pub hidden_formats: Option<serde_json::Value>,
+    /// May review proposed changes to the translation credits
+    #[default]
+    pub horizon_access: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 

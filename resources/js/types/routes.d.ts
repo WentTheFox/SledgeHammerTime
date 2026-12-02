@@ -11,6 +11,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'auth.callback_authenticated': { 'provider': string | number };
             'auth.logout': Record<never, never>;
             'auth.redirect': { 'provider': string | number };
+            'credit_override_reviews.store': { 'proposal': string | number };
             'credit_overrides.cancel_proposal': { 'crowdin_user': string | number; 'language_code': string | number };
             'credit_overrides.copy': { 'crowdin_user': string | number; 'language_code': string | number };
             'credit_overrides.destroy': { 'crowdin_user': string | number; 'language_code': string | number };

@@ -1,3 +1,4 @@
+mod bot_token;
 mod crowdin;
 mod inspire;
 
