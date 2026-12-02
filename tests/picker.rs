@@ -120,7 +120,7 @@ async fn every_language_url_shows_a_translated_catalog_with_language_settings(ap
             config["languages"].get(&tag).is_some(),
             "/{route} has no entry in lang/config.json for {tag}"
         );
-        app.get(&format!("/{route}"))
+        app.get(format!("/{route}"))
             .await
             .assert_ok()
             .assert_inertia()
