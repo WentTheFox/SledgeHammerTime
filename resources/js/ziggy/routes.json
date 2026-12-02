@@ -30,6 +30,7 @@
     },
     "auth.callback": {
       "uris": [
+        "/auth/{provider}/callback",
         "/oauth/callback/{provider}"
       ],
       "methods": [
@@ -47,6 +48,7 @@
     },
     "auth.redirect": {
       "uris": [
+        "/auth/{provider}/redirect",
         "/oauth/redirect/{provider}"
       ],
       "methods": [

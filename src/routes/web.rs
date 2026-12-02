@@ -19,6 +19,10 @@ pub fn routes(route: &mut Router) {
     route.get("/add-bot", static_pages::add_bot);
     route.get("/add-bot/{install_type}", add_bot::show);
     route.get("/frontend/user-info", frontend::user_info);
+    // The framework sends the provider back to /auth/{provider}/callback unless DISCORD_REDIRECT_URI says otherwise, and
+    // the PHP app registered /oauth/callback/{provider} with Discord, so both work
+    route.get("/auth/{provider}/redirect", auth::redirect);
+    route.get("/auth/{provider}/callback", auth::callback);
     route.get("/oauth/redirect/{provider}", auth::redirect);
     route.get("/oauth/callback/{provider}", auth::callback);
     route.post("/logout", auth::logout);

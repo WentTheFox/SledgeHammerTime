@@ -47,3 +47,14 @@ async fn logging_out_ends_the_session(app: Application) {
     let info = app.get("/frontend/user-info").with_cookies_from(&logout).await;
     assert!(info.json().is_null());
 }
+
+#[laravel::test]
+async fn the_frameworks_default_callback_path_logs_in_too(app: Application) {
+    let _social = discord_login();
+
+    let login = app.get("/auth/discord/callback").await;
+    login.assert_redirect_to("/");
+
+    let info = app.get("/frontend/user-info").with_cookies_from(&login).await;
+    assert_eq!(info.json()["name"], "The Fox");
+}
