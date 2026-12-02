@@ -35,7 +35,7 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
 
     // Inertia visits get fresh props, and a request for another host (a raw server address) is not the public site
     let segment = locales::first_segment(request.path());
-    let is_language_page = locales::is_route(segment) && request.path().trim_matches('/') == segment;
+    let is_language_page = locales::is_language_home(request.path());
 
     if !settings.enabled
         || !is_language_page
@@ -113,14 +113,16 @@ pub fn is_complete_page(html: &str) -> bool {
         && page_data(html).is_some_and(|page| page.get("component").is_some())
 }
 
-/// A page that shows a flash message or validation errors belongs to one visitor
+/// A page that shows a flash message, validation errors or the logged-in user belongs to one visitor
 pub fn is_shared_page(html: &str) -> bool {
     let Some(page) = page_data(html) else {
         return false;
     };
     let props = &page["props"];
 
-    props["status"].is_null() && props["errors"].as_object().is_none_or(|errors| errors.is_empty())
+    props["status"].is_null()
+        && props["auth"]["user"].is_null()
+        && props["errors"].as_object().is_none_or(|errors| errors.is_empty())
 }
 
 fn page_data(html: &str) -> Option<Value> {

@@ -135,3 +135,17 @@ async fn a_cached_page_still_remembers_the_visitors_language(app: Application) {
         .await
         .assert_redirect_to("/pt-BR");
 }
+
+#[test]
+fn a_page_with_a_user_is_not_shared() {
+    let page = |user: &str| {
+        format!(
+            r#"<script data-page="app" type="application/json">{{"component":"Picker","props":{{"auth":{{"user":{user}}},"errors":{{}}}}}}</script>"#
+        )
+    };
+
+    assert!(app::http::middleware::is_shared_page(&page("null")));
+    assert!(!app::http::middleware::is_shared_page(&page(
+        r#"{"id":1,"name":"Fox"}"#
+    )));
+}

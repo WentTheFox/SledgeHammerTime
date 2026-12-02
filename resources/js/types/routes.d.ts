@@ -7,11 +7,17 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'add_bot.show': { 'install_type': string | number } | { 'language': string | number; 'install_type': string | number };
             'api.ntp': Record<never, never>;
             'api.version': Record<never, never>;
+            'auth.callback': { 'provider': string | number };
+            'auth.logout': Record<never, never>;
+            'auth.redirect': { 'provider': string | number };
             'discord.show': Record<never, never> | { 'language': string | number };
+            'frontend.user_info': Record<never, never>;
             'localization.show': Record<never, never>;
             'picker.show': Record<never, never> | { 'language': string | number };
             'public_files.favicon': Record<never, never>;
             'public_files.robots': Record<never, never>;
+            'settings.edit': Record<never, never> | { 'language': string | number };
+            'settings.update': { 'discord_user_id': string | number };
             'static_pages.add_bot': Record<never, never> | { 'language': string | number };
             'static_pages.legal': Record<never, never> | { 'language': string | number };
             'status.show': Record<never, never>;

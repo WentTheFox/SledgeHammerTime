@@ -8,6 +8,7 @@ use laravel_rust_i18n::Translator;
 use laravel_rust_i18n::laravel::translator;
 
 use crate::config::site::Site;
+use crate::models::User;
 use crate::support::{crowdin, locales};
 
 pub struct HandleInertiaRequests;
@@ -30,7 +31,15 @@ impl inertia::Middleware for HandleInertiaRequests {
             .inspect_err(|error| tracing::warn!(%error, "could not load the Crowdin credits"))
             .ok();
 
+        // The cached language pages are the same for everyone, so they leave the user to `/frontend/user-info`
+        let user: Option<User> = if locales::is_language_home(request.path()) {
+            None
+        } else {
+            request.user().await?
+        };
+
         Ok(props! {
+            auth => json!({ "user": user.map(|user| user.for_display()) }),
             name => laravel::config().app.name.clone(),
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
             locale,
@@ -44,7 +53,7 @@ impl inertia::Middleware for HandleInertiaRequests {
             developerAvatarUrl => site.developer_avatar_url.clone(),
             app => json!({ "crowdinProjectId": site.crowdin_project_identifier, "statusPageUrl": site.status_page_url, "readOnly": false }),
             crowdinData => crowdin_data,
-            translations => i18n.namespaces(locale, &["global"]),
+            translations => i18n.namespaces(locale, &["global", "actions"]),
         })
     }
 

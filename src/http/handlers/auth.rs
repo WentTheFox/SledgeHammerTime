@@ -1,0 +1,75 @@
+use laravel::auth::Auth;
+use laravel::auth::social::{self, Provider};
+use laravel::inertia::Inertia;
+use laravel::model::{create, update};
+use laravel::prelude::*;
+
+use crate::models::{DiscordUser, User};
+
+pub async fn redirect(Params(provider): Params<Provider>) -> laravel::Result<Redirect> {
+    social::redirect(provider)
+}
+
+pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> laravel::Result<Redirect> {
+    if provider != Provider::new("discord") {
+        laravel::abort!(404);
+    }
+
+    let profile = match social::user(provider).await {
+        Ok(profile) => profile,
+        Err(social::Error::Denied) => return Ok(Redirect::to("/")),
+        Err(error) => return Err(error.into()),
+    };
+
+    let discord_user = save_discord_user(&profile).await?;
+    let user = user_for(&discord_user).await?;
+
+    auth.login(&user).remember(true).await?;
+
+    Ok(Redirect::to("/"))
+}
+
+pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redirect> {
+    auth.logout().await?;
+    inertia.clear_history();
+
+    Ok(Redirect::to("/"))
+}
+
+async fn save_discord_user(profile: &social::User) -> laravel::Result<DiscordUser> {
+    let id: i64 = profile
+        .id
+        .parse()
+        .map_err(|_| laravel::Error::msg("Discord sent an ID that is not a number"))?;
+    let raw = &profile.raw;
+
+    DiscordUser::update_or_create(
+        DiscordUser::id.eq(id),
+        create!(DiscordUser {
+            name: raw["username"].as_str().unwrap_or_default(),
+            discriminator: raw["discriminator"].as_str().unwrap_or("0"),
+            display_name: raw["global_name"].as_str(),
+            avatar: raw["avatar"].as_str(),
+            ..
+        }),
+    )
+    .await
+}
+
+/// The account a Discord user belongs to, which the first login creates
+async fn user_for(discord_user: &DiscordUser) -> laravel::Result<User> {
+    if let Some(user_id) = discord_user.user_id
+        && let Some(user) = User::first_where(User::id.eq(user_id)).await?
+    {
+        return Ok(user);
+    }
+
+    let user = create!(User {
+        name: discord_user.public_name()
+    })
+    .await?;
+    let mut discord_user = discord_user.clone();
+    update!(discord_user { user_id: user.id }).await?;
+
+    Ok(user)
+}

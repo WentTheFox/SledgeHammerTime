@@ -4,11 +4,15 @@ use laravel::{Application, inertia, model};
 use crate::http::middleware::{HandleInertiaRequests, cache_page, example_middleware};
 use crate::models::User;
 use crate::routes;
+use crate::support::discord::Discord;
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_migrations(laravel::db::migrations!("database/migrations"))
         .with_schema(laravel::db::schema!("database/schema"))
+        .with_services(|app| {
+            app.social().extend("discord", |_| Discord);
+        })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })

@@ -1,7 +1,8 @@
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    add_bot, discord, localization, not_found, picker, public_files, static_pages, status, welcome,
+    add_bot, auth, discord, frontend, localization, not_found, picker, public_files, settings, static_pages, status,
+    welcome,
 };
 use crate::http::middleware::{redirect_to_detected_language, require_language_in_url};
 
@@ -17,6 +18,12 @@ pub fn routes(route: &mut Router) {
     route.get("/legal", static_pages::legal);
     route.get("/add-bot", static_pages::add_bot);
     route.get("/add-bot/{install_type}", add_bot::show);
+    route.get("/frontend/user-info", frontend::user_info);
+    route.get("/oauth/redirect/{provider}", auth::redirect);
+    route.get("/oauth/callback/{provider}", auth::callback);
+    route.post("/logout", auth::logout);
+    route.get("/settings", settings::edit);
+    route.put("/settings/{discord_user_id}", settings::update);
     route.get("/welcome", welcome::show);
     route.get("/localization", localization::show);
 
@@ -28,6 +35,7 @@ pub fn routes(route: &mut Router) {
         route.get("/{language}/legal", static_pages::legal);
         route.get("/{language}/add-bot", static_pages::add_bot);
         route.get("/{language}/add-bot/{install_type}", add_bot::show);
+        route.get("/{language}/settings", settings::edit);
     });
 
     route.fallback(not_found::show);

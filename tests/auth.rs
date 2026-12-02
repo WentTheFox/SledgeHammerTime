@@ -1,0 +1,49 @@
+use app::models::{DiscordUser, User};
+use laravel::auth::social::{self, Provider};
+use laravel::testing::prelude::*;
+use serde_json::json;
+
+fn discord_login() -> social::SocialFake {
+    social::fake().with(
+        Provider::new("discord"),
+        social::User::fake("1234567890")
+            .raw(json!({ "username": "fox", "global_name": "The Fox", "discriminator": "0", "avatar": null })),
+    )
+}
+
+#[laravel::test]
+async fn logging_in_with_discord_creates_the_account_once(app: Application) {
+    let _social = discord_login();
+
+    let first = app.get("/oauth/callback/discord").await;
+    first.assert_redirect_to("/");
+
+    let info = app.get("/frontend/user-info").with_cookies_from(&first).await;
+    info.assert_ok();
+    assert_eq!(info.json()["name"], "The Fox");
+
+    app.get("/oauth/callback/discord").await.assert_redirect_to("/");
+
+    assert_eq!(User::query().count().await.unwrap(), 1);
+    assert_eq!(DiscordUser::query().count().await.unwrap(), 1);
+}
+
+#[laravel::test]
+async fn guests_have_no_user_info(app: Application) {
+    let response = app.get("/frontend/user-info").await;
+
+    response.assert_ok();
+    assert!(response.json().is_null());
+}
+
+#[laravel::test]
+async fn logging_out_ends_the_session(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+
+    let logout = app.post("/logout").with_cookies_from(&login).await;
+    logout.assert_redirect_to("/");
+
+    let info = app.get("/frontend/user-info").with_cookies_from(&logout).await;
+    assert!(info.json().is_null());
+}

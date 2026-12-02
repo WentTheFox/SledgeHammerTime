@@ -28,10 +28,45 @@
         "HEAD"
       ]
     },
+    "auth.callback": {
+      "uris": [
+        "/oauth/callback/{provider}"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "auth.logout": {
+      "uris": [
+        "/logout"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
+    "auth.redirect": {
+      "uris": [
+        "/oauth/redirect/{provider}"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
     "discord.show": {
       "uris": [
         "/discord",
         "/{language}/discord"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "frontend.user_info": {
+      "uris": [
+        "/frontend/user-info"
       ],
       "methods": [
         "GET",
@@ -73,6 +108,24 @@
       "methods": [
         "GET",
         "HEAD"
+      ]
+    },
+    "settings.edit": {
+      "uris": [
+        "/settings",
+        "/{language}/settings"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "settings.update": {
+      "uris": [
+        "/settings/{discord_user_id}"
+      ],
+      "methods": [
+        "PUT"
       ]
     },
     "static_pages.add_bot": {

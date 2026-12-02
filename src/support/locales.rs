@@ -102,6 +102,11 @@ pub fn paths() -> impl Iterator<Item = String> {
         .map(|segment| format!("/{segment}"))
 }
 
+/// The page of a language (`/en`), which the page cache serves to every visitor
+pub fn is_language_home(path: &str) -> bool {
+    is_route(first_segment(path)) && path.trim_matches('/') == first_segment(path)
+}
+
 pub fn first_segment(path: &str) -> &str {
     path.trim_start_matches('/').split('/').next().unwrap_or_default()
 }
