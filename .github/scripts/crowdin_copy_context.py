@@ -5,7 +5,7 @@ The PHP strings (array['maintenanceMode']['heading'] in global.php) carry hand-w
 name and the key path. The notes are rewritten for the new syntax: <1/> becomes <t1></t1>, <1>..</1> becomes <t1>..</t1> and
 :name becomes {name} where the new source text has that placeholder.
 
-Also reports (read-only) which screenshot tags sit on strings that have a JSON counterpart.
+Screenshot tags (the highlighted strings) of the PHP strings are reported, and with apply copied to the JSON strings.
 
 Usage: crowdin_copy_context.py dry-run|apply   (CROWDIN_PROJECT_ID and CROWDIN_PERSONAL_TOKEN in the environment)
 """
@@ -106,7 +106,7 @@ for key, note in unmatched:
     print(f"\nNO COUNTERPART: {key}\n  {note}")
 
 def check_screenshots():
-    """Read-only: do the screenshot tags (the highlighted strings) of the PHP strings have a JSON counterpart?"""
+    """Do the screenshot tags (the highlighted strings) of the PHP strings have a JSON counterpart? With apply, adds them."""
     print("\n--- Screenshots")
     try:
         screenshots = list(paged(f"/projects/{PROJECT}/screenshots"))
@@ -114,10 +114,10 @@ def check_screenshots():
         print(f"Cannot list screenshots: HTTP {error.code} {error.read().decode()[:300]}")
         return
 
-    by_id = {string["id"]: string for string in strings}
     counterpart = {
         old["id"]: json_strings[key]["id"] for key, old in php.items() if key in json_strings
     }
+    plans = []
     total = movable = already = 0
 
     print(f"{len(screenshots)} screenshots")
@@ -130,17 +130,38 @@ def check_screenshots():
 
         tagged = {tag["stringId"] for tag in tags}
         on_php = [tag for tag in tags if tag["stringId"] in counterpart]
-        done = [tag for tag in on_php if counterpart[tag["stringId"]] in tagged]
+        missing = [tag for tag in on_php if counterpart[tag["stringId"]] not in tagged]
         total += len(tags)
         movable += len(on_php)
-        already += len(done)
+        already += len(on_php) - len(missing)
         print(
-            f"  [{screenshot['id']}] {screenshot.get('name')}: {len(tags)} tags, "
-            f"{len(on_php)} on PHP strings with a JSON counterpart ({len(done)} already tagged), "
-            f"{sum(1 for tag in tags if tag['stringId'] in by_id and by_id[tag['stringId']]['fileId'] and tag['stringId'] not in counterpart)} other"
+            f"  [{screenshot['id']}] {screenshot.get('name')}: {len(tags)} tags, {len(on_php)} on PHP strings "
+            f"with a JSON counterpart, {len(missing)} to add"
         )
 
-    print(f"Total {total} tags, {movable} could be copied, {already} of those already exist on the JSON string.")
+        if missing:
+            plans.append((screenshot["id"], tags, missing))
+
+    print(f"Total {total} tags, {movable} on strings with a counterpart, {already} of those already on the JSON string.")
+
+    if not APPLY:
+        return
+
+    # Writing replaces the tags of a screenshot, so the existing ones are sent along with the new ones. Smallest first, and
+    # every screenshot is read back: a surprise in how the API behaves then shows on one tiny screenshot, and the run stops.
+    for screenshot_id, tags, missing in sorted(plans, key=lambda plan: len(plan[1])):
+        wanted = [{"stringId": tag["stringId"], "position": tag["position"]} for tag in tags]
+        wanted += [
+            {"stringId": counterpart[tag["stringId"]], "position": tag["position"]} for tag in missing
+        ]
+        print(f"  [{screenshot_id}] before: {json.dumps([{'stringId': t['stringId'], 'position': t['position']} for t in tags])}")
+        request("PUT", f"/projects/{PROJECT}/screenshots/{screenshot_id}/tags", wanted)
+
+        after = list(paged(f"/projects/{PROJECT}/screenshots/{screenshot_id}/tags"))
+        if len(after) != len(wanted):
+            sys.exit(f"Screenshot {screenshot_id}: expected {len(wanted)} tags after the update, found {len(after)}. Stopping.")
+
+        print(f"  [{screenshot_id}] now {len(after)} tags")
 
 
 check_screenshots()
