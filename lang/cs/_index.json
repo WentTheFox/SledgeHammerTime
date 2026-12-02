@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "údržbový mód",
+      "heading": "Režim údržby",
       "content": {
         "pleaseWait": "Aplikace se momentálně aktualizuje, zkuste to prosím znovu za několik sekund.",
         "joinSupportServer": "Pokud problém přetrvává déle než pár minut, připojte se prosím na Discord server podpory a dejte nám vědět.",

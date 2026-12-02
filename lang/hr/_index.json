@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "održavanje",
+      "heading": "Način održavanja",
       "content": {
         "pleaseWait": "Aplikacija se trenutno ažurira, molimo pokušajte ponovno za nekoliko sekundi.",
         "joinSupportServer": "Ako problem traje dulje od nekoliko minuta, pridruži se Discord serveru te nam javi problem.",

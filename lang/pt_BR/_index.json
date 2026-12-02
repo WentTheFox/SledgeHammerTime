@@ -122,7 +122,7 @@
         "3": "Texto",
         "4": "Inteiro",
         "5": "Booleano",
-        "6": "Do utilizador",
+        "6": "Usuário",
         "7": "Canal",
         "8": "Cargo",
         "9": "Menção",
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Modo De Manutenção",
+      "heading": "Modo de Manutenção",
       "content": {
         "pleaseWait": "O aplicativo está sendo atualizado no momento. Tente novamente em alguns segundos.",
         "joinSupportServer": "Se o problema persistir por mais de alguns minutos, por favor entre no servidor de suporte do Discord e nos informe.",

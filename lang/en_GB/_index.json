@@ -7,7 +7,7 @@
     },
     "guild": {
       "title": "Add to Server",
-      "description": "Customize your server by adding this app"
+      "description": "Customise your server by adding this app"
     }
   },
   "analytics": {
@@ -83,8 +83,8 @@
   "botInfo": {
     "heading": "Discord App",
     "description": "The HammerTime App lets you obtain easy-to-copy timestamp codes from within the Discord user interface using slash and context menu commands.",
-    "customizeSettingsGuest": "Some of its functionality can also be customized by <t1>logging in</t1>, then visiting the <t3>App Settings</t3> page (also available by clicking your username in the sidebar).",
-    "customizeSettingsAuthenticated": "Some of its functionality can also be customized by visiting the <t1>App Settings</t1> page (also available by clicking your username in the sidebar).",
+    "customizeSettingsGuest": "Some of its functionality can also be customised by <t1>logging in</t1>, then visiting the <t3>App Settings</t3> page (also available by clicking your username in the sidebar).",
+    "customizeSettingsAuthenticated": "Some of its functionality can also be customised by visiting the <t1>App Settings</t1> page (also available by clicking your username in the sidebar).",
     "addAppLead": "Add the app to your server or your account and use it whenever you need a timestamp but don't feel like opening the browser.",
     "appDiscoveryLead": "The app can be found on Discord's App Discovery page, which you can check out here:",
     "appDiscoveryCta": "View on App Discovery",
@@ -317,15 +317,15 @@
         "advancedSettings": "Advanced input settings"
       },
       "timeSync": {
-        "title": "Time Synchronization",
+        "title": "Time Synchronisation",
         "status": {
-          "syncing": "Your system clock is currently being synchronized with our servers, please wait.",
+          "syncing": "Your system clock is currently being synchronised with our servers, please wait.",
           "accurate": "Your system clock is accurate.",
           "potentiallyWrong": "Your system clock might be wrong.",
           "value": "The difference between the local and server time is {offset}."
         },
         "details": "Details",
-        "syncButtonLabel": "Synchronize",
+        "syncButtonLabel": "Synchronise",
         "roundTripDuration": "Round-trip duration",
         "t0": "The client's timestamp of the request transmission",
         "t1": "The server's timestamp of the request reception",
@@ -365,7 +365,7 @@
       "title": "Design Editor",
       "description": "You can adjust many aspects of the website's appearance using the inputs in the table below. Variable names are based on identifiers in the code and therefore cannot be translated. Values will be reset when refreshing the page.",
       "designPageLink": "Design Page",
-      "exportInfo": "You may export your changes to a UserStyle file, which can be used with an extension such as <t1>Stylus</t1> to customize the app's appearance permanently. Note, however, that these variables may change at any point, requiring you to manually update your custom styles.",
+      "exportInfo": "You may export your changes to a UserStyle file, which can be used with an extension such as <t1>Stylus</t1> to customise the app's appearance permanently. Note, however, that these variables may change at any point, requiring you to manually update your custom styles.",
       "export": "Export as UserStyle",
       "variableColumnHeader": "CSS Variable",
       "valueColumnHeader": "Value"
@@ -443,7 +443,7 @@
     },
     "terms": {
       "heading": "Terms & Conditions",
-      "license": "All of the Project's source code is provided on GitHub as-is, without any warranty or liability. For the full license terms, please see the <t1>MIT license</t1>, a copy of which can be found in each repository. The terms outlined below apply to the version of the Project hosted by the Developer (\"Instance\") and the limitations imposed within are not to be treated as  restrictions on the usage of the Project source code.",
+      "license": "All of the Project's source code is provided on GitHub as-is, without any warranty or liability. For the full licence terms, please see the <t1>MIT licence</t1>, a copy of which can be found in each repository. The terms outlined below apply to the version of the Project hosted by the Developer (\"Instance\") and the limitations imposed within are not to be treated as restrictions on the usage of the Project source code.",
       "noAbuse": "You must not set up automations to run Commands via the Instance repeatedly. This Bot is not meant to be used by automated tools, such as other bots, or any other software designed to mimic legitimate user activity. Instead of relying on our Bot's output for automation purposes, please refer to the documentation of the programming language used by your bot on how to generate and manipulate UNIX timestamps.",
       "fuckWeb3": "This Instance shall not be used to aid in the process of training generative AI models, nor to help facilitate any events and/or transactions related to non-fungible tokens (\"NFTs\") or any form of cryptocurrency (e.g. Ethereum, Bitcoin).",
       "accessRevocation": "Your access to the Instance may be revoked for any reason (including no reason) at the Developer's discretion. Reasons can include, but are not limited to: violation of these terms, intentional abuse of the Instance's features, threats of violence towards the Developer or any of the Project's contributors, use of the Instance for malicious purposes."
@@ -480,11 +480,11 @@
         "description": "Use the buttons below to connect additional accounts to your current HammerTime account.",
         "discord": {
           "description": "If your profile picture or display name changed, you can also use this to update that information for any Discord account which is already linked.",
-          "authorize": "Authorize Discord account"
+          "authorize": "Authorise Discord account"
         },
         "crowdin": {
           "description": "If you are a translator for the project, linking your Crowdin account lets you customise how your name appears in the translation credits, and also serves as an extra level of verification that these accounts belong to you in case you join the project's Discord server.",
-          "authorize": "Authorize Crowdin account"
+          "authorize": "Authorise Crowdin account"
         }
       }
     },
@@ -616,7 +616,7 @@
     "table": {
       "syntaxColumn": "Chat syntax",
       "resultColumn": "Example result",
-      "editFormats": "Customize formats",
+      "editFormats": "Customise formats",
       "resetFormats": "Reset to defaults",
       "hideFormat": "Hide this format",
       "showFormat": "Show this format",

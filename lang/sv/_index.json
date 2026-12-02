@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "underhållsläge",
+      "heading": "Underhållsläge",
       "content": {
         "pleaseWait": "Applikationen uppdateras för närvarande, försök igen inom kort.",
         "joinSupportServer": "Om problemet kvarstår i mer än ett par minuter, gå med i vår Discord-server och låt oss veta.",

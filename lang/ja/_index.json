@@ -12,7 +12,7 @@
   },
   "analytics": {
     "heading": "ページ閲覧数のアナリティクス",
-    "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
+    "description": "{count, plural, other {このページには過去#日間の総ページ閲覧数に関する基本的なアナリティクス（保存・表示ともに個人を特定可能な詳細情報は含んでいません）が表示されます。}}",
     "collectionMethod": "データは特定のページに対して送られたレスポンスに基づいてサーバー側で集計されています。ページの閲覧数は個別に記録されていますが、バックグラウンドプロセスにおいて日単位で総計されています。",
     "lastUpdated": "サーバー負荷を軽減するため、このページの情報は短期間キャッシュされています。現在表示中のデータの最終更新は<t1></t1>です。",
     "charts": {
@@ -91,7 +91,7 @@
     "shareableLink": "以下のリンクを他の人と共有することもできます。これにより、追加の手間なくアプリを追加できます：",
     "webhookDeliveryStats": {
       "title": "Webhookの配信時間",
-      "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
+      "description": "{count, plural, other {このアプリはDiscordのHTTP Interactionsエンドポイントの背後で動作しているため、すべての返信は厳格な時間制限内に返送されなければなりません。以下は、過去 # 時間の間に、このアプリがどれほどの速さで応答していたか、また応答が失敗した頻度を示したものです。}}",
       "noData": "配信データはまだ記録されていません。",
       "latencyChartTitle": "応答時間",
       "latencyAvgLabel": "平均",
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "メンテナンス中",
+      "heading": "メンテナンスモード",
       "content": {
         "pleaseWait": "アプリケーションは現在更新中です。しばらくしてからもう一度お試しください。",
         "joinSupportServer": "問題が数分以上続く場合は、Discordサポートサーバーに参加してご連絡ください。",
@@ -505,7 +505,7 @@
         "scopes": "権限",
         "expiry": "有効期限",
         "neverExpires": "無期限",
-        "expiresInDays": "{count, plural, one {# day} other {# days}}",
+        "expiresInDays": "{count, plural, other {#日}}",
         "submit": "キーを作成"
       },
       "scopes": {

@@ -12,7 +12,7 @@
   },
   "analytics": {
     "heading": "Oldalmegtekintési Statisztikák",
-    "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
+    "description": "{count, plural, one {Ez az oldal alapvető statisztikákat tartalmaz (személyazonosító részletek nélkül tárolva és megejelenítve) az alkalmazás összesített oldalmegtekintéseiről az elmúlt # napban.} other {Ez az oldal alapvető statisztikákat tartalmaz (személyazonosító részletek nélkül tárolva és megejelenítve) az alkalmazás összesített oldalmegtekintéseiről az elmúlt # napban.}}",
     "collectionMethod": "Az adatokat a szerver gyűjti, egy korlátozott listán szereplő oldalakra küldött válaszok alapján. Az oldalmegtekintések egyenként tárolódnak, de egy háttérfolyamat napi szinten összegzi őket.",
     "lastUpdated": "Az oldal tartalma gyorsítótárból kerül betöltésre a szerver terhelésének csökkentése érdekében. A most látható adatok <t1></t1> frissültek.",
     "charts": {
@@ -69,7 +69,7 @@
       "noKey": "Nincs szükség kulcsra",
       "requestBody": "Kérés body-ja (JSON)",
       "responses": "Válaszok",
-      "nullable": "Can be null"
+      "nullable": "Lehet null"
     },
     "mcp": {
       "heading": "Az MCP-kiszolgáló használata",
@@ -81,7 +81,7 @@
     }
   },
   "botInfo": {
-    "heading": "Discord App",
+    "heading": "Discord-alkalmazás",
     "description": "A HammerTime App slash és környezeti menü parancsokkal segít könnyen kimásolható időbélyeg kódokat beszerezni a Discord felületén belül.",
     "customizeSettingsGuest": "A működése részben testreszabható <t1>bejelentkezés</t1> után az <t3>App Beállítások</t3> oldal meglátogatásával (az oldalsávban a felhasználónevedre kattintva is elérhető).",
     "customizeSettingsAuthenticated": "A működése részben testreszabható az <t1>App Beállítások</t1> oldal meglátogatásával (az oldalsávban a felhasználónevedre kattintva is elérhető).",
@@ -91,7 +91,7 @@
     "shareableLink": "Az alábbi linket is megoszthatod másokkal, amivel bármilyen zavaró tényező nélkül hozzá tudják adni az appot:",
     "webhookDeliveryStats": {
       "title": "Webhook Kezelési Idő",
-      "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
+      "description": "{count, plural, one {Az alkalmazás a Discord HTTP Interactions végpontján keresztül működik, ami azt jelenti, hogy minden választ szigorú időkorláton belül kell visszaküldeni. Az alábbiakban látható, hogy az elmúlt # óra alatt milyen gyorsan reagált az alkalmazás, és milyen gyakran voltak sikertelenek a válaszok.} other {Az alkalmazás a Discord HTTP Interactions végpontján keresztül működik, ami azt jelenti, hogy minden választ szigorú időkorláton belül kell visszaküldeni. Az alábbiakban látható, hogy az elmúlt # óra alatt milyen gyorsan reagált az alkalmazás, és milyen gyakran voltak sikertelenek a válaszok.}}",
       "noData": "Még nincs rögzített kezelési adat.",
       "latencyChartTitle": "Válaszidő",
       "latencyAvgLabel": "Átlag",
@@ -141,7 +141,7 @@
       "choices": "Lehetséges értékek:",
       "usageGraphNoData": "Nem találhatóak friss használati adatok",
       "usageSources": {
-        "discord-bot": "Discord app",
+        "discord-bot": "Discord-alkalmazás",
         "api": "API",
         "mcp": "MCP"
       },
@@ -252,16 +252,16 @@
       "body": "A böngésződ vagy nem támogatja a JavaScript-et vagy jelenleg ki van kapcsolva. Egyes böngészők biztonsági okokból alapértelmezetten kikapcsolják, viszont ennek az alkalmazásnak szüksége van rá. Kérlek engedélyezd és töltsd újra az oldalt, vagy használj egy másik böngészőt."
     },
     "privacyUpdated": {
-      "title": "Privacy Policy updated.",
-      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+      "title": "Az Adatvédelmi irányelvek frissültek.",
+      "body": "Mostantól teljesítménymérést végzünk a hibák és a lassú oldalak megtalálásához. Ezt az <t1>Adatvédelmi irányelvekben</t1> kikapcsolhatja."
     },
     "requestFailed": {
-      "title": "Something went wrong.",
-      "body": "If it keeps happening, include this reference when you report the problem:"
+      "title": "Valami hiba történt.",
+      "body": "Ha a hiba ismétlődik, a probléma jelentésekor adja meg ezt a hivatkozási azonosítót:"
     },
     "readOnly": {
-      "title": "Read-only mode.",
-      "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
+      "title": "Csak olvasható mód.",
+      "body": "Minden továbbra is megtekinthető, de a módosítások, például a beállítások mentése vagy a bejelentkezés jelenleg nem lehetségesek."
     },
     "nav": {
       "menu": "Menü",
@@ -395,23 +395,23 @@
         "noPii": "A parancsok végrehajtásakor kerülje a személyes adatok megadását. Egyes információk továbbra is megmaradhatnak az Alkalmazás naplójában, ezért kérjük, ha beavatkozásunkra van szükség, értesítsen minket a jelen dokumentum végén leírt módszerek egyikén."
       },
       "performance": {
-        "heading": "Performance Monitoring",
-        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
-        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
-        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
-        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
-        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+        "heading": "Teljesítményfigyelés",
+        "intro": "A hibák és a lassú oldalak megtalálása érdekében teljesítménynyomokat rögzítünk: rövid feljegyzéseket arról, hogyan lett kezelve egy, a Webhelyre irányuló kérés.",
+        "serverTraces": "A Webhelyre irányuló kérés nyoma tartalmazza a lekért oldal címét (a lekérdezési karakterlánccal együtt), a böngésző típusát (user agent), az időzítéseket, az érintett adatbázis-lekérdezések szerkezetét (amely rekordazonosítókat is tartalmazhat), valamint azt, hogy a kérést bejelentkezett felhasználó küldte-e (de azt nem, hogy melyik). A hitelesítő adatokra emlékeztető lekérdezési paraméterek értékei (például kódok, tokenek és kulcsok) tárolás előtt le lesznek cserélve, az IP-címek pedig nem szerepelnek a nyomokban.",
+        "legalBasis": "Ezt a Webhely működésének és gyorsaságának fenntartásához fűződő jogos érdekünk alapján tesszük (<t1>GDPR 6. cikk (1) bekezdés f) pont</t1>).",
+        "reporting": "Ha egy kérés sikertelen, a nyomának hivatkozási azonosítója (trace ID) megjelenik egy üzenetben, hogy a probléma jelentésekor megadhassa.",
+        "retention": "A nyomokat 14 napig őrizzük, majd automatikusan töröljük. Kizárólag a saját szerverünkön tároljuk őket, csak a Fejlesztő olvashatja őket, és nem osztjuk meg harmadik féllel. Mivel az egyes nyomok a lejáratuk előtt nem törölhetők, a törlésükre irányuló kérést a nyomok lejárata teljesíti."
       },
       "optOut": {
-        "heading": "Opt Out of Performance Monitoring",
-        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
-        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
-        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
-        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
-        "label": "Do not record performance traces of my visits",
-        "statusOptedOut": "You are currently opted out on this device.",
-        "statusNotOptedOut": "You are currently not opted out on this device.",
-        "saved": "Your choice was saved."
+        "heading": "A teljesítményfigyelés kikapcsolása",
+        "intro": "A teljesítményfigyelést bármikor kikapcsolhatja az alábbi űrlap segítségével. Amíg a figyelés ki van kapcsolva, a látogatásairól nem rögzítünk teljesítménynyomokat a szerverünkön.",
+        "cookie": "A választását egy süti őrzi az eszközén. A süti lejárata minden alkalommal megújul, amikor a Webhely egy oldalát megnyitja, miközben a figyelés ki van kapcsolva, a sütik törlése pedig törli a választását.",
+        "cookieLongest": "A süti a böngészője által engedélyezett leghosszabb ideig marad ezen az eszközön.",
+        "cookieExpiry": "A süti a böngészője által engedélyezett leghosszabb ideig marad ezen az eszközön, ami jelenleg azt jelenti, hogy <t1></t1> jár le.",
+        "label": "Ne rögzítsenek teljesítménynyomokat a látogatásaimról",
+        "statusOptedOut": "Ezen az eszközön jelenleg ki van kapcsolva a teljesítményfigyelés.",
+        "statusNotOptedOut": "Ezen az eszközön jelenleg be van kapcsolva a teljesítményfigyelés.",
+        "saved": "A választása el lett mentve."
       },
       "telemetry": {
         "heading": "Telemetria és statisztikák",
@@ -422,17 +422,17 @@
         "heading": "Sütik",
         "intro": "A sütik kis mennyiségű adatot tartalmazó fájlok. A sütiket egy weboldal küldi el az Ön böngészőjének, és a számítógépe merevlemezén vanna tárolva.",
         "disable": "A \"sütiket\" információ megőrzésére használjuk. Ön utasíthatja böngészőjét, hogy utasítsa el az összes sütit, vagy jelezze, ha mi sütit küldünk. Viszont, ha nem fogadja el a sütiket, előfordulhat, hogy nem tudja használni Webhely egyes részeit.",
-        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+        "optOut": "Ha kikapcsolja a teljesítményfigyelést, a választását megjegyző sütit a böngészője által engedélyezett leghosszabb ideig tároljuk az eszközén, mivel a lejárata megújul, valahányszor megnyitja a Webhely egy oldalát.",
         "session": "Bejelentkezett felhasználók számára egy maradandó süti segítségével 30 napig megjegyzésre kerül a bejelentkezett státusz a böngésző munkamenetek között. Ha nem szeretne bejeletkezve maradni, akkor kijelentkezhet, vagy törölheti a Webhelyünk által beállított sütiket."
       },
       "rights": {
-        "heading": "Your Rights",
-        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
-        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+        "heading": "Az Ön jogai",
+        "intro": "Jogában áll tőlünk másolatot kérni az Önről tárolt személyes adatokról, kérni azok helyesbítését vagy törlését, korlátozni azok kezelését, és hordozható formátumban megkapni azokat. Ezen jogai gyakorlásához vegye fel velünk a kapcsolatot a jelen dokumentum végén leírt módokon.",
+        "complaint": "Jogában áll továbbá panaszt benyújtani egy adatvédelmi felügyeleti hatósághoz, például a lakóhelye vagy munkahelye szerinti országban. Az <t1>Európai Adatvédelmi Testület</t1> felsorolja az uniós tagállamok hatóságait."
       },
       "objection": {
-        "heading": "Right to Object",
-        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+        "heading": "Tiltakozáshoz való jog",
+        "text": "Ha a személyes adatait jogos érdekeink alapján kezeljük, amelybe a teljesítményfigyelés is beletartozik, Önnek joga van bármikor tiltakozni a saját helyzetével kapcsolatos okokból. Ezt a teljesítményfigyelés kikapcsolásával (lásd fent) vagy velünk való kapcsolatfelvétellel teheti meg."
       },
       "security": {
         "heading": "Biztonság",
@@ -452,7 +452,7 @@
       "heading": "Változások és újabb verziók",
       "effectiveFrom": "Az Általános Szerződési Feltételek és az Adatvédelmi irányelvek, együttesen \"Dokumentumok\", az utolsó frissítésük időpontjától érvényesek, és továbbra is hatályban maradnak, kivéve a rendelkezések jövőbeni módosításait, amelyek az ezen az oldalon történő közzétételt követően azonnal hatályba lépnek.",
       "rightToChange": "Fenntartjuk a jogot, hogy ezeket a Dokumentumokat bármikor frissítsük vagy módosítsuk, ezért rendszeresen ellenőrizze ezt az oldalt. A Projekt további használata azt követően, hogy a Dokumentumok bármely módosítását közzétesszük ezen az oldalon, a módosítások tudomásul vételének, valamint a módosított Dokumentumok betartásához való hozzájárulásának minősül.",
-      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+      "willNotify": "Ha a jelen Dokumentumokat érdemben módosítjuk, erről a weboldalunkon elhelyezett jól látható értesítéssel tájékoztatjuk Önt, amely a frissítés után legfeljebb két hétig látható (hacsak korábban el nem tünteti), valamint a Bot Discord támogatói szerverén közzétett bejelentéssel."
     },
     "contact": {
       "heading": "Kapcsolatfelvétel",
@@ -470,7 +470,7 @@
       "saveSuccess": "A profilod sikeresen frissítésre került."
     },
     "accounts": {
-      "heading": "Connected Accounts",
+      "heading": "Kapcsolt fiókok",
       "description": "Több fiókot is összekapcsolhatsz a HammerTime fiókoddal, hogy egy helyen tudd kezelni őket. Az itt megejelenített alapvető felhasználói adatok automatikusan frissülnek legfeljebb óránként amikor betöltöd ezt az oldalt.",
       "discord": "Discord Fiókok",
       "crowdin": "Crowdin Fiókok",
@@ -544,7 +544,7 @@
       },
       "gravatarEmail": "E-mail cím",
       "gravatarDescription": "A <t1>Gravatar</t1> lehetővé teszi, hogy egyetlen profilképet használj minden olyan weboldalon, ahol támogatott. Az e-mail címed MD5-ös hash-ként kerül elmentésre.",
-      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
+      "libravatarDescription": "A <t1>Libravatar</t1> a Gravatar ingyenes és nyílt forráskódú alternatívája, amely lehetővé teszi, hogy egyetlen profilképet használjon az azt támogató több weboldalon. Az e-mail-címe MD5-hash formájában lesz elmentve.",
       "avatarAccount": "Fiók",
       "url": "Link",
       "visibility": "Láthatóság",
@@ -573,12 +573,12 @@
       }
     },
     "deletion": {
-      "heading": "Account Deletion",
-      "description": "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.",
-      "deleteButton": "Delete Account",
+      "heading": "Fiók törlése",
+      "description": "A fiókja törlése után annak minden erőforrása és adata véglegesen törlődik. A fiókja törlése előtt töltse le azokat az adatokat vagy információkat, amelyeket meg szeretne őrizni.",
+      "deleteButton": "Fiók törlése",
       "confirmDialog": {
-        "header": "Are you sure you want to delete your account?",
-        "body": "Once your account is deleted, all of its resources and data will be permanently deleted."
+        "header": "Biztosan törölni szeretné a fiókját?",
+        "body": "A fiókja törlése után annak minden erőforrása és adata véglegesen törlődik."
       }
     }
   },
@@ -633,7 +633,7 @@
         "p": "Csevegj a weboldalról, próbáld ki a kódokat és javasolj funkciókat"
       },
       "bot": {
-        "header": "HammerTime App",
+        "header": "HammerTime alkalmazás",
         "p": "Generálj időbélyegeket slash parancsok használatával"
       },
       "oldSite": {

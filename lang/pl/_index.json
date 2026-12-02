@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Tryb konserwacji",
+      "heading": "Tryb serwisowy",
       "content": {
         "pleaseWait": "Aplikacja jest obecnie aktualizowana, proszę spróbować ponownie za kilka sekund.",
         "joinSupportServer": "Jeśli problem będzie się powtarzał przez więcej niż kilka minut, dołącz do serwera wsparcia Discord'a i daj nam znać.",

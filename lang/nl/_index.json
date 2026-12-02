@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Dienst niet beschikbaar",
+      "heading": "Onderhoudsmodus",
       "content": {
         "pleaseWait": "De applicatie wordt momenteel bijgewerkt, probeer het over een paar seconden opnieuw.",
         "joinSupportServer": "Als het probleem langer dan een paar minuten aanhoudt, laat het ons dan weten in de support server op Discord.",
