@@ -20,7 +20,8 @@ name: Publish container images
 # (which follows ^sha-<7 hex>$) never picks them up and beta (which follows ^beta-sha-<7 hex>$) never picks up main's.
 on:
   push:
-    branches: [ main, beta ]
+    # beta is left out while it is the Laravel Rust experiment (see the `if` on each job below); add it back with them
+    branches: [ main ]
   workflow_dispatch:
 
 # There is deliberately no concurrency group on this workflow: a newer push may cancel the tests of an older commit (see build.yml), which
