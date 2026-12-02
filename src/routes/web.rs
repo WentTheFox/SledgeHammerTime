@@ -1,9 +1,9 @@
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    add_bot, api, auth, bot_info, bot_info_usage, bot_logins, credit_overrides, discord, frontend, local_settings,
-    local_user_infos, localization, not_found, picker, profile, public_files, settings, sitemap, static_pages, status,
-    translation_progress, webhook_delivery_stats, welcome,
+    add_bot, api, api_info, api_keys, auth, bot_info, bot_info_usage, bot_logins, credit_overrides, discord, frontend,
+    local_settings, local_user_infos, localization, not_found, picker, profile, public_files, settings, sitemap,
+    static_pages, status, translation_progress, webhook_delivery_stats, welcome,
 };
 use crate::http::middleware::{redirect_to_detected_language, require_language_in_url};
 
@@ -19,6 +19,7 @@ pub fn routes(route: &mut Router) {
     route.get("/discord", discord::show);
     route.get("/legal", static_pages::legal);
     route.get("/app", bot_info::show);
+    route.get("/api", api_info::show);
     route.get("/add-bot", static_pages::add_bot);
     route.get("/add-bot/{install_type}", add_bot::show);
     route.get("/frontend/user-info", frontend::user_info);
@@ -60,6 +61,9 @@ pub fn routes(route: &mut Router) {
         "/credit-overrides/{crowdin_user}/{language_code}/proposal",
         credit_overrides::cancel_proposal,
     );
+    route.post("/api-keys", api_keys::store);
+    route.post("/api-keys/{token_id}/rotate", api_keys::rotate);
+    route.delete("/api-keys/{token_id}", api_keys::destroy);
     route.get("/welcome", welcome::show);
     route.get("/localization", localization::show);
 
@@ -70,6 +74,7 @@ pub fn routes(route: &mut Router) {
         route.get("/{language}/discord", discord::show);
         route.get("/{language}/legal", static_pages::legal);
         route.get("/{language}/app", bot_info::show);
+        route.get("/{language}/api", api_info::show);
         route.get("/{language}/add-bot", static_pages::add_bot);
         route.get("/{language}/add-bot/{install_type}", add_bot::show);
         route.get("/{language}/settings", settings::edit);

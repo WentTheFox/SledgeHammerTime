@@ -7,6 +7,10 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'add_bot.show': { 'install_type': string | number } | { 'language': string | number; 'install_type': string | number };
             'api.ntp': Record<never, never>;
             'api.version': Record<never, never>;
+            'api_info.show': Record<never, never> | { 'language': string | number };
+            'api_keys.destroy': { 'token_id': string | number };
+            'api_keys.rotate': { 'token_id': string | number };
+            'api_keys.store': Record<never, never>;
             'auth.callback': { 'provider': string | number };
             'auth.callback_authenticated': { 'provider': string | number };
             'auth.logout': Record<never, never>;

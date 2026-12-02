@@ -14,6 +14,9 @@ pub struct ApiToken {
     #[serde(skip)]
     pub token_hash: String,
     pub abilities: serde_json::Value,
+    /// The account a key acts as, which only the keys people create for themselves have
+    pub discord_user_id: Option<i64>,
+    pub expires_at: Option<Timestamp>,
     pub last_used_at: Option<Timestamp>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,

@@ -46,6 +46,14 @@ const page = usePage();
                         <PageIcon :page="PageName.BotInfo" :fixed-width="true" />
                         <span>{{ $t('botInfo.heading') }}</span>
                     </Link>
+                    <Link
+                        :href="route('api_info.show', languageParams())"
+                        :class="['nav-link', { current: page.component === 'Api/IndexComponent' }]"
+                        @click.passive="hide"
+                    >
+                        <PageIcon :page="PageName.Api" :fixed-width="true" />
+                        <span>{{ $t('global.nav.api') }}</span>
+                    </Link>
                     <template v-if="user">
                         <hr class="nav-divider" />
                         <Link :href="route('settings.edit', languageParams())" class="nav-link" @click.passive="hide">

@@ -31,4 +31,8 @@ pub struct Site {
 
     #[env("APP_STATUS_PAGE_URL")]
     pub status_page_url: Option<String>,
+
+    /// The API server, whose OpenAPI document the API page shows
+    #[env("PUBLIC_API_URL", default = "https://api.hammertime.cyou")]
+    pub public_api_url: String,
 }

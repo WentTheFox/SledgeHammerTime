@@ -1,5 +1,7 @@
 pub mod add_bot;
 pub mod api;
+pub mod api_info;
+pub mod api_keys;
 pub mod auth;
 pub mod bot_commands;
 pub mod bot_info;

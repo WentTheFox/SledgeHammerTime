@@ -29,6 +29,40 @@
         "HEAD"
       ]
     },
+    "api_info.show": {
+      "uris": [
+        "/api",
+        "/{language}/api"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "api_keys.destroy": {
+      "uris": [
+        "/api-keys/{token_id}"
+      ],
+      "methods": [
+        "DELETE"
+      ]
+    },
+    "api_keys.rotate": {
+      "uris": [
+        "/api-keys/{token_id}/rotate"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
+    "api_keys.store": {
+      "uris": [
+        "/api-keys"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
     "auth.callback": {
       "uris": [
         "/auth/{provider}/callback",
