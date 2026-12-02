@@ -43,6 +43,8 @@ allowBuilds:
   '@parcel/watcher': false
   '@vgpu/adapter-node': false
   webgpu: false
+  # A transitive dependency of the OpenTelemetry SDK (docker/otel.cjs); its install script only sets up optional CLI tooling
+  protobufjs: false
 
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
