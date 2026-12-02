@@ -1,6 +1,6 @@
-# SledgeHammerTime (Laravel Rust): one build, one runtime image (target: app), the same image for prod and beta.
+# SledgeHammerTime (Laravel Rust): one build, one runtime image (target: app).
 #   docker buildx bake -f docker/docker-bake.hcl            (see docker-bake.hcl; context is the repository root)
-# Environment differences (prod vs beta) are runtime configuration only: APP_KEY, DATABASE_URL and the rest come from the
+# Environment differences are runtime configuration only: APP_KEY, DATABASE_URL and the rest come from the
 # environment. The one process is the server; the same image runs the other commands by passing arguments:
 #   docker run IMAGE                    serves on 0.0.0.0:8000 (health check: GET /up)
 #   docker run IMAGE migrate --force    applies the migrations (the schema is compiled into the binary)
