@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Service non disponible",
+      "heading": "Mode Maintenance",
       "content": {
         "pleaseWait": "L'application est en cours de mise à jour, merci de réessayer dans quelques secondes.",
         "joinSupportServer": "Si le problème persiste plus de quelques minutes, merci de rejoindre le serveur Discord de support et nous en informer.",

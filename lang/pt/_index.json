@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Modo de manutenção",
+      "heading": "Modo de Manutenção",
       "content": {
         "pleaseWait": "O aplicativo está sendo atualizado no momento, por favor tente novamente em alguns segundos.",
         "joinSupportServer": "Se o problema persistir por mais de alguns minutos, entre no servidor de suporte do Discord e nos avise.",

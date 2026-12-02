@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "modul de întreținere",
+      "heading": "Mod de Mentenanță",
       "content": {
         "pleaseWait": "Aplicația este în curs de actualizare, vă rugăm să încercați din nou în câteva secunde.",
         "joinSupportServer": "Dacă problema persistă mai mult de câteva minute, te rugăm să intri pe serverul de suport Discord și să ne anunți.",

@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "mode de manteniment",
+      "heading": "Mode de manteniment",
       "content": {
         "pleaseWait": "L'aplicació s'està actualitzant actualment, si us plau, torneu a provar d'aquí a uns segons.",
         "joinSupportServer": "Si el problema persisteix durant més d'uns minuts, si us plau, uniu-vos al servidor de suport de Discord i feu-nos-ho saber.",

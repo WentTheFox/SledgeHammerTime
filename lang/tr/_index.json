@@ -505,7 +505,7 @@
         "scopes": "İzinler",
         "expiry": "Geçerlilik Süresi",
         "neverExpires": "Süresiz",
-        "expiresInDays": "{count, plural, one {# day} other {# days}}",
+        "expiresInDays": "{count, plural, one {# gün} other {# gün}}",
         "submit": "Anahtar oluştur"
       },
       "scopes": {

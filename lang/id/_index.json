@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Mode pemeliharaan",
+      "heading": "Mode Pemeliharaan",
       "content": {
         "pleaseWait": "Aplikasi sedang diperbarui, silakan coba lagi dalam beberapa detik.",
         "joinSupportServer": "Jika masalah berlanjut selama lebih dari beberapa menit, silakan bergabung dengan server dukungan Discord dan beri tahu kami.",
@@ -505,7 +505,7 @@
         "scopes": "Permissions",
         "expiry": "Expires",
         "neverExpires": "Never",
-        "expiresInDays": "{count, plural, one {# day} other {# days}}",
+        "expiresInDays": "{count, plural, other {# hari}}",
         "submit": "Create key"
       },
       "scopes": {
