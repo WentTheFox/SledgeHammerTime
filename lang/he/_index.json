@@ -122,7 +122,7 @@
         "3": "String",
         "4": "Integer",
         "5": "Boolean",
-        "6": "User",
+        "6": "מִשׁתַמֵשׁ",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -460,7 +460,7 @@
     }
   },
   "profile": {
-    "title": "Profile",
+    "title": "פרופיל",
     "intro": "The profile page allows you to manage your account information specifically related to the website. If you are looking for where to change defaults and other settings for the Discord app, visit the <t1>App Settings</t1> page.",
     "information": {
       "heading": "Profile Information",

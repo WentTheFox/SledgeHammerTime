@@ -12,7 +12,7 @@
   },
   "analytics": {
     "heading": "Oldalmegtekintési Statisztikák",
-    "description": "Ez az oldal alapvető statisztikákat tartalmaz (személyazonosító részletek nélkül tárolva és megejelenítve) az alkalmazás összesített oldalmegtekintéseiről az elmúlt {count} napban.",
+    "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
     "collectionMethod": "Az adatokat a szerver gyűjti, egy korlátozott listán szereplő oldalakra küldött válaszok alapján. Az oldalmegtekintések egyenként tárolódnak, de egy háttérfolyamat napi szinten összegzi őket.",
     "lastUpdated": "Az oldal tartalma gyorsítótárból kerül betöltésre a szerver terhelésének csökkentése érdekében. A most látható adatok <t1></t1> frissültek.",
     "charts": {
@@ -91,7 +91,7 @@
     "shareableLink": "Az alábbi linket is megoszthatod másokkal, amivel bármilyen zavaró tényező nélkül hozzá tudják adni az appot:",
     "webhookDeliveryStats": {
       "title": "Webhook Kezelési Idő",
-      "description": "Az alkalmazás a Discord HTTP Interactions végpontján keresztül működik, ami azt jelenti, hogy minden választ szigorú időkorláton belül kell visszaküldeni. Az alábbiakban látható, hogy az elmúlt {count} óra alatt milyen gyorsan reagált az alkalmazás, és milyen gyakran voltak sikertelenek a válaszok.",
+      "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
       "noData": "Még nincs rögzített kezelési adat.",
       "latencyChartTitle": "Válaszidő",
       "latencyAvgLabel": "Átlag",

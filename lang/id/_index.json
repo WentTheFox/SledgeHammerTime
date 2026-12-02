@@ -122,7 +122,7 @@
         "3": "String",
         "4": "Integer",
         "5": "Boolean",
-        "6": "User",
+        "6": "Pengguna",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -149,8 +149,8 @@
         "commands": {
           "in": "Anda harus menentukan setidaknya satu komponen waktu untuk diubah",
           "ago": "Anda harus menentukan setidaknya satu komponen waktu untuk diubah",
-          "add": "Anda harus menentukan setidaknya satu komponen waktu untuk diubah.",
-          "subtract": "Anda harus menentukan setidaknya satu komponen waktu untuk diubah.",
+          "add": "Anda harus menentukan setidaknya satu komponen waktu untuk diubah",
+          "subtract": "Anda harus menentukan setidaknya satu komponen waktu untuk diubah",
           "Message Sent": "Menyediakan sintaks stempel waktu untuk waktu pengiriman pesan",
           "Message Last Edited": "Menyediakan sintaks stempel waktu untuk waktu terakhir kali pesan diedit.",
           "Extract Timestamps": "Menyediakan daftar semua stempel waktu dinamis yang ditemukan dalam pesan tertentu"
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Mode Pemeliharaan",
+      "heading": "Mode pemeliharaan",
       "content": {
         "pleaseWait": "Aplikasi sedang diperbarui, silakan coba lagi dalam beberapa detik.",
         "joinSupportServer": "Jika masalah berlanjut selama lebih dari beberapa menit, silakan bergabung dengan server dukungan Discord dan beri tahu kami.",
@@ -499,13 +499,13 @@
       },
       "create": {
         "heading": "Create an API key",
-        "name": "Name",
+        "name": "Nama",
         "namePlaceholder": "What will it be used for?",
         "account": "Acts as Discord account",
         "scopes": "Permissions",
         "expiry": "Expires",
         "neverExpires": "Never",
-        "expiresInDays": "{count} hari",
+        "expiresInDays": "{count, plural, one {# day} other {# days}}",
         "submit": "Create key"
       },
       "scopes": {

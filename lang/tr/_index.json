@@ -122,7 +122,7 @@
         "3": "Metin",
         "4": "Tam Sayı",
         "5": "Evet/Hayır",
-        "6": "User",
+        "6": "Kullanıcı",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -324,7 +324,7 @@
           "potentiallyWrong": "Sistem saatiniz yanlış olabilir.",
           "value": "Yerel ile sunucu saati arasındaki fark {offset}'dir."
         },
-        "details": "Ayrıntılar",
+        "details": "Detaylar",
         "syncButtonLabel": "Senkronize et",
         "roundTripDuration": "Gidiş-dönüş süresi",
         "t0": "İsteğin, istemci tarafından gönderildiği ana ait zaman damgası.",
@@ -499,13 +499,13 @@
       },
       "create": {
         "heading": "API Anahtarı Oluştur",
-        "name": "İsim",
+        "name": "Ad",
         "namePlaceholder": "Ne amaçla kullanılacak?",
         "account": "İşlem yapılacak Discord hesabı",
         "scopes": "İzinler",
         "expiry": "Geçerlilik Süresi",
         "neverExpires": "Süresiz",
-        "expiresInDays": "{count} gün",
+        "expiresInDays": "{count, plural, one {# day} other {# days}}",
         "submit": "Anahtar oluştur"
       },
       "scopes": {

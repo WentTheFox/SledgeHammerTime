@@ -12,7 +12,7 @@
   },
   "analytics": {
     "heading": "สถิติการดูหน้าเว็บไซต์",
-    "description": "หน้านี้ประกอบด้วยข้อมูลการวิเคราะห์พื้นฐาน (ทั้งที่เก็บไว้และแสดงโดยไม่มีการระบุข้อมูลส่วนบุคคล) สำหรับจำนวนการเข้าชมหน้าทั้งหมดในแอปในช่วง {count} วันที่ผ่านมา",
+    "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
     "collectionMethod": "ข้อมูลถูกเก็บรวบรวมไว้ที่เซิร์ฟเวอร์ โดยอาศัยการตอบกลับจากชุดหน้าเว็บที่ถูกจำกัดไว้ จำนวนครั้งที่หน้าเว็บถูกดูจะถูกบันทึกไว้เป็นรายบุคคล แต่จะถูกรวบรวมเป็นรายวันทั้งหมดโดยระบบเบื้องหลังในเซิร์ฟเวอร์",
     "lastUpdated": "ข้อมูลบนหน้านี้ถูกเก็บไว้ชั่วคราวเพื่อลดภาระของเซิร์ฟเวอร์ ข้อมูลที่คุณเห็นได้รับการอัปเดตครั้งล่าสุดเมื่อ<t1></t1>",
     "charts": {
@@ -91,7 +91,7 @@
     "shareableLink": "คุณยังสามารถแชร์ลิงก์ด้านล่างกับผู้อื่นได้ ซึ่งจะทำให้พวกเขาเพิ่มแอปได้โดยไม่มีสิ่งรบกวนเพิ่มเติม:",
     "webhookDeliveryStats": {
       "title": "ระยะเวลาของการส่ง Webhook",
-      "description": "แอปนี้ทำงานผ่าน HTTP Interactions Endpoint ของ Discord ซึ่งหมายความว่าทุกคำตอบต้องถูกส่งกลับภายในกรอบเวลาที่กำหนดอย่างเคร่งครัด ด้านล่างนี้คือความเร็วในการตอบสนองของแอป และความถี่ที่การตอบสนองเหล่านั้นล้มเหลว ในช่วง {count} ชั่วโมงที่ผ่านมา",
+      "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
       "noData": "ยังไม่มีข้อมูลการส่งที่บันทึกไว้",
       "latencyChartTitle": "ระยะเวลาตอบสนอง",
       "latencyAvgLabel": "ค่าเฉลี่ย",
@@ -104,7 +104,7 @@
     "commandsReference": {
       "title": "คำสั่งอ้างอิง",
       "description": "ด้านล่างนี้คือรายการคำสั่งทั้งหมดพร้อมตัวเลือกสำหรับการอ้างอิงของคุณ ขณะนี้หน้านี้แสดงคำอธิบายแบบเดียวกับที่คุณจะเห็นใน Discord ขณะที่คุณกำลังรันคำสั่ง แต่คำอธิบายอาจขยายเพิ่มเติมด้วยข้อมูลและตัวอย่างเพิ่มเติมในภายหลัง",
-      "commandType": "ประเภท",
+      "commandType": "ชนิด",
       "commandTypeNames": {
         "1": "คำสั่งสแลช",
         "2": "user context menu command",
@@ -499,13 +499,13 @@
       },
       "create": {
         "heading": "Create an API key",
-        "name": "Name",
+        "name": "ชื่อ",
         "namePlaceholder": "What will it be used for?",
         "account": "Acts as Discord account",
         "scopes": "Permissions",
         "expiry": "Expires",
         "neverExpires": "Never",
-        "expiresInDays": "{count} วัน",
+        "expiresInDays": "{count, plural, one {# day} other {# days}}",
         "submit": "Create key"
       },
       "scopes": {
@@ -534,7 +534,7 @@
       "updateMethodCopyLabel": "คัดลอกเครดิตจากภาษาอื่น",
       "updateMethodEditLabel": "ระบุค่าในแต่ละรายการ",
       "creditSourceLanguage": "ภาษาที่จะคัดลอกเครดิต",
-      "displayName": "ชื่อที่แสดง",
+      "displayName": "ชื่อที่ใช้แสดง",
       "avatarProvider": "รูปโปรไฟล์",
       "avatarProviders": {
         "discord": "Discord",

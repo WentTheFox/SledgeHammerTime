@@ -12,7 +12,7 @@
   },
   "analytics": {
     "heading": "Analitik Halaman Dilihat",
-    "description": "Halaman ini mengandungi analitik asas (yang disimpan dan dipaparkan tanpa sebarang perincian kenal pasti peribadi) untuk agregat jumlah halaman dilihat keseluruhannya di apl merentasi {count} hari yang lepas.",
+    "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
     "collectionMethod": "Data ini dikumpul di sisi pelayan, berdasarkan tindak balas yang dihantar ke set halaman yang terhad. Halaman dilihat direkod secara individu tetapi teragregat secara harian oleh proses latar belakang.",
     "lastUpdated": "Maklumat di halaman ini disimpan ke cache bagi tempoh yang singkat untuk mengurangkan muatan pelayan. Data yang anda lihat dikemaskinikan buat kali terakhir pada <t1></t1>.",
     "charts": {
@@ -91,7 +91,7 @@
     "shareableLink": "Anda juga boleh kongsikan pautan di bawah dengan orang lain yang membolehkan mereka menambah aplikasi tersebut tanpa gangguan tambahan:",
     "webhookDeliveryStats": {
       "title": "Masa Serahan Cangkuk Sesawang",
-      "description": "Aplikasi dijalankan di belakang Titik Akhir Interaksi HTTP milik Discord, maknanya setiap balasan mestilah dihantar semula dalam peruntukan masa yang ketat. Berikut data berapa laju aplikasi memberi tindak balas, dan berapa kerap sambutan tersebut gagal, dalam masa {count} jam yang lepas.",
+      "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
       "noData": "Tiada data serahan yang dirakamkan lagi.",
       "latencyChartTitle": "Masa sambutan",
       "latencyAvgLabel": "Purata",
@@ -122,7 +122,7 @@
         "3": "Rentetan",
         "4": "Integer",
         "5": "Boolean",
-        "6": "User",
+        "6": "pengguna",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Mod Penyelenggaraan",
+      "heading": "Mod penyelenggaraan",
       "content": {
         "pleaseWait": "Aplikasi ini sedang dikemas kini, sila cuba semula sebentar lagi.",
         "joinSupportServer": "Sekiranya masalah berterusan melebihi beberapa minit, sila sertai pelayan sokongan Discord dan beritahu kami.",
@@ -505,7 +505,7 @@
         "scopes": "Keizinan",
         "expiry": "Tamat tempoh",
         "neverExpires": "Takkan tamat",
-        "expiresInDays": "{count} hari",
+        "expiresInDays": "{count, plural, one {# day} other {# days}}",
         "submit": "Cipta kunci"
       },
       "scopes": {

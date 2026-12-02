@@ -48,7 +48,7 @@
       "description": "Una clave tiene los permisos con los que fue creada, y el resto de esta página se refiere a ellos por estos códigos.",
       "me": "Cada clave puede llamar a <t1></t1>, independientemente de sus permisos, para averiguar cuáles tiene.",
       "columns": {
-        "permission": "Permiso",
+        "permission": "Permisos",
         "allows": "Permite"
       },
       "scopes": {
@@ -122,7 +122,7 @@
         "3": "Cadena de texto",
         "4": "Número entero",
         "5": "Booleano",
-        "6": "User",
+        "6": "Usuario",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -265,7 +265,7 @@
     },
     "nav": {
       "menu": "Menú",
-      "botSettings": "Ajustes de aplicación",
+      "botSettings": "Ajustes de la aplicación",
       "profile": "Perfil",
       "api": "API",
       "legal": "Información legal",

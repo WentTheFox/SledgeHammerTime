@@ -122,7 +122,7 @@
         "3": "String",
         "4": "Integer",
         "5": "Boolean",
-        "6": "User",
+        "6": "مستخدم",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Maintenance Mode",
+      "heading": "نمط الصيانة",
       "content": {
         "pleaseWait": "The application is currently being updated, please try again in a few seconds.",
         "joinSupportServer": "If the issue persists for more than a few minutes, please join the Discord support server and let us know.",
@@ -534,7 +534,7 @@
       "updateMethodCopyLabel": "Copy from another language",
       "updateMethodEditLabel": "Specify individual values",
       "creditSourceLanguage": "Language to copy from",
-      "displayName": "Display Name",
+      "displayName": "اسم العرض",
       "avatarProvider": "Avatar",
       "avatarProviders": {
         "discord": "Discord",

@@ -44,7 +44,7 @@
       "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
     },
     "permissions": {
-      "heading": "Permissions",
+      "heading": "Permissões",
       "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
       "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
       "columns": {
@@ -122,7 +122,7 @@
         "3": "Texto",
         "4": "Inteiro",
         "5": "Booleano",
-        "6": "Usuário",
+        "6": "Do utilizador",
         "7": "Canal",
         "8": "Cargo",
         "9": "Menção",
@@ -135,7 +135,7 @@
       "minValue": "Valor mínimo",
       "maxValue": "Valor máximo",
       "length": "Comprimento",
-      "lengthBetween": "<t0></t0>-<t2></t2>",
+      "lengthBetween": "<t0></t0>–<t2></t2>",
       "minLength": "Tamanho mínimo",
       "maxLength": "Maximum length",
       "choices": "Valores possíveis:",
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "Modo de Manutenção",
+      "heading": "Modo De Manutenção",
       "content": {
         "pleaseWait": "O aplicativo está sendo atualizado no momento. Tente novamente em alguns segundos.",
         "joinSupportServer": "Se o problema persistir por mais de alguns minutos, por favor entre no servidor de suporte do Discord e nos informe.",
@@ -311,7 +311,7 @@
           "label": "Primeiro dia da semana",
           "description": "Altera qual dia deve ser considerado o primeiro dia da semana no calendário de data personalizada.",
           "options": {
-            "default": "Linguagem padrão"
+            "default": "Idioma padrão"
           }
         },
         "advancedSettings": "Configurações avançadas de entrada"
@@ -596,7 +596,7 @@
       },
       "button": {
         "jumpToToday": "Ir para o mês atual",
-        "contextRange": "<t0></t0>-<t2></t2>"
+        "contextRange": "<t0></t0>–<t2></t2>"
       },
       "tooltip": {
         "setToCurrent": "Definir para hora atual",

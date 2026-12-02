@@ -122,7 +122,7 @@
         "3": "Stringa",
         "4": "Intero",
         "5": "Booleano",
-        "6": "User",
+        "6": "Utente",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -311,7 +311,7 @@
           "label": "Primo giorno della settimana",
           "description": "Cambia il giorno che deve essere considerato il primo giorno della settimana nel calendario dell'inserimento della data personalizzata.",
           "options": {
-            "default": "Impostazione predefinita della lingua"
+            "default": "Lingua predefinita"
           }
         },
         "advancedSettings": "Impostazioni di input avanzate"
@@ -499,7 +499,7 @@
       },
       "create": {
         "heading": "Create an API key",
-        "name": "Name",
+        "name": "Nome",
         "namePlaceholder": "What will it be used for?",
         "account": "Acts as Discord account",
         "scopes": "Permissions",

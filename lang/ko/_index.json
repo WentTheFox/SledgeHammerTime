@@ -12,7 +12,7 @@
   },
   "analytics": {
     "heading": "페이지 조회 통계",
-    "description": "이 페이지에는 지난 {count} 일 동안 앱을 통한 총 페이지 조회수에 대한 기본 분석 정보(개인 식별 정보가 포함되지 않은 상태로 저장 및 표시됨)가 포함되어 있습니다.",
+    "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
     "collectionMethod": "데이터는 제한된 일부 페이지에 대한 응답을 기반으로 서버 측에서 수집됩니다. 페이지 조회수는 개별적으로 기록되지만, 백그라운드 프로세스에 의해 일 단위로 집계됩니다.",
     "lastUpdated": "이 페이지의 정보는 서버 부하를 줄이기 위해 짧은 기간 동안 캐시됩니다. 표시된 데이터는 <t1></t1>에 마지막으로 업데이트되었습니다.",
     "charts": {
@@ -104,7 +104,7 @@
     "commandsReference": {
       "title": "명령어 안내",
       "description": "아래에는 참고를 위해 모든 명령어와 옵션 목록이 표시됩니다. 이 페이지에는 Discord에서 명령어 실행 시 보이는 설명과 동일한 내용이 제공되며, 추후 추가 정보와 예시가 포함될 수 있습니다.",
-      "commandType": "Type",
+      "commandType": "유형",
       "commandTypeNames": {
         "1": "slash command",
         "2": "user context menu command",
@@ -122,7 +122,7 @@
         "3": "String",
         "4": "Integer",
         "5": "Boolean",
-        "6": "User",
+        "6": "사용자",
         "7": "Channel",
         "8": "Role",
         "9": "Mentionable",
@@ -135,7 +135,7 @@
       "minValue": "최소 값",
       "maxValue": "Maximum value",
       "length": "길이",
-      "lengthBetween": "<t0></t0>–<t2></t2>",
+      "lengthBetween": "<t0></t0> ~ <t2></t2>",
       "minLength": "Minimum length",
       "maxLength": "Maximum length",
       "choices": "Possible values:",
@@ -226,7 +226,7 @@
       }
     },
     "maintenanceMode": {
-      "heading": "점검 모드",
+      "heading": "유지 관리 모드",
       "content": {
         "pleaseWait": "현재 업데이트가 진행 중입니다. 잠시 후에 다시 시도해 주세요.",
         "joinSupportServer": "문제가 몇 분간 계속된다면, Discord 지원 서버에 참가 후 문의해 주세요.",
@@ -324,7 +324,7 @@
           "potentiallyWrong": "시스템 시간이 틀렸을 수 있습니다.",
           "value": "시스템 시간과 서버 시간의 차이가 {offset}입니다."
         },
-        "details": "세부 사항",
+        "details": "세부",
         "syncButtonLabel": "동기화",
         "roundTripDuration": "왕복 시간",
         "t0": "요청 전송 시점의 클라이언트 타임스탬프",
@@ -499,13 +499,13 @@
       },
       "create": {
         "heading": "Create an API key",
-        "name": "Name",
+        "name": "이름",
         "namePlaceholder": "What will it be used for?",
         "account": "Acts as Discord account",
         "scopes": "Permissions",
         "expiry": "Expires",
         "neverExpires": "Never",
-        "expiresInDays": "{count}일",
+        "expiresInDays": "{count, plural, one {# day} other {# days}}",
         "submit": "Create key"
       },
       "scopes": {
@@ -534,7 +534,7 @@
       "updateMethodCopyLabel": "다른 언어에서 가져오기",
       "updateMethodEditLabel": "개별 값 지정",
       "creditSourceLanguage": "복사할 언어",
-      "displayName": "표시 이름",
+      "displayName": "공개 이름",
       "avatarProvider": "아바타",
       "avatarProviders": {
         "discord": "디스코드",
@@ -596,7 +596,7 @@
       },
       "button": {
         "jumpToToday": "이번 달로",
-        "contextRange": "<t0></t0>–<t2></t2>"
+        "contextRange": "<t0></t0> ~ <t2></t2>"
       },
       "tooltip": {
         "setToCurrent": "현재 시간으로 설정",
