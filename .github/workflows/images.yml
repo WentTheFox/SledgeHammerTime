@@ -18,10 +18,13 @@ name: Publish container images
 # The `beta` branch (main plus beta-only commits, kept rebased by rebase-beta.yml) is built by the same workflow: directly on a normal push,
 # and by workflow_dispatch after rebase-beta.yml's own push, because a push made with GITHUB_TOKEN triggers nothing. Its images get the tag beta-sha-<sha7> instead of sha-<sha7>, so production
 # (which follows ^sha-<7 hex>$) never picks them up and beta (which follows ^beta-sha-<7 hex>$) never picks up main's.
+#
+# THIS BRANCH (laravel-rust) publishes the single Rust image ghcr.io/wentthefox/sledgehammertime-app, tagged sha-<sha7>-rusted, which
+# is what the Rathalos `sledgehammertime-rusted` ImageUpdater follows (new.hammertime.cyou). The PHP test workflow (build.yml) does
+# not apply here, so publishing waits only for the bake; Rust/frontend CI still needs writing.
 on:
   push:
-    # beta is left out while it is the Laravel Rust experiment (see the `if` on each job below); add it back with them
-    branches: [ main ]
+    branches: [ laravel-rust ]
   workflow_dispatch:
 
 # There is deliberately no concurrency group on this workflow: a newer push may cancel the tests of an older commit (see build.yml), which
@@ -33,17 +36,8 @@ permissions:
   packages: write
 
 jobs:
-  build:
-    name: 'Lint, PHPStan and tests'
-    # BETA IS PAUSED while it is the Laravel Rust experiment: it has no Rust image or deployment manifests yet, and the
-    # beta-sha-<sha7> tag published at the end of this workflow is what deploys beta. Remove these three `if` lines (build, bake,
-    # publish) once beta has an image that starts there.
-    if: ${{ github.ref_name != 'beta' }}
-    uses: ./.github/workflows/build.yml
-
   bake:
     name: 'Bake ${{ matrix.arch }}'
-    if: ${{ github.ref_name != 'beta' }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 60
     strategy:
@@ -89,8 +83,7 @@ jobs:
 
   publish:
     name: 'Publish multi-arch tags'
-    if: ${{ github.ref_name != 'beta' }}
-    needs: [build, bake]
+    needs: [bake]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -121,9 +114,8 @@ jobs:
           registry="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}"
           sha="${GITHUB_SHA:0:7}"
           case "$GITHUB_REF_NAME" in
-            main) prefix=sha ;;
-            beta) prefix=beta-sha ;;
-            *) echo "::error::Images are only published from main and beta"; exit 1 ;;
+            laravel-rust) prefix=sha ;;
+            *) echo "::error::Images are only published from laravel-rust"; exit 1 ;;
           esac
           for image in app; do
             repo="$registry/sledgehammertime-$image"
@@ -131,6 +123,5 @@ jobs:
           done
           for image in app; do
             repo="$registry/sledgehammertime-$image"
-            if [ "$prefix" = sha ]; then docker buildx imagetools create -t "$repo:latest" "$repo:$sha"; fi
-            docker buildx imagetools create -t "$repo:$prefix-$sha" "$repo:$sha"
+            docker buildx imagetools create -t "$repo:$prefix-$sha-rusted" "$repo:$sha"
           done
