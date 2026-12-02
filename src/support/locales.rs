@@ -35,7 +35,7 @@ const ROUTES: [(&str, &str); 41] = [
     ("pt-BR", "pt_BR"),
     ("ro", "ro"),
     ("ru", "ru"),
-    ("sr", "sr_Latn"),
+    ("sr", "sr"),
     ("sv", "sv"),
     ("th", "th"),
     ("tr", "tr"),

@@ -1,5 +1,7 @@
+use app::support::locales;
 use laravel::testing::prelude::*;
 use laravel::time::Timestamp;
+use laravel_rust_i18n::Translator;
 
 #[laravel::test]
 async fn the_picker_starts_at_the_current_minute_in_utc(app: Application) {
@@ -105,4 +107,24 @@ async fn files_in_public_are_not_taken_for_languages(app: Application) {
 #[laravel::test]
 async fn an_unknown_language_is_not_found(app: Application) {
     app.get("/klingon").await.assert_not_found();
+}
+
+#[laravel::test]
+async fn every_language_url_shows_a_translated_catalog_with_language_settings(app: Application) {
+    let config: serde_json::Value = serde_json::from_str(include_str!("../lang/config.json")).unwrap();
+
+    for (route, locale) in locales::routes() {
+        let tag = Translator::language_tag(locale);
+
+        assert!(
+            config["languages"].get(&tag).is_some(),
+            "/{route} has no entry in lang/config.json for {tag}"
+        );
+        app.get(&format!("/{route}"))
+            .await
+            .assert_ok()
+            .assert_inertia()
+            .equals("locale", locale)
+            .has("translations.global.changeLanguage");
+    }
 }
