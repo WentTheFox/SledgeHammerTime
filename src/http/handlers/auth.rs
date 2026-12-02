@@ -12,6 +12,10 @@ pub async fn redirect(Params(provider): Params<Provider>) -> laravel::Result<Red
 }
 
 pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> laravel::Result<Redirect> {
+    // Crowdin returns here when its redirect URI is the framework's default one, and it only ever links an account
+    if provider == Provider::new("crowdin") {
+        return callback_authenticated(Params(provider), auth).await;
+    }
     if provider != Provider::new("discord") {
         laravel::abort!(404);
     }

@@ -119,6 +119,26 @@ async fn a_logged_in_user_links_a_crowdin_account(app: Application) {
 }
 
 #[laravel::test]
+async fn crowdin_can_return_to_the_default_callback_path(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+
+    let _crowdin = social::fake().with(
+        Provider::new("crowdin"),
+        social::User::fake("55").name("ada").raw(json!({})),
+    );
+    app.get("/auth/crowdin/callback")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+    app.get("/auth/github/callback")
+        .with_cookies_from(&login)
+        .await
+        .assert_status(404);
+}
+
+#[laravel::test]
 async fn unknown_providers_cannot_be_added(app: Application) {
     let _social = discord_login();
     let login = app.get("/oauth/callback/discord").await;
