@@ -95,6 +95,32 @@
         "HEAD"
       ]
     },
+    "profile.destroy": {
+      "uris": [
+        "/profile"
+      ],
+      "methods": [
+        "DELETE"
+      ]
+    },
+    "profile.edit": {
+      "uris": [
+        "/profile",
+        "/{language}/profile"
+      ],
+      "methods": [
+        "GET",
+        "HEAD"
+      ]
+    },
+    "profile.update": {
+      "uris": [
+        "/profile"
+      ],
+      "methods": [
+        "PATCH"
+      ]
+    },
     "public_files.favicon": {
       "uris": [
         "/favicon.ico"

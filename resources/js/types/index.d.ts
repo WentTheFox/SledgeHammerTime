@@ -3,6 +3,7 @@ import type { LocaleReportData } from '@/utils/crowdin';
 export interface User {
     id: number;
     name: string;
+    hiddenFormats?: string[] | null;
 }
 
 export type PageProps<T extends Record<string, unknown> = Record<string, unknown>> = T & {

@@ -6,6 +6,7 @@ pub mod frontend;
 pub mod localization;
 pub mod not_found;
 pub mod picker;
+pub mod profile;
 pub mod public_files;
 pub mod settings;
 pub mod static_pages;

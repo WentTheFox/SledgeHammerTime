@@ -1,8 +1,8 @@
 use laravel::prelude::*;
 
 use crate::http::handlers::{
-    add_bot, auth, discord, frontend, localization, not_found, picker, public_files, settings, static_pages, status,
-    welcome,
+    add_bot, auth, discord, frontend, localization, not_found, picker, profile, public_files, settings, static_pages,
+    status, welcome,
 };
 use crate::http::middleware::{redirect_to_detected_language, require_language_in_url};
 
@@ -30,6 +30,9 @@ pub fn routes(route: &mut Router) {
     route.post("/logout", auth::logout);
     route.get("/settings", settings::edit);
     route.put("/settings/{discord_user_id}", settings::update);
+    route.get("/profile", profile::edit);
+    route.patch("/profile", profile::update);
+    route.delete("/profile", profile::destroy);
     route.get("/welcome", welcome::show);
     route.get("/localization", localization::show);
 
@@ -42,6 +45,7 @@ pub fn routes(route: &mut Router) {
         route.get("/{language}/add-bot", static_pages::add_bot);
         route.get("/{language}/add-bot/{install_type}", add_bot::show);
         route.get("/{language}/settings", settings::edit);
+        route.get("/{language}/profile", profile::edit);
     });
 
     route.fallback(not_found::show);

@@ -14,6 +14,9 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'frontend.user_info': Record<never, never>;
             'localization.show': Record<never, never>;
             'picker.show': Record<never, never> | { 'language': string | number };
+            'profile.destroy': Record<never, never>;
+            'profile.edit': Record<never, never> | { 'language': string | number };
+            'profile.update': Record<never, never>;
             'public_files.favicon': Record<never, never>;
             'public_files.robots': Record<never, never>;
             'settings.edit': Record<never, never> | { 'language': string | number };

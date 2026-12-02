@@ -28,7 +28,7 @@ pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> l
         let mut discord_user = discord_user;
         update!(discord_user { user_id: user.id }).await?;
 
-        return Ok(Redirect::to("/settings"));
+        return Ok(Redirect::to("/profile"));
     }
 
     let user = user_for(&discord_user).await?;

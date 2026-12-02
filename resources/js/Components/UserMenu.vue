@@ -34,6 +34,10 @@ const languageParams = useLanguageParams();
                         <PageIcon :page="PageName.Settings" :fixed-width="true" />
                         <span>{{ $t('global.nav.botSettings') }}</span>
                     </Link>
+                    <Link :href="route('profile.edit', languageParams())" class="nav-link" @click.passive="hide">
+                        <PageIcon :page="PageName.Profile" :fixed-width="true" />
+                        <span>{{ $t('global.nav.profile') }}</span>
+                    </Link>
                     <Link :href="route('auth.logout')" method="post" as="button" class="nav-link" @click.passive="hide">
                         <FontAwesomeIcon :icon="faArrowRightFromBracket" :fixed-width="true" />
                         <span>{{ $t('actions.log_out') }}</span>
