@@ -46,7 +46,22 @@ export const useLayout = (layoutProps: LayoutProps) => {
     provide(isJsUnavailableInject, readonly(isJsUnavailable));
     onMounted(() => {
         isJsUnavailable.value = import.meta.env.SSR;
+
+        // The page renders without transitions until it has settled
+        setTimeout(() => {
+            document.body.classList.remove('no-anim');
+        }, 1e3);
     });
+
+    watch(
+        () => localSettingsValue.flatUiEnabled,
+        (isFlatUiEnabled) => {
+            if (import.meta.env.SSR) return;
+
+            document.body.classList.toggle('flat-ui', Boolean(isFlatUiEnabled));
+        },
+        { immediate: true },
+    );
 
     // The picker components only use this to show developer details
     provide(devModeInject, ref(false));

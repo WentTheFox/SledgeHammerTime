@@ -1,15 +1,35 @@
 <!DOCTYPE html>
-<html lang="{{ page.props.languageTag }}">
+<html lang="{{ page.props.languageTag }}" dir="ltr">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="preconnect" href="https://fonts.bunny.net">
-        <link rel="stylesheet" href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600|instrument-serif:400,400i">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="theme-color" content="#5865F2">
+        <meta name="color-scheme" content="light dark">
+        <meta name="keywords" content="discord,chat,formatting,timestamps,date,markdown">
+        <meta name="description" content="{{ page.props.translations.global.seoDescription }}">
+
+        <link rel="icon" href="/logos/logo.png">
+        <link rel="canonical" href="{{ page.props.canonicalUrl }}">
+        {% for alternate in page.props.alternateLanguages %}
+        <link rel="alternate" hreflang="{{ alternate.hreflang }}" href="{{ alternate.href }}">
+        {% endfor %}
+
+        <meta property="og:title" content="{{ page.props.name }}">
+        <meta property="og:description" content="{{ page.props.translations.global.seoDescription }}">
+        <meta property="og:image" content="{{ page.props.appUrl }}/logos/social.png">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="{{ page.props.canonicalUrl }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:locale" content="{{ page.props.locale }}">
+        <meta property="og:site_name" content="{{ page.props.name }}">
 
         {{ vite("resources/js/app.ts", "resources/js/pages/" ~ page.component ~ ".vue") }}
         {{ inertia_head }}
     </head>
-    <body class="antialiased">
+    <body class="no-anim">
         {{ inertia }}
     </body>
 </html>

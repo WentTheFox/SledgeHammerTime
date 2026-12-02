@@ -7,6 +7,19 @@ export type PageProps<T extends Record<string, unknown> = Record<string, unknown
     name?: string;
     /** The locale the server resolved, e.g. `en` or `pt_BR` */
     locale?: string;
+    /** The locale as a BCP 47 language tag, e.g. `pt-BR` */
+    languageTag?: string;
+    /** The home page in the current language, e.g. `/pt-BR` */
+    homeUrl?: string;
+    /** The URL segment of every language, keyed by its language tag, e.g. `zh-CN` is served under `zh` */
+    languageRoutes?: Record<string, string>;
+    developerUrl?: string;
+    developerAvatarUrl?: string;
+    app?: {
+        crowdinProjectId: string;
+        statusPageUrl: string | null;
+        readOnly: boolean;
+    };
     auth?: {
         user: User | null;
     };

@@ -25,7 +25,10 @@ async fn the_picker_time_is_cut_to_the_minute(app: Application) {
 
 #[laravel::test]
 async fn the_page_declares_its_language(app: Application) {
-    app.get("/pt-BR").await.assert_ok().assert_see(r#"<html lang="pt-BR">"#);
+    app.get("/pt-BR")
+        .await
+        .assert_ok()
+        .assert_see(r#"<html lang="pt-BR" dir="ltr">"#);
 }
 
 #[laravel::test]
@@ -77,4 +80,29 @@ async fn the_language_last_visited_wins_over_the_browser(app: Application) {
         .header("accept-language", "fr")
         .await
         .assert_redirect_to("/de");
+}
+
+#[laravel::test]
+async fn the_head_describes_the_page_for_search_and_sharing(app: Application) {
+    app.get("/pt-BR")
+        .await
+        .assert_ok()
+        .assert_see(r#"<link rel="canonical" href="http://localhost:8000/pt-BR">"#)
+        .assert_see(r#"<link rel="alternate" hreflang="zh-TW" href="http://localhost:8000/zh-TW">"#)
+        .assert_see(r#"<link rel="alternate" hreflang="x-default" href="http://localhost:8000/en">"#)
+        .assert_see(r#"<meta property="og:locale" content="pt_BR">"#)
+        .assert_see(r#"<meta property="og:image" content="http://localhost:8000/logos/social.png">"#)
+        .assert_see(r#"<link rel="icon" href="/logos/logo.png">"#)
+        .assert_see("Gere indicadores de timestamp para mensagens do Discord");
+}
+
+#[laravel::test]
+async fn files_in_public_are_not_taken_for_languages(app: Application) {
+    app.get("/robots.txt").await.assert_ok().assert_see("User-agent");
+    app.get("/favicon.ico").await.assert_ok();
+}
+
+#[laravel::test]
+async fn an_unknown_language_is_not_found(app: Application) {
+    app.get("/klingon").await.assert_not_found();
 }

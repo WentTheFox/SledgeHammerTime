@@ -18,6 +18,8 @@ impl inertia::Middleware for HandleInertiaRequests {
         let locale = locales::for_request(request);
         let config = laravel::config();
         let site = config.section::<Site>();
+        let app_url = config.app.url.trim_end_matches('/');
+        let home_route = locales::route_for_locale(locale).unwrap_or(locales::FALLBACK_ROUTE);
         let language_routes: BTreeMap<String, &str> = locales::routes()
             .map(|(route, locale)| (Translator::language_tag(locale), route))
             .collect();
@@ -27,6 +29,10 @@ impl inertia::Middleware for HandleInertiaRequests {
             status => request.session().ok().and_then(|session| session.get::<String>("status")),
             locale,
             languageTag => Translator::language_tag(locale),
+            homeUrl => format!("/{home_route}"),
+            appUrl => app_url,
+            canonicalUrl => format!("{app_url}/{home_route}"),
+            alternateLanguages => alternate_languages(app_url),
             languageRoutes => language_routes,
             developerUrl => site.developer_url.clone(),
             developerAvatarUrl => site.developer_avatar_url.clone(),
@@ -38,4 +44,14 @@ impl inertia::Middleware for HandleInertiaRequests {
     fn error_page(&self) -> Option<&str> {
         Some("Error")
     }
+}
+
+fn alternate_languages(app_url: &str) -> Vec<serde_json::Value> {
+    let default = std::iter::once(("x-default", locales::FALLBACK_ROUTE));
+
+    locales::routes()
+        .map(|(route, _)| (route, route))
+        .chain(default)
+        .map(|(hreflang, route)| json!({ "hreflang": hreflang, "href": format!("{app_url}/{route}") }))
+        .collect()
 }

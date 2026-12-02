@@ -79,6 +79,15 @@ pub fn routes() -> impl Iterator<Item = (&'static str, &'static str)> {
     ROUTES.into_iter()
 }
 
+/// The URL of every language, including the outdated spellings that redirect
+pub fn paths() -> impl Iterator<Item = String> {
+    ROUTES
+        .iter()
+        .map(|(route, _)| route)
+        .chain(ALIASES.iter().map(|(alias, _)| alias))
+        .map(|segment| format!("/{segment}"))
+}
+
 pub fn first_segment(path: &str) -> &str {
     path.trim_start_matches('/').split('/').next().unwrap_or_default()
 }

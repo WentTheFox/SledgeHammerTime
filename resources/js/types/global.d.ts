@@ -7,3 +7,6 @@ declare module '@inertiajs/core' {
 }
 
 export {};
+
+declare const __GIT_COMMIT_HASH__: string | null;
+declare const __GIT_COMMIT_DATE__: string | null;

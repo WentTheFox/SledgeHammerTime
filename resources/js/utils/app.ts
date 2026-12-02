@@ -9,3 +9,6 @@ export const inputRangeLimitBlurHandlerFactory =
 
         targetRef.value = limitedValue;
     };
+
+export const DEVELOPER_NAME = 'WentTheFox';
+export const GITHUB_REPO_URL = 'https://github.com/WentTheFox/SledgeHammerTime';

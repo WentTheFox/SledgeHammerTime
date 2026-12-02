@@ -3,9 +3,31 @@ import tailwindcss from '@tailwindcss/vite';
 import { wgslVitePlugin } from '@vgpu/wgsl/loader-vite';
 import vue from '@vitejs/plugin-vue';
 import laravel from 'laravel-vite-plugin';
+import { execSync } from 'node:child_process';
 import { defineConfig, lazyPlugins } from 'vite-plus';
 
+const tryExec = (command: string): string | null => {
+    try {
+        return (
+            execSync(command, { stdio: ['ignore', 'pipe', 'ignore'] })
+                .toString()
+                .trim() || null
+        );
+    } catch {
+        return null;
+    }
+};
+
+// The container build has no git history, so CI passes these in (`unknown` is the bake default)
+const fromEnv = (name: string) => (process.env[name] && process.env[name] !== 'unknown' ? process.env[name] : null);
+const gitCommitHash = fromEnv('GIT_COMMIT_HASH') ?? tryExec('git rev-parse --short HEAD');
+const gitCommitDate = fromEnv('GIT_COMMIT_DATE') ?? tryExec('git log -1 --format=%cI');
+
 export default defineConfig({
+    define: {
+        __GIT_COMMIT_HASH__: JSON.stringify(gitCommitHash),
+        __GIT_COMMIT_DATE__: JSON.stringify(gitCommitDate),
+    },
     lint: {
         ignorePatterns: ['public/**', 'bootstrap/ssr/**', 'storage/**', 'target/**'],
         options: { denyWarnings: true, typeAware: true, typeCheck: true },
