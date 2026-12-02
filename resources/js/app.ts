@@ -1,5 +1,5 @@
 import '../css/app.css';
-import { createInertiaApp, router } from '@inertiajs/react';
+import { createInertiaApp, router } from '@inertiajs/vue3';
 
 void createInertiaApp({
     serverHead: true,

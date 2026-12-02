@@ -9,31 +9,32 @@
         "build": "vp build",
         "build:ssr": "vp build && vp build --ssr",
         "ssr": "node bootstrap/ssr/app.js",
-        "types:check": "tsc --noEmit",
+        "types:check": "vue-tsc --noEmit",
+        "test": "vp test run",
         "check": "vp check",
         "check:fix": "vp check --fix"
     },
     "dependencies": {
-        "@inertiajs/react": "^3.8.0",
         "@inertiajs/vite": "^3.8.0",
+        "@inertiajs/vue3": "^3.11.0",
         "@tailwindcss/vite": "^4.3.3",
-        "@types/react": "^19.3.0",
-        "@types/react-dom": "^19.3.0",
-        "@vitejs/plugin-react": "^6.1.1",
-        "react": "^19.3.0",
-        "react-dom": "^19.3.0",
+        "intl-messageformat": "^12.2.0",
         "tailwindcss": "^4.3.3",
         "typescript": "^5.9.3",
         "vgpu": "^0.6.0",
-        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
+        "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
+        "vue": "^3.5.45"
     },
     "devDependencies": {
         "@types/node": "^22.13.5",
         "@vgpu/wgsl": "^0.6.0",
+        "@vitejs/plugin-vue": "^6.0.11",
+        "@vue/server-renderer": "^3.5.45",
         "concurrently": "^10.0.6",
         "laravel-vite-plugin": "^3.2.0",
         "nodemon": "3.1.11",
-        "vite-plus": "1.8.0"
+        "vite-plus": "1.8.0",
+        "vue-tsc": "^3.3.14"
     },
     "engines": {
         "node": "^22.18.0 || ^24.11.0 || >=26.0.0",
