@@ -17,6 +17,10 @@ pub struct Site {
     #[env("DISCORD_INVITE_URL")]
     pub discord_invite_url: Option<String>,
 
+    /// The application the add-bot links install, from the Discord developer portal
+    #[env("DISCORD_CLIENT_ID")]
+    pub discord_client_id: Option<String>,
+
     /// The commit the image was built from; the first seven characters are what the deploy checks compare
     #[env("GIT_COMMIT_HASH", default = "dev")]
     pub build: String,

@@ -1,0 +1,60 @@
+use laravel::testing::prelude::*;
+
+fn app_with_a_discord_client() -> Application {
+    app::testing::configure().with_env("DISCORD_CLIENT_ID", "1234").create()
+}
+
+#[laravel::test]
+async fn the_legal_page_is_served_in_the_language_of_the_url(app: Application) {
+    app.get("/de/legal")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Legal/IndexComponent")
+        .equals("locale", "de");
+}
+
+#[laravel::test]
+async fn the_legal_page_without_a_language_follows_the_browser(app: Application) {
+    app.get("/legal")
+        .header("accept-language", "fr")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("Legal/IndexComponent")
+        .equals("locale", "fr");
+}
+
+#[laravel::test]
+async fn the_add_bot_page_carries_its_translations(app: Application) {
+    app.get("/en/add-bot")
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .component("AddApp/IndexComponent")
+        .has("translations.addApp.title");
+}
+
+#[laravel::test(app = app_with_a_discord_client)]
+async fn installing_on_an_account_goes_to_discord(app: Application) {
+    app.get("/add-bot/user").await.assert_redirect_to(
+        "https://discord.com/oauth2/authorize?client_id=1234&permissions=0&scope=applications.commands&integration_type=1",
+    );
+}
+
+#[laravel::test(app = app_with_a_discord_client)]
+async fn installing_in_a_server_goes_to_discord_from_any_language(app: Application) {
+    app.get("/ja/add-bot/guild").await.assert_redirect_to(
+        "https://discord.com/oauth2/authorize?client_id=1234&permissions=0&scope=bot%20applications.commands&integration_type=0",
+    );
+}
+
+#[laravel::test(app = app_with_a_discord_client)]
+async fn an_unknown_install_type_is_not_found(app: Application) {
+    app.get("/add-bot/channel").await.assert_not_found();
+}
+
+#[laravel::test]
+async fn without_a_discord_client_there_is_nothing_to_install(app: Application) {
+    app.get("/add-bot/user").await.assert_not_found();
+}

@@ -1,12 +1,18 @@
 use laravel::cache;
+use laravel::inertia::{self, props};
 use laravel::prelude::*;
 use serde_json::json;
 
 use crate::config::site::Site;
 use crate::models::FaqEntry;
 
-/// What the post-deploy smoke test polls: which commit is running, and whether its dependencies answer
-pub async fn show() -> (StatusCode, Json<serde_json::Value>) {
+/// A page for uptime monitors that look at the HTML, and for the post-deploy smoke test (`Accept: application/json`) which
+/// commit is running and whether its dependencies answer
+pub async fn show(request: Request) -> Response {
+    if !request.wants_json() {
+        return inertia::render("Status/IndexComponent", props! {}).into_response();
+    }
+
     let database = FaqEntry::query().limit(1).get().await.is_ok();
     let cache = cache::get::<String>("health-check").await.is_ok();
     let healthy = database && cache;
@@ -23,5 +29,5 @@ pub async fn show() -> (StatusCode, Json<serde_json::Value>) {
         "checks": { "database": database, "cache": cache },
     });
 
-    (status, Json(body))
+    (status, Json(body)).into_response()
 }
