@@ -32,6 +32,9 @@ importers:
       '@fortawesome/vue-fontawesome':
         specifier: ^3.3.3
         version: 3.3.3(@fortawesome/fontawesome-svg-core@7.3.1)(vue@3.5.45(typescript@5.9.3))
+      '@inertiajs/core':
+        specifier: ^3.11.0
+        version: 3.11.0
       '@inertiajs/vite':
         specifier: ^3.8.0
         version: 3.11.0(@voidzero-dev/vite-plus-core@8.3.8001(@types/node@22.20.5)(@volar/typescript@2.4.30(typescript@5.9.3))(@vue/language-core@3.3.14)(jiti@2.7.0)(sass@1.108.2)(typescript@5.9.3)(vue-tsc@3.3.14(typescript@5.9.3))(yaml@2.9.1))
@@ -111,9 +114,6 @@ importers:
         specifier: 6.7.1
         version: 6.7.1(vue@3.5.45(typescript@5.9.3))
     devDependencies:
-      '@inertiajs/core':
-        specifier: ^3.11.0
-        version: 3.11.0
       '@types/js-cookie':
         specifier: ^3.0.6
         version: 3.0.6
