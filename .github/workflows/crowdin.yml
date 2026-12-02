@@ -29,10 +29,32 @@ on:
         description: 'Import only this Crowdin language code, e.g. uk or pt-BR (empty: all languages)'
         type: string
         default: ''
+      copy_context:
+        description: 'Instead of syncing, copy the translator notes of the old PHP strings to the JSON strings (dry-run lists the changes)'
+        type: choice
+        options: [ none, dry-run, apply ]
+        default: none
 
 jobs:
+  copy-context:
+    name: Copy translator context
+    if: inputs.copy_context != 'none'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - run: python3 -I .github/scripts/crowdin_copy_context.py "$MODE"
+        env:
+          MODE: ${{ inputs.copy_context }}
+          CROWDIN_PROJECT_ID: ${{ vars.CROWDIN_PROJECT_ID }}
+          CROWDIN_PERSONAL_TOKEN: ${{ secrets.CROWDIN_PERSONAL_TOKEN }}
+
   synchronize-with-crowdin:
     name: Synchronize with Crowdin
+    if: inputs.copy_context == 'none'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
