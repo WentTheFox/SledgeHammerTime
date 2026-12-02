@@ -122,3 +122,16 @@ fn a_page_showing_one_visitors_flash_or_errors_is_not_shared() {
         &PAGE.replace(r#""errors":{}"#, r#""errors":{"name":"Required"}"#)
     ));
 }
+
+#[laravel::test(app = app_with_page_cache)]
+async fn a_cached_page_still_remembers_the_visitors_language(app: Application) {
+    store("page-html-test-pt_BR-v0", PAGE, 1_796_000_000).await;
+
+    let visit = app.get("/pt-BR").await;
+    visit.assert_ok().assert_see("rendered earlier");
+
+    app.get("/")
+        .with_cookies_from(&visit)
+        .await
+        .assert_redirect_to("/pt-BR");
+}

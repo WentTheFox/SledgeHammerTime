@@ -9,6 +9,7 @@ use serde_json::Value;
 
 use crate::config::page_cache::PageCache;
 use crate::config::site::Site;
+use crate::http::middleware::remember_language;
 use crate::support::locales;
 
 const HTTP_DATE: &str = "%a, %d %b %Y %H:%M:%S GMT";
@@ -22,6 +23,10 @@ struct CachedPage {
 
 /// Serves a language's page from the cache and stores it after the first full server-side render.
 ///
+/// It has to wrap the Inertia middleware: the page only becomes HTML, and goes through the SSR server, at the end of that
+/// chain, so a route middleware would only ever see the unrendered page. That also means it sees every web request, and
+/// only answers for the home page of a language (`/en`).
+///
 /// The cache holds one page per language: the page does not depend on the visitor, and the theme lives in the browser.
 #[middleware]
 pub async fn cache_page(request: Request, next: Next) -> Response {
@@ -29,7 +34,11 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
     let settings = config.section::<PageCache>();
 
     // Inertia visits get fresh props, and a request for another host (a raw server address) is not the public site
+    let segment = locales::first_segment(request.path());
+    let is_language_page = locales::is_route(segment) && request.path().trim_matches('/') == segment;
+
     if !settings.enabled
+        || !is_language_page
         || request.method() != Method::GET
         || request.header("x-inertia").is_some()
         || !is_app_host(&request, &config.app.url)
@@ -51,6 +60,9 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
     // A broken cache must never break the page
     match cache::get::<CachedPage>(&key).await {
         Ok(Some(cached)) if is_complete_page(&cached.html) => {
+            // The route middleware that remembers the visitor's language does not run for a cached page
+            remember_language(&request, segment);
+
             return serve(cached, if_modified_since);
         }
         Ok(Some(_)) => {

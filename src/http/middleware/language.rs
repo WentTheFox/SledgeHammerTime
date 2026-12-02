@@ -49,7 +49,7 @@ fn detect_route(request: &Request) -> &'static str {
         .unwrap_or(locales::FALLBACK_ROUTE)
 }
 
-fn remember_language(request: &Request, route: &str) {
+pub fn remember_language(request: &Request, route: &str) {
     let Some((_, locale)) = locales::routes().find(|(candidate, _)| *candidate == route) else {
         return;
     };
