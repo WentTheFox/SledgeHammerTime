@@ -36,6 +36,10 @@ pub struct Site {
     #[env("DEVELOPER_CONTACT_URL", default = "https://went.tf/#contact")]
     pub developer_contact_url: String,
 
+    /// The reverse proxies whose X-Forwarded-* headers are believed: comma-separated IPs or CIDRs, or `*`. None by default.
+    #[env("TRUSTED_PROXIES", default = "")]
+    pub trusted_proxies: String,
+
     /// Reads are served and writes get a 503 for as long as it is set, e.g. while cutting over to a new server
     #[env("APP_READ_ONLY", default = false)]
     pub read_only: bool,

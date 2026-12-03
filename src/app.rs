@@ -32,7 +32,12 @@ pub fn configure() -> ApplicationBuilder {
                 .channels(routes::channels::routes)
                 .health("/up");
         })
-        .with_middleware(|middleware, _| {
+        .with_middleware(|middleware, config| {
+            let proxies = &config.section::<Site>().trusted_proxies;
+            middleware
+                .try_trust_proxies(proxies.split(',').map(str::trim).filter(|proxy| !proxy.is_empty()))
+                .expect("TRUSTED_PROXIES must list IP addresses, CIDR ranges or *");
+
             middleware
                 .append(add_trace_id_header)
                 .append(add_content_security_policy)
