@@ -33,7 +33,8 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
     let config = laravel::config();
     let settings = config.section::<PageCache>();
 
-    // Inertia visits get fresh props, and a request for another host (a raw server address) is not the public site
+    // Inertia visits get fresh props, and a request for another host (a raw server address) is not the public site.
+    // A cached page's data holds the plain URL, which would make the browser drop the query a visit came with.
     let segment = locales::first_segment(request.path());
     let is_language_page = locales::is_language_home(request.path());
 
@@ -41,6 +42,7 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
         || !is_language_page
         || request.method() != Method::GET
         || request.header("x-inertia").is_some()
+        || request.full_url().contains('?')
         || !is_app_host(&request, &config.app.url)
     {
         return next.run(request).await;
@@ -55,8 +57,6 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
         settings.version
     );
     let if_modified_since = request.header("if-modified-since").and_then(parse_http_date);
-    // A visit with a query may be served the plain page, but what it renders is never stored under the plain URL
-    let has_query = request.full_url().contains('?');
 
     // A broken cache must never break the page
     match cache::get::<CachedPage>(&key).await {
@@ -75,7 +75,7 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
 
     let response = next.run(request).await;
 
-    if has_query || response.status() != StatusCode::OK {
+    if response.status() != StatusCode::OK {
         return response;
     }
 

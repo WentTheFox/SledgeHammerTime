@@ -69,6 +69,17 @@ async fn inertia_visits_are_never_served_from_the_cache(app: Application) {
 }
 
 #[laravel::test(app = app_with_page_cache)]
+async fn a_visit_with_a_query_is_not_served_the_plain_page(app: Application) {
+    store(EN_KEY, PAGE, 1_796_000_000).await;
+
+    app.get("/en?t=1700000000")
+        .await
+        .assert_ok()
+        .assert_dont_see("rendered earlier")
+        .assert_header_missing("last-modified");
+}
+
+#[laravel::test(app = app_with_page_cache)]
 async fn a_page_the_ssr_server_did_not_render_is_not_stored(app: Application) {
     app.get("/en").await.assert_ok().assert_header_missing("last-modified");
 
