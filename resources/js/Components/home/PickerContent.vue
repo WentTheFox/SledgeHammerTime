@@ -31,19 +31,10 @@ const defaultTimezone = computed(() => {
     return typeof tzParam !== 'undefined' ? tzParam : defaultUnixTimestamp.value !== null ? 'Etc/UTC' : undefined;
 });
 
-const currentTimezone: Ref<TimezoneSelection> = ref(
-    (import.meta.env.SSR ? null : dtl?.value.getDefaultInitialTimezoneSelection(defaultTimezone.value)) ?? {
-        type: TimeZoneSelectionType.OFFSET,
-        hours: 0,
-        minutes: 0,
-    },
-);
-const [defaultDate, defaultTime]: [string, string] =
-    !import.meta.env.SSR && !props.initialDate
-        ? (dtl?.value.getDefaultInitialDateTime(currentTimezone.value, null) ?? ['', ''])
-        : [props.initialDate ?? '', props.initialTime ?? ''];
-const dateString = ref(defaultDate);
-const timeString = ref(defaultTime);
+// The server does not know the visitor's time zone: the first client render has to match it, mounting switches to theirs
+const currentTimezone: Ref<TimezoneSelection> = ref({ type: TimeZoneSelectionType.OFFSET, hours: 0, minutes: 0 });
+const dateString = ref(props.initialDate ?? '');
+const timeString = ref(props.initialTime ?? '');
 const nlpDate = ref<DateTimeLibraryValue | null>(null);
 const dateTimeSelectionChanged = ref(false);
 
@@ -153,6 +144,13 @@ const handleTimeSync = async () => {
     refresh();
 };
 onMounted(() => {
+    const timezone = dtl?.value.getDefaultInitialTimezoneSelection(defaultTimezone.value);
+    if (dtl?.value && timezone) {
+        currentTimezone.value = timezone;
+        // The same moment, written in the new time zone, until the clock is synced
+        const timestamp = defaultUnixTimestamp.value ?? props.initialTimestamp?.toString();
+        [dateString.value, timeString.value] = dtl.value.getDefaultInitialDateTime(timezone, timestamp);
+    }
     handleTimeSync();
 });
 </script>

@@ -5,6 +5,7 @@ import '../css/app.css';
 import '../css/app.scss';
 import 'tippy.js/dist/tippy.css';
 import { i18nPlugin } from '@went.tf/laravel-rust-i18n/inertia/vue';
+import { markClientHydrated } from '@/composables/useClientHydrated';
 import { getDateFnsNormalizedLocaleName, preloadDateFnsLocale } from '@/classes/DateFnsDTL';
 import { withReadOnlyRetry } from '@/utils/read-only-retry';
 import { withRequestFailedToast } from '@/utils/request-failed-toast';
@@ -34,6 +35,7 @@ void createInertiaApp({
 }).then(() => {
     // Lets the post-deploy smoke test (tests/smoke) know the client app is interactive; Vue sets no marker when it hydrates
     document.getElementById('app')?.setAttribute('data-mounted', 'true');
+    markClientHydrated();
     renewTraceOptOut();
 });
 

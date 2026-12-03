@@ -194,6 +194,10 @@ class DateFnsDTLValue extends DateTimeLibraryValue<TZDate, Locale> {
         return new DateFnsDTLValue(new TZDate(this.value), this.context);
     }
 
+    utc() {
+        return new DateFnsDTLValue(new TZDate(this.value.getTime(), 'UTC'), this.context);
+    }
+
     fromNow() {
         if (!isValid(this.value)) return '';
         return formatDistanceToNowStrict(this.value, {

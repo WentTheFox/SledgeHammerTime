@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { DateTimeLibraryValue } from '@/classes/DateTimeLibraryValue';
+import { clientHydrated } from '@/composables/useClientHydrated';
 import { useDateLibraryLocale } from '@/composables/useDateLibraryLocale';
 import { dateTimeLibraryInject, localSettingsInject } from '@/injection-keys';
 import { MessageTimestampFormat } from '@/model/message-timestamp-format';
@@ -42,7 +43,8 @@ watch(
     { immediate: true },
 );
 
-const localTimestamp = computed(() => props.ts?.local());
+// The server does not know the visitor's time zone, so it and the first client render both use UTC
+const localTimestamp = computed(() => (clientHydrated.value ? props.ts?.local() : props.ts?.utc()));
 
 // Not a computed: the relative text must be re-evaluated on every forced render
 const getDisplayText = () => {

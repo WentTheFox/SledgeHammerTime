@@ -45,10 +45,10 @@ async function withRetry(where, fn) {
 }
 
 /** A fresh context + page that records everything that should never happen on a healthy site */
-async function openPage(browser, name) {
+async function openPage(browser, name, timezoneId = 'UTC') {
   const context = await browser.newContext({
     userAgent: USER_AGENT,
-    timezoneId: 'UTC',
+    timezoneId,
     locale: 'en-US',
     viewport: {width: 1280, height: 900},
   });
@@ -103,7 +103,8 @@ async function assertHealthy(page, problems, response, url) {
 async function checkPage(browser, url, pass) {
   const where = `${url} (load ${pass})`;
   await withRetry(where, async () => {
-    const {page, problems, done} = await openPage(browser, `${url}-${pass}`);
+    // The server renders in UTC, so only a visitor elsewhere can reveal a render that depends on the time zone
+    const {page, problems, done} = await openPage(browser, `${url}-${pass}`, pass === 1 ? 'UTC' : 'Asia/Kathmandu');
     let ok = false;
     try {
       const response = await page.goto(BASE_URL + url, {waitUntil: 'load', timeout: NAV_TIMEOUT});
@@ -190,7 +191,7 @@ async function main() {
   try {
     // Two passes: the first may fill the page cache, the second is served from it
     const queue = [];
-    for (const pass of [1, 2]) for (const locale of LOCALES) queue.push([`/${locale}`, pass]);
+    for (const pass of [1, 2]) for (const url of [...LOCALES.map((locale) => `/${locale}`), '/en/legal']) queue.push([url, pass]);
     const workers = Array.from({length: CONCURRENCY}, async () => {
       for (let job = queue.shift(); job; job = queue.shift()) await checkPage(browser, ...job);
     });

@@ -67,6 +67,8 @@ export abstract class DateTimeLibraryValue<T = any, L = any> {
 
     abstract local(): DateTimeLibraryValue<T, L>;
 
+    abstract utc(): DateTimeLibraryValue<T, L>;
+
     abstract fromNow(): string;
 
     abstract addMilliseconds(days: number): DateTimeLibraryValue<T, L>;
