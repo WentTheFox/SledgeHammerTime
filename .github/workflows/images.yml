@@ -32,6 +32,24 @@ permissions:
   packages: write
 
 jobs:
+  trivy:
+    name: 'Trivy FS scan'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: vuln,secret,misconfig
+          format: table
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: '1'
+
   build:
     name: 'Lint, PHPStan and tests'
     uses: ./.github/workflows/build.yml
@@ -83,7 +101,7 @@ jobs:
 
   publish:
     name: 'Publish multi-arch tags'
-    needs: [build, bake]
+    needs: [build, bake, trivy]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
