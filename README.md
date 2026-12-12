@@ -95,7 +95,6 @@ English and Hungarian translations have been included, so no translators will be
   - [Nicklas Plum](https://crowdin.com/profile/mastermustachejp)
   - [WentTheFox](https://crowdin.com/profile/WentTheFox)
 - 🇳🇱 Dutch
-  - [🐧 Nico](https://crowdin.com/profile/nico_everywhere)
   - [1soldier1pro1](https://crowdin.com/profile/1soldier1pro1)
   - [daniël Groothuis](https://crowdin.com/profile/duscrafter)
   - [ejenenenenenenenen](https://crowdin.com/profile/ejenenenenenenenen)
@@ -231,6 +230,7 @@ English and Hungarian translations have been included, so no translators will be
   - [pinedapple (pinedapple)](https://crowdin.com/profile/jayden0108lee)
   - [Sehoon Park](https://crowdin.com/profile/sehoon.sese)
   - [WentTheFox](https://crowdin.com/profile/WentTheFox)
+  - [yee](https://crowdin.com/profile/yee_1972)
   - [zwxoz](https://crowdin.com/profile/zwxoz)
   - [공백](https://crowdin.com/profile/whiteblankzero)
   - [미르냥](https://crowdin.com/profile/Mirnyang)
