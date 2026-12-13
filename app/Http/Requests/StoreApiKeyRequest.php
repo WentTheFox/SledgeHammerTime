@@ -3,11 +3,9 @@
 namespace App\Http\Requests;
 
 use App\Enums\ApiKeyScope;
-use App\Services\ApiKeys\ApiKeyService;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Illuminate\Validation\Validator;
 
 class StoreApiKeyRequest extends FormRequest {
   /**
@@ -30,20 +28,6 @@ class StoreApiKeyRequest extends FormRequest {
       'scopes' => ['required', 'array', 'min:1'],
       'scopes.*' => ['required', Rule::enum(ApiKeyScope::class)],
       'expires_in_days' => ['nullable', 'integer', Rule::in(self::EXPIRY_DAYS)],
-    ];
-  }
-
-  /**
-   * @return list<callable(Validator): void>
-   */
-  public function after():array {
-    return [
-      function (Validator $validator) {
-        // Expired keys stay listed (they can still be rotated) until they are pruned, but they do not take up a slot
-        if (app(ApiKeyService::class)->countActiveFor($this->user()) >= ApiKeyService::MAX_KEYS_PER_USER){
-          $validator->errors()->add('name', __('profile.apiKeys.limitReached', ['max' => ApiKeyService::MAX_KEYS_PER_USER]));
-        }
-      },
     ];
   }
 }

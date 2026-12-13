@@ -71,6 +71,7 @@ class InternalApiTest extends TestCase {
     $response->assertOk()->assertExactJson([
       'kind' => 'user',
       'discord_user_id' => (string)$discordUser->id,
+      'user_id' => (string)$user->id,
       'scopes' => ['timestamps:create', 'settings:read'],
       'key_id' => (string)$newToken->accessToken->getKey(),
     ]);
@@ -117,7 +118,7 @@ class InternalApiTest extends TestCase {
 
     $this->internal()->postJson('/internal/keys/validate', ['token' => $serviceToken->plainTextToken])
       ->assertOk()
-      ->assertJson(['kind' => 'service', 'discord_user_id' => null, 'scopes' => ['timestamps:create']]);
+      ->assertJson(['kind' => 'service', 'discord_user_id' => null, 'user_id' => null, 'scopes' => ['timestamps:create']]);
     $this->internal()->postJson('/internal/keys/validate', ['token' => $impostor->plainTextToken])->assertUnauthorized();
   }
 

@@ -188,46 +188,33 @@ class ApiKeyManagementTest extends TestCase {
     $this->assertSame(0, PersonalAccessToken::where('name', 'My script')->count());
   }
 
-  public function test_it_limits_how_many_keys_a_user_can_have():void {
+  public function test_a_user_can_create_more_keys_than_the_former_limit():void {
     $user = $this->createUser();
     $discordUser = $this->createDiscordUser($user);
     $service = app(ApiKeyService::class);
-    for ($i = 0; $i < ApiKeyService::MAX_KEYS_PER_USER; $i++){
+    // There is no total key cap anymore: the aggregate rate limit lives per HammerTime account in the API
+    // server (at the per-key limit times the former maximum of 10), so creating keys is not limited here
+    for ($i = 0; $i < 10; $i++){
       $service->create($user, $discordUser, "Key $i", [ApiKeyScope::SETTINGS_READ->value]);
     }
 
-    $this->actingAs($user)->post('/api-keys', $this->validPayload($discordUser->id))->assertSessionHasErrors('name');
-    $this->assertSame(ApiKeyService::MAX_KEYS_PER_USER, $user->tokens()->count());
+    $this->actingAs($user)->post('/api-keys', $this->validPayload($discordUser->id))->assertSessionHasNoErrors();
+    $this->assertSame(11, $user->tokens()->count());
   }
 
-  public function test_the_limit_covers_all_linked_discord_accounts_of_the_user():void {
-    $user = $this->createUser();
-    $first = $this->createDiscordUser($user);
-    $second = $this->createDiscordUser($user);
-    $service = app(ApiKeyService::class);
-    for ($i = 0; $i < ApiKeyService::MAX_KEYS_PER_USER; $i++){
-      $service->create($user, $i % 2 === 0 ? $first : $second, "Key $i", [ApiKeyScope::SETTINGS_READ->value]);
-    }
-
-    $this->actingAs($user)->post('/api-keys', $this->validPayload($second->id))->assertSessionHasErrors('name');
-  }
-
-  public function test_expired_keys_do_not_count_towards_the_limit():void {
+  public function test_expired_keys_stay_listed_until_pruned_and_can_be_rotated():void {
     $user = $this->createUser();
     $discordUser = $this->createDiscordUser($user);
     $service = app(ApiKeyService::class);
-    $keys = [];
-    for ($i = 0; $i < ApiKeyService::MAX_KEYS_PER_USER; $i++){
-      $keys[] = $service->create($user, $discordUser, "Key $i", [ApiKeyScope::SETTINGS_READ->value], now()->addDays(30));
-    }
-    $this->assertSame(ApiKeyService::MAX_KEYS_PER_USER, $service->countActiveFor($user));
+    $key = $service->create($user, $discordUser, 'Old', [ApiKeyScope::SETTINGS_READ->value], now()->addDays(30));
+    $key->accessToken->forceFill(['expires_at' => now()->subHour()])->save();
 
-    $keys[0]->accessToken->forceFill(['expires_at' => now()->subMinute()])->save();
-    $this->assertSame(ApiKeyService::MAX_KEYS_PER_USER - 1, $service->countActiveFor($user));
+    $this->assertSame(1, $service->listFor($user)->count(), 'The expired key is still listed until it is pruned');
 
-    $this->actingAs($user)->post('/api-keys', $this->validPayload($discordUser->id, ['name' => 'Replacement']))->assertSessionHasNoErrors();
-    $this->assertSame(1, $user->tokens()->where('name', 'Replacement')->count());
-    $this->assertSame(1, $user->tokens()->where('name', 'Key 0')->count(), 'The expired key is still listed until it is pruned');
+    $rotated = $service->rotate($user, $key->accessToken->getKey());
+    $this->assertNotNull($rotated, 'An expired key can still be rotated within the retention period');
+    $this->assertNull(PersonalAccessToken::find($key->accessToken->getKey()));
+    $this->assertNotNull($service->validate($rotated->plainTextToken));
   }
 
   public function test_expired_keys_are_pruned_after_the_retention_period():void {
@@ -273,7 +260,6 @@ class ApiKeyManagementTest extends TestCase {
       ->has('apiKeys.0.createdAt')
       ->missing('apiKeys.0.token')
       ->where('apiKeyScopes', ApiKeyScope::values())
-      ->where('maxApiKeys', ApiKeyService::MAX_KEYS_PER_USER)
     );
   }
 
