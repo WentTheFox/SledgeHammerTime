@@ -29,6 +29,9 @@ const userInfoLoading = inject(userInfoLoadingInject);
 const pageProps = inject(pagePropsInject);
 const routeParams = useRouteParams(route, pageProps);
 
+const homeRoute = computed(() => safeRoute(PageName.Home, route, {
+  routeParams: routeParams.value,
+}));
 const analyticsRoute = computed(() => safeRoute(PageName.Analytics, route, {
   routeParams: routeParams.value,
 }));
@@ -60,6 +63,19 @@ const loginRoute = computed(() => safeRoute('login', route, {
       </template>
       <template #content="{ hide }">
         <nav class="nav">
+          <Link
+            v-if="homeRoute !== MISSING_ROUTE_HREF"
+            :href="homeRoute"
+            :class="['nav-link', { current: route().current() === PageName.Home}]"
+            @click.passive="hide"
+          >
+            <PageIcon
+              :page="PageName.Home"
+              :fixed-width="true"
+            />
+            <span>{{ $t('actions.home') }}</span>
+          </Link>
+          <hr class="nav-divider">
           <Link
             :href="botInfoRoute"
             :class="['nav-link', { current: route().current() === PageName.BotInfo}]"

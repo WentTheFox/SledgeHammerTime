@@ -1,4 +1,4 @@
-import { faChartColumn, faHammer, faPlug, faRobot, faUserGear } from '@fortawesome/free-solid-svg-icons';
+import { faChartColumn, faHammer, faHouse, faPlug, faRobot, faUserGear } from '@fortawesome/free-solid-svg-icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 
 /**
@@ -6,6 +6,7 @@ import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
  * the title of the page, so it is defined here and nowhere else.
  */
 export enum PageName {
+  Home = 'home',
   BotInfo = 'botInfo',
   Api = 'api',
   Analytics = 'analytics',
@@ -14,6 +15,7 @@ export enum PageName {
 }
 
 export const pageIcons: Record<PageName, IconDefinition> = {
+  [PageName.Home]: faHouse,
   [PageName.BotInfo]: faRobot,
   [PageName.Api]: faPlug,
   [PageName.Analytics]: faChartColumn,
