@@ -32,6 +32,8 @@
     $routeName = Illuminate\Support\Facades\Route::currentRouteName();
     $fallbackLocale = App::getFallbackLocale();
     $appName = config('app.name', 'Laravel');
+    // Versioned so Discord and browsers pick up a regenerated social image instead of serving their cached copy
+    $socialImageUrl = config('app.url').'/logos/social.png?v=2';
   @endphp
 
   @if(!empty($routeName))
@@ -58,7 +60,7 @@
 
   <meta property="og:title" content="{{ $appName }}">
   <meta property="og:description" content="{{ __('global.seoDescription') }}">
-  <meta property="og:image" content="{{ config('app.url') }}/logos/social.png">
+  <meta property="og:image" content="{{ $socialImageUrl }}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{{ url()->current() }}">
   <meta property="og:image:width" content="1200">
@@ -69,9 +71,12 @@
   @if(!empty($routeName))
     @php
       $componentEmbedService = new App\Services\DiscordComponentEmbedService();
-      // One button that opens the timestamp picker (the root URL redirects to the visitor's language)
+      // Buttons under the banner: the timestamp picker, the API page, and adding the Discord app. The
+      // non-locale URLs redirect to the visitor's language, like the picker's root URL does.
       $componentEmbedButtons = [
         ['label' => __('global.notFound.suggestions.picker'), 'url' => url('/')],
+        ['label' => __('global.nav.api'), 'url' => url('/api')],
+        ['label' => __('botInfo.heading'), 'url' => url('/add-bot')],
       ];
       try {
         $componentEmbed = $componentEmbedService->serialize($componentEmbedService->build(
@@ -79,7 +84,7 @@
           title: $appName,
           description: __('global.seoDescription'),
           url: url()->current(),
-          imageUrl: config('app.url').'/logos/social.png',
+          imageUrl: $socialImageUrl,
           buttons: $componentEmbedButtons,
         ));
       } catch (Throwable $e) {
