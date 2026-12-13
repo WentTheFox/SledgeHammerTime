@@ -13,6 +13,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -118,13 +119,29 @@ class ProfileController extends Controller {
 
   /**
    * Delete the user's account.
+   *
+   * Crowdin accounts and credit overrides are removed by their foreign keys. API keys (a polymorphic relation) and the
+   * link to Discord accounts (no foreign key) are not, so those are cleaned up here.
+   * The Discord accounts themselves stay, unlinked and without their OAuth tokens: the Discord app keeps using
+   * their settings, which belong to the Discord account rather than to the website account.
    */
   public function destroy(Request $request):RedirectResponse {
+    /** @var User $user */
     $user = $request->user();
 
     Auth::logout();
 
-    $user->delete();
+    DB::transaction(function () use ($user) {
+      $user->tokens()->delete();
+      $user->discordUsers()->update([
+        'user_id' => null,
+        'access_token' => null,
+        'refresh_token' => null,
+        'scopes' => null,
+        'token_expires' => null,
+      ]);
+      $user->delete();
+    });
 
     $request->session()->invalidate();
     $request->session()->regenerateToken();
