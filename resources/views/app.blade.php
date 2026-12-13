@@ -69,13 +69,10 @@
   @if(!empty($routeName))
     @php
       $componentEmbedService = new App\Services\DiscordComponentEmbedService();
+      // One button that opens the timestamp picker (the root URL redirects to the visitor's language)
       $componentEmbedButtons = [
-        ['label' => __('addApp.guild.title'), 'url' => url('/add-bot/guild')],
-        ['label' => __('addApp.user.title'), 'url' => url('/add-bot/user')],
+        ['label' => __('global.notFound.suggestions.picker'), 'url' => url('/')],
       ];
-      if (!empty(config('services.discord.invite_url'))){
-        $componentEmbedButtons[] = ['label' => __('global.maintenanceMode.supportServerButton'), 'url' => url('/discord')];
-      }
       try {
         $componentEmbed = $componentEmbedService->serialize($componentEmbedService->build(
           siteName: parse_url(config('app.url'), PHP_URL_HOST) ?: $appName,
