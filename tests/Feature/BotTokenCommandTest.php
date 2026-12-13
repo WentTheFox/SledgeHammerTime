@@ -52,7 +52,7 @@ class BotTokenCommandTest extends TestCase {
     $this->assertSame([ApiKeyScope::ACT_AS_DISCORD_USER], $stored->abilities);
     $this->assertStringContainsString('|htk_', $token);
     $this->assertSame(
-      ['kind' => 'service', 'discord_user_id' => null, 'scopes' => ['timestamps:create'], 'key_id' => (string)$stored->getKey()],
+      ['kind' => 'service', 'discord_user_id' => null, 'user_id' => null, 'scopes' => ['timestamps:create'], 'key_id' => (string)$stored->getKey()],
       app(ApiKeyService::class)->validate($token),
     );
   }
