@@ -25,9 +25,16 @@ class ApiKeyService {
   public const string TOKEN_PREFIX = 'htk_';
 
   /**
-   * Per user, so keys can not be created without limit
+   * Per HammerTime user (across all of their linked Discord accounts), so keys can not be created without limit.
+   * Expired keys do not count, see {@see countActiveFor()}.
    */
-  public const int MAX_KEYS_PER_DISCORD_USER = 10;
+  public const int MAX_KEYS_PER_USER = 10;
+
+  /**
+   * How long an expired key is kept after it expired, so it can still be seen and rotated, before
+   * `sanctum:prune-expired` deletes it (scheduled in routes/console.php)
+   */
+  public const int EXPIRED_KEY_RETENTION_HOURS = 24 * 30;
 
   /**
    * @param list<string> $scopes Values of {@see ApiKeyScope}
@@ -85,6 +92,16 @@ class ApiKeyService {
   public function listFor(User $user):Collection {
     /** @var Collection<int, PersonalAccessToken> */
     return $user->tokens()->whereNotNull('discord_user_id')->latest()->get();
+  }
+
+  /**
+   * The keys of the user that still work, which is what {@see MAX_KEYS_PER_USER} limits
+   */
+  public function countActiveFor(User $user):int {
+    return $user->tokens()
+      ->whereNotNull('discord_user_id')
+      ->where(fn($query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()))
+      ->count();
   }
 
   /**

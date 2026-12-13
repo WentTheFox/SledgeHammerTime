@@ -5,6 +5,8 @@ namespace Tests\Feature;
 use App\Enums\ApiKeyScope;
 use App\Models\PersonalAccessToken;
 use App\Services\ApiKeys\ApiKeyService;
+use Illuminate\Console\Scheduling\Event;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
@@ -190,12 +192,68 @@ class ApiKeyManagementTest extends TestCase {
     $user = $this->createUser();
     $discordUser = $this->createDiscordUser($user);
     $service = app(ApiKeyService::class);
-    for ($i = 0; $i < ApiKeyService::MAX_KEYS_PER_DISCORD_USER; $i++){
+    for ($i = 0; $i < ApiKeyService::MAX_KEYS_PER_USER; $i++){
       $service->create($user, $discordUser, "Key $i", [ApiKeyScope::SETTINGS_READ->value]);
     }
 
     $this->actingAs($user)->post('/api-keys', $this->validPayload($discordUser->id))->assertSessionHasErrors('name');
-    $this->assertSame(ApiKeyService::MAX_KEYS_PER_DISCORD_USER, $user->tokens()->count());
+    $this->assertSame(ApiKeyService::MAX_KEYS_PER_USER, $user->tokens()->count());
+  }
+
+  public function test_the_limit_covers_all_linked_discord_accounts_of_the_user():void {
+    $user = $this->createUser();
+    $first = $this->createDiscordUser($user);
+    $second = $this->createDiscordUser($user);
+    $service = app(ApiKeyService::class);
+    for ($i = 0; $i < ApiKeyService::MAX_KEYS_PER_USER; $i++){
+      $service->create($user, $i % 2 === 0 ? $first : $second, "Key $i", [ApiKeyScope::SETTINGS_READ->value]);
+    }
+
+    $this->actingAs($user)->post('/api-keys', $this->validPayload($second->id))->assertSessionHasErrors('name');
+  }
+
+  public function test_expired_keys_do_not_count_towards_the_limit():void {
+    $user = $this->createUser();
+    $discordUser = $this->createDiscordUser($user);
+    $service = app(ApiKeyService::class);
+    $keys = [];
+    for ($i = 0; $i < ApiKeyService::MAX_KEYS_PER_USER; $i++){
+      $keys[] = $service->create($user, $discordUser, "Key $i", [ApiKeyScope::SETTINGS_READ->value], now()->addDays(30));
+    }
+    $this->assertSame(ApiKeyService::MAX_KEYS_PER_USER, $service->countActiveFor($user));
+
+    $keys[0]->accessToken->forceFill(['expires_at' => now()->subMinute()])->save();
+    $this->assertSame(ApiKeyService::MAX_KEYS_PER_USER - 1, $service->countActiveFor($user));
+
+    $this->actingAs($user)->post('/api-keys', $this->validPayload($discordUser->id, ['name' => 'Replacement']))->assertSessionHasNoErrors();
+    $this->assertSame(1, $user->tokens()->where('name', 'Replacement')->count());
+    $this->assertSame(1, $user->tokens()->where('name', 'Key 0')->count(), 'The expired key is still listed until it is pruned');
+  }
+
+  public function test_expired_keys_are_pruned_after_the_retention_period():void {
+    $user = $this->createUser();
+    $discordUser = $this->createDiscordUser($user);
+    $service = app(ApiKeyService::class);
+    $recentlyExpired = $service->create($user, $discordUser, 'Recently expired', [ApiKeyScope::SETTINGS_READ->value], now()->addDays(30));
+    $longExpired = $service->create($user, $discordUser, 'Long expired', [ApiKeyScope::SETTINGS_READ->value], now()->addDays(30));
+    $working = $service->create($user, $discordUser, 'Working', [ApiKeyScope::SETTINGS_READ->value]);
+    $recentlyExpired->accessToken->forceFill(['expires_at' => now()->subHours(ApiKeyService::EXPIRED_KEY_RETENTION_HOURS - 1)])->save();
+    $longExpired->accessToken->forceFill(['expires_at' => now()->subHours(ApiKeyService::EXPIRED_KEY_RETENTION_HOURS + 1)])->save();
+
+    $this->artisan('sanctum:prune-expired', ['--hours' => ApiKeyService::EXPIRED_KEY_RETENTION_HOURS])->assertSuccessful();
+
+    $remaining = $user->tokens()->pluck('name')->all();
+    $this->assertContains('Recently expired', $remaining, 'Kept for a while, so it can still be rotated');
+    $this->assertNotContains('Long expired', $remaining);
+    $this->assertContains('Working', $remaining);
+  }
+
+  public function test_pruning_expired_keys_is_scheduled_with_the_retention_period():void {
+    $events = collect(app(Schedule::class)->events())
+      ->filter(fn(Event $event) => str_contains((string)$event->command, 'sanctum:prune-expired'));
+
+    $this->assertCount(1, $events);
+    $this->assertStringContainsString('--hours='.ApiKeyService::EXPIRED_KEY_RETENTION_HOURS, (string)$events->first()->command);
   }
 
   public function test_it_lists_only_the_api_keys_of_the_user_without_any_secret():void {
@@ -215,7 +273,7 @@ class ApiKeyManagementTest extends TestCase {
       ->has('apiKeys.0.createdAt')
       ->missing('apiKeys.0.token')
       ->where('apiKeyScopes', ApiKeyScope::values())
-      ->where('maxApiKeys', ApiKeyService::MAX_KEYS_PER_DISCORD_USER)
+      ->where('maxApiKeys', ApiKeyService::MAX_KEYS_PER_USER)
     );
   }
 
