@@ -51,8 +51,11 @@ const toFileName = (url) => {
           path: file,
           fullPage: false,
           style:
-            // Hide Web Archive header and its donation banner
-            '#wm-ipp-base{display:none!important}#donato{display:none!important}'
+            // Hide Web Archive header and its donation banner. Its archived pages also fill their side
+            // rails with house ads that render as white boxes in these captures (the ad slots in the
+            // asides), so fade the asides out on archive.org pages: opacity keeps the grid layout the
+            // main column sits in, display:none would collapse it.
+            '#wm-ipp-base{display:none!important}#donato{display:none!important}' + (isWebArchive ? 'aside{opacity:0!important}' : '')
         });
         console.log(`✔ [${colorScheme}] ${url} -> ${file}`);
       } catch (e) {
