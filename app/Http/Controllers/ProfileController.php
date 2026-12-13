@@ -89,6 +89,34 @@ class ProfileController extends Controller {
   }
 
   /**
+   * Unlink one of the user's Discord accounts from their HammerTime account. The account row (and the bot settings
+   * stored against it) is kept, it just no longer belongs to this user, so it can be linked to another HammerTime
+   * account. The last linked Discord account cannot be unlinked: it is what the user logs in with, and unlinking it
+   * would make the next Discord login create a brand new HammerTime account instead of logging back into this one.
+   */
+  public function destroyDiscordUser(Request $request, string $discordUserId):RedirectResponse {
+    $user = $request->user();
+    $discordUser = $user->discordUsers()->findOrFail($discordUserId);
+    if ($user->discordUsers()->count() <= 1){
+      abort(403);
+    }
+    $discordUser->update(['user_id' => null]);
+
+    return Redirect::route('profile.edit', ['locale' => App::getLocale()]);
+  }
+
+  /**
+   * Unlink one of the user's Crowdin accounts from their HammerTime account. As with Discord accounts, the row is
+   * kept (with its translation credit overrides), it just no longer belongs to this user.
+   */
+  public function destroyCrowdinUser(Request $request, string $crowdinUserId):RedirectResponse {
+    $crowdinUser = $request->user()->crowdinUsers()->findOrFail($crowdinUserId);
+    $crowdinUser->update(['user_id' => null]);
+
+    return Redirect::route('profile.edit', ['locale' => App::getLocale()]);
+  }
+
+  /**
    * Delete the user's account.
    */
   public function destroy(Request $request):RedirectResponse {

@@ -2,6 +2,7 @@
 import CrowdinUserInfo, { CrowdinUserInfoProps } from '@/Components/CrowdinUserInfo.vue';
 import DiscordUserInfo, { DiscordUserInfoProps } from '@/Components/DiscordUserInfo.vue';
 import ConnectedAccountsHeading from '@/Pages/Profile/Partials/ConnectedAccountsHeading.vue';
+import UnlinkConnectedAccount from '@/Pages/Profile/Partials/UnlinkConnectedAccount.vue';
 import HtAlert from '@/Reusable/HtAlert.vue';
 import HtCard from '@/Reusable/HtCard.vue';
 import { computed } from 'vue';
@@ -29,22 +30,45 @@ const connectedAccountCount = computed(() => props.crowdinUsers.length + props.d
       class="connected-accounts-section"
     >
       <ConnectedAccountsHeading service="discord" />
-      <DiscordUserInfo
-        v-for="info of discordUsers"
-        v-bind="info"
-        :key="info.id"
-      />
+      <div class="account-list">
+        <div
+          v-for="info of discordUsers"
+          :key="info.id"
+          class="account-list-item"
+        >
+          <DiscordUserInfo v-bind="info" />
+          <UnlinkConnectedAccount
+            provider="discord"
+            :account-id="info.id"
+            :account-name="info.name"
+            route-name="profile.discord-users.destroy"
+            :route-params="{ discordUserId: info.id }"
+            :disabled="discordUsers.length <= 1"
+          />
+        </div>
+      </div>
     </section>
     <section
       v-if="crowdinUsers.length > 0"
       class="connected-accounts-section"
     >
       <ConnectedAccountsHeading service="crowdin" />
-      <CrowdinUserInfo
-        v-for="info of crowdinUsers"
-        v-bind="info"
-        :key="info.id"
-      />
+      <div class="account-list">
+        <div
+          v-for="info of crowdinUsers"
+          :key="info.id"
+          class="account-list-item"
+        >
+          <CrowdinUserInfo v-bind="info" />
+          <UnlinkConnectedAccount
+            provider="crowdin"
+            :account-id="info.id"
+            :account-name="info.fullName || info.username"
+            route-name="profile.crowdin-users.destroy"
+            :route-params="{ crowdinUserId: info.id }"
+          />
+        </div>
+      </div>
     </section>
     <HtAlert
       v-if="connectedAccountCount === 0"

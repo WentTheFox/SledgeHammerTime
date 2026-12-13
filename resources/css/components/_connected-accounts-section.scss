@@ -1,7 +1,8 @@
-@use "../design";
-
 .connected-accounts-section {
   &:not(:last-child) {
     margin-bottom: 1rem;
   }
 }
+
+// The account rows themselves are the framework's account-list component
+// (@went.tf/hammertime-css/components/account-list), including their spacing and hover highlight

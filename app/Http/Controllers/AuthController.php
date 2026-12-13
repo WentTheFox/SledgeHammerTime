@@ -205,7 +205,9 @@ class AuthController extends Controller {
   }
 
   private static function isLinkedToAnotherUser(DiscordUser|CrowdinUser|null $account, User $user):bool {
-    return $account !== null && $account->user_id !== null && $account->user_id !== $user->id;
+    // A user_id pointing at a HammerTime account that no longer exists (its owner was deleted, which does not touch
+    // discord_users rows) does not block linking either: there is nobody left to take the account away from
+    return $account !== null && $account->user_id !== null && $account->user_id !== $user->id && $account->user()->exists();
   }
 
   protected function updateOrCreateDiscordUser(SocialiteUser $data): DiscordUser {
