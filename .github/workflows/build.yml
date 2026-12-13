@@ -96,7 +96,10 @@ jobs:
           restore-keys: playwright-
 
       - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps
+        # The runner image's Microsoft apt source currently 403s, which fails every apt-get update in install --with-deps
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+          pnpm exec playwright install --with-deps
 
       - name: Run browser tests (in ${{ matrix.browser }})
         run: php artisan test --filter="Browser" --browser ${{ matrix.browser }} -vvv

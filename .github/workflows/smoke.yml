@@ -94,6 +94,10 @@ jobs:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ env.PLAYWRIGHT_VERSION }}-chromium
 
+      # The runner image's Microsoft apt source currently 403s, which fails every apt-get update in install-deps
+      - name: Remove the Microsoft apt source
+        run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+
       # The browser binaries are cached, the OS libraries they need are not
       - name: Download Chromium and system dependencies
         if: steps.playwright-cache.outputs.cache-hit != 'true'
