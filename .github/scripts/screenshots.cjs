@@ -26,6 +26,7 @@ const toFileName = (url) => {
     'https://discordtimestampgenerator.com/',
     'https://discord-timestamp.org/',
     'https://timestamp.dabric.xyz/',
+    'https://message.style/app/tools/timestamps',
   ];
   const viewport = { width: 1920, height: 1080 };
 
