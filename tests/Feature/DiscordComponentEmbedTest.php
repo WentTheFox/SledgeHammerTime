@@ -25,4 +25,17 @@ class DiscordComponentEmbedTest extends TestCase {
       ['label' => 'Discord App', 'url' => url('/add-bot')],
     ], array_map(fn($button) => ['label' => $button['label'], 'url' => $button['url']], $buttons));
   }
+
+  public function test_other_named_pages_use_their_own_social_image():void {
+    foreach (['/en/api' => 'social-api.png', '/en/app' => 'social-app.png', '/en/legal' => 'social-legal.png', '/en/add-bot' => 'social-add-bot.png'] as $uri => $file){
+      $response = $this->get($uri)->assertOk();
+
+      $this->assertStringContainsString('/logos/'.$file.'?v=2', $response->getContent(), $uri.' should reference '.$file.' in its Open Graph image');
+      $this->assertMatchesRegularExpression('#<script id="discord:component-embed" type="application/json">(.*?)</script>#s', $response->getContent());
+      preg_match('#<script id="discord:component-embed" type="application/json">(.*?)</script>#s', $response->getContent(), $matches);
+      $payload = json_decode($matches[1], true, flags: JSON_THROW_ON_ERROR);
+      $media = collect($payload['component']['components'])->firstWhere('type', 12);
+      $this->assertSame(config('app.url').'/logos/'.$file.'?v=2', $media['items'][0]['media']['url'], $uri.' should use '.$file.' as its embed banner too');
+    }
+  }
 }
