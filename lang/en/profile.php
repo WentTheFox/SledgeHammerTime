@@ -48,7 +48,6 @@ return [
     'heading' => 'API Keys',
     'description' => 'API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account\'s settings, the same way the app commands do.',
     'none' => 'You have not created any API keys yet.',
-    'limitReached' => 'You can have at most :max API keys, revoke one to create another.',
     'newKey' => [
       'heading' => 'Your new API key ":name"',
       'warning' => 'Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it.',

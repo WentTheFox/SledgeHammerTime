@@ -17,7 +17,7 @@ import HtFormSubmitButton from '@/Reusable/HtFormSubmitButton.vue';
 import HtInput from '@/Reusable/HtInput.vue';
 import { faArrowsRotate, faPlus, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
-import { countActiveApiKeys, isApiKeyExpired } from '@/utils/api-keys';
+import { isApiKeyExpired } from '@/utils/api-keys';
 import { useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 
@@ -45,7 +45,6 @@ const EXPIRY_DAYS = [30, 90, 365];
 const props = defineProps<{
   apiKeys: ApiKeyInfo[];
   scopes: string[];
-  maxKeys: number;
   discordUsers: DiscordUserInfoProps[];
 }>();
 
@@ -126,9 +125,7 @@ const runAction = (key: ApiKeyInfo, action: 'rotate' | 'revoke') => {
   }
 };
 
-// Expired keys are still listed until the server prunes them, but they do not take up a slot
-const limitReached = computed(() => countActiveApiKeys(props.apiKeys) >= props.maxKeys);
-const canCreate = computed(() => props.discordUsers.length > 0 && !limitReached.value);
+const canCreate = computed(() => props.discordUsers.length > 0);
 </script>
 
 <template>
@@ -378,11 +375,5 @@ const canCreate = computed(() => props.discordUsers.length > 0 && !limitReached.
         </form>
       </HtAccordionItem>
     </HtAccordion>
-
-    <FormMessage
-      v-if="limitReached"
-      type="error"
-      :message="$t('profile.apiKeys.limitReached', { max: String(maxKeys) })"
-    />
   </HtCard>
 </template>

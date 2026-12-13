@@ -25,12 +25,6 @@ class ApiKeyService {
   public const string TOKEN_PREFIX = 'htk_';
 
   /**
-   * Per HammerTime user (across all of their linked Discord accounts), so keys can not be created without limit.
-   * Expired keys do not count, see {@see countActiveFor()}.
-   */
-  public const int MAX_KEYS_PER_USER = 10;
-
-  /**
    * How long an expired key is kept after it expired, so it can still be seen and rotated, before
    * `sanctum:prune-expired` deletes it (scheduled in routes/console.php)
    */
@@ -95,16 +89,6 @@ class ApiKeyService {
   }
 
   /**
-   * The keys of the user that still work, which is what {@see MAX_KEYS_PER_USER} limits
-   */
-  public function countActiveFor(User $user):int {
-    return $user->tokens()
-      ->whereNotNull('discord_user_id')
-      ->where(fn($query) => $query->whereNull('expires_at')->orWhere('expires_at', '>', now()))
-      ->count();
-  }
-
-  /**
    * Replaces a key with a new one that has the same name, account and permissions and the same lifespan, counted from
    * now. The old key stops working at once, so a leaked key can be swapped without setting everything up again.
    *
@@ -144,7 +128,11 @@ class ApiKeyService {
    * carrying the act-as ability, which acts as whichever account the bot names ("service"). Anything else, such as
    * the bot's plain token or a key whose account was unlinked, is not a key.
    *
-   * @return array{kind: 'user'|'service', discord_user_id: string|null, scopes: list<string>, key_id: string}|null
+   * `user_id` is the HammerTime account a user key belongs to (null for service keys): the API server buckets
+   * user keys by it for their aggregate rate limit, at the per-key limit times the former maximum of 10 keys,
+   * now that the number of keys itself is no longer capped.
+   *
+   * @return array{kind: 'user'|'service', discord_user_id: string|null, user_id: string|null, scopes: list<string>, key_id: string}|null
    */
   public function validate(string $plainTextToken):?array {
     /** @var PersonalAccessToken|null $token */
@@ -165,6 +153,7 @@ class ApiKeyService {
       $key = [
         'kind' => 'service',
         'discord_user_id' => null,
+        'user_id' => null,
         // The bot only gets to run commands, never to change settings or manage keys
         'scopes' => [ApiKeyScope::TIMESTAMPS_CREATE->value],
         'key_id' => (string)$token->getKey(),
@@ -182,6 +171,7 @@ class ApiKeyService {
       $key = [
         'kind' => 'user',
         'discord_user_id' => $token->discord_user_id,
+        'user_id' => (string)$owner->id,
         'scopes' => $scopes,
         'key_id' => (string)$token->getKey(),
       ];
