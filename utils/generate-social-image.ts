@@ -59,7 +59,9 @@ const hideChrome = `
       hide(node);
     }
   }
-  let ancestor = document.querySelector('main')?.parentElement;
+  // Clear backgrounds on the first card's ancestors (the gap showing between cards belongs to a wrapper
+  // around them, inside <main>), but not on the card itself, whose own background is its surface
+  let ancestor = document.querySelector('main .card')?.parentElement;
   while (ancestor) {
     ancestor.style.backgroundImage = 'none';
     ancestor.style.backgroundColor = 'transparent';
@@ -69,6 +71,12 @@ const hideChrome = `
   document.documentElement.style.backgroundColor = 'transparent';
   document.body.style.backgroundImage = 'none';
   document.body.style.backgroundColor = 'transparent';
+  // The layout gradient itself lives on a pseudo-element, which inline styles cannot clear: remove
+  // background images everywhere (card background colors are not images, so cards/buttons keep theirs,
+  // minus the button gradient shade) so the gaps between cards are transparent in the capture
+  const style = document.createElement('style');
+  style.textContent = '*, *::before, *::after { background-image: none !important; }';
+  document.head.appendChild(style);
 `;
 
 const capturePages = async () => {
@@ -160,6 +168,16 @@ const compositePage = async (pageDef: SocialPage, lockup: Buffer, lockupHeight: 
     .png()
     .toBuffer();
   const pickerMeta = await sharp(picker).metadata();
+  const pickerWidth = pickerMeta.width ?? DISPLAY_WIDTH;
+  const pickerHeight = pickerMeta.height ?? DISPLAY_HEIGHT;
+  const pickerLeft = Math.round((width - pickerWidth) / 2);
+  const pickerTop = height - 24 - pickerHeight;
+  // Dark backing panel behind the capture: the transparent gaps between the page's cards then read as the
+  // site's dark background instead of bright stripes of the social gradient
+  const panelPadding = 12;
+  const panel = await sharp(Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${pickerWidth + panelPadding * 2}" height="${pickerHeight + panelPadding * 2}"><rect width="100%" height="100%" rx="16" fill="#1f2027"/></svg>`,
+  )).png().toBuffer();
 
   await sharp(path.join(assetsDir, 'background.png'))
     .composite([
@@ -169,9 +187,14 @@ const compositePage = async (pageDef: SocialPage, lockup: Buffer, lockupHeight: 
         top: 110 - Math.round(lockupHeight / 2),
       },
       {
+        input: panel,
+        left: pickerLeft - panelPadding,
+        top: pickerTop - panelPadding,
+      },
+      {
         input: picker,
-        left: Math.round((width - (pickerMeta.width ?? DISPLAY_WIDTH)) / 2),
-        top: height - 24 - (pickerMeta.height ?? DISPLAY_HEIGHT),
+        left: pickerLeft,
+        top: pickerTop,
       },
     ])
     .png({ compressionLevel: 9 })
