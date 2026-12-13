@@ -42,14 +42,17 @@ const toFileName = (url) => {
     for (const url of urls) {
       const page = await context.newPage();
       try {
-        await page.goto(url, { waitUntil: 'networkidle', timeout: 30_000 });
+        // web.archive.org is slow and keeps making requests long after the page has loaded, so networkidle may
+        // never settle there: wait for load instead, with a generous timeout
+        const isWebArchive = url.startsWith('https://web.archive.org/');
+        await page.goto(url, { waitUntil: isWebArchive ? 'load' : 'networkidle', timeout: isWebArchive ? 120_000 : 30_000 });
         const file = path.join(schemeDir, toFileName(url));
         await page.screenshot({
           path: file,
           fullPage: false,
           style:
-            // Hide Web Archive header
-            '#wm-ipp-base{display:none!important}'
+            // Hide Web Archive header and its donation banner
+            '#wm-ipp-base{display:none!important}#donato{display:none!important}'
         });
         console.log(`✔ [${colorScheme}] ${url} -> ${file}`);
       } catch (e) {
