@@ -88,14 +88,14 @@
         ['label' => __('botInfo.heading'), 'url' => url('/add-bot')],
       ];
       try {
-        $componentEmbed = $componentEmbedService->serialize($componentEmbedService->build(
+        $componentEmbed = $componentEmbedService->build(
           siteName: parse_url(config('app.url'), PHP_URL_HOST) ?: $appName,
           title: $appName,
           description: __('global.seoDescription'),
           url: url()->current(),
           imageUrl: $socialImageUrl,
           buttons: $componentEmbedButtons,
-        ));
+        );
       } catch (Throwable $e) {
         $componentEmbed = null;
         \Illuminate\Support\Facades\Log::warning('Failed to build the Discord component embed', [
@@ -104,8 +104,9 @@
       }
     @endphp
     @if($componentEmbed !== null)
-      {{-- Discord Component Embed (Components V2 link preview), the Open Graph tags above are the fallback --}}
-      <script id="discord:component-embed" type="application/json">{!! $componentEmbed !!}</script>
+      {{-- Discord Component Embed (Components V2 link preview), the Open Graph tags above are the fallback.
+           @json encodes with the HEX flags, so payload text cannot close the script tag early. --}}
+      <script id="discord:component-embed" type="application/json">@json($componentEmbed)</script>
     @endif
   @endif
 

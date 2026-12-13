@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 use App\Services\DiscordComponentEmbedService;
 
-function buildTestComponentEmbed(array $overrides = []):array {
+function buildTestComponentEmbed(array $overrides = []):?array {
   return new DiscordComponentEmbedService()->build(...array_merge([
     'siteName' => 'hammertime.cyou',
     'title' => 'HammerTime',
@@ -83,19 +83,6 @@ test('escapes markdown in the description', function () {
   expect($components[1]['content'])->toEndWith('Time \\*stamps\\* for \\<Discord\\>');
 });
 
-test('serialized payload cannot close the script tag and fits the size limit', function () {
-  $service = new DiscordComponentEmbedService();
-  $json = $service->serialize(buildTestComponentEmbed(['description' => '</script><b>&']));
-
-  expect($json)->not->toBeNull()
-    ->and($json)->not->toContain('<')
-    ->and($json)->not->toContain('>')
-    ->and(strlen($json))->toBeLessThanOrEqual(DiscordComponentEmbedService::MAX_BYTES)
-    ->and(json_decode($json, true))->toBeArray();
-});
-
-test('serialize returns null when the payload is over the size limit', function () {
-  $service = new DiscordComponentEmbedService();
-
-  expect($service->serialize(buildTestComponentEmbed(['description' => str_repeat('a', 4000)])))->toBeNull();
+test('build returns null when the payload is over the size limit', function () {
+  expect(buildTestComponentEmbed(['description' => str_repeat('a', 4000)]))->toBeNull();
 });

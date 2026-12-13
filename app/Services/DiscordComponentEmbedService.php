@@ -24,12 +24,18 @@ class DiscordComponentEmbedService {
   public const int MAX_BUTTONS = 5;
 
   /**
+   * The payload to hand to Blade's @json directive, which escapes it for the inline script tag.
+   *
    * @param string $siteName Shown as the small header line
    * @param string $title Headline, linked to $url when Discord can show it as a masked link
    * @param string $description Text under the headline
    * @param string $url Absolute URL of the page
    * @param string|null $imageUrl Absolute URL of the banner, left out when null
    * @param array<array{label: string, url: string}> $buttons Link buttons below the banner
+   *
+   * @return array{component: array{type: int, accent_color: int, components: list<array<string, mixed>>}}|null
+   *         Null when the payload as @json will encode it is over Discord's size limit, in which case the
+   *         Open Graph tags are used on their own
    */
   public function build(
     string $siteName,
@@ -38,7 +44,7 @@ class DiscordComponentEmbedService {
     string $url,
     ?string $imageUrl = null,
     array $buttons = [],
-  ):array {
+  ):?array {
     $linked = self::isLinkableText($title) && self::isHttpUrl($url);
     $headline = $linked ? "[$title]($url)" : self::escapeMarkdown($title);
 
@@ -58,8 +64,8 @@ class DiscordComponentEmbedService {
 
     $linkButtons = [];
     foreach ($buttons as $button){
-      $label = trim($button['label'] ?? '');
-      $buttonUrl = $button['url'] ?? '';
+      $label = trim($button['label']);
+      $buttonUrl = $button['url'];
       if ($label === '' || !self::isHttpUrl($buttonUrl)){
         continue;
       }
@@ -75,29 +81,18 @@ class DiscordComponentEmbedService {
       $components[] = ['type' => 1, 'components' => $linkButtons];
     }
 
-    return [
+    $payload = [
       'component' => [
         'type' => 17,
         'accent_color' => self::ACCENT_COLOR,
         'components' => $components,
       ],
     ];
-  }
 
-  /**
-   * Serialized for an inline <script type="application/json">. "<", ">" and "&" are escaped,
-   * so nothing in the payload can close the script tag early.
-   *
-   * @return string|null Null when the payload is over Discord's size limit, in which case the
-   *                     Open Graph tags are used on their own
-   */
-  public function serialize(array $payload):?string {
-    $json = json_encode(
-      $payload,
-      JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_THROW_ON_ERROR,
-    );
+    // Measured with the flags Blade's @json directive encodes with, as that is the form Discord receives
+    $encoded = json_encode($payload, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_THROW_ON_ERROR);
 
-    return strlen($json) <= self::MAX_BYTES ? $json : null;
+    return strlen($encoded) <= self::MAX_BYTES ? $payload : null;
   }
 
   /**
