@@ -94,6 +94,8 @@ class ReadOnlyDeployWindowTest extends TestCase {
     return [
       'profile update' => ['patch', '/profile'],
       'profile delete' => ['delete', '/profile'],
+      'discord account unlink' => ['delete', '/profile/discord-users/1'],
+      'crowdin account unlink' => ['delete', '/profile/crowdin-users/1'],
       'settings' => ['put', '/settings/1'],
       'logout' => ['post', '/logout'],
       'api bot commands' => ['put', '/api/bot-commands'],

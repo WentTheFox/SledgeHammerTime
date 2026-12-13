@@ -34,6 +34,8 @@ enum RouteName: string {
   case LOGOUT = 'logout';
   case OAUTH_REDIRECT = 'oauthRedirect';
   case PROFILE_DESTROY = 'profile.destroy';
+  case PROFILE_CROWDIN_USER_DESTROY = 'profile.crowdin-users.destroy';
+  case PROFILE_DISCORD_USER_DESTROY = 'profile.discord-users.destroy';
   case PROFILE_EDIT = 'profile.edit';
   case PROFILE_UPDATE = 'profile.update';
   case ROOT = 'root';
