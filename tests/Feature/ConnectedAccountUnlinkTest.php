@@ -33,10 +33,14 @@ class ConnectedAccountUnlinkTest extends TestCase {
       $this->markTestSkipped('Login is disabled, the OAuth routes are not registered');
     }
     // Nothing in here may reach the providers. The font CSS is faked because rendering an error page
-    // (404 for another user's account) loads it through the Http client too, and SSR is off so rendering
-    // that page does not try to reach the local SSR server through the Http client either
-    config(['inertia.ssr.enabled' => false]);
-    Http::fake(['https://fonts.googleapis.com/*' => Http::response('')]);
+    // (404 for another user's account) loads it through the Http client too, SSR is off so rendering
+    // that page does not try to reach the local SSR server through the Http client either, and Discord
+    // token revocation on unlink is faked (with test credentials) for the same reason
+    config(['inertia.ssr.enabled' => false, 'services.discord.client_id' => 'test-client-id', 'services.discord.client_secret' => 'test-client-secret']);
+    Http::fake([
+      'https://fonts.googleapis.com/*' => Http::response(''),
+      'https://discord.com/api/oauth2/token/revoke' => Http::response('', 200),
+    ]);
     Http::preventStrayRequests();
   }
 
@@ -44,6 +48,18 @@ class ConnectedAccountUnlinkTest extends TestCase {
     $this->forgetCreatedDiscordUsersSettings();
     Mockery::close();
     parent::tearDown();
+  }
+
+  private function createLinkedDiscordUser(User $user):DiscordUser {
+    $discordUser = $this->createDiscordUser($user);
+    $discordUser->forceFill([
+      'access_token' => 'discord-access-token',
+      'refresh_token' => 'discord-refresh-token',
+      'scopes' => 'identify',
+      'token_expires' => now()->addWeek(),
+    ])->save();
+
+    return $discordUser;
   }
 
   private function createCrowdinUser(?User $user = null):CrowdinUser {
@@ -99,7 +115,7 @@ class ConnectedAccountUnlinkTest extends TestCase {
 
   public function test_a_user_can_unlink_a_discord_account_when_another_one_stays_linked():void {
     $user = $this->createUser();
-    $unlinked = $this->createDiscordUser($user);
+    $unlinked = $this->createLinkedDiscordUser($user);
     $unlinked->settings()->create(['setting' => SettingNames::FORMAT->value, 'value' => 'default']);
     $staying = $this->createDiscordUser($user);
 
@@ -109,20 +125,50 @@ class ConnectedAccountUnlinkTest extends TestCase {
 
     $unlinked->refresh();
     $this->assertNull($unlinked->user_id, 'The account is unlinked');
+    $this->assertNull($unlinked->access_token, 'Its OAuth tokens are cleared');
+    $this->assertNull($unlinked->refresh_token);
+    $this->assertNull($unlinked->scopes);
+    $this->assertNull($unlinked->token_expires);
     $this->assertSame(1, $unlinked->settings()->count(), 'Its settings are kept with the account');
     $this->assertSame($user->id, $staying->refresh()->user_id);
     $this->assertAuthenticatedAs($user);
+    Http::assertSent(fn($request) => $request->url() === 'https://discord.com/api/oauth2/token/revoke'
+      && $request['token'] === 'discord-refresh-token'
+      && $request['token_type_hint'] === 'refresh_token'
+      && $request['client_id'] === 'test-client-id'
+      && $request['client_secret'] === 'test-client-secret');
+  }
+
+  public function test_unlinking_a_discord_account_still_works_when_revoking_its_token_fails():void {
+    Http::fake(['https://discord.com/api/oauth2/token/revoke' => fn() => throw new \Illuminate\Http\Client\ConnectionException('refused')]);
+    $user = $this->createUser();
+    $unlinked = $this->createLinkedDiscordUser($user);
+    $this->createDiscordUser($user);
+
+    $this->actingAs($user)
+      ->delete("/profile/discord-users/{$unlinked->id}")
+      ->assertRedirect(route('profile.edit', ['locale' => 'en']));
+
+    $unlinked->refresh();
+    $this->assertNull($unlinked->user_id, 'The account is unlinked even though revocation could not reach Discord');
+    $this->assertNull($unlinked->refresh_token, 'The token is still cleared locally');
   }
 
   public function test_the_only_discord_account_can_not_be_unlinked():void {
     $user = $this->createUser();
-    $only = $this->createDiscordUser($user);
+    $only = $this->createLinkedDiscordUser($user);
 
     $this->actingAs($user)
       ->delete("/profile/discord-users/{$only->id}")
       ->assertForbidden();
 
-    $this->assertSame($user->id, $only->refresh()->user_id, 'The login account stays linked');
+    $only->refresh();
+    $this->assertSame($user->id, $only->user_id, 'The login account stays linked');
+    $this->assertSame('discord-refresh-token', $only->refresh_token, 'And its token is not revoked or cleared');
+    $this->assertFalse(
+      Http::recorded()->contains(fn($pair) => str_contains($pair[0]->url(), 'discord.com/api/oauth2/token/revoke')),
+      'No revocation is attempted',
+    );
   }
 
   public function test_a_user_can_not_unlink_another_users_discord_account():void {
@@ -156,6 +202,12 @@ class ConnectedAccountUnlinkTest extends TestCase {
   public function test_a_user_can_unlink_their_only_crowdin_account_and_its_overrides_are_kept():void {
     $user = $this->createUser();
     $crowdinUser = $this->createCrowdinUser($user);
+    $crowdinUser->forceFill([
+      'access_token' => 'crowdin-access-token',
+      'refresh_token' => 'crowdin-refresh-token',
+      'scopes' => 'project.status',
+      'token_expires' => now()->addDay(),
+    ])->save();
     TranslationCreditOverride::create([
       'crowdin_user_id' => $crowdinUser->id,
       'language_code' => 'de',
@@ -169,6 +221,10 @@ class ConnectedAccountUnlinkTest extends TestCase {
 
     $crowdinUser->refresh();
     $this->assertNull($crowdinUser->user_id, 'The account is unlinked');
+    $this->assertNull($crowdinUser->access_token, 'Its OAuth tokens are cleared');
+    $this->assertNull($crowdinUser->refresh_token);
+    $this->assertNull($crowdinUser->scopes);
+    $this->assertNull($crowdinUser->token_expires);
     $this->assertSame(1, $crowdinUser->creditOverrides()->count(), 'Its credit overrides are kept with the account');
   }
 

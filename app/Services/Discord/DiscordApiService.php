@@ -19,6 +19,22 @@ class DiscordApiService {
       ]);
   }
 
+  /**
+   * Revokes one of the app's OAuth tokens for a Discord account with Discord, so the grant goes away on
+   * Discord's side too and not only in our database. Callers treat this as best effort: a network failure
+   * here must not block unlinking or deleting the local account, whose token is cleared either way.
+   */
+  public function revokeOAuthToken(string $token, string $tokenTypeHint):void {
+    Http::asForm()
+      ->timeout(5)
+      ->post('https://discord.com/api/oauth2/token/revoke', [
+        'client_id' => config('services.discord.client_id'),
+        'client_secret' => config('services.discord.client_secret'),
+        'token' => $token,
+        'token_type_hint' => $tokenTypeHint,
+      ]);
+  }
+
   public function getUser(string $id):GetUserResponse {
     $response = $this->createPendingRequest()->get(sprintf('/users/%s', $id));
 
