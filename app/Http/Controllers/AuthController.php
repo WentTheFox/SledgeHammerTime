@@ -17,9 +17,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Inertia\Inertia;
 use Laravel\Socialite\Contracts\Provider as ProviderContract;
 use Laravel\Socialite\Contracts\User as SocialiteUser;
 use Laravel\Socialite\Facades\Socialite;
+use Laravel\Socialite\Two\InvalidStateException;
 use RuntimeException;
 use SocialiteProviders\Discord\Provider;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,6 +29,13 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 class AuthController extends Controller {
   protected const string LOGIN_LOCALE_SESSION_KEY = 'login_locale';
+
+  /**
+   * Flashed to the profile page when linking an account did not happen, the value says why
+   */
+  public const string ACCOUNT_LINK_ERROR_FLASH_KEY = 'accountLinkError';
+  public const string ACCOUNT_LINK_ERROR_EXPIRED = 'expired';
+  public const string ACCOUNT_LINK_ERROR_LINKED_ELSEWHERE = 'linkedElsewhere';
 
   private static function createRedirectUrl(string $provider):string {
     $baseUrl = config('app.url');
@@ -60,9 +69,45 @@ class AuthController extends Controller {
   private static function createSocialiteDriver(string $provider):ProviderContract {
     /** @var Provider $driver */
     $driver = Socialite::driver($provider);
-    return $driver
-      ->redirectUrl(self::createRedirectUrl($provider))
-      ->stateless();
+    // Not stateless: Socialite puts a random `state` in the session when it sends the visitor to the provider, and only accepts
+    // a callback carrying the same value. Without it, a callback URL with someone else's code could be opened by anyone (a link
+    // or an image is enough), which would log them in as, or link to their account, the provider account that code belongs to.
+    return $driver->redirectUrl(self::createRedirectUrl($provider));
+  }
+
+  /**
+   * The provider's user for this callback, null when the callback was not started by this visitor (no or a different `state`)
+   * or is being opened a second time
+   */
+  private static function getCallbackUser(ProviderContract $driver):?SocialiteUser {
+    try {
+      return $driver->user();
+    } catch (InvalidStateException) {
+      return null;
+    }
+  }
+
+  /**
+   * Back to the profile page with the reason linking did not happen. Straight to the URL locale (en-GB, not en_GB): a redirect to
+   * the app locale gets redirected again, which would use up the flashed reason before the page that shows it is rendered.
+   */
+  private function accountLinkFailed(string $reason, string $locale):RedirectResponse {
+    Inertia::flash(self::ACCOUNT_LINK_ERROR_FLASH_KEY, $reason);
+
+    return redirect()->route('profile.edit', ['locale' => self::toUrlLocale($locale)]);
+  }
+
+  /**
+   * The locale as it appears in URLs, from either form of it (zh_CN and zh both give zh)
+   */
+  private static function toUrlLocale(string $locale):string {
+    $locale = config('languages.locale_route_alias')[$locale] ?? $locale;
+    if (array_key_exists($locale, config('languages.ui_locale_map'))){
+      return $locale;
+    }
+    $urlLocale = array_search($locale, config('languages.ui_locale_map'), true);
+
+    return $urlLocale === false ? $locale : $urlLocale;
   }
 
   public function redirect(OauthProviderRequest $request): \Symfony\Component\HttpFoundation\RedirectResponse {
@@ -86,7 +131,13 @@ class AuthController extends Controller {
   public function callbackGuest(OauthProviderRequest $request):RedirectResponse {
     $validated = $request->validated();
     $driver = self::createSocialiteDriver($validated['provider']);
-    $data = $driver->user();
+    $data = self::getCallbackUser($driver);
+    if ($data === null){
+      // Not a login this visitor started, they can start one from the site
+      $login_locale = session()->pull(self::LOGIN_LOCALE_SESSION_KEY);
+
+      return redirect(RouteServiceProvider::HOME.($login_locale ?? ''));
+    }
     if ($validated['provider'] !== SocialProvider::Discord->value){
       abort(500, "Validated provider {$validated['provider']} does not match expectations");
     }
@@ -125,21 +176,36 @@ class AuthController extends Controller {
 
     $validated = $request->validated();
     $driver = self::createSocialiteDriver($validated['provider']);
-    $data = $driver->user();
+    $data = self::getCallbackUser($driver);
+    $login_locale = session()->pull(self::LOGIN_LOCALE_SESSION_KEY) ?? App::getLocale();
+    if ($data === null){
+      return $this->accountLinkFailed(self::ACCOUNT_LINK_ERROR_EXPIRED, $login_locale);
+    }
+
     switch ($validated['provider']){
       case SocialProvider::Discord->value:
+        // An account linked to another HammerTime user stays there: moving it would take it away from that user without asking
+        if (self::isLinkedToAnotherUser(DiscordUser::find($data->getId()), $user)){
+          return $this->accountLinkFailed(self::ACCOUNT_LINK_ERROR_LINKED_ELSEWHERE, $login_locale);
+        }
         $discord_user = $this->updateOrCreateDiscordUser($data);
         $discord_user->update(['user_id' => $user->id]);
       break;
       case SocialProvider::Crowdin->value:
+        if (self::isLinkedToAnotherUser(CrowdinUser::find($data->getId()), $user)){
+          return $this->accountLinkFailed(self::ACCOUNT_LINK_ERROR_LINKED_ELSEWHERE, $login_locale);
+        }
         $this->updateOrCreateCrowdinUser($data, $user);
       break;
       default:
         abort(500, "Validated provider {$validated['provider']} does not match expectations");
     }
-    $login_locale = session()->pull(self::LOGIN_LOCALE_SESSION_KEY) ?? App::getLocale();
 
-    return redirect()->route('profile.edit', ['locale' => $login_locale]);
+    return redirect()->route('profile.edit', ['locale' => self::toUrlLocale($login_locale)]);
+  }
+
+  private static function isLinkedToAnotherUser(DiscordUser|CrowdinUser|null $account, User $user):bool {
+    return $account !== null && $account->user_id !== null && $account->user_id !== $user->id;
   }
 
   protected function updateOrCreateDiscordUser(SocialiteUser $data): DiscordUser {
