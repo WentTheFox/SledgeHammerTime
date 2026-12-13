@@ -66,6 +66,38 @@
   <meta property="og:locale" content="{{ App::getLocale() }}">
   <meta property="og:site_name" content="HammerTime">
 
+  @if(!empty($routeName))
+    @php
+      $componentEmbedService = new App\Services\DiscordComponentEmbedService();
+      $componentEmbedButtons = [
+        ['label' => __('addApp.guild.title'), 'url' => url('/add-bot/guild')],
+        ['label' => __('addApp.user.title'), 'url' => url('/add-bot/user')],
+      ];
+      if (!empty(config('services.discord.invite_url'))){
+        $componentEmbedButtons[] = ['label' => __('global.maintenanceMode.supportServerButton'), 'url' => url('/discord')];
+      }
+      try {
+        $componentEmbed = $componentEmbedService->serialize($componentEmbedService->build(
+          siteName: parse_url(config('app.url'), PHP_URL_HOST) ?: $appName,
+          title: $appName,
+          description: __('global.seoDescription'),
+          url: url()->current(),
+          imageUrl: config('app.url').'/logos/social.png',
+          buttons: $componentEmbedButtons,
+        ));
+      } catch (Throwable $e) {
+        $componentEmbed = null;
+        \Illuminate\Support\Facades\Log::warning('Failed to build the Discord component embed', [
+          'error' => $e,
+        ]);
+      }
+    @endphp
+    @if($componentEmbed !== null)
+      {{-- Discord Component Embed (Components V2 link preview), the Open Graph tags above are the fallback --}}
+      <script id="discord:component-embed" type="application/json">{!! $componentEmbed !!}</script>
+    @endif
+  @endif
+
   {{-- Fonts --}}
   @googlefonts
   {{-- FontAwesome styles are critical to avoid "large icon" FOUC, so inline them --}}
