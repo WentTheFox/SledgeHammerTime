@@ -1,4 +1,4 @@
-import { faChartColumn, faHammer, faPlug, faRobot, faUserGear } from '@fortawesome/free-solid-svg-icons';
+import { faChartColumn, faHammer, faHouse, faPlug, faRobot, faUserGear } from '@fortawesome/free-solid-svg-icons';
 import { describe, expect, it } from 'vitest';
 import { PageName, pageIcons } from './pages';
 
@@ -16,6 +16,7 @@ describe('pageIcons', () => {
   });
 
   it('maps the pages the way the navigation always has', () => {
+    expect(pageIcons[PageName.Home]).toBe(faHouse);
     expect(pageIcons[PageName.BotInfo]).toBe(faRobot);
     expect(pageIcons[PageName.Api]).toBe(faPlug);
     expect(pageIcons[PageName.Analytics]).toBe(faChartColumn);
@@ -24,6 +25,6 @@ describe('pageIcons', () => {
   });
 
   it('names pages by their route, which is what the menu compares with the current one', () => {
-    expect(Object.values(PageName)).toEqual(['botInfo', 'api', 'analytics', 'settings', 'profile.edit']);
+    expect(Object.values(PageName)).toEqual(['home', 'botInfo', 'api', 'analytics', 'settings', 'profile.edit']);
   });
 });
