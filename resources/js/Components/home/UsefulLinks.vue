@@ -7,6 +7,7 @@ import discordTimestampGeneratorComDark
   from '@img/screenshots/dark/discordtimestampgeneratorcom.png';
 import discordTimestampOrgDark from '@img/screenshots/dark/discordtimestamporg.png';
 import discordTimestampsComDark from '@img/screenshots/dark/discordtimestampscom.png';
+import messageStyleDark from '@img/screenshots/dark/messagestyle-app-tools-timestamps.png';
 import usefulLinksOldsiteDark from '@img/screenshots/dark/oldhammertimecyou.png';
 import r3vfiDark from '@img/screenshots/dark/r3vfi-discord-timestamps.png';
 import usefulLinksTextcolorDark
@@ -21,6 +22,7 @@ import discordTimestampGeneratorComLight
   from '@img/screenshots/light/discordtimestampgeneratorcom.png';
 import discordTimestampOrgLight from '@img/screenshots/light/discordtimestamporg.png';
 import discordTimestampsComLight from '@img/screenshots/light/discordtimestampscom.png';
+import messageStyleLight from '@img/screenshots/light/messagestyle-app-tools-timestamps.png';
 import usefulLinksOldsiteLight from '@img/screenshots/light/oldhammertimecyou.png';
 import r3vfiLight from '@img/screenshots/light/r3vfi-discord-timestamps.png';
 import usefulLinksTextcolorLight
@@ -165,6 +167,13 @@ const currentLanguage = inject(currentLanguageInject);
       href="https://discord-timestamp.org/"
       :image="discordTimestampOrgLight"
       :dark-image="discordTimestampOrgDark"
+      :allow-referrer="true"
+      :small-size="true"
+    />
+    <UsefulLinkItem
+      href="https://message.style/app/tools/timestamps"
+      :image="messageStyleLight"
+      :dark-image="messageStyleDark"
       :allow-referrer="true"
       :small-size="true"
     />
