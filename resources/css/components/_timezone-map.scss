@@ -1,0 +1,105 @@
+@use "../design";
+@use "sass:map";
+
+.timezone-map {
+  width: 100%;
+
+  .timezone-map-placeholder {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: map.get(design.$spacing, 2);
+    aspect-ratio: 2.3 / 1;
+    border: 1px solid design.app-color('input-field-border-color');
+    border-radius: design.app-value('input-field-border-radius');
+  }
+
+  .timezone-map-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid design.app-color('input-field-border-color');
+    border-radius: design.app-value('input-field-border-radius');
+    background-color: design.app-color('input-field-bg');
+  }
+
+  .timezone-map-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    // The map handles its own dragging and pinching
+    touch-action: none;
+    user-select: none;
+    cursor: pointer;
+
+    &.zoomed {
+      cursor: grab;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+  }
+
+  .timezone-map-zone {
+    fill: design.app-color('badge-muted-bg');
+    stroke: design.app-color('input-field-bg');
+    stroke-linejoin: round;
+    transition: fill .1s ease-out;
+
+    &.same-offset {
+      fill: design.app-color('badge-blue-bg');
+    }
+
+    &.hovered {
+      fill: design.app-color('badge-blue-color');
+    }
+
+    &.selected {
+      fill: design.app-color('button-primary-bg');
+    }
+
+    &.unavailable {
+      cursor: not-allowed;
+      opacity: .5;
+    }
+  }
+
+  .timezone-map-zone-outline {
+    fill: none;
+    stroke: design.app-color('button-primary-color');
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  .timezone-map-controls {
+    position: absolute;
+    right: map.get(design.$spacing, 2);
+    bottom: map.get(design.$spacing, 2);
+  }
+
+  .timezone-map-info {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 0 map.get(design.$spacing, 2);
+    min-height: 1.5em;
+    margin-top: map.get(design.$spacing, 1);
+
+    strong {
+      font-weight: bold;
+    }
+  }
+
+  .timezone-map-attribution {
+    color: design.app-color('muted-text');
+    font-size: .75em;
+    margin-top: map.get(design.$spacing, 1);
+  }
+
+  .timezone-map-hint,
+  .timezone-map-unavailable {
+    color: design.app-color('muted-text');
+    font-size: .875em;
+  }
+}
