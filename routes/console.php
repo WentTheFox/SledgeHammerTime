@@ -19,6 +19,8 @@ use App\Console\Commands\UpdateBotCommandTotalExecutions;
 use App\Console\Commands\UpdateDiscordBotListCommands;
 use App\Console\Commands\UpdateDiscordBotListStatistics;
 use App\Console\Commands\UpdateTopGgStatistics;
+use App\Services\ApiKeys\ApiKeyService;
+use App\Support\ReadOnlyMode;
 
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
 
@@ -37,3 +39,8 @@ Schedule::command(UpdateBotCommandOptionTotalUses::class)->hourly();
 Schedule::command(CalculateTelemetryUsage::class)->hourly();
 Schedule::command(CompressPageViews::class)->daily();
 Schedule::command(CompressWebhookDeliveries::class)->daily();
+// Expired API keys are deleted a while after they expired; until then they are listed as expired and can be rotated.
+// A delete, so not while the deploy window rejects writes.
+Schedule::command('sanctum:prune-expired', ['--hours' => ApiKeyService::EXPIRED_KEY_RETENTION_HOURS])
+  ->daily()
+  ->skip(fn() => ReadOnlyMode::isActive());

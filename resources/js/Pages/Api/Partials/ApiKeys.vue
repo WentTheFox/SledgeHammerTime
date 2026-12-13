@@ -17,6 +17,7 @@ import HtFormSubmitButton from '@/Reusable/HtFormSubmitButton.vue';
 import HtInput from '@/Reusable/HtInput.vue';
 import { faArrowsRotate, faPlus, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
+import { countActiveApiKeys, isApiKeyExpired } from '@/utils/api-keys';
 import { useForm, usePage } from '@inertiajs/vue3';
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 
@@ -106,7 +107,7 @@ const accountName = (discordUserId: string) => discordUsersIndex.value[discordUs
 // A plain UTC date, so what the server rendered is exactly what the browser shows
 const formatDate = (iso: string) => iso.slice(0, 10);
 
-const isExpired = (key: ApiKeyInfo) => key.expiresAt !== null && new Date(key.expiresAt).getTime() <= Date.now();
+const isExpired = (key: ApiKeyInfo) => isApiKeyExpired(key);
 
 const actionForm = useForm({});
 const confirming = ref<{ id: string; action: 'rotate' | 'revoke' } | null>(null);
@@ -125,7 +126,9 @@ const runAction = (key: ApiKeyInfo, action: 'rotate' | 'revoke') => {
   }
 };
 
-const canCreate = computed(() => props.discordUsers.length > 0 && props.apiKeys.length < props.maxKeys);
+// Expired keys are still listed until the server prunes them, but they do not take up a slot
+const limitReached = computed(() => countActiveApiKeys(props.apiKeys) >= props.maxKeys);
+const canCreate = computed(() => props.discordUsers.length > 0 && !limitReached.value);
 </script>
 
 <template>
@@ -377,7 +380,7 @@ const canCreate = computed(() => props.discordUsers.length > 0 && props.apiKeys.
     </HtAccordion>
 
     <FormMessage
-      v-if="!canCreate && apiKeys.length >= maxKeys"
+      v-if="limitReached"
       type="error"
       :message="$t('profile.apiKeys.limitReached', { max: String(maxKeys) })"
     />
