@@ -2,8 +2,9 @@ use laravel::prelude::*;
 
 use crate::http::handlers::{
     add_bot, analytics, api, api_info, api_keys, auth, bot_info, bot_info_usage, bot_logins, credit_overrides, discord,
-    frontend, local_settings, local_user_infos, localization, not_found, picker, profile, public_files, settings,
-    sitemap, static_pages, status, translation_progress, webhook_delivery_stats, welcome,
+    frontend, local_settings, local_user_infos, localization, not_found, picker, profile, profile_crowdin_users,
+    profile_discord_users, public_files, settings, sitemap, static_pages, status, translation_progress,
+    webhook_delivery_stats, welcome,
 };
 use crate::http::middleware::{redirect_to_detected_language, require_language_in_url};
 
@@ -51,6 +52,14 @@ pub fn routes(route: &mut Router, login_enabled: bool) {
     route.get("/profile", profile::edit);
     route.patch("/profile", profile::update);
     route.delete("/profile", profile::destroy);
+    route.delete(
+        "/profile/discord-users/{discord_user_id}",
+        profile_discord_users::destroy,
+    );
+    route.delete(
+        "/profile/crowdin-users/{crowdin_user_id}",
+        profile_crowdin_users::destroy,
+    );
     route.put(
         "/credit-overrides/{crowdin_user}/{language_code}",
         credit_overrides::upsert,

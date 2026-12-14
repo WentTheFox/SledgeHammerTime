@@ -48,6 +48,8 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'profile.destroy': Record<never, never>;
             'profile.edit': Record<never, never> | { 'language': string | number };
             'profile.update': Record<never, never>;
+            'profile_crowdin_users.destroy': { 'crowdin_user_id': string | number };
+            'profile_discord_users.destroy': { 'discord_user_id': string | number };
             'public_files.favicon': Record<never, never>;
             'public_files.robots': Record<never, never>;
             'settings.edit': Record<never, never> | { 'language': string | number };

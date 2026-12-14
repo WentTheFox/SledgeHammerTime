@@ -8,7 +8,8 @@ use crate::models::{ApiToken, DiscordUser, User};
 
 pub const SCOPES: [&str; 3] = ["timestamps:create", "settings:read", "settings:write"];
 pub const EXPIRY_DAYS: [i32; 3] = [30, 90, 365];
-pub const MAX_KEYS: u64 = 10;
+/// How long an expired key is kept after it expired, so it can still be seen and rotated, before it is pruned
+pub const EXPIRED_KEY_RETENTION_HOURS: i64 = 24 * 30;
 
 /// A key that lets the API server run commands for the bot, which only the console user can have
 pub const ACT_AS_DISCORD_USER: &str = "act-as-discord-user";
@@ -103,6 +104,16 @@ pub async fn rotate(user: &User, token_id: i64) -> laravel::Result<Option<NewKey
     Ok(Some(new_key))
 }
 
+/// Deletes the keys that expired more than the given number of hours ago, and returns how many there were
+pub async fn prune_expired(hours: i64) -> laravel::Result<u64> {
+    let cutoff = laravel::now().timestamp() - (hours * 3600).seconds();
+
+    ApiToken::query()
+        .filter(ApiToken::expires_at.is_not_null() & ApiToken::expires_at.lt(cutoff))
+        .delete()
+        .await
+}
+
 /// What the API server needs to know about a key someone presented, or `None` when it is unknown, expired or revoked
 pub async fn validate(plain_text: &str) -> laravel::Result<Option<Value>> {
     let Some((id, secret)) = ApiToken::parse(plain_text) else {
@@ -128,7 +139,7 @@ pub async fn validate(plain_text: &str) -> laravel::Result<Option<Value>> {
             return Ok(None);
         }
         // The bot only gets to run commands, never to change settings or manage keys
-        json!({ "kind": "service", "discord_user_id": null, "scopes": [SCOPES[0]], "key_id": token.id.to_string() })
+        json!({ "kind": "service", "discord_user_id": null, "user_id": null, "scopes": [SCOPES[0]], "key_id": token.id.to_string() })
     } else {
         let scopes: Vec<&str> = SCOPES.into_iter().filter(|scope| token.can(scope)).collect();
         let Some(discord_user_id) = token.discord_user_id.filter(|_| !scopes.is_empty()) else {
@@ -142,7 +153,13 @@ pub async fn validate(plain_text: &str) -> laravel::Result<Option<Value>> {
         if !still_theirs {
             return Ok(None);
         }
-        json!({ "kind": "user", "discord_user_id": discord_user_id, "scopes": scopes, "key_id": token.id.to_string() })
+        json!({
+            "kind": "user",
+            "discord_user_id": discord_user_id,
+            "user_id": owner.id.to_string(),
+            "scopes": scopes,
+            "key_id": token.id.to_string(),
+        })
     };
 
     let stale = token

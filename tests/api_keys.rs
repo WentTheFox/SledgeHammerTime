@@ -22,7 +22,6 @@ async fn the_api_page_is_public_and_lists_no_keys_to_guests(app: Application) {
         .assert_inertia()
         .component("Api/IndexComponent")
         .equals("authenticated", false)
-        .equals("maxApiKeys", 10)
         .has("translations.api.heading")
         .has_count("apiKeys", 0);
 }
@@ -87,22 +86,45 @@ async fn guests_cannot_create_keys(app: Application) {
 }
 
 #[laravel::test]
-async fn a_person_has_a_limited_number_of_keys(app: Application) {
+async fn a_person_can_have_more_keys_than_the_former_limit(app: Application) {
     let _social = discord_login();
     let login = app.get("/oauth/callback/discord").await;
 
-    for _ in 0..10 {
+    for _ in 0..11 {
         app.post("/api-keys")
             .json(new_key())
             .with_cookies_from(&login)
             .await
             .assert_redirect();
     }
+
+    assert_eq!(ApiToken::query().count().await.unwrap(), 11);
+}
+
+#[laravel::test]
+async fn expired_keys_can_still_be_rotated_until_they_are_pruned(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
     app.post("/api-keys")
         .json(new_key())
         .with_cookies_from(&login)
         .await
-        .assert_status(422);
+        .assert_redirect();
+    let mut key = ApiToken::query().first().await.unwrap().unwrap();
+    let expires_at = Some(laravel::now().timestamp() - 1.hours());
+    laravel::model::update!(key { expires_at }).await.unwrap();
+
+    app.get("/api")
+        .with_cookies_from(&login)
+        .await
+        .assert_inertia()
+        .has_count("apiKeys", 1);
+    app.post(format!("/api-keys/{}/rotate", key.id))
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect();
+
+    assert_eq!(ApiToken::query().count().await.unwrap(), 1);
 }
 
 #[laravel::test]

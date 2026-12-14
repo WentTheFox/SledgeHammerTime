@@ -16,7 +16,6 @@ defineProps<{
     authenticated: boolean;
     apiKeys: ApiKeyInfo[];
     apiKeyScopes: string[];
-    maxApiKeys: number;
     discordUsers: DiscordUserInfoProps[];
 }>();
 </script>
@@ -27,13 +26,7 @@ defineProps<{
     <Layout>
         <ApiOverview />
 
-        <ApiKeys
-            v-if="authenticated"
-            :api-keys="apiKeys"
-            :scopes="apiKeyScopes"
-            :max-keys="maxApiKeys"
-            :discord-users="discordUsers"
-        />
+        <ApiKeys v-if="authenticated" :api-keys="apiKeys" :scopes="apiKeyScopes" :discord-users="discordUsers" />
         <ApiKeysLogin v-else />
 
         <ApiUsage :api-url="apiUrl" :scopes="apiKeyScopes" />

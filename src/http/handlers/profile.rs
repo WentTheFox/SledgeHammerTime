@@ -1,4 +1,5 @@
 use laravel::auth::Auth;
+use laravel::db;
 use laravel::inertia::{self, props};
 use laravel::model::update;
 use laravel::prelude::*;
@@ -9,7 +10,7 @@ use serde_json::json;
 use laravel::time::Timestamp;
 
 use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
-use crate::models::User;
+use crate::models::{Setting, User};
 use crate::support::{crowdin, locales};
 
 /// Accounts are checked again when the profile is opened an hour after the last time
@@ -41,7 +42,7 @@ pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Respons
     Ok(inertia::render(
         "Profile/IndexComponent",
         props! {
-            translations => translator().namespaces(locale, &["global", "actions", "profile", "timestampPicker"]),
+            translations => translator().namespaces(locale, &["global", "actions", "botInfo", "profile", "timestampPicker"]),
             discordUsers => discord_users,
             crowdinUsers => crowdin_users,
         },
@@ -97,13 +98,22 @@ pub async fn destroy(auth: Auth<User>) -> laravel::Result<Redirect> {
         laravel::abort!(401);
     };
 
-    // The Discord accounts keep their bot settings, so they stay without an owner instead of going with the account
-    for mut discord_user in user.discord_users().get().await? {
-        update!(discord_user { user_id: None::<i64> }).await?;
-    }
-
     auth.logout().await?;
-    user.delete().await?;
+
+    db::transaction(async |_| {
+        // Api keys go with the account through their foreign key. The Discord accounts stay without an owner, the bot keeps using
+        // them, but their settings do not outlive the account they were made for.
+        for mut discord_user in user.discord_users().get().await? {
+            Setting::query()
+                .filter(Setting::discord_user_id.eq(discord_user.id))
+                .delete()
+                .await?;
+            update!(discord_user { user_id: None::<i64> }).await?;
+        }
+
+        user.delete().await
+    })
+    .await?;
 
     Ok(Redirect::to("/"))
 }

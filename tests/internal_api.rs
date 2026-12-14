@@ -62,6 +62,7 @@ async fn without_a_secret_configured_nothing_is_served(app: Application) {
 async fn a_key_is_described_to_the_api_server(app: Application) {
     let _social = discord_login();
     let token = user_key(&app, json!(["settings:read", "timestamps:create"])).await;
+    let owner = User::query().first().await.unwrap().unwrap();
 
     app.post("/internal/keys/validate")
         .header("authorization", SERVICE)
@@ -70,6 +71,7 @@ async fn a_key_is_described_to_the_api_server(app: Application) {
         .assert_ok()
         .assert_json_path("kind", "user")
         .assert_json_path("discord_user_id", 111)
+        .assert_json_path("user_id", owner.id.to_string())
         .assert_json_path("scopes.0", "timestamps:create")
         .assert_json_path("scopes.1", "settings:read");
     assert!(ApiToken::query().first().await.unwrap().unwrap().last_used_at.is_some());
@@ -130,6 +132,7 @@ async fn only_the_console_user_has_a_service_key(app: Application) {
         .await
         .assert_ok()
         .assert_json_path("kind", "service")
+        .assert_json_path("user_id", serde_json::Value::Null)
         .assert_json_path("scopes.0", "timestamps:create");
     app.post("/internal/keys/validate")
         .header("authorization", SERVICE)

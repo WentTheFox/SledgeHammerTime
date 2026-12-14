@@ -4,7 +4,7 @@ use laravel::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use crate::models::{DiscordUser, User};
-use crate::support::api_keys::{self, EXPIRY_DAYS, MAX_KEYS, NewKey, SCOPES};
+use crate::support::api_keys::{self, EXPIRY_DAYS, NewKey, SCOPES};
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize, Enum)]
 pub enum Scope {
@@ -41,9 +41,6 @@ pub async fn store(auth: Auth<User>, Valid(form): Valid<NewApiKey>) -> laravel::
     }
     if form.expires_in_days.is_some_and(|days| !EXPIRY_DAYS.contains(&days)) {
         errors.add("expires_in_days", "Choose one of the offered lifespans.");
-    }
-    if api_keys::list(&user).await?.len() as u64 >= MAX_KEYS {
-        errors.add("name", format!("You can have at most {MAX_KEYS} API keys."));
     }
     if !errors.is_empty() {
         return Err(errors.into());

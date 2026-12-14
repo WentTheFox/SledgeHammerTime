@@ -30,14 +30,13 @@ pub async fn show(auth: Auth<User>, site: Section<Site>, request: Request) -> la
     Ok(inertia::render(
         "Api/IndexComponent",
         props! {
-            translations => translator().namespaces(locale, &["global", "actions", "api", "profile", "timestampPicker"]),
+            translations => translator().namespaces(locale, &["global", "actions", "botInfo", "api", "profile", "timestampPicker"]),
             openApi => public_api_spec::get().await,
             authenticated => user.is_some(),
             apiUrl => site.public_api_url.trim_end_matches('/').to_owned(),
             apiKeys => keys,
             discordUsers => discord_users,
             apiKeyScopes => api_keys::SCOPES,
-            maxApiKeys => api_keys::MAX_KEYS,
         },
     ))
 }

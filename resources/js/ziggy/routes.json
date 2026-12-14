@@ -387,6 +387,22 @@
         "PATCH"
       ]
     },
+    "profile_crowdin_users.destroy": {
+      "uris": [
+        "/profile/crowdin-users/{crowdin_user_id}"
+      ],
+      "methods": [
+        "DELETE"
+      ]
+    },
+    "profile_discord_users.destroy": {
+      "uris": [
+        "/profile/discord-users/{discord_user_id}"
+      ],
+      "methods": [
+        "DELETE"
+      ]
+    },
     "public_files.favicon": {
       "uris": [
         "/favicon.ico"

@@ -1,4 +1,4 @@
-use app::models::{BotCommand, CrowdinUser, TranslationCreditOverride, User};
+use app::models::{ApiToken, BotCommand, CrowdinUser, TranslationCreditOverride, User};
 use app::support::env_file::write_value;
 use laravel::cache;
 use laravel::http::client;
@@ -210,4 +210,35 @@ async fn credit_overrides_are_imported_from_the_language_config(app: Application
     assert!(hidden.hide);
     assert_eq!(TranslationCreditOverride::query().count().await.unwrap(), 2);
     assert_eq!(User::query().filter(User::name.eq("Console")).count().await.unwrap(), 1);
+}
+
+#[laravel::test]
+async fn expired_api_keys_are_pruned_after_the_retention_period(app: Application) {
+    let user = User::factory().create().await.unwrap();
+    let key = async |name: &'static str, expires_in: Option<i64>| {
+        create!(ApiToken {
+            user_id: user.id,
+            name: name,
+            token_hash: ApiToken::hash(name),
+            abilities: json!(["settings:read"]),
+            expires_at: expires_in.map(|hours| laravel::now().timestamp() + (hours * 3600).seconds()),
+        })
+        .await
+        .unwrap()
+    };
+    key("working", None).await;
+    key("recently expired", Some(-24 * 30 + 1)).await;
+    key("long expired", Some(-24 * 30 - 1)).await;
+
+    app.command("api-keys:prune-expired").await.assert_successful();
+
+    let mut names: Vec<String> = ApiToken::query()
+        .get()
+        .await
+        .unwrap()
+        .into_iter()
+        .map(|key| key.name)
+        .collect();
+    names.sort();
+    assert_eq!(names, ["recently expired", "working"]);
 }

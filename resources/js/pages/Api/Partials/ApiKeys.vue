@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { DiscordUserInfoProps } from '@/Components/DiscordUserInfo.vue';
 import FormMessage from '@/Components/FormMessage.vue';
+import { isApiKeyExpired } from '@/utils/api-keys';
 import { route } from '@/utils/route';
 import HtAccordion from '@/Reusable/HtAccordion.vue';
 import HtAccordionItem from '@/Reusable/HtAccordionItem.vue';
@@ -44,7 +45,6 @@ const EXPIRY_DAYS = [30, 90, 365];
 const props = defineProps<{
     apiKeys: ApiKeyInfo[];
     scopes: string[];
-    maxKeys: number;
     discordUsers: DiscordUserInfoProps[];
 }>();
 
@@ -110,7 +110,7 @@ const accountName = (discordUserId: string) => discordUsersIndex.value[discordUs
 // A plain UTC date, so what the server rendered is exactly what the browser shows
 const formatDate = (iso: string) => iso.slice(0, 10);
 
-const isExpired = (key: ApiKeyInfo) => key.expiresAt !== null && new Date(key.expiresAt).getTime() <= Date.now();
+const isExpired = (key: ApiKeyInfo) => isApiKeyExpired(key);
 
 const actionForm = useForm({});
 const confirming = ref<{ id: string; action: 'rotate' | 'revoke' } | null>(null);
@@ -129,7 +129,7 @@ const runAction = (key: ApiKeyInfo, action: 'rotate' | 'revoke') => {
     }
 };
 
-const canCreate = computed(() => props.discordUsers.length > 0 && props.apiKeys.length < props.maxKeys);
+const canCreate = computed(() => props.discordUsers.length > 0);
 </script>
 
 <template>
@@ -319,11 +319,5 @@ const canCreate = computed(() => props.discordUsers.length > 0 && props.apiKeys.
                 </form>
             </HtAccordionItem>
         </HtAccordion>
-
-        <FormMessage
-            v-if="!canCreate && apiKeys.length >= maxKeys"
-            type="error"
-            :message="$t('profile.apiKeys.limitReached', { max: String(maxKeys) })"
-        />
     </HtCard>
 </template>

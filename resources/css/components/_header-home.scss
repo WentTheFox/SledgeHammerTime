@@ -1,0 +1,28 @@
+@use '../design';
+
+.header {
+    // Equal-width sides keep the brand centered whether or not the home button is shown
+    .header-left,
+    .header-right {
+        display: flex;
+        flex: 1 1 0;
+        align-items: center;
+    }
+
+    .header-right {
+        justify-content: flex-end;
+    }
+
+    // On narrow screens only the house icon is shown, so the button doesn't crowd the brand in the middle of the header
+    .header-home-button {
+        @include design.screen-below('md') {
+            .button-text {
+                display: none;
+            }
+
+            .button-icon-start {
+                margin: 0;
+            }
+        }
+    }
+}

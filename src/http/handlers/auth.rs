@@ -1,11 +1,16 @@
 use laravel::auth::Auth;
 use laravel::auth::social::{self, Provider};
-use laravel::inertia::Inertia;
+use laravel::inertia::{self, Inertia};
 use laravel::model::{create, update};
 use laravel::prelude::*;
 
 use crate::models::{CrowdinUser, DiscordUser, User};
 use crate::support::discord::DISCORD_LINK;
+
+/// Flashed to the profile page when linking an account did not happen, the value says why
+const LINK_ERROR: &str = "accountLinkError";
+const LINK_EXPIRED: &str = "expired";
+const LINK_LINKED_ELSEWHERE: &str = "linkedElsewhere";
 
 /// The old login address, which sends people on to Discord
 pub async fn login() -> Redirect {
@@ -25,22 +30,22 @@ pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> l
         laravel::abort!(404);
     }
 
+    let user = auth.user().await?;
     let profile = match social::user(provider).await {
         Ok(profile) => profile,
         Err(social::Error::Denied) => return Ok(Redirect::to("/")),
+        // Not started from this browser, or opened a second time
+        Err(social::Error::InvalidState) if user.is_some() => return link_failed(LINK_EXPIRED),
+        Err(social::Error::InvalidState) => return Ok(Redirect::to("/")),
         Err(error) => return Err(error.into()),
     };
 
-    let discord_user = save_discord_user(&profile).await?;
-
     // Someone who is already logged in is adding another Discord account to theirs
-    if let Some(user) = auth.user().await? {
-        let mut discord_user = discord_user;
-        update!(discord_user { user_id: user.id }).await?;
-
-        return Ok(Redirect::to("/profile"));
+    if let Some(user) = user {
+        return link_discord(&profile, &user).await;
     }
 
+    let discord_user = save_discord_user(&profile).await?;
     let user = user_for(&discord_user).await?;
 
     auth.login(&user).remember(true).await?;
@@ -55,27 +60,22 @@ pub async fn callback_authenticated(Params(provider): Params<Provider>, auth: Au
     };
 
     if provider == Provider::new("discord") {
-        let profile = match social::user(Provider::new(DISCORD_LINK)).await {
-            Ok(profile) => profile,
-            Err(social::Error::Denied) => return Ok(Redirect::to("/profile")),
-            Err(error) => return Err(error.into()),
-        };
-
-        let mut discord_user = save_discord_user(&profile).await?;
-        update!(discord_user { user_id: user.id }).await?;
+        match social::user(Provider::new(DISCORD_LINK)).await {
+            Ok(profile) => link_discord(&profile, &user).await,
+            Err(social::Error::Denied) => Ok(Redirect::to("/profile")),
+            Err(social::Error::InvalidState) => link_failed(LINK_EXPIRED),
+            Err(error) => Err(error.into()),
+        }
     } else if provider == Provider::new("crowdin") {
-        let profile = match social::user(provider).await {
-            Ok(profile) => profile,
-            Err(social::Error::Denied) => return Ok(Redirect::to("/profile")),
-            Err(error) => return Err(error.into()),
-        };
-
-        save_crowdin_user(&profile, &user).await?;
+        match social::user(provider).await {
+            Ok(profile) => link_crowdin(&profile, &user).await,
+            Err(social::Error::Denied) => Ok(Redirect::to("/profile")),
+            Err(social::Error::InvalidState) => link_failed(LINK_EXPIRED),
+            Err(error) => Err(error.into()),
+        }
     } else {
         laravel::abort!(404);
     }
-
-    Ok(Redirect::to("/profile"))
 }
 
 pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redirect> {
@@ -85,11 +85,67 @@ pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redir
     Ok(Redirect::to("/"))
 }
 
-async fn save_discord_user(profile: &social::User) -> laravel::Result<DiscordUser> {
-    let id: i64 = profile
+async fn link_discord(profile: &social::User, user: &User) -> laravel::Result<Redirect> {
+    let id = account_id(profile, "Discord")?;
+    if linked_elsewhere(
+        DiscordUser::first_where(DiscordUser::id.eq(id))
+            .await?
+            .and_then(|account| account.user_id),
+        user,
+    )
+    .await?
+    {
+        return link_failed(LINK_LINKED_ELSEWHERE);
+    }
+
+    let mut discord_user = save_discord_user(profile).await?;
+    update!(discord_user { user_id: user.id }).await?;
+
+    Ok(Redirect::to("/profile"))
+}
+
+async fn link_crowdin(profile: &social::User, user: &User) -> laravel::Result<Redirect> {
+    let id = account_id(profile, "Crowdin")?;
+    if linked_elsewhere(
+        CrowdinUser::first_where(CrowdinUser::id.eq(id))
+            .await?
+            .and_then(|account| account.user_id),
+        user,
+    )
+    .await?
+    {
+        return link_failed(LINK_LINKED_ELSEWHERE);
+    }
+
+    save_crowdin_user(profile, user).await?;
+
+    Ok(Redirect::to("/profile"))
+}
+
+fn link_failed(reason: &str) -> laravel::Result<Redirect> {
+    inertia::flash(LINK_ERROR, reason)?;
+
+    Ok(Redirect::to("/profile"))
+}
+
+/// An account that belongs to another HammerTime account stays there, moving it would take it away from that person. An owner
+/// that no longer exists (accounts were deleted without a foreign key once) does not count: there is nobody left to take it from.
+async fn linked_elsewhere(owner_id: Option<i64>, user: &User) -> laravel::Result<bool> {
+    match owner_id {
+        Some(owner_id) if owner_id != user.id => Ok(User::first_where(User::id.eq(owner_id)).await?.is_some()),
+        _ => Ok(false),
+    }
+}
+
+fn account_id(profile: &social::User, provider: &str) -> laravel::Result<i64> {
+    profile
         .id
         .parse()
-        .map_err(|_| laravel::Error::msg("Discord sent an ID that is not a number"))?;
+        .map_err(|_| laravel::Error::msg(format!("{provider} sent an ID that is not a number")))
+}
+
+async fn save_discord_user(profile: &social::User) -> laravel::Result<DiscordUser> {
+    let id = account_id(profile, "Discord")?;
     let raw = &profile.raw;
 
     DiscordUser::update_or_create(
@@ -124,10 +180,7 @@ pub(super) async fn user_for(discord_user: &DiscordUser) -> laravel::Result<User
 }
 
 async fn save_crowdin_user(profile: &social::User, user: &User) -> laravel::Result<CrowdinUser> {
-    let id: i64 = profile
-        .id
-        .parse()
-        .map_err(|_| laravel::Error::msg("Crowdin sent an ID that is not a number"))?;
+    let id = account_id(profile, "Crowdin")?;
     let username = profile.name.as_deref().unwrap_or_default();
     // Crowdin repeats the username as the full name when the person has not set one
     let full_name = profile.nickname.as_deref().filter(|name| *name != username);

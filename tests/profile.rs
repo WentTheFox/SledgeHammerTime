@@ -1,5 +1,6 @@
-use app::models::{DiscordUser, User};
+use app::models::{ApiToken, CrowdinUser, DiscordUser, Setting, User};
 use laravel::auth::social::{self, Provider};
+use laravel::model::create;
 use laravel::testing::prelude::*;
 use serde_json::json;
 
@@ -83,4 +84,164 @@ async fn deleting_the_account_keeps_the_discord_account(app: Application) {
         .with_cookies_from(&deleted)
         .await
         .assert_ok();
+}
+
+fn second_discord_account() -> social::SocialFake {
+    social::fake().with(
+        Provider::new("discord-auth"),
+        social::User::fake("222").raw(json!({ "username": "kit", "discriminator": "0" })),
+    )
+}
+
+#[laravel::test]
+async fn deleting_the_account_removes_its_api_keys_and_the_settings_of_its_discord_accounts(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    let user = User::query().first().await.unwrap().unwrap();
+    create!(Setting {
+        setting: "format",
+        value: json!("R"),
+        discord_user_id: 111_i64
+    })
+    .await
+    .unwrap();
+    create!(ApiToken {
+        user_id: user.id,
+        name: "CI",
+        token_hash: ApiToken::hash("secret"),
+        abilities: json!([])
+    })
+    .await
+    .unwrap();
+
+    app.delete("/profile")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/");
+
+    assert_eq!(ApiToken::query().count().await.unwrap(), 0);
+    assert_eq!(Setting::query().count().await.unwrap(), 0);
+    assert_eq!(DiscordUser::query().count().await.unwrap(), 1);
+}
+
+#[laravel::test]
+async fn a_discord_account_can_be_unlinked_while_another_stays(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+    let _second = second_discord_account();
+    app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
+    create!(Setting {
+        setting: "format",
+        value: json!("R"),
+        discord_user_id: 222_i64
+    })
+    .await
+    .unwrap();
+
+    app.delete("/profile/discord-users/222")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    let unlinked = DiscordUser::first_where(DiscordUser::id.eq(222))
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(unlinked.user_id, None);
+    assert_eq!(Setting::query().count().await.unwrap(), 1);
+    let staying = DiscordUser::first_where(DiscordUser::id.eq(111))
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(staying.user_id.is_some());
+}
+
+#[laravel::test]
+async fn the_only_discord_account_cannot_be_unlinked(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+
+    app.delete("/profile/discord-users/111")
+        .with_cookies_from(&login)
+        .await
+        .assert_status(403);
+
+    let account = DiscordUser::query().first().await.unwrap().unwrap();
+    assert!(account.user_id.is_some());
+}
+
+#[laravel::test]
+async fn accounts_of_other_people_and_guests_cannot_be_unlinked(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    let someone = User::factory().create().await.unwrap();
+    create!(DiscordUser {
+        id: 333_i64,
+        name: "other",
+        discriminator: "0",
+        user_id: Some(someone.id)
+    })
+    .await
+    .unwrap();
+    create!(CrowdinUser {
+        id: 444_i64,
+        username: "translator",
+        user_id: Some(someone.id)
+    })
+    .await
+    .unwrap();
+
+    app.delete("/profile/discord-users/333")
+        .with_cookies_from(&login)
+        .await
+        .assert_status(404);
+    app.delete("/profile/crowdin-users/444")
+        .with_cookies_from(&login)
+        .await
+        .assert_status(404);
+    app.delete("/profile/discord-users/111").await.assert_status(401);
+    app.delete("/profile/crowdin-users/444").await.assert_status(401);
+
+    assert_eq!(
+        DiscordUser::first_where(DiscordUser::id.eq(333))
+            .await
+            .unwrap()
+            .unwrap()
+            .user_id,
+        Some(someone.id)
+    );
+    assert_eq!(
+        CrowdinUser::first_where(CrowdinUser::id.eq(444))
+            .await
+            .unwrap()
+            .unwrap()
+            .user_id,
+        Some(someone.id)
+    );
+}
+
+#[laravel::test]
+async fn a_crowdin_account_can_be_unlinked(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    let user = User::query().first().await.unwrap().unwrap();
+    create!(CrowdinUser {
+        id: 444_i64,
+        username: "translator",
+        user_id: Some(user.id)
+    })
+    .await
+    .unwrap();
+
+    app.delete("/profile/crowdin-users/444")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    let account = CrowdinUser::first_where(CrowdinUser::id.eq(444))
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(account.user_id, None);
 }

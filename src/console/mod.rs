@@ -1,4 +1,5 @@
 mod analytics;
+mod api_keys;
 mod bot_lists;
 mod bot_token;
 mod credits;
@@ -14,6 +15,7 @@ use laravel::config::Section;
 use laravel::schedule::{self, Schedule};
 
 use crate::config::services::{DiscordBotList, TopGg};
+use crate::support::read_only::is_active as read_only_is_active;
 
 #[schedule::tasks]
 fn schedule(schedule: &mut Schedule) {
@@ -22,6 +24,11 @@ fn schedule(schedule: &mut Schedule) {
     schedule.command("telemetry:calculate-usage").hourly();
     schedule.command("analytics:compress-page-views").daily();
     schedule.command("webhooks:compress-deliveries").daily();
+    // A delete, so not while the deploy window rejects writes
+    schedule
+        .command("api-keys:prune-expired")
+        .daily()
+        .skip(async || read_only_is_active());
     // The bot lists only get reports where their tokens are configured, which leaves beta out
     schedule
         .command("botlists:update-top-gg-stats")

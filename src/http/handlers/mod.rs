@@ -24,6 +24,8 @@ pub mod localization;
 pub mod not_found;
 pub mod picker;
 pub mod profile;
+pub mod profile_crowdin_users;
+pub mod profile_discord_users;
 pub mod public_files;
 pub mod settings;
 pub mod sitemap;
