@@ -1,3 +1,5 @@
+use laravel::auth::social::Token;
+use laravel::crypt::Encrypted;
 use laravel::model::{BelongsTo, model};
 use laravel::time::Timestamp;
 
@@ -10,6 +12,8 @@ pub struct CrowdinUser {
     pub full_name: Option<String>,
     pub avatar_url: Option<String>,
     pub user_id: Option<i64>,
+    #[serde(skip)]
+    pub oauth_token: Option<Encrypted<Token>>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 }

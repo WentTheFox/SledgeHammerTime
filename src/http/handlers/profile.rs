@@ -1,4 +1,5 @@
 use laravel::auth::Auth;
+use laravel::auth::social::Token;
 use laravel::db;
 use laravel::inertia::{self, props};
 use laravel::model::update;
@@ -11,7 +12,7 @@ use laravel::time::Timestamp;
 
 use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
 use crate::models::{Setting, User};
-use crate::support::{crowdin, locales};
+use crate::support::{crowdin, discord, locales};
 
 /// Accounts are checked again when the profile is opened an hour after the last time
 fn stale(updated_at: &Timestamp) -> bool {
@@ -98,17 +99,28 @@ pub async fn destroy(auth: Auth<User>) -> laravel::Result<Redirect> {
         laravel::abort!(401);
     };
 
+    let discord_users = user.discord_users().get().await?;
+    for discord_user in &discord_users {
+        if let Some(token) = &discord_user.oauth_token {
+            discord::revoke_token(token).await;
+        }
+    }
+
     auth.logout().await?;
 
     db::transaction(async |_| {
         // Api keys go with the account through their foreign key. The Discord accounts stay without an owner, the bot keeps using
-        // them, but their settings do not outlive the account they were made for.
-        for mut discord_user in user.discord_users().get().await? {
+        // them, but their settings and tokens do not outlive the account they were made for.
+        for mut discord_user in discord_users {
             Setting::query()
                 .filter(Setting::discord_user_id.eq(discord_user.id))
                 .delete()
                 .await?;
-            update!(discord_user { user_id: None::<i64> }).await?;
+            update!(discord_user {
+                user_id: None::<i64>,
+                oauth_token: None::<Token>
+            })
+            .await?;
         }
 
         user.delete().await

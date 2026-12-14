@@ -21,6 +21,10 @@ pub struct Site {
     #[env("DISCORD_CLIENT_ID")]
     pub discord_client_id: Option<String>,
 
+    /// Needed to revoke the tokens of Discord accounts that are unlinked
+    #[env("DISCORD_CLIENT_SECRET")]
+    pub discord_client_secret: Option<String>,
+
     /// The commit the image was built from; the first seven characters are what the deploy checks compare
     #[env("GIT_COMMIT_HASH", default = "dev")]
     pub build: String,

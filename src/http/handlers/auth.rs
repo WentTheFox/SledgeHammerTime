@@ -155,6 +155,7 @@ async fn save_discord_user(profile: &social::User) -> laravel::Result<DiscordUse
             discriminator: raw["discriminator"].as_str().unwrap_or("0"),
             display_name: raw["global_name"].as_str(),
             avatar: raw["avatar"].as_str(),
+            oauth_token: profile.token.clone(),
             ..
         }),
     )
@@ -191,6 +192,7 @@ async fn save_crowdin_user(profile: &social::User, user: &User) -> laravel::Resu
             username,
             full_name,
             avatar_url: profile.avatar.as_deref(),
+            oauth_token: profile.token.clone(),
             user_id: user.id,
             ..
         }),

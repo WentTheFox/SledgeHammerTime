@@ -1,4 +1,5 @@
 use laravel::auth::Auth;
+use laravel::auth::social::Token;
 use laravel::model::update;
 use laravel::prelude::*;
 
@@ -19,7 +20,11 @@ pub async fn destroy(auth: Auth<User>, Params(crowdin_user_id): Params<i64>) -> 
         laravel::abort!(404);
     };
 
-    update!(crowdin_user { user_id: None::<i64> }).await?;
+    update!(crowdin_user {
+        user_id: None::<i64>,
+        oauth_token: None::<Token>
+    })
+    .await?;
 
     Ok(Redirect::to("/profile"))
 }

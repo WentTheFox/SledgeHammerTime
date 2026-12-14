@@ -1,5 +1,6 @@
 use app::models::{ApiToken, CrowdinUser, DiscordUser, Setting, User};
 use laravel::auth::social::{self, Provider};
+use laravel::http::client;
 use laravel::model::create;
 use laravel::testing::prelude::*;
 use serde_json::json;
@@ -244,4 +245,116 @@ async fn a_crowdin_account_can_be_unlinked(app: Application) {
         .unwrap()
         .unwrap();
     assert_eq!(account.user_id, None);
+}
+
+fn with_discord_credentials() -> Application {
+    app::testing::configure()
+        .with_envs([
+            ("DISCORD_CLIENT_ID", "client-id"),
+            ("DISCORD_CLIENT_SECRET", "client-secret"),
+        ])
+        .create()
+}
+
+#[laravel::test]
+async fn the_token_an_account_was_linked_with_is_kept(app: Application) {
+    let _social = discord_login();
+    app.get("/oauth/callback/discord").await;
+
+    let account = DiscordUser::query().first().await.unwrap().unwrap();
+    assert!(account.oauth_token.is_some());
+}
+
+#[laravel::test(app = with_discord_credentials)]
+async fn unlinking_a_discord_account_revokes_its_token_with_discord(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+    let _second = second_discord_account();
+    app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
+    let linked = DiscordUser::first_where(DiscordUser::id.eq(222))
+        .await
+        .unwrap()
+        .unwrap();
+    let token = linked.oauth_token.as_ref().expect("the token was kept").clone();
+    let http = client::fake().with("discord.com/api/oauth2/token/revoke", json!({}));
+
+    app.delete("/profile/discord-users/222")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    let (value, hint) = match &token.refresh {
+        Some(refresh) => (refresh.clone(), "refresh_token"),
+        None => (token.access.clone(), "access_token"),
+    };
+    http.assert_sent(|request| {
+        let sent = request.data();
+        sent["token"] == value.as_str()
+            && sent["token_type_hint"] == hint
+            && sent["client_id"] == "client-id"
+            && sent["client_secret"] == "client-secret"
+    });
+    let unlinked = DiscordUser::first_where(DiscordUser::id.eq(222))
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(unlinked.user_id, None);
+    assert!(unlinked.oauth_token.is_none());
+}
+
+#[laravel::test(app = with_discord_credentials)]
+async fn deleting_the_account_revokes_the_tokens_of_its_discord_accounts(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    let http = client::fake().with("discord.com/api/oauth2/token/revoke", json!({}));
+
+    app.delete("/profile")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/");
+
+    http.assert_sent(|request| request.url().contains("oauth2/token/revoke"));
+    let account = DiscordUser::query().first().await.unwrap().unwrap();
+    assert_eq!(account.user_id, None);
+    assert!(account.oauth_token.is_none());
+}
+
+#[laravel::test(app = with_discord_credentials)]
+async fn a_failed_revocation_does_not_block_unlinking(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+    let _second = second_discord_account();
+    app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
+    let _http = client::fake().with("discord.com/api/oauth2/token/revoke", client::response().status(500));
+
+    app.delete("/profile/discord-users/222")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    let unlinked = DiscordUser::first_where(DiscordUser::id.eq(222))
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(unlinked.user_id, None);
+    assert!(unlinked.oauth_token.is_none());
+}
+
+#[laravel::test]
+async fn without_client_credentials_nothing_is_sent_to_discord(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+    let _second = second_discord_account();
+    app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
+    let http = client::fake();
+
+    app.delete("/profile/discord-users/222")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    http.assert_nothing_sent();
 }

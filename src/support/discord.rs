@@ -1,4 +1,4 @@
-use laravel::auth::social::{self, Driver, Email, Profile, Tokens};
+use laravel::auth::social::{self, Driver, Email, Profile, Token, Tokens};
 use laravel::http::client;
 use serde_json::Value;
 
@@ -113,4 +113,35 @@ pub async fn refresh_user_info(id: i64) -> laravel::Result<crate::models::Discor
         .await?;
 
     Ok(account)
+}
+
+/// Tells Discord to forget a token of ours, so the grant goes away on its side too and not only in our database. Best effort: a failed
+/// or impossible revocation (no client credentials configured, Discord unreachable) must not block unlinking or deleting an account.
+pub async fn revoke_token(token: &Token) {
+    use crate::config::site::Site;
+    use laravel::prelude::*;
+
+    let config = laravel::config();
+    let site = config.section::<Site>();
+    let (Some(client_id), Some(client_secret)) = (&site.discord_client_id, &site.discord_client_secret) else {
+        return;
+    };
+    let (value, hint) = match &token.refresh {
+        Some(refresh) => (refresh.as_str(), "refresh_token"),
+        None => (token.access.as_str(), "access_token"),
+    };
+
+    let result = client::post("https://discord.com/api/oauth2/token/revoke")
+        .timeout(5.seconds())
+        .form([
+            ("client_id", client_id.as_str()),
+            ("client_secret", client_secret.as_str()),
+            ("token", value),
+            ("token_type_hint", hint),
+        ])
+        .ensure_successful()
+        .await;
+    if let Err(error) = result {
+        tracing::warn!(%error, "Discord did not revoke a token");
+    }
 }
