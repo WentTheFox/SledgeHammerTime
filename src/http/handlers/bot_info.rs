@@ -18,7 +18,7 @@ pub async fn show(site: Section<Site>, request: Request) -> laravel::Result<Page
     Ok(inertia::render(
         "BotInfo/IndexComponent",
         props! {
-            translations => translator().namespaces(locale, &["global", "botInfo", "timestampPicker", "addApp"]),
+            translations => translator().namespaces(locale, &["global", "actions", "botInfo", "timestampPicker", "addApp"]),
             discordAppId => site.discord_client_id.clone(),
             commands => commands().await?,
             commandTranslations => command_translations(locale).await?,

@@ -9,6 +9,12 @@ use crate::http::middleware::{
 use crate::models::User;
 use crate::routes;
 use crate::support::discord::{Crowdin, DISCORD_LINK, Discord};
+use crate::support::social_preview;
+use laravel::view::minijinja::Value;
+
+fn to_json(page: &Value) -> serde_json::Value {
+    serde_json::to_value(page).unwrap_or_default()
+}
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
@@ -19,6 +25,16 @@ pub fn configure() -> ApplicationBuilder {
             // The same Discord application again, with its own redirect URI for people who are already logged in
             app.social().extend(DISCORD_LINK, |_| Discord);
             app.social().extend("crowdin", |_| Crowdin);
+        })
+        .with_views(|views, _| {
+            views.minijinja(|environment| {
+                environment.add_function("social_image_url", |page: Value| {
+                    social_preview::image_url(&to_json(&page))
+                });
+                environment.add_function("discord_component_embed", |page: Value| {
+                    social_preview::component_embed(&to_json(&page))
+                });
+            });
         })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();

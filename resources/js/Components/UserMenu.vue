@@ -32,6 +32,15 @@ const page = usePage();
             <template #content="{ hide }">
                 <nav class="nav">
                     <Link
+                        :href="route(PageName.Home, languageParams())"
+                        :class="['nav-link', { current: page.component === 'Picker' }]"
+                        @click.passive="hide"
+                    >
+                        <PageIcon :page="PageName.Home" :fixed-width="true" />
+                        <span>{{ $t('actions.home') }}</span>
+                    </Link>
+                    <hr class="nav-divider" />
+                    <Link
                         :href="route('bot_info.show', languageParams())"
                         :class="['nav-link', { current: page.component === 'BotInfo/IndexComponent' }]"
                         @click.passive="hide"

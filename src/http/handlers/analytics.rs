@@ -42,7 +42,7 @@ pub async fn show(config: Section<Analytics>, request: Request) -> laravel::Resu
 
     Ok(inertia::render(
         "Analytics/IndexComponent",
-        props! { translations => translator().namespaces(locale, &["global", "analytics", "timestampPicker"]) },
+        props! { translations => translator().namespaces(locale, &["global", "actions", "botInfo", "analytics", "timestampPicker"]) },
     ))
 }
 

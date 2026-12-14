@@ -102,7 +102,7 @@ async fn the_head_describes_the_page_for_search_and_sharing(app: Application) {
         ))
         .assert_see(r#"<meta property="og:locale" content="pt_BR">"#)
         .assert_see(&format!(
-            r#"<meta property="og:image" content="{url}/logos/social.png">"#
+            r#"<meta property="og:image" content="{url}/logos/social.png?v=2">"#
         ))
         .assert_see(r#"<link rel="icon" href="/logos/logo.png">"#)
         .assert_see("Gere indicadores de timestamp para mensagens do Discord");

@@ -23,6 +23,8 @@ import seshFyiDark from '@img/screenshots/dark/seshfyi-timestamp.png';
 import seshFyiLight from '@img/screenshots/light/seshfyi-timestamp.png';
 import timestampToolsDark from '@img/screenshots/dark/timestamptools-tools-discord-timestamp.png';
 import timestampToolsLight from '@img/screenshots/light/timestamptools-tools-discord-timestamp.png';
+import messageStyleDark from '@img/screenshots/dark/messagestyle-app-tools-timestamps.png';
+import messageStyleLight from '@img/screenshots/light/messagestyle-app-tools-timestamps.png';
 import usefulLinksOldsiteDark from '@img/screenshots/dark/oldhammertimecyou.png';
 import usefulLinksOldsiteLight from '@img/screenshots/light/oldhammertimecyou.png';
 import usefulLinksServerDark from '@img/useful-links/dark/server.png';
@@ -154,6 +156,13 @@ const oldSiteUrl = computed(
             href="https://discord-timestamp.org/"
             :image="discordTimestampOrgLight"
             :dark-image="discordTimestampOrgDark"
+            :allow-referrer="true"
+            :small-size="true"
+        />
+        <UsefulLinkItem
+            href="https://message.style/app/tools/timestamps"
+            :image="messageStyleLight"
+            :dark-image="messageStyleDark"
             :allow-referrer="true"
             :small-size="true"
         />

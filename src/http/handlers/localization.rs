@@ -9,6 +9,6 @@ pub async fn show(request: Request) -> Page {
 
     inertia::render(
         "Localization",
-        props! { translations => i18n.namespaces(locale, &["global", "timestampPicker", "profile"]) },
+        props! { translations => i18n.namespaces(locale, &["global", "actions", "botInfo", "timestampPicker", "profile"]) },
     )
 }

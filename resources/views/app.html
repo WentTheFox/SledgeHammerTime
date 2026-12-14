@@ -18,13 +18,19 @@
 
         <meta property="og:title" content="{{ page.props.name }}">
         <meta property="og:description" content="{{ page.props.translations.global.seoDescription }}">
-        <meta property="og:image" content="{{ page.props.appUrl }}/logos/social.png">
+        <meta property="og:image" content="{{ social_image_url(page) }}">
         <meta property="og:type" content="website">
         <meta property="og:url" content="{{ page.props.canonicalUrl }}">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
         <meta property="og:locale" content="{{ page.props.locale }}">
         <meta property="og:site_name" content="{{ page.props.name }}">
+
+        {% set embed = discord_component_embed(page) %}
+        {% if embed %}
+        {# Discord shows this as its link preview, the Open Graph tags above are the fallback. It is escaped so its text cannot close the tag. #}
+        <script type="application/json" id="discord:component-embed">{{ embed|safe }}</script>
+        {% endif %}
 
         {{ vite("resources/js/app.ts", "resources/js/pages/" ~ page.component ~ ".vue") }}
         {{ inertia_head }}

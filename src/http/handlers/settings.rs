@@ -28,7 +28,7 @@ pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Respons
     Ok(inertia::render(
         "Settings/IndexComponent",
         props! {
-            translations => translator().namespaces(locale, &["global", "actions", "botSettings", "timestampPicker"]),
+            translations => translator().namespaces(locale, &["global", "actions", "botInfo", "botSettings", "timestampPicker"]),
             userSettings => user_settings,
             defaultSettings => bot_settings::defaults(),
             formatOptions => bot_settings::TIMESTAMP_FORMATS,

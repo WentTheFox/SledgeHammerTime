@@ -10,7 +10,7 @@ pub async fn legal(request: Request) -> Page {
 
     inertia::render(
         "Legal/IndexComponent",
-        props! { translations => translator().namespaces(locale, &["global", "legal"]) },
+        props! { translations => translator().namespaces(locale, &["global", "actions", "botInfo", "legal"]) },
     )
 }
 
@@ -19,7 +19,7 @@ pub async fn add_bot(request: Request) -> Page {
 
     inertia::render(
         "AddApp/IndexComponent",
-        props! { translations => translator().namespaces(locale, &["global", "addApp", "timestampPicker"]) },
+        props! { translations => translator().namespaces(locale, &["global", "actions", "botInfo", "addApp", "timestampPicker"]) },
     )
 }
 

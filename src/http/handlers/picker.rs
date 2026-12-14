@@ -25,7 +25,7 @@ pub async fn show(request: Request) -> laravel::Result<Page> {
             initialUtcTime => now.format("%H:%M:%S"),
             initialTimestamp => now.timestamp().as_second(),
             faqEntries => faq_entries.iter().map(FaqEntry::for_display).collect::<Vec<_>>(),
-            translations => i18n.namespaces(locale, &["actions", "global", "timestampPicker"]),
+            translations => i18n.namespaces(locale, &["actions", "botInfo", "global", "timestampPicker"]),
         },
     ))
 }

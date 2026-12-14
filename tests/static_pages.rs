@@ -93,3 +93,24 @@ async fn the_design_gallery_is_a_page_in_every_language(app: Application) {
         .assert_inertia()
         .component("Design/IndexComponent");
 }
+
+#[laravel::test(app = app_with_a_discord_client)]
+async fn every_page_carries_the_labels_its_navigation_needs(app: Application) {
+    for uri in [
+        "/en",
+        "/en/legal",
+        "/en/design",
+        "/en/add-bot",
+        "/en/app",
+        "/en/api",
+        "/localization",
+    ] {
+        app.get(uri)
+            .await
+            .assert_ok()
+            .assert_inertia()
+            .equals("translations.actions.home", "Home")
+            .equals("translations.actions.log_in", "Log In")
+            .equals("translations.botInfo.heading", "Discord App");
+    }
+}
