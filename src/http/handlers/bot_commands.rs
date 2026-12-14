@@ -1,6 +1,6 @@
 use std::collections::BTreeMap;
 
-use laravel::model::{create, update};
+use laravel::model::{create, row, update};
 use laravel::prelude::*;
 use laravel::str::Uuid;
 use laravel::validation::InvalidInput;
@@ -200,32 +200,37 @@ async fn save_command(payload: CommandPayload) -> laravel::Result<Value> {
     );
 
     for (order, option) in payload.options.unwrap_or_default().into_iter().enumerate() {
-        let option_row = save_option(&command, option, order as i32, &mut pending).await?;
-        let _ = option_row;
+        save_option(&command, option, order as i32, &mut pending).await?;
     }
 
-    // Translations are written again as a whole, which is far fewer queries than comparing each of them
-    for old in BotCommandTranslation::query()
-        .filter(BotCommandTranslation::command_id.eq(command.id))
-        .get()
-        .await?
-    {
-        old.delete().await?;
-    }
-    for translation in pending {
-        create!(BotCommandTranslation {
-            command_id: command.id,
-            option_id: translation.option_id,
-            choice_id: translation.choice_id,
-            locale: translation.locale,
-            field: translation.field,
-            value: translation.value,
-            ..
-        })
+    replace_translations(command.id, pending).await?;
+
+    Ok(json!({ "id": command.id.to_string(), "name": command.name }))
+}
+
+/// Writes a command's translations again as a whole. There are thousands of them across the languages, so they go in
+/// batches: one query each would take longer than a request is allowed to.
+async fn replace_translations(command_id: i64, pending: Vec<Pending>) -> laravel::Result<()> {
+    BotCommandTranslation::query()
+        .filter(BotCommandTranslation::command_id.eq(command_id))
+        .delete()
+        .await?;
+
+    for batch in pending.chunks(1000) {
+        BotCommandTranslation::insert(batch.iter().map(|translation| {
+            row!(BotCommandTranslation {
+                command_id: command_id,
+                option_id: translation.option_id,
+                choice_id: translation.choice_id,
+                locale: translation.locale.clone(),
+                field: translation.field,
+                value: translation.value.clone(),
+            })
+        }))
         .await?;
     }
 
-    Ok(json!({ "id": command.id.to_string(), "name": command.name }))
+    Ok(())
 }
 
 async fn save_option(
@@ -233,7 +238,7 @@ async fn save_option(
     payload: OptionPayload,
     order: i32,
     pending: &mut Vec<Pending>,
-) -> laravel::Result<BotCommandOption> {
+) -> laravel::Result<()> {
     let existing = BotCommandOption::first_where(
         BotCommandOption::bot_command_id.eq(command.id)
             & BotCommandOption::name.eq(payload.name.as_str())
@@ -341,5 +346,5 @@ async fn save_option(
         }
     }
 
-    Ok(option)
+    Ok(())
 }
