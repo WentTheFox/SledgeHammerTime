@@ -1,5 +1,6 @@
 use app::models::{ApiToken, CrowdinUser, DiscordUser, Setting, User};
 use laravel::auth::social::{self, Provider};
+use laravel::db;
 use laravel::http::client;
 use laravel::model::create;
 use laravel::testing::prelude::*;
@@ -357,4 +358,43 @@ async fn without_client_credentials_nothing_is_sent_to_discord(app: Application)
         .assert_redirect_to("/profile");
 
     http.assert_nothing_sent();
+}
+
+#[laravel::test(app = with_discord_credentials)]
+async fn tokens_the_php_app_stored_are_revoked_and_cleared_too(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+    let _second = second_discord_account();
+    app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
+    db::query!("ALTER TABLE discord_users ADD COLUMN access_token text, ADD COLUMN refresh_token text")
+        .statement()
+        .await
+        .unwrap();
+    let access = laravel::crypt::encrypt_string("legacy-access").unwrap();
+    let refresh = laravel::crypt::encrypt_string("legacy-refresh").unwrap();
+    db::query!("UPDATE discord_users SET access_token = {access}, refresh_token = {refresh} WHERE id = 222")
+        .statement()
+        .await
+        .unwrap();
+    let http = client::fake().with("discord.com/api/oauth2/token/revoke", json!({}));
+
+    app.delete("/profile/discord-users/222")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    http.assert_sent(|request| {
+        request.data()["token"] == "legacy-refresh" && request.data()["token_type_hint"] == "refresh_token"
+    });
+    #[derive(db::FromRow)]
+    struct Left {
+        access_token: Option<String>,
+        refresh_token: Option<String>,
+    }
+    let left = db::query!("SELECT access_token, refresh_token FROM discord_users WHERE id = 222")
+        .select_as::<Left>()
+        .await
+        .unwrap();
+    assert!(left[0].access_token.is_none() && left[0].refresh_token.is_none());
 }

@@ -101,6 +101,7 @@ pub async fn destroy(auth: Auth<User>) -> laravel::Result<Redirect> {
 
     let discord_users = user.discord_users().get().await?;
     for discord_user in &discord_users {
+        discord::revoke_legacy_tokens(discord_user.id).await;
         if let Some(token) = &discord_user.oauth_token {
             discord::revoke_token(token).await;
         }
