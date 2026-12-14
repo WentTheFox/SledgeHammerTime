@@ -2,6 +2,7 @@ use std::collections::BTreeMap;
 use std::time::Duration;
 
 use laravel::cache;
+use laravel::db;
 use laravel::http::client::{self, PendingRequest};
 use laravel::model::create;
 use laravel::prelude::*;
@@ -484,4 +485,14 @@ pub async fn refresh_user_info(id: i64) -> laravel::Result<CrowdinUser> {
         .await?;
 
     Ok(account)
+}
+
+/// Databases that came from the PHP app keep the tokens it stored for a Crowdin account in columns the Rust app never writes. Clears
+/// them when the account is unlinked, as the PHP app does (nothing is revoked with Crowdin). Does nothing without those columns.
+pub async fn clear_legacy_tokens(crowdin_user_id: i64) {
+    let _ = db::query!(
+        "UPDATE crowdin_users SET access_token = NULL, refresh_token = NULL, scopes = NULL, token_expires = NULL WHERE id = {crowdin_user_id}"
+    )
+    .statement()
+    .await;
 }

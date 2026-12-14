@@ -398,3 +398,41 @@ async fn tokens_the_php_app_stored_are_revoked_and_cleared_too(app: Application)
         .unwrap();
     assert!(left[0].access_token.is_none() && left[0].refresh_token.is_none());
 }
+
+#[laravel::test]
+async fn unlinking_a_crowdin_account_clears_the_tokens_the_php_app_stored(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    let owner = DiscordUser::query().first().await.unwrap().unwrap().user_id.unwrap();
+    create!(CrowdinUser {
+        id: 777_i64,
+        username: "translator",
+        user_id: Some(owner)
+    })
+    .await
+    .unwrap();
+    db::query!("ALTER TABLE crowdin_users ADD COLUMN access_token text, ADD COLUMN refresh_token text, ADD COLUMN scopes text, ADD COLUMN token_expires timestamptz")
+        .statement()
+        .await
+        .unwrap();
+    db::query!("UPDATE crowdin_users SET access_token = 'a', refresh_token = 'b', scopes = 'c' WHERE id = 777")
+        .statement()
+        .await
+        .unwrap();
+
+    app.delete("/profile/crowdin-users/777")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    #[derive(db::FromRow)]
+    struct Left {
+        access_token: Option<String>,
+        scopes: Option<String>,
+    }
+    let left = db::query!("SELECT access_token, scopes FROM crowdin_users WHERE id = 777")
+        .select_as::<Left>()
+        .await
+        .unwrap();
+    assert!(left[0].access_token.is_none() && left[0].scopes.is_none());
+}
