@@ -26,41 +26,64 @@ const toFileName = (url) => {
     'https://discordtimestampgenerator.com/',
     'https://discord-timestamp.org/',
     'https://timestamp.dabric.xyz/',
+    'https://message.style/app/tools/timestamps',
   ];
   const viewport = { width: 1920, height: 1080 };
 
   const browser = await chromium.launch();
   let failures = 0;
 
-  // One subfolder per color scheme, sites that support prefers-color-scheme render differently in each
+  // One subfolder per color scheme, sites that support prefers-color-scheme render differently in each.
+  // Both schemes are captured in a single page load: emulateMedia flips prefers-color-scheme live, which
+  // halves the loads (and the chances of a slow site timing out on one of the two passes).
   for (const colorScheme of ['light', 'dark']) {
-    const schemeDir = path.join(outputDir, colorScheme);
-    fs.mkdirSync(schemeDir, { recursive: true });
-    const context = await browser.newContext({ viewport, colorScheme, userAgent: process.env.USER_AGENT });
+    fs.mkdirSync(path.join(outputDir, colorScheme), { recursive: true });
+  }
+  const context = await browser.newContext({ viewport, userAgent: process.env.USER_AGENT });
 
-    for (const url of urls) {
-      const page = await context.newPage();
-      try {
-        await page.goto(url, { waitUntil: 'networkidle', timeout: 30_000 });
-        const file = path.join(schemeDir, toFileName(url));
-        await page.screenshot({
-          path: file,
-          fullPage: false,
-          style:
-            // Hide Web Archive header
-            '#wm-ipp-base{display:none!important}'
-        });
-        console.log(`✔ [${colorScheme}] ${url} -> ${file}`);
-      } catch (e) {
-        failures++;
-        console.error(`✘ [${colorScheme}] ${url}: ${e.message}`);
-      } finally {
-        await page.close();
+  for (const url of urls) {
+    const page = await context.newPage();
+    // web.archive.org is slow and keeps making requests long after the page has loaded, so networkidle may
+    // never settle there: wait for load instead, with a generous timeout
+    const isWebArchive = url.startsWith('https://web.archive.org/');
+    let loadFailed = false;
+    try {
+      await page.goto(url, { waitUntil: isWebArchive ? 'load' : 'networkidle', timeout: isWebArchive ? 120_000 : 30_000 });
+    } catch (e) {
+      loadFailed = true;
+      failures++;
+      console.error(`✘ ${url}: ${e.message}`);
+    }
+
+    if (!loadFailed) {
+      for (const colorScheme of ['light', 'dark']) {
+        try {
+          await page.emulateMedia({ colorScheme });
+          // Let the switched theme's styles and transitions settle before capturing
+          await page.waitForTimeout(500);
+          const file = path.join(outputDir, colorScheme, toFileName(url));
+          await page.screenshot({
+            path: file,
+            fullPage: false,
+            style:
+              // Hide Web Archive header and its donation banner. Its archived pages also fill their side
+              // rails with house ads that render as white boxes in these captures (the ad slots in the
+              // asides), so fade the asides out on archive.org pages: opacity keeps the grid layout the
+              // main column sits in, display:none would collapse it.
+              '#wm-ipp-base{display:none!important}#donato{display:none!important}' + (isWebArchive ? 'aside{opacity:0!important}' : '')
+          });
+          console.log(`✔ [${colorScheme}] ${url} -> ${file}`);
+        } catch (e) {
+          failures++;
+          console.error(`✘ [${colorScheme}] ${url}: ${e.message}`);
+        }
       }
     }
 
-    await context.close();
+    await page.close();
   }
+
+  await context.close();
 
   await browser.close();
   if (failures) process.exit(1);
