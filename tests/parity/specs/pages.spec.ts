@@ -31,7 +31,7 @@ for (const locale of ['hu', 'ar', 'ja']) {
     test.describe(locale, () => {
         for (const [name, path] of Object.entries(pages)) {
             test(name, async ({ pair }) => {
-                test.fail(locale === 'ar', 'KNOWN_DIFFERENCES.md: names of the languages');
+                test.fail(locale === 'ar' && name !== 'add-bot', 'KNOWN_DIFFERENCES.md: names of the languages');
                 await pair.visit(`/${locale}${path}`);
                 await pair.checkpoint(name, { fullPage: true });
             });
