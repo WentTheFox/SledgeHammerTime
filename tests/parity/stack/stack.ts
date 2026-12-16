@@ -71,7 +71,8 @@ export async function prepareImages(needs: Set<string>): Promise<Images> {
                 console.log('building the Rust images from the working tree (PARITY_RUST_TAG pulls published ones instead)');
                 await docker(
                     ['buildx', 'bake', '-f', 'docker/docker-bake.hcl', '--set', '*.platform=linux/amd64', '--load'],
-                    { REGISTRY: 'parity.local', TAGS: 'dev' },
+                    // Without a hash the sidebar has no build label, unlike production's. It is masked, so any value does.
+                    { REGISTRY: 'parity.local', TAGS: 'dev', GIT_COMMIT_HASH: 'parity0', GIT_COMMIT_DATE: '2026-01-01T00:00:00Z' },
                     3_600_000,
                 );
             }
