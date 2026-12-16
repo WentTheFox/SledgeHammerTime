@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "Il campo {attribute} è richiesto.",
+    "integer": "{attribute} deve essere un numero intero.",
+    "url": "Il formato del campo {attribute} non è valido.",
+    "timezone": "{attribute} deve essere una zona valida.",
+    "one_of": "{attribute} selezionato non è valido.",
+    "min_length": "{attribute} deve contenere almeno {min} caratteri.",
+    "max_length": "{attribute} non può contenere più di {max} caratteri.",
+    "min_value": "{attribute} deve essere almeno {min}.",
+    "max_value": "{attribute} non può essere superiore a {max}.",
+    "attributes": {
+      "name": "nome"
+    }
   }
 }

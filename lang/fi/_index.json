@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "Kenttä {attribute} vaaditaan.",
+    "integer": "Kentän {attribute} arvon tulee olla numero.",
+    "url": "Kentän {attribute} arvon tulee olla validi URL-osoite.",
+    "timezone": "Kentän {attribute} arvon tulee olla validi aikavyöhyketunniste.",
+    "one_of": "Kentän {attribute} arvo on virheellinen.",
+    "min_length": "Kentän {attribute} arvon tulee olla vähintään {min} merkkiä.",
+    "max_length": "Kentän {attribute} arvon tulee olla enintään {max} merkkiä pitkä.",
+    "min_value": "Kentän {attribute} arvon tulee olla vähintään {min}.",
+    "max_value": "Kentän arvon {attribute} tulee olla enintään {max}.",
+    "attributes": {
+      "name": "nimi"
+    }
   }
 }

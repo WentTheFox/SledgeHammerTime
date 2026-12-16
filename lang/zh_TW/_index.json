@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} 不能留空。",
+    "integer": "{attribute} 必須是一個整數。",
+    "url": "{attribute} 必須是有效的網址。",
+    "timezone": "{attribute} 必須是一個正確的時區值。",
+    "one_of": "所選擇的 {attribute} 選項無效。",
+    "min_length": "{attribute} 不能小於 {min} 個字元。",
+    "max_length": "{attribute} 不能多於 {max} 個字元。",
+    "min_value": "{attribute} 不能小於 {min}。",
+    "max_value": "{attribute} 不能大於 {max}。",
+    "attributes": {
+      "name": "名稱"
+    }
   }
 }

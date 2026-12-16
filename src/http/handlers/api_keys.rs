@@ -1,6 +1,7 @@
 use laravel::auth::Auth;
 use laravel::inertia;
 use laravel::prelude::*;
+use laravel_rust_i18n::laravel::__;
 use serde::{Deserialize, Serialize};
 
 use crate::models::{DiscordUser, User};
@@ -37,10 +38,13 @@ pub async fn store(auth: Auth<User>, Valid(form): Valid<NewApiKey>) -> laravel::
         .exists()
         .await?;
     if !owns_account {
-        errors.add("discord_user_id", "That Discord account is not linked to you.");
+        errors.add(
+            "discord_user_id",
+            __("validation.custom.discord_account_not_linked", &[]),
+        );
     }
     if form.expires_in_days.is_some_and(|days| !EXPIRY_DAYS.contains(&days)) {
-        errors.add("expires_in_days", "Choose one of the offered lifespans.");
+        errors.add("expires_in_days", __("validation.custom.invalid_lifespan", &[]));
     }
     if !errors.is_empty() {
         return Err(errors.into());

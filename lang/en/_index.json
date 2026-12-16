@@ -680,5 +680,42 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "The {attribute} field is required.",
+    "integer": "The {attribute} field must be an integer.",
+    "url": "The {attribute} field must be a valid URL.",
+    "timezone": "The {attribute} field must be a valid timezone.",
+    "one_of": "The selected {attribute} is invalid.",
+    "min_length": "The {attribute} field must be at least {min} characters.",
+    "max_length": "The {attribute} field must not be greater than {max} characters.",
+    "min_value": "The {attribute} field must be at least {min}.",
+    "max_value": "The {attribute} field must not be greater than {max}.",
+    "min_items": "The {attribute} field must have at least {min, plural, one {# item} other {# items}}.",
+    "custom": {
+      "discord_account_not_linked": "That Discord account is not linked to you.",
+      "invalid_lifespan": "Choose one of the offered lifespans.",
+      "proposal_pending": "A proposal is already pending approval for this translator.",
+      "no_source_override": "No override found for the selected source language.",
+      "avatar_invalid_uri": "The avatar is not a valid provider URI.",
+      "avatar_id_not_numeric": "The {provider} ID must be numeric.",
+      "avatar_not_connected": "The {provider} ID does not match any of your connected accounts.",
+      "avatar_invalid_hash": "The {provider} hash must be a 32-character hexadecimal MD5 string."
+    },
+    "attributes": {
+      "name": "name",
+      "display_name": "display name",
+      "url": "URL",
+      "discord_user_id": "Discord account",
+      "scopes": "scopes",
+      "source_language": "source language",
+      "timezone": "timezone",
+      "format": "format",
+      "columns": "columns",
+      "default_at_hour": "default hour",
+      "default_at12_hour": "default hour",
+      "default_at_minute": "default minute",
+      "default_at_second": "default second"
+    }
   }
 }

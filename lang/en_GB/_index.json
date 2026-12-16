@@ -654,5 +654,14 @@
         }
       }
     }
+  },
+  "validation": {
+    "integer": "The {attribute} must be an integer.",
+    "url": "The {attribute} format is invalid.",
+    "timezone": "The {attribute} must be a valid zone.",
+    "min_length": "The {attribute} must be at least {min} characters.",
+    "max_length": "The {attribute} may not be greater than {max} characters.",
+    "min_value": "The {attribute} must be at least {min}.",
+    "max_value": "The {attribute} may not be greater than {max}."
   }
 }

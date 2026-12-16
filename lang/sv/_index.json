@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} är obligatoriskt.",
+    "integer": "{attribute} måste vara en siffra.",
+    "url": "{attribute} har ett ogiltigt format.",
+    "timezone": "{attribute} måste vara en giltig tidszon.",
+    "one_of": "{attribute} är ogiltigt.",
+    "min_length": "{attribute} måste innehålla minst {min} tecken.",
+    "max_length": "{attribute} får max innehålla {max} tecken.",
+    "min_value": "{attribute} måste vara större än {min}.",
+    "max_value": "{attribute} får inte vara större än {max}.",
+    "attributes": {
+      "name": "namn"
+    }
   }
 }

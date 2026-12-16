@@ -3,6 +3,7 @@ use laravel::http::client;
 use laravel::model::{create, update};
 use laravel::prelude::*;
 use laravel::validation::InvalidInput;
+use laravel_rust_i18n::laravel::__;
 use serde::Deserialize;
 use serde_json::{Value, json};
 
@@ -247,10 +248,7 @@ pub async fn upsert(
             if let Some(pending) = find_proposal(params.crowdin_user, language_code).await? {
                 if pending.rejected_at.is_none() {
                     let mut errors = InvalidInput::new();
-                    errors.add(
-                        "proposal",
-                        "A proposal is already pending approval for this translator.",
-                    );
+                    errors.add("proposal", __("validation.custom.proposal_pending", &[]));
 
                     return Err(errors.into());
                 }
@@ -289,7 +287,7 @@ pub async fn copy(
 
     let Some(source) = find_override(params.crowdin_user, &form.source_language).await? else {
         let mut errors = InvalidInput::new();
-        errors.add("source_language", "No override found for the selected source language.");
+        errors.add("source_language", __("validation.custom.no_source_override", &[]));
 
         return Err(errors.into());
     };

@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "Privaloma užpildyti lauką {attribute}.",
+    "integer": "Lauko {attribute} reikšmė turi būti sveikasis skaičius.",
+    "url": "Negaliojantis lauko {attribute} formatas.",
+    "timezone": "Lauko {attribute} reikšmė turi būti galiojanti laiko zona.",
+    "one_of": "Pasirinkta negaliojanti {attribute} reikšmė.",
+    "min_length": "Simbolių kiekis lauke {attribute} turi būti ne mažiau nei {min}.",
+    "max_length": "Simbolių kiekis lauke {attribute} reikšmė negali būti didesnė nei {max} simbolių.",
+    "min_value": "Lauko {attribute} reikšmė turi būti ne mažesnė nei {min}.",
+    "max_value": "Lauko {attribute} reikšmė negali būti didesnė nei {max}.",
+    "attributes": {
+      "name": "vardas"
+    }
   }
 }

@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "Ruangan {attribute} diperlukan.",
+    "integer": "{attribute} mesti integer.",
+    "url": "{attribute} format tidak sah.",
+    "timezone": "{attribute} mesti zon masa yang sah.",
+    "one_of": "{attribute} tidak sah.",
+    "min_length": "Jumlah {attribute} mesti sekurang-kurangnya {min} aksara.",
+    "max_length": "Jumlah {attribute} mesti tidak melebihi {max} aksara.",
+    "min_value": "Jumlah {attribute} mesti sekurang-kurangnya {min}.",
+    "max_value": "Jumlah {attribute} mesti tidak melebihi {max}.",
+    "attributes": {
+      "name": "nama"
+    }
   }
 }

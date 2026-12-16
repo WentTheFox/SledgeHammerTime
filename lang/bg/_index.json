@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "Полето {attribute} е задължително.",
+    "integer": "Полето {attribute} трябва да бъде цяло число.",
+    "url": "Полето {attribute} е в невалиден формат.",
+    "timezone": "Полето {attribute} трябва да съдържа валидна часова зона.",
+    "one_of": "Избраното поле {attribute} е невалидно.",
+    "min_length": "Полето {attribute} трябва да бъде минимум {min} знака.",
+    "max_length": "Полето {attribute} трябва да бъде по-малко от {max} знака.",
+    "min_value": "Полето {attribute} трябва да бъде минимум {min}.",
+    "max_value": "Полето {attribute} трябва да бъде по-малко от {max}.",
+    "attributes": {
+      "name": "име"
+    }
   }
 }

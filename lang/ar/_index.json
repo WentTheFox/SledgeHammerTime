@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "حقل {attribute} مطلوب.",
+    "integer": "يجب أن يكون حقل {attribute} عددًا صحيحًا.",
+    "url": "صيغة رابط حقل {attribute} غير صحيحة.",
+    "timezone": "يجب أن يكون حقل {attribute} نطاقًا زمنيًا صحيحًا.",
+    "one_of": "قيمة حقل {attribute} غير موجودة في قائمة القيم المسموح بها.",
+    "min_length": "يجب أن يكون طول نص حقل {attribute} على الأقل {min} حروفٍ/حرفًا.",
+    "max_length": "يجب أن لا يتجاوز طول نّص حقل {attribute} {max} حروفٍ/حرفًا.",
+    "min_value": "يجب أن تكون قيمة حقل {attribute} مساوية أو أكبر من {min}.",
+    "max_value": "يجب أن تكون قيمة حقل {attribute} مساوية أو أصغر من {max}.",
+    "attributes": {
+      "name": "الاسم"
+    }
   }
 }

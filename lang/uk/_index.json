@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "Поле {attribute} є обов'язковим для заповнення.",
+    "integer": "Поле {attribute} має містити ціле число.",
+    "url": "Формат поля {attribute} хибний.",
+    "timezone": "Поле {attribute} повинне містити коректну часову зону.",
+    "one_of": "Значення поля {attribute} відсутнє у списку допустимих значень.",
+    "min_length": "Текст у полі {attribute} повинен містити не менше {min} символів.",
+    "max_length": "Текст в полі {attribute} повинен мати довжину не більшу за {max}.",
+    "min_value": "Поле {attribute} повинне бути не менше {min}.",
+    "max_value": "Поле {attribute} має бути не більше {max}.",
+    "attributes": {
+      "name": "ім'я"
+    }
   }
 }

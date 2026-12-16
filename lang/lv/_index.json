@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} lauks ir obligāts.",
+    "integer": "{attribute} ir jābūt skaitlim.",
+    "url": "{attribute} formāts ir nederīgs.",
+    "timezone": "{attribute} jābūt derīgai laika zonai.",
+    "one_of": "Izvēlētais {attribute} ir nederīgs.",
+    "min_length": "{attribute} jābūt vismaz {min} rakstzīmēm.",
+    "max_length": "{attribute} nedrīkst pārsniegt {max} rakstzīmes.",
+    "min_value": "{attribute} jābūt vismaz {min}.",
+    "max_value": "{attribute} nedrīkst pārsniegt {max}.",
+    "attributes": {
+      "name": "nosaukums"
+    }
   }
 }

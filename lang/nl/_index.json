@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} is verplicht.",
+    "integer": "{attribute} moet een getal zijn.",
+    "url": "{attribute} moet een geldige URL zijn.",
+    "timezone": "{attribute} moet een geldige tijdzone zijn.",
+    "one_of": "{attribute} is ongeldig.",
+    "min_length": "{attribute} moet minimaal {min} tekens zijn.",
+    "max_length": "{attribute} mag niet uit meer dan {max} tekens bestaan.",
+    "min_value": "{attribute} moet minimaal {min} zijn.",
+    "max_value": "{attribute} mag niet hoger dan {max} zijn.",
+    "attributes": {
+      "name": "naam"
+    }
   }
 }

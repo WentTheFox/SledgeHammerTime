@@ -654,5 +654,42 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "A(z) {attribute} megadása kötelező!",
+    "integer": "A(z) {attribute} értéke szám kell, hogy legyen!",
+    "url": "A(z) {attribute} érvénytelen link.",
+    "timezone": "A(z) {attribute} nem létező időzona.",
+    "one_of": "A kiválasztott {attribute} érvénytelen.",
+    "min_length": "A(z) {attribute} hossza nem lehet kevesebb, mint {min} karakter.",
+    "max_length": "A(z) {attribute} hossza nem lehet több, mint {max} karakter.",
+    "min_value": "A(z) {attribute} értéke nem lehet kisebb, mint {min}!",
+    "max_value": "A(z) {attribute} értéke nem lehet nagyobb, mint {max}!",
+    "min_items": "A(z) {attribute} mezőben legalább {min, plural, one {# elemnek} other {# elemnek}} kell lennie.",
+    "custom": {
+      "discord_account_not_linked": "Ez a Discord-fiók nincs a fiókodhoz kapcsolva.",
+      "invalid_lifespan": "Válassz a felkínált érvényességi idők közül.",
+      "proposal_pending": "Ehhez a fordítóhoz már van egy jóváhagyásra váró javaslat.",
+      "no_source_override": "A kiválasztott forrásnyelvhez nem található felülírás.",
+      "avatar_invalid_uri": "A profilkép nem érvényes szolgáltatói URI.",
+      "avatar_id_not_numeric": "A(z) {provider} azonosítónak számnak kell lennie.",
+      "avatar_not_connected": "A(z) {provider} azonosító egyik összekapcsolt fiókodhoz sem tartozik.",
+      "avatar_invalid_hash": "A(z) {provider} hash-nek 32 karakteres, hexadecimális MD5 karakterláncnak kell lennie."
+    },
+    "attributes": {
+      "name": "név",
+      "display_name": "megjelenített név",
+      "url": "URL",
+      "discord_user_id": "Discord-fiók",
+      "scopes": "jogosultságok",
+      "source_language": "forrásnyelv",
+      "timezone": "időzóna",
+      "format": "formátum",
+      "columns": "oszlopok",
+      "default_at_hour": "alapértelmezett óra",
+      "default_at12_hour": "alapértelmezett óra",
+      "default_at_minute": "alapértelmezett perc",
+      "default_at_second": "alapértelmezett másodperc"
+    }
   }
 }

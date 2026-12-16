@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} musí být vyplněno.",
+    "integer": "{attribute} musí být celé číslo.",
+    "url": "Formát {attribute} je neplatný.",
+    "timezone": "{attribute} musí být platná časová zóna.",
+    "one_of": "Zvolená hodnota pro {attribute} je neplatná.",
+    "min_length": "{attribute} musí být delší než {min} znaků.",
+    "max_length": "{attribute} nemůže být delší než {max} znaků.",
+    "min_value": "{attribute} musí být větší než {min}.",
+    "max_value": "{attribute} nemůže být větší než {max}.",
+    "attributes": {
+      "name": "název"
+    }
   }
 }

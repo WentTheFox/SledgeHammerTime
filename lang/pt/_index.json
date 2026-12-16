@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "É obrigatória a indicação de um valor para o campo {attribute}.",
+    "integer": "O campo {attribute} deverá conter um número inteiro.",
+    "url": "O formato do URL indicado para o campo {attribute} é inválido.",
+    "timezone": "O campo {attribute} deverá ter um fuso horário válido.",
+    "one_of": "O campo {attribute} não contém um valor válido.",
+    "min_length": "O campo {attribute} deverá conter no mínimo {min} caracteres.",
+    "max_length": "O campo {attribute} não deverá conter mais de {max} caracteres.",
+    "min_value": "O campo {attribute} deverá ter um valor superior ou igual a {min}.",
+    "max_value": "O campo {attribute} não deverá conter um valor superior a {max}.",
+    "attributes": {
+      "name": "nome"
+    }
   }
 }

@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} må fylles ut.",
+    "integer": "{attribute} må være et heltall.",
+    "url": "Formatet på {attribute} er ugyldig.",
+    "timezone": "{attribute} må være en gyldig tidssone.",
+    "one_of": "Det valgte {attribute} er ugyldig.",
+    "min_length": "{attribute} må være minst {min} tegn.",
+    "max_length": "{attribute} må ikke være større enn {max} tegn.",
+    "min_value": "{attribute} må være minst {min}.",
+    "max_value": "{attribute} må ikke være større enn {max}.",
+    "attributes": {
+      "name": "navn"
+    }
   }
 }

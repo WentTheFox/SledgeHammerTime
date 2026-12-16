@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "שדה {attribute} הוא חובה.",
+    "integer": "שדה {attribute} חייב להיות מספר שלם.",
+    "url": "שדה {attribute} בעל פורמט שאינו תקין.",
+    "timezone": "שדה {attribute} חייב להיות איזור תקני.",
+    "one_of": "בחירת ה-{attribute} אינה תקפה.",
+    "min_length": "שדה {attribute} חייב להיות לפחות {min} תווים.",
+    "max_length": "שדה {attribute} לא יכול להיות גדול מ-{max} characters.",
+    "min_value": "שדה {attribute} חייב להיות לפחות {min}.",
+    "max_value": "שדה {attribute} אינו יכול להיות גדול מ-{max}.",
+    "attributes": {
+      "name": "שֵׁם"
+    }
   }
 }

@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "El camp {attribute} és obligatori.",
+    "integer": "{attribute} ha de ser un nombre enter.",
+    "url": "{attribute} no és una adreça web vàlida.",
+    "timezone": "El camp {attribute} ha de ser una zona vàlida.",
+    "one_of": "{attribute} és invàlid",
+    "min_length": "{attribute} ha de contenir almenys {min} caràcters.",
+    "max_length": "{attribute} no pot ser més gran que {max} caràcters.",
+    "min_value": "La mida de {attribute} ha de ser d'almenys {min}.",
+    "max_value": "{attribute} no pot ser més gran que {max}.",
+    "attributes": {
+      "name": "nom"
+    }
   }
 }

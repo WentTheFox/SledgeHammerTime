@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "Trường {attribute} không được bỏ trống.",
+    "integer": "Trường {attribute} phải là một số nguyên.",
+    "url": "Trường {attribute} không giống với định dạng một URL.",
+    "timezone": "Trường {attribute} phải là một múi giờ hợp lệ.",
+    "one_of": "Giá trị đã chọn trong trường {attribute} không hợp lệ.",
+    "min_length": "Trường {attribute} phải có tối thiểu {min} kí tự.",
+    "max_length": "Trường {attribute} không được lớn hơn {max} kí tự.",
+    "min_value": "Trường {attribute} phải tối thiểu là {min}.",
+    "max_value": "Trường {attribute} không được lớn hơn {max}.",
+    "attributes": {
+      "name": "tên"
+    }
   }
 }

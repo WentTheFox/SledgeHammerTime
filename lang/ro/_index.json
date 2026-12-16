@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "Câmpul {attribute} este obligatoriu.",
+    "integer": "Câmpul {attribute} trebuie să fie un număr întreg.",
+    "url": "Câmpul {attribute} nu este un URL valid.",
+    "timezone": "Câmpul {attribute} trebuie să fie un fus orar valid.",
+    "one_of": "Câmpul {attribute} selectat nu este valid.",
+    "min_length": "Câmpul {attribute} trebuie să aibă cel puțin {min} caractere.",
+    "max_length": "Câmpul {attribute} nu poate avea mai mult de {max} caractere.",
+    "min_value": "Câmpul {attribute} nu poate fi mai mic de {min}.",
+    "max_value": "Câmpul {attribute} nu poate fi mai mare de {max}.",
+    "attributes": {
+      "name": "Nume"
+    }
   }
 }

@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} फील्ड आवश्यक होता है ।",
+    "integer": "{attribute} एक पूर्णांक होना चाहिए ।",
+    "url": "{attribute} फॉर्मेट अमान्य है ।",
+    "timezone": "{attribute} एक मान्य क्षेत्र होना चाहिए ।",
+    "one_of": "चुना गया {attribute} अमान्य है ।",
+    "min_length": "{attribute} कम से कम {min} वर्ण होना चाहिए ।",
+    "max_length": "{attribute}, {max} वर्णों से बड़ा नहीं हो सकता है ।",
+    "min_value": "{attribute} कम से कम {min} होना चाहिए ।",
+    "max_value": "{attribute}, {max} से बड़ा नहीं हो सकता है ।",
+    "attributes": {
+      "name": "नाम"
+    }
   }
 }

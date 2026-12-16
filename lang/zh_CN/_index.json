@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} 不能为空。",
+    "integer": "{attribute} 必须是整数。",
+    "url": "{attribute} 格式不正确。",
+    "timezone": "{attribute} 必须是一个合法的时区值。",
+    "one_of": "已选的属性 {attribute} 无效。",
+    "min_length": "{attribute} 至少为 {min} 个字符。",
+    "max_length": "{attribute} 不能大于 {max} 个字符。",
+    "min_value": "{attribute} 必须大于等于 {min}。",
+    "max_value": "{attribute} 不能大于 {max}。",
+    "attributes": {
+      "name": "名称"
+    }
   }
 }

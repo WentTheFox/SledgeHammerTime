@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "Pole {attribute} jest wymagane.",
+    "integer": "Pole {attribute} musi być liczbą całkowitą.",
+    "url": "Format pola {attribute} jest nieprawidłowy.",
+    "timezone": "Pole {attribute} musi być prawidłową strefą czasową.",
+    "one_of": "Zaznaczony element {attribute} jest nieprawidłowy.",
+    "min_length": "Pole {attribute} musi mieć przynajmniej {min} znaków.",
+    "max_length": "Pole {attribute} nie może być dłuższe niż {max} znaków.",
+    "min_value": "Pole {attribute} musi być nie mniejsze od {min}.",
+    "max_value": "Pole {attribute} nie może być większe niż {max}.",
+    "attributes": {
+      "name": "nazwa"
+    }
   }
 }

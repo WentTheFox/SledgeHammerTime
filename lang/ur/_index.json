@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} فیلڈ درکار ہے۔",
+    "integer": "{attribute} لازماً کوئی عدد ہو۔",
+    "url": "{attribute} فارمیٹ قابلِ قبول نہیں ہے۔",
+    "timezone": "{attribute} لازماً کوئی قابلِ قبول خطۂِ وقت ہو۔",
+    "one_of": "منتخب {attribute} قابلِ قبول نہیں ہے۔",
+    "min_length": "{attribute} لازماً کم از کم {min} کریکٹرز طویل ہو۔",
+    "max_length": "{attribute} کو {max} کریکٹرز سے زیادہ نہیں ہونا چاہیے۔",
+    "min_value": "{attribute} لازماً کم از کم {min} ہو۔",
+    "max_value": "{attribute} کو {max} سے بڑا نہیں ہونا چاہیے۔",
+    "attributes": {
+      "name": "نام"
+    }
   }
 }

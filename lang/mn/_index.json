@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} талбар шаардлагатай.",
+    "integer": "{attribute} талбарт бүхэл тоо оруулах шаардлагатай.",
+    "url": "{attribute} зөв url хаяг оруулна уу.",
+    "timezone": "{attribute} талбарт зөв цагийн бүс оруулна уу.",
+    "one_of": "Сонгогдсон {attribute} буруу байна.",
+    "min_length": "{attribute} талбарт {min} буюу түүнээс их үсэг бүхий текст оруулна уу.",
+    "max_length": "{attribute} талбарт {max}-с бага урттай текст оруулна уу.",
+    "min_value": "{attribute} талбарт {min} буюу түүнээс их тоо оруулна уу.",
+    "max_value": "{attribute} талбарт {max} буюу түүнээс бага утга оруулна уу.",
+    "attributes": {
+      "name": "нэр"
+    }
   }
 }

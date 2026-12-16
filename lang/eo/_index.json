@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "La {attribute}-kampo estas postulata.",
+    "integer": "La {attribute} devas esti entjero.",
+    "url": "La {attribute} devas esti valida URL.",
+    "timezone": "La {attribute} devas esti valida horzono.",
+    "one_of": "La elektita {attribute} estas malvalida.",
+    "min_length": "La {attribute} devas esti almenaŭ {min} signoj.",
+    "max_length": "La {attribute} ne devas esti pli granda ol {max} signoj.",
+    "min_value": "La {attribute} devas esti almenaŭ {min}.",
+    "max_value": "La {attribute} ne devas esti pli granda ol {max}.",
+    "attributes": {
+      "name": "nomo"
+    }
   }
 }

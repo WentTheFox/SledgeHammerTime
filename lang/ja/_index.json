@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute}は必須項目です。",
+    "integer": "{attribute}には、整数を指定してください。",
+    "url": "{attribute}は、有効なURL形式で指定してください。",
+    "timezone": "{attribute}には、有効なタイムゾーンを指定してください。",
+    "one_of": "選択された{attribute}は、有効ではありません。",
+    "min_length": "{attribute}の文字数は、{min}文字以上である必要があります。",
+    "max_length": "{attribute}の文字数は、{max}文字以下である必要があります。",
+    "min_value": "{attribute}には、{min}以上の数値を指定してください。",
+    "max_value": "{attribute}は、{max}以下の数値である必要があります。",
+    "attributes": {
+      "name": "名前"
+    }
   }
 }

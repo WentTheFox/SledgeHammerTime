@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "Polje {attribute} je obavezno.",
+    "integer": "Polje {attribute} mora biti broj.",
+    "url": "Polje {attribute} mora biti ispravan URL.",
+    "timezone": "Polje {attribute} mora biti ispravna vremenska zona.",
+    "one_of": "Odabrano polje {attribute} nije ispravno.",
+    "min_length": "Polje {attribute} mora sadržavati najmanje {min} znakova.",
+    "max_length": "Polje {attribute} mora sadržavati manje od {max} znakova.",
+    "min_value": "Polje {attribute} mora biti najmanje {min}.",
+    "max_value": "Polje {attribute} mora biti manje od {max}.",
+    "attributes": {
+      "name": "ime"
+    }
   }
 }

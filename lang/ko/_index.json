@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} 필드는 필수입니다.",
+    "integer": "{attribute}은(는) 정수여야 합니다.",
+    "url": "{attribute}은(는) 형식은 올바르지 않습니다.",
+    "timezone": "{attribute}은(는) 올바른 시간대 이어야 합니다.",
+    "one_of": "선택된 {attribute}은(는) 올바르지 않습니다.",
+    "min_length": "{attribute}은(는) 최소한 {min}자이어야 합니다.",
+    "max_length": "{attribute}은(는) {max}자보다 클 수 없습니다.",
+    "min_value": "{attribute}은(는) 최소한 {min}이어야 합니다.",
+    "max_value": "{attribute}은(는) {max}보다 클 수 없습니다.",
+    "attributes": {
+      "name": "이름"
+    }
   }
 }

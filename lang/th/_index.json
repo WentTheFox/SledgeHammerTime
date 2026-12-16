@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "ต้องกรอกช่องข้อมูล {attribute}",
+    "integer": "ข้อมูล {attribute} ต้องเป็นตัวเลข",
+    "url": "ข้อมูล {attribute} ต้องเป็น URL ที่ถูกรูปแบบ",
+    "timezone": "ข้อมูล {attribute} ต้องเป็นข้อมูลเขตเวลาที่ถูกต้อง",
+    "one_of": "ข้อมูลที่ถูกเลือกใน {attribute} ไม่ถูกต้อง",
+    "min_length": "ข้อมูล {attribute} ต้องยาวอย่างน้อย {min} ตัวอักษร",
+    "max_length": "ข้อมูล {attribute} ต้องยาวไม่เกิน {max} ตัวอักษร",
+    "min_value": "ข้อมูล {attribute} ต้องมีค่าอย่างน้อย {min}",
+    "max_value": "ข้อมูล {attribute} ต้องมีค่าไม่เกิน {max}",
+    "attributes": {
+      "name": "ชื่อ"
+    }
   }
 }

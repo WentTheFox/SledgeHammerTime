@@ -7,12 +7,13 @@ import 'tippy.js/dist/tippy.css';
 import { i18nPlugin } from '@went.tf/laravel-rust-i18n/inertia/vue';
 import { markClientHydrated } from '@/composables/useClientHydrated';
 import { getDateFnsNormalizedLocaleName, preloadDateFnsLocale } from '@/classes/DateFnsDTL';
+import { withPageLanguage } from '@/utils/page-language';
 import { withReadOnlyRetry } from '@/utils/read-only-retry';
 import { withRequestFailedToast } from '@/utils/request-failed-toast';
 import { renewTraceOptOut } from '@/utils/trace-opt-out';
 import { config as fontAwesomeConfig } from '@fortawesome/fontawesome-svg-core';
 import { xhrHttpClient } from '@inertiajs/core';
-import { createInertiaApp, router } from '@inertiajs/vue3';
+import { createInertiaApp, router, usePage } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import type { DefineComponent } from 'vue';
 
@@ -21,7 +22,7 @@ fontAwesomeConfig.autoAddCss = false;
 void createInertiaApp({
     serverHead: true,
     // Writes rejected while a deploy has the site read-only (503 + Retry-After) are sent again once it is over
-    http: withRequestFailedToast(withReadOnlyRetry(xhrHttpClient)),
+    http: withPageLanguage(withRequestFailedToast(withReadOnlyRetry(xhrHttpClient)), () => usePage().props.languageTag),
     progress: {
         color: '#F53003',
     },

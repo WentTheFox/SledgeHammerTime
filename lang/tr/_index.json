@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} mutlaka gereklidir.",
+    "integer": "{attribute} mutlaka bir tam sayı olmalıdır.",
+    "url": "{attribute} biçimi geçersiz.",
+    "timezone": "{attribute} mutlaka geçerli bir saat dilimi olmalıdır.",
+    "one_of": "Seçili {attribute} geçersiz.",
+    "min_length": "{attribute} en az {min} karakter olmalıdır.",
+    "max_length": "{attribute} en fazla {max} karakter olabilir.",
+    "min_value": "{attribute} en az {min} olmalıdır.",
+    "max_value": "{attribute} en fazla {max} olabilir.",
+    "attributes": {
+      "name": "adı"
+    }
   }
 }

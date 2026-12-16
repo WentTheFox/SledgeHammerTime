@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "{attribute} muss ausgefüllt werden.",
+    "integer": "{attribute} muss eine ganze Zahl sein.",
+    "url": "{attribute} muss eine URL sein.",
+    "timezone": "{attribute} muss eine gültige Zeitzone sein.",
+    "one_of": "Der gewählte Wert für {attribute} ist ungültig.",
+    "min_length": "{attribute} muss mindestens {min} Zeichen lang sein.",
+    "max_length": "{attribute} darf maximal {max} Zeichen haben.",
+    "min_value": "{attribute} muss mindestens {min} sein.",
+    "max_value": "{attribute} darf maximal {max} sein.",
+    "attributes": {
+      "name": "Name"
+    }
   }
 }

@@ -654,5 +654,19 @@
         }
       }
     }
+  },
+  "validation": {
+    "required": "فیلد {attribute} الزامی است.",
+    "integer": "{attribute} باید عدد صحیح باشد.",
+    "url": "{attribute} معتبر نمی‌باشد.",
+    "timezone": "فیلد {attribute} باید یک منطقه زمانی معتبر باشد.",
+    "one_of": "{attribute} انتخاب شده، معتبر نیست.",
+    "min_length": "{attribute} نباید کمتر از {min} کاراکتر داشته باشد.",
+    "max_length": "{attribute} نباید بیشتر از {max} کاراکتر داشته باشد.",
+    "min_value": "{attribute} نباید کوچکتر از {min} باشد.",
+    "max_value": "{attribute} نباید بزرگتر از {max} باشد.",
+    "attributes": {
+      "name": "نام"
+    }
   }
 }
