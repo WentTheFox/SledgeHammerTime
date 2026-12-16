@@ -6,10 +6,10 @@
     "log_in": "Prisijungti",
     "close": "Uždaryti",
     "select": "Pasirinkite",
-    "save": "Sutaupyti",
+    "save": "Išsaugoti",
     "restore": "Atkurti",
     "log_out": "Atsijungti",
-    "home": "Namai"
+    "home": "Pradžia"
   },
   "addApp": {
     "title": "Select where you would like to add the app",

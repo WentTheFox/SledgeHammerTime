@@ -1,15 +1,15 @@
 {
   "actions": {
     "confirm": "megerősít",
-    "cancel": "Megszünteti",
+    "cancel": "Mégse",
     "save_and_close": "Mentés és bezárás",
     "log_in": "Belépés",
     "close": "Bezárás",
     "select": "Válassza ki",
-    "save": "Megment",
+    "save": "Mentés",
     "restore": "visszaállítás",
     "log_out": "Kijelentkezés",
-    "home": "itthon"
+    "home": "Kezdőlap"
   },
   "addApp": {
     "title": "Válaszd ki, hova szeretnéd hozzáadni az appot",

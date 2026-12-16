@@ -2,14 +2,14 @@
   "actions": {
     "confirm": "पुष्टि करना",
     "cancel": "रद्द करना",
-    "save_and_close": "सहेजे बंद करें",
+    "save_and_close": "सहेजें और बंद करें",
     "log_in": "लॉग इन करें",
     "close": "बंद करना",
     "select": "चुनना",
-    "save": "बचाना",
+    "save": "सहेजें",
     "restore": "पुनर्स्थापित करना",
     "log_out": "लॉग आउट",
-    "home": "घर"
+    "home": "होम"
   },
   "addApp": {
     "title": "Select where you would like to add the app",

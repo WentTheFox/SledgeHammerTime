@@ -1,7 +1,7 @@
 {
   "actions": {
     "confirm": "Bestätigen",
-    "cancel": "Stornieren",
+    "cancel": "Abbrechen",
     "save_and_close": "Speichern und schließen",
     "log_in": "Anmeldung",
     "close": "Schließen",
@@ -9,7 +9,7 @@
     "save": "Speichern",
     "restore": "Wiederherstellen",
     "log_out": "Ausloggen",
-    "home": "Heim"
+    "home": "Startseite"
   },
   "addApp": {
     "title": "Wähle aus, wo du die App hinzufügen möchtest",

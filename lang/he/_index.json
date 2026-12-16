@@ -2,11 +2,11 @@
   "actions": {
     "confirm": "לְאַשֵׁר",
     "cancel": "לְבַטֵל",
-    "save_and_close": "שמור סגור",
+    "save_and_close": "שמירה וסגירה",
     "log_in": "התחברות",
     "close": "סגור",
     "select": "בחר",
-    "save": "להציל",
+    "save": "שמירה",
     "restore": "לשחזר",
     "log_out": "להתנתק",
     "home": "בית"
