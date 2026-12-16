@@ -1,7 +1,7 @@
-use laravel::db::AnyTransaction;
+use laravel::db::Transaction;
 
 /// Programs such as the Discord bot call the API with a token, and a few people may review credit changes
-pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
         .alter("users", |table| {
             table.boolean("horizon_access").default(false);

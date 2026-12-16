@@ -1,7 +1,7 @@
-use laravel::db::AnyTransaction;
+use laravel::db::Transaction;
 
 /// What the sidebar credits and the language progress bars show, which `crowdin:fetch-translators` imports from Crowdin
-pub async fn migrate(tx: &mut AnyTransaction<'_>) -> laravel::Result<()> {
+pub async fn migrate(tx: &mut Transaction<'_>) -> laravel::Result<()> {
     tx.schema()
         .create("crowdin_users", |table| {
             table.big_integer("id").primary();

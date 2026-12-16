@@ -12,8 +12,8 @@ name = "app"
 [dependencies]
 base64 = "0.22"
 hex = "0.4.3"
-laravel-rust = { version = "0.1", features = ["database-postgres", "redis", "sqs", "opentelemetry"] }
-laravel-rust-i18n = { version = "0.5", features = ["laravel"] }
+laravel-rust = { version = "0.3", features = ["database-postgres", "redis", "sqs", "opentelemetry"] }
+laravel-rust-i18n = { version = "0.6", features = ["laravel"] }
 mimalloc = "0.1"
 opentelemetry = "0.33"
 tracing-opentelemetry = "0.34"
@@ -34,4 +34,4 @@ debug = false
 
 [dev-dependencies]
 opentelemetry_sdk = "0.33"
-laravel-rust-ziggy = { version = "0.1", features = ["laravel"] }
+laravel-rust-ziggy = { version = "0.2", features = ["laravel"] }

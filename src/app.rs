@@ -12,13 +12,15 @@ use crate::support::discord::{Crowdin, DISCORD_LINK, Discord};
 use crate::support::social_preview;
 use laravel::view::minijinja::Value;
 
+laravel::db::migrations!(fn migrations = "database/migrations");
+
 fn to_json(page: &Value) -> serde_json::Value {
     serde_json::to_value(page).unwrap_or_default()
 }
 
 pub fn configure() -> ApplicationBuilder {
     Application::configure()
-        .with_migrations(laravel::db::migrations!("database/migrations"))
+        .with_migrations(migrations())
         .with_schema(laravel::db::schema!("database/schema"))
         .with_services(|app| {
             app.social().extend("discord", |_| Discord);
