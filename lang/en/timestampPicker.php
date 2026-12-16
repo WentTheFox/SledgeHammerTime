@@ -29,7 +29,20 @@ return [
     ],
     'validation' => [
       'naturalLanguageParseError' => 'Could not parse natural language input'
-    ]
+    ],
+    'map' => [
+      'show' => 'Show map',
+      'hide' => 'Hide map',
+      'label' => 'Map of timezones',
+      'hint' => 'Click a region to pick its timezone. Scroll or pinch to zoom, drag to move around.',
+      'zoomIn' => 'Zoom in',
+      'zoomOut' => 'Zoom out',
+      'resetZoom' => 'Reset zoom',
+      'loadError' => 'The map could not be loaded.',
+      'retry' => 'Try again',
+      'unavailable' => 'Not supported by your browser',
+      'attribution' => 'Boundary data:',
+    ],
   ],
   'table' => [
     'syntaxColumn' => 'Chat syntax',
