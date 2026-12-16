@@ -60,8 +60,9 @@ const accountLinkError = computed<AccountLinkError | null>(() => {
                 <HtLinkButton
                     color="primary"
                     :icon-start="faDiscord"
-                    :href="route('auth.redirect', { provider: 'discord-auth' })"
-                    :external="true"
+                    :href="route('account_links.store', { provider: 'discord' })"
+                    method="post"
+                    as="button"
                 >
                     {{ $t('profile.accounts.linkAdditional.discord.authorize') }}
                 </HtLinkButton>
@@ -73,7 +74,12 @@ const accountLinkError = computed<AccountLinkError | null>(() => {
                     {{ $t('profile.accounts.linkAdditional.crowdin.description') }}
                 </p>
 
-                <HtLinkButton color="success" :href="route('auth.redirect', { provider: 'crowdin' })" :external="true">
+                <HtLinkButton
+                    color="success"
+                    :href="route('account_links.store', { provider: 'crowdin' })"
+                    method="post"
+                    as="button"
+                >
                     {{ $t('profile.accounts.linkAdditional.crowdin.authorize') }}
                 </HtLinkButton>
             </section>

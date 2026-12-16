@@ -1,3 +1,4 @@
+pub mod account_links;
 pub mod add_bot;
 pub mod analytics;
 pub mod api;

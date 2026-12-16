@@ -1,5 +1,13 @@
 {
   "routes": {
+    "account_links.store": {
+      "uris": [
+        "/profile/account-links/{provider}"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
     "add_bot.show": {
       "uris": [
         "/add-bot/{install_type}",
@@ -197,6 +205,14 @@
       "methods": [
         "GET",
         "HEAD"
+      ]
+    },
+    "bot_logins.store": {
+      "uris": [
+        "/bot-login/{discord_user_id}/{locale}"
+      ],
+      "methods": [
+        "POST"
       ]
     },
     "bot_timezones.update": {

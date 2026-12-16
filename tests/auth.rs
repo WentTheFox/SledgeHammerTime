@@ -80,6 +80,10 @@ async fn a_logged_in_user_adds_another_discord_account(app: Application) {
     );
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
+    let login = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
 
     let _second = social::fake().with(
         Provider::new("discord-auth"),
@@ -111,6 +115,10 @@ async fn a_logged_in_user_links_a_crowdin_account(app: Application) {
     let first = discord_login();
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
+    let login = app
+        .post("/profile/account-links/crowdin")
+        .with_cookies_from(&login)
+        .await;
 
     let _crowdin = social::fake().with(
         Provider::new("crowdin"),
@@ -136,6 +144,10 @@ async fn crowdin_can_return_to_the_default_callback_path(app: Application) {
     let first = discord_login();
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
+    let login = app
+        .post("/profile/account-links/crowdin")
+        .with_cookies_from(&login)
+        .await;
 
     let _crowdin = social::fake().with(
         Provider::new("crowdin"),
@@ -176,6 +188,10 @@ async fn a_linking_callback_this_visitor_did_not_start_flashes_why_on_the_profil
     let first = discord_login();
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
+    let login = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
 
     let response = app
         .get("/oauth/callback-auth/discord?code=someone-elses&state=forged")
@@ -196,6 +212,10 @@ async fn an_account_of_another_person_is_not_moved_to_the_one_linking_it(app: Ap
     let first = discord_login();
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
+    let login = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
     let someone = User::factory().create().await.unwrap();
     create!(DiscordUser {
         id: 222_i64,
@@ -225,6 +245,10 @@ async fn an_account_of_another_person_is_not_moved_to_the_one_linking_it(app: Ap
         .assert_inertia()
         .flash("accountLinkError", "linkedElsewhere");
 
+    let login = app
+        .post("/profile/account-links/crowdin")
+        .with_cookies_from(&discord)
+        .await;
     let _crowdin = social::fake().with(
         Provider::new("crowdin"),
         social::User::fake("55").name("ada").raw(json!({})),
@@ -250,6 +274,10 @@ async fn an_account_whose_owner_no_longer_exists_can_be_linked(app: Application)
     let first = discord_login();
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
+    let login = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
     let user = User::query().first().await.unwrap().unwrap();
     create!(DiscordUser {
         id: 222_i64,
@@ -274,4 +302,130 @@ async fn an_account_whose_owner_no_longer_exists_can_be_linked(app: Application)
         .unwrap()
         .unwrap();
     assert_eq!(linked.user_id, Some(user.id));
+}
+
+fn discord_account(provider: &'static str, id: &str) -> social::SocialFake {
+    social::fake().with(
+        Provider::new(provider),
+        social::User::fake(id).raw(json!({ "username": "kit", "discriminator": "0" })),
+    )
+}
+
+#[laravel::test]
+async fn the_login_callback_never_links_to_whoever_is_logged_in(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+    let owner = User::query().first().await.unwrap().unwrap();
+
+    let _second = discord_account("discord", "222");
+    app.get("/oauth/callback/discord").with_cookies_from(&login).await;
+
+    let account = DiscordUser::find(222).await.unwrap().unwrap();
+    assert!(account.user_id.is_some());
+    assert_ne!(account.user_id, Some(owner.id));
+}
+
+#[laravel::test]
+async fn a_discord_account_is_not_linked_unless_linking_was_started_from_the_profile(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+
+    let _second = discord_account("discord-auth", "222");
+    app.get("/oauth/callback-auth/discord")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    assert!(DiscordUser::find(222).await.unwrap().is_none());
+}
+
+#[laravel::test]
+async fn a_crowdin_account_is_not_linked_unless_linking_was_started_from_the_profile(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+
+    let _crowdin = social::fake().with(
+        Provider::new("crowdin"),
+        social::User::fake("55").name("ada").raw(json!({})),
+    );
+    app.get("/oauth/callback-auth/crowdin").with_cookies_from(&login).await;
+    app.get("/auth/crowdin/callback").with_cookies_from(&login).await;
+
+    assert!(CrowdinUser::find(55).await.unwrap().is_none());
+}
+
+#[laravel::test]
+async fn a_plain_link_cannot_start_linking(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+
+    for provider in ["discord-auth", "crowdin"] {
+        app.get(format!("/auth/{provider}/redirect"))
+            .with_cookies_from(&login)
+            .await
+            .assert_redirect_to("/profile");
+    }
+}
+
+#[laravel::test]
+async fn linking_started_by_one_person_does_not_finish_for_another(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+    let started = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
+
+    let other = discord_account("discord", "333");
+    let switched = app.get("/oauth/callback/discord").with_cookies_from(&started).await;
+    drop(other);
+
+    let _second = discord_account("discord-auth", "222");
+    app.get("/oauth/callback-auth/discord")
+        .with_cookies_from(&switched)
+        .await;
+
+    assert!(DiscordUser::find(222).await.unwrap().is_none());
+}
+
+#[laravel::test]
+async fn one_start_links_one_account(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+    let started = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
+
+    let second = discord_account("discord-auth", "222");
+    let linked = app
+        .get("/oauth/callback-auth/discord")
+        .with_cookies_from(&started)
+        .await;
+    drop(second);
+    assert!(DiscordUser::find(222).await.unwrap().is_some());
+
+    let _third = discord_account("discord-auth", "333");
+    app.get("/oauth/callback-auth/discord").with_cookies_from(&linked).await;
+    assert!(DiscordUser::find(333).await.unwrap().is_none());
+}
+
+#[laravel::test]
+async fn the_profile_button_is_sent_on_to_the_provider_with_a_full_page_visit(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+
+    app.post("/profile/account-links/discord")
+        .header("x-inertia", "true")
+        .with_cookies_from(&login)
+        .await
+        .assert_status(409)
+        .assert_header("x-inertia-location", "/auth/discord-auth/redirect");
 }

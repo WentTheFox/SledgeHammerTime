@@ -4,6 +4,7 @@ use laravel::inertia::{self, Inertia};
 use laravel::model::{create, update};
 use laravel::prelude::*;
 
+use super::account_links;
 use crate::models::{CrowdinUser, DiscordUser, User};
 use crate::support::discord::DISCORD_LINK;
 
@@ -17,33 +18,46 @@ pub async fn login() -> Redirect {
     Redirect::to("/auth/discord/redirect")
 }
 
-pub async fn redirect(Params(provider): Params<Provider>) -> laravel::Result<Redirect> {
+pub async fn redirect(
+    Params(provider): Params<Provider>,
+    auth: Auth<User>,
+    request: Request,
+) -> laravel::Result<Redirect> {
+    for driver in [DISCORD_LINK, "crowdin"] {
+        if provider != Provider::new(driver) {
+            continue;
+        }
+        let Some(user) = auth.user().await? else {
+            return Ok(Redirect::to("/profile"));
+        };
+        if !account_links::was_started(&request, driver, &user)? {
+            return Ok(Redirect::to("/profile"));
+        }
+    }
+
     social::redirect(provider)
 }
 
-pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> laravel::Result<Redirect> {
+pub async fn callback(
+    Params(provider): Params<Provider>,
+    auth: Auth<User>,
+    request: Request,
+) -> laravel::Result<Redirect> {
     // Crowdin returns here when its redirect URI is the framework's default one, and it only ever links an account
     if provider == Provider::new("crowdin") {
-        return callback_authenticated(Params(provider), auth).await;
+        return callback_authenticated(Params(provider), auth, request).await;
     }
     if provider != Provider::new("discord") {
         laravel::abort!(404);
     }
 
-    let user = auth.user().await?;
+    // Always a login, also for someone who is logged in already: linking has a callback of its own
     let profile = match social::user(provider).await {
         Ok(profile) => profile,
-        Err(social::Error::Denied) => return Ok(Redirect::to("/")),
-        // Not started from this browser, or opened a second time
-        Err(social::Error::InvalidState) if user.is_some() => return link_failed(LINK_EXPIRED),
-        Err(social::Error::InvalidState) => return Ok(Redirect::to("/")),
+        // Denied, not started from this browser, or opened a second time
+        Err(social::Error::Denied | social::Error::InvalidState) => return Ok(Redirect::to("/")),
         Err(error) => return Err(error.into()),
     };
-
-    // Someone who is already logged in is adding another Discord account to theirs
-    if let Some(user) = user {
-        return link_discord(&profile, &user).await;
-    }
 
     let discord_user = save_discord_user(&profile).await?;
     let user = user_for(&discord_user).await?;
@@ -54,12 +68,19 @@ pub async fn callback(Params(provider): Params<Provider>, auth: Auth<User>) -> l
 }
 
 /// The return of an already logged-in person who added a Discord or Crowdin account from their profile
-pub async fn callback_authenticated(Params(provider): Params<Provider>, auth: Auth<User>) -> laravel::Result<Redirect> {
+pub async fn callback_authenticated(
+    Params(provider): Params<Provider>,
+    auth: Auth<User>,
+    request: Request,
+) -> laravel::Result<Redirect> {
     let Some(user) = auth.user().await? else {
         laravel::abort!(403);
     };
 
     if provider == Provider::new("discord") {
+        if !account_links::finish(&request, DISCORD_LINK, &user)? {
+            return link_failed(LINK_EXPIRED);
+        }
         match social::user(Provider::new(DISCORD_LINK)).await {
             Ok(profile) => link_discord(&profile, &user).await,
             Err(social::Error::Denied) => Ok(Redirect::to("/profile")),
@@ -67,6 +88,9 @@ pub async fn callback_authenticated(Params(provider): Params<Provider>, auth: Au
             Err(error) => Err(error.into()),
         }
     } else if provider == Provider::new("crowdin") {
+        if !account_links::finish(&request, "crowdin", &user)? {
+            return link_failed(LINK_EXPIRED);
+        }
         match social::user(provider).await {
             Ok(profile) => link_crowdin(&profile, &user).await,
             Err(social::Error::Denied) => Ok(Redirect::to("/profile")),

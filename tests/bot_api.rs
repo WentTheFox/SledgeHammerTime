@@ -76,7 +76,7 @@ async fn a_bot_link_logs_the_discord_user_in(app: Application) {
 
     let login_url = login_url_for(&app, authorization).await;
 
-    let login = app.get(path_of(&login_url)).await;
+    let login = app.post(path_of(&login_url)).await;
     login.assert_redirect_to("/de/settings");
 
     let discord_user = DiscordUser::first_where(DiscordUser::id.eq(777_i64))
@@ -93,13 +93,36 @@ async fn a_bot_link_logs_the_discord_user_in(app: Application) {
 }
 
 #[laravel::test]
+async fn opening_a_bot_link_asks_first_and_logs_nobody_in(app: Application) {
+    let authorization = bot_token().await;
+    let login_url = login_url_for(&app, authorization).await;
+
+    let opened = app.get(path_of(&login_url)).await;
+    opened.assert_ok().assert_see("The Fox").assert_see(r#"method="post""#);
+
+    let info = app.get("/frontend/user-info").with_cookies_from(&opened).await;
+    assert!(info.json().is_null());
+    assert_eq!(DiscordUser::query().count().await.unwrap(), 0);
+}
+
+#[laravel::test]
+async fn a_bot_link_works_once(app: Application) {
+    let authorization = bot_token().await;
+    let login_url = login_url_for(&app, authorization).await;
+
+    app.post(path_of(&login_url)).await.assert_redirect_to("/de/settings");
+    app.post(path_of(&login_url)).await.assert_status(401);
+}
+
+#[laravel::test]
 async fn a_changed_bot_link_is_refused(app: Application) {
     let authorization = bot_token().await;
 
     let login_url = login_url_for(&app, authorization).await;
     let changed = path_of(&login_url).replace("/777/", "/778/");
 
-    app.get(changed).await.assert_status(401);
+    app.get(changed.clone()).await.assert_status(401);
+    app.post(changed).await.assert_status(401);
     assert!(
         DiscordUser::first_where(DiscordUser::id.eq(778_i64))
             .await

@@ -230,6 +230,11 @@ export class Pair {
             );
             expect(response.status, `login link: ${response.body}`).toBe(200);
             await page.goto((JSON.parse(response.body) as { loginUrl: string }).loginUrl);
+            // Apps that ask before the link logs anyone in have a button to press first
+            const confirm = page.locator('form[method="post" i] button[type="submit"]');
+            if (await confirm.count()) {
+                await confirm.click();
+            }
             await page.waitForURL((url) => !url.pathname.startsWith('/bot-login'));
             await settle(page);
         });

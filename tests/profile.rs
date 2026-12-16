@@ -132,7 +132,13 @@ async fn a_discord_account_can_be_unlinked_while_another_stays(app: Application)
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
     let _second = second_discord_account();
-    app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
+    let started = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
+    app.get("/oauth/callback-auth/discord")
+        .with_cookies_from(&started)
+        .await;
     create!(Setting {
         setting: "format",
         value: json!("R"),
@@ -272,7 +278,13 @@ async fn unlinking_a_discord_account_revokes_its_token_with_discord(app: Applica
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
     let _second = second_discord_account();
-    app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
+    let started = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
+    app.get("/oauth/callback-auth/discord")
+        .with_cookies_from(&started)
+        .await;
     let linked = DiscordUser::first_where(DiscordUser::id.eq(222))
         .await
         .unwrap()
@@ -327,7 +339,13 @@ async fn a_failed_revocation_does_not_block_unlinking(app: Application) {
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
     let _second = second_discord_account();
-    app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
+    let started = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
+    app.get("/oauth/callback-auth/discord")
+        .with_cookies_from(&started)
+        .await;
     let _http = client::fake().with("discord.com/api/oauth2/token/revoke", client::response().status(500));
 
     app.delete("/profile/discord-users/222")
@@ -349,7 +367,13 @@ async fn without_client_credentials_nothing_is_sent_to_discord(app: Application)
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
     let _second = second_discord_account();
-    app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
+    let started = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
+    app.get("/oauth/callback-auth/discord")
+        .with_cookies_from(&started)
+        .await;
     let http = client::fake();
 
     app.delete("/profile/discord-users/222")
@@ -366,7 +390,13 @@ async fn tokens_the_php_app_stored_are_revoked_and_cleared_too(app: Application)
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
     let _second = second_discord_account();
-    app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
+    let started = app
+        .post("/profile/account-links/discord")
+        .with_cookies_from(&login)
+        .await;
+    app.get("/oauth/callback-auth/discord")
+        .with_cookies_from(&started)
+        .await;
     db::query!("ALTER TABLE discord_users ADD COLUMN access_token text, ADD COLUMN refresh_token text")
         .statement()
         .await
