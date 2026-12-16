@@ -22,6 +22,7 @@ class Translator extends Model {
     'translated',
     'approved',
     'voted',
+    'hide',
   ];
 
   /**
@@ -33,7 +34,19 @@ class Translator extends Model {
     'translated' => 'integer',
     'approved' => 'integer',
     'voted' => 'integer',
+    'hide' => 'boolean',
   ];
+
+  /**
+   * Whether a translator wants to be credited for a language is stored here rather than only on their credit override,
+   * which is deleted with their website account.
+   */
+  public static function setCreditHidden(int $crowdinUserId, string $languageCode, bool $hide): void {
+    $key = ['crowdin_user_id' => $crowdinUserId, 'language_code' => $languageCode];
+    if (self::where($key)->update(['hide' => $hide]) === 0 && $hide) {
+      self::create($key + ['project_id' => (int)config('services.crowdin.project_id'), 'hide' => true]);
+    }
+  }
 
   public function mapToUiInfo(): array {
     return [

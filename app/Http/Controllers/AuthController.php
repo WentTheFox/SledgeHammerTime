@@ -234,7 +234,7 @@ class AuthController extends Controller {
   protected function updateOrCreateCrowdinUser(SocialiteUser $data, User $user): CrowdinUser {
     $username = $data->getName();
     $fullName = $data->getNickname();
-    return self::withoutLoggingQueryBindings(fn() => CrowdinUser::updateOrCreate([
+    $crowdinUser = self::withoutLoggingQueryBindings(fn() => CrowdinUser::updateOrCreate([
       'id' => $data->getId(),
     ], [
       'id' => $data->getId(),
@@ -247,6 +247,12 @@ class AuthController extends Controller {
       'token_expires' => (new Carbon())->add('seconds', $data->expiresIn),
       'user_id' => $user->id,
     ]));
+    // Credits hidden from an account that has since been deleted get their setting back, so they can be unhidden
+    foreach ($crowdinUser->translators()->where('hide', true)->pluck('language_code')->unique() as $languageCode){
+      $crowdinUser->creditOverrides()->firstOrCreate(['language_code' => $languageCode], ['created_by' => $user->id, 'hide' => true]);
+    }
+
+    return $crowdinUser;
   }
 
   public function login(Request $request):RedirectResponse {

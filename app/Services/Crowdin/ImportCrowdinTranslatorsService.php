@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Services\Crowdin;
 
-use App\Models\TranslationCreditOverride;
 use App\Models\TranslationProgress;
 use App\Models\Translator;
 use Carbon\Carbon;
@@ -74,11 +73,6 @@ final class ImportCrowdinTranslatorsService {
       $developerIdInt = $developerIdFilter;
     }
 
-    // Fetch hide overrides upfront keyed by "crowdin_user_id:language_code"
-    $hideOverrides = TranslationCreditOverride::where('hide', true)
-      ->get()
-      ->keyBy(fn($o) => "{$o->crowdin_user_id}:{$o->language_code}");
-
     // The main project is always the one from config; additional project IDs are for
     // historical contributor data only and are not used for progress tracking.
     $mainProjectId = (int)config('services.crowdin.project_id');
@@ -88,7 +82,7 @@ final class ImportCrowdinTranslatorsService {
 
     foreach ($projectsToProcess as $projectId) {
       Log::info('Importing translators for project', ['project_id' => $projectId]);
-      $projectResult = $this->importProjectTranslators($projectId, $bypassCache, $developerIdInt, $hideOverrides);
+      $projectResult = $this->importProjectTranslators($projectId, $bypassCache, $developerIdInt);
 
       $combinedResult = new ImportResult(
         created: $combinedResult->created + $projectResult->created,
@@ -106,10 +100,8 @@ final class ImportCrowdinTranslatorsService {
 
   /**
    * Import translators for a single project.
-   *
-   * @param iterable<string, TranslationCreditOverride> $hideOverrides Hide overrides keyed by "crowdin_user_id:language_code"
    */
-  private function importProjectTranslators(int $projectId, bool $bypassCache, ?int $developerIdFilter, iterable $hideOverrides): ImportResult {
+  private function importProjectTranslators(int $projectId, bool $bypassCache, ?int $developerIdFilter): ImportResult {
     $cacheFile = storage_path("crowdin_report_raw_{$projectId}.json5");
     $cacheEnabled = config('services.crowdin.report_cache', false);
     $cacheExpirationSeconds = config('services.crowdin.report_cache_expiration', 3600);
@@ -127,7 +119,7 @@ final class ImportCrowdinTranslatorsService {
     }
 
     // Persist translator records
-    return $this->persistTranslators($report, $projectId, $developerIdFilter, $hideOverrides);
+    return $this->persistTranslators($report, $projectId, $developerIdFilter);
   }
 
   /**
@@ -226,10 +218,12 @@ final class ImportCrowdinTranslatorsService {
 
   /**
    * Persist translator records to database.
-   *
-   * @param iterable<string, TranslationCreditOverride> $hideOverrides Hide overrides keyed by "crowdin_user_id:language_code"
    */
-  private function persistTranslators(GetTopMembersReportResponse $report, int $projectId, ?int $developerIdFilter, iterable $hideOverrides): ImportResult {
+  private function persistTranslators(GetTopMembersReportResponse $report, int $projectId, ?int $developerIdFilter): ImportResult {
+    $hidden = Translator::where('hide', true)
+      ->get()
+      ->keyBy(fn(Translator $t) => "{$t->crowdin_user_id}:{$t->language_code}");
+
     $created = 0;
     $updated = 0;
     $skipped = 0;
@@ -248,17 +242,6 @@ final class ImportCrowdinTranslatorsService {
         continue;
       }
 
-      // Check if this user+language has a hide override before persisting
-      $hideKey = "{$crowdinUserId}:{$contribution->languageCode}";
-      if (isset($hideOverrides[$hideKey])) {
-        Log::debug('Skipping translator due to hide override', [
-          'crowdin_user_id' => $crowdinUserId,
-          'language_code' => $contribution->languageCode,
-        ]);
-        $skipped++;
-        continue;
-      }
-
       $translator = $contribution->crowdinUser->translators()->updateOrCreate(
         [
           'project_id' => $projectId,
@@ -268,6 +251,7 @@ final class ImportCrowdinTranslatorsService {
           'translated' => $contribution->translationStrings,
           'approved' => $contribution->approvalStrings,
           'voted' => $contribution->votedStrings,
+          'hide' => $hidden->has("{$crowdinUserId}:{$contribution->languageCode}"),
         ]
       );
 
@@ -333,6 +317,7 @@ final class ImportCrowdinTranslatorsService {
   private function cleanupMissingTranslators(int $projectId, array $processedIds): int {
     $deleted = Translator::where('project_id', $projectId)
       ->whereNotIn('id', $processedIds)
+      ->where('hide', false)
       ->delete();
 
     if ($deleted > 0) {

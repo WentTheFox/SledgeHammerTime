@@ -29,6 +29,27 @@ class TranslationCreditOverride extends Model {
     'approved_at' => 'datetime',
   ];
 
+  /**
+   * Model events only: an override removed by a foreign key, along with the account that made it, changes nothing.
+   */
+  protected static function booted():void {
+    static::created(function (self $override) {
+      if ($override->hide){
+        Translator::setCreditHidden($override->crowdin_user_id, $override->language_code, true);
+      }
+    });
+    static::updated(function (self $override) {
+      if ($override->wasChanged('hide')){
+        Translator::setCreditHidden($override->crowdin_user_id, $override->language_code, $override->hide);
+      }
+    });
+    static::deleted(function (self $override) {
+      if ($override->hide || $override->getOriginal('hide')){
+        Translator::setCreditHidden($override->crowdin_user_id, $override->language_code, false);
+      }
+    });
+  }
+
   public function mapToUiInfo():array {
     $avatar = AvatarProvider::parseUri($this->avatar_url);
     $avatarUrl = null;
