@@ -101,7 +101,7 @@ return [
         'label' => 'Primeiro dia da semana',
         'description' => 'Altera qual dia deve ser considerado o primeiro dia da semana no calendário de data personalizada.',
         'options' => [
-          'default' => 'Linguagem padrão',
+          'default' => 'Idioma padrão',
         ],
       ],
       'advancedSettings' => 'Configurações avançadas de entrada',

@@ -69,8 +69,8 @@ return [
       'commands' => [
         'in' => 'Anda harus menentukan setidaknya satu komponen waktu untuk diubah',
         'ago' => 'Anda harus menentukan setidaknya satu komponen waktu untuk diubah',
-        'add' => 'Anda harus menentukan setidaknya satu komponen waktu untuk diubah.',
-        'subtract' => 'Anda harus menentukan setidaknya satu komponen waktu untuk diubah.',
+        'add' => 'Anda harus menentukan setidaknya satu komponen waktu untuk diubah',
+        'subtract' => 'Anda harus menentukan setidaknya satu komponen waktu untuk diubah',
         'Message Sent' => 'Menyediakan sintaks stempel waktu untuk waktu pengiriman pesan',
         'Message Last Edited' => 'Menyediakan sintaks stempel waktu untuk waktu terakhir kali pesan diedit.',
         'Extract Timestamps' => 'Menyediakan daftar semua stempel waktu dinamis yang ditemukan dalam pesan tertentu',

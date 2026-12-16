@@ -11,7 +11,7 @@ return [
     'saveSuccess' => 'A profilod sikeresen frissítésre került.',
   ],
   'accounts' => [
-    'heading' => 'Connected Accounts',
+    'heading' => 'Kapcsolt fiókok',
     'description' => 'Több fiókot is összekapcsolhatsz a HammerTime fiókoddal, hogy egy helyen tudd kezelni őket. Az itt megejelenített alapvető felhasználói adatok automatikusan frissülnek legfeljebb óránként amikor betöltöd ezt az oldalt.',
     'discord' => 'Discord Fiókok',
     'crowdin' => 'Crowdin Fiókok',
@@ -114,11 +114,11 @@ return [
     ],
   ],
   'deletion' => [
-    'heading' => 'Account Deletion',
+    'heading' => 'Fiók törlése',
     'description' => 'Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.',
-    'deleteButton' => 'Delete Account',
+    'deleteButton' => 'Fiók törlése',
     'confirmDialog' => [
-      'header' => 'Are you sure you want to delete your account?',
+      'header' => 'Biztosan törölni szeretné a fiókját?',
       'body' => 'Once your account is deleted, all of its resources and data will be permanently deleted.',
     ],
   ],

@@ -68,7 +68,7 @@ return [
     'in'                     => ':Attribute انتخاب شده، معتبر نیست.',
     'in_array'               => 'فیلد :attribute در لیست :other وجود ندارد.',
     'in_array_keys'          => 'فیلد :attribute باید شامل حداقل یکی از کلیدهای زیر باشد: :values.',
-    'integer'                => ':Attribute باید عدد صحیح باشد.',
+    'integer'                => ':attribute باید عدد صحیح باشد.',
     'ip'                     => ':Attribute باید آدرس IP معتبر باشد.',
     'ipv4'                   => ':Attribute باید یک آدرس معتبر از نوع IPv4 باشد.',
     'ipv6'                   => ':Attribute باید یک آدرس معتبر از نوع IPv6 باشد.',
@@ -156,7 +156,7 @@ return [
     'unique'                 => ':Attribute قبلا انتخاب شده است.',
     'uploaded'               => 'بارگذاری فایل :attribute موفقیت آمیز نبود.',
     'uppercase'              => 'فیلد :attribute باید با حروف بزرگ باشد.',
-    'url'                    => ':Attribute معتبر نمی‌باشد.',
+    'url'                    => ':attribute معتبر نمی‌باشد.',
     'uuid'                   => ':Attribute باید یک UUID معتبر باشد.',
     'attributes'             => [
         'address'                  => 'نشانی',

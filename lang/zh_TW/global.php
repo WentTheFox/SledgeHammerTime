@@ -55,7 +55,7 @@ return [
   ],
   'nav' => [
     'menu' => 'Menu',
-    'botSettings' => '應用程式設定',
+    'botSettings' => '程式設定',
     'profile' => '輪廓',
     'api' => 'API',
     'legal' => '法律資訊',
@@ -114,7 +114,7 @@ return [
         'potentiallyWrong' => '您的系統時鐘可能不準確。',
         'value' => '本地時間和伺服器時間之差為:offset。',
       ],
-      'details' => '詳細資訊',
+      'details' => '細節',
       'syncButtonLabel' => '同步',
       'roundTripDuration' => '往返時長',
       't0' => '客戶端請求傳輸的時間戳',

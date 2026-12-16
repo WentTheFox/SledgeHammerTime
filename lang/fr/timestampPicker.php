@@ -14,7 +14,7 @@ return [
     ],
     'button' => [
       'jumpToToday' => 'Aller au mois en cours',
-      'contextRange' => '<0/>–<2/>',
+      'contextRange' => '<0/> à <2/>',
     ],
     'tooltip' => [
       'setToCurrent' => 'Régler a l\'heure actuelle',

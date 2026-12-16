@@ -101,7 +101,7 @@ return [
         'label' => 'Primo giorno della settimana',
         'description' => 'Cambia il giorno che deve essere considerato il primo giorno della settimana nel calendario dell\'inserimento della data personalizzata.',
         'options' => [
-          'default' => 'Impostazione predefinita della lingua',
+          'default' => 'Lingua predefinita',
         ],
       ],
       'advancedSettings' => 'Impostazioni di input avanzate',

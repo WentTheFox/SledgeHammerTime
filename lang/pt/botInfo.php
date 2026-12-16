@@ -70,7 +70,7 @@ return [
         'in' => 'Você deve especificar pelo menos um componente tempo para alterar',
         'ago' => 'Você deve especificar pelo menos um componente tempo para alterar',
         'add' => 'Você deve especificar pelo menos um componente tempo para alterar',
-        'subtract' => 'Deve especificar, pelo menos, um componente temporal para efetuar a alteração',
+        'subtract' => 'Você deve especificar pelo menos um componente tempo para alterar',
         'Message Sent' => 'Fornece a sintaxe timestamp para o tempo em que uma mensagem foi enviada',
         'Message Last Edited' => 'Fornece a sintaxe timestamp para o tempo em que uma mensagem foi editada pela última vez',
         'Extract Timestamps' => 'Fornece uma lista de todos os carimbos data/hora encontrados numa mensagem específica',

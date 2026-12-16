@@ -75,7 +75,7 @@ return [
     'updateMethodCopyLabel' => '从其他语言复制',
     'updateMethodEditLabel' => '自定义各项信息',
     'creditSourceLanguage' => '复制来源语言',
-    'displayName' => '显示名字',
+    'displayName' => '显示名称',
     'avatarProvider' => '头像',
     'avatarProviders' => [
         'discord' => 'Discord',

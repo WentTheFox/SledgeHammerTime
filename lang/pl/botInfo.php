@@ -55,7 +55,7 @@ return [
     'minValue' => 'Minimalna wartość',
     'maxValue' => 'Maksymalna wartość',
     'length' => 'Długość',
-    'lengthBetween' => '<0/>–<2/>',
+    'lengthBetween' => '<0/>-<2/>',
     'minLength' => 'Minimalna długość',
     'maxLength' => 'Maksymalna długość',
     'choices' => 'Możliwe wartości:',

@@ -76,7 +76,7 @@ return [
     'updateMethodCopyLabel' => 'คัดลอกเครดิตจากภาษาอื่น',
     'updateMethodEditLabel' => 'ระบุค่าในแต่ละรายการ',
     'creditSourceLanguage' => 'ภาษาที่จะคัดลอกเครดิต',
-    'displayName' => 'ชื่อที่แสดง',
+    'displayName' => 'ชื่อที่ใช้แสดง',
     'avatarProvider' => 'รูปโปรไฟล์',
     'avatarProviders' => [
         'discord' => 'Discord',
