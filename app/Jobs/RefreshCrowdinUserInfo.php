@@ -6,7 +6,7 @@ namespace App\Jobs;
 
 use App\Models\CrowdinUser;
 use App\Services\Crowdin\CrowdinUserService;
-use DragonCode\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
