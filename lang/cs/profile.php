@@ -16,6 +16,16 @@ return [
     'discord' => 'Discord účty',
     'crowdin' => 'Crowdin účty',
     'noConnectedAccounts' => 'V současné době nemáte propojené žádné účty',
+    'unlink' => [
+      'button' => 'Unlink',
+      'discord' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
+        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
+      ],
+      'crowdin' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+    ],
     'linkAdditional' => [
       'heading' => 'Propojení dalších účtů',
       'description' => 'Použitím tlačítek níže můžete propojit další účty se svým stávajícím účtem HammerTime.',
@@ -27,13 +37,17 @@ return [
         'description' => 'Pokud jste překladatelem tohoto projektu, propojení vašeho Crowdin účtu vám umožní upravit, jak se vaše jméno zobrazí v seznamu zásluh. Propojení zároveň slouží jako dodatečná úroveň k ověření, že tyto účty patří vám, kdybyste se připojili na Discord server tohoto projektu.',
         'authorize' => 'Autorizovat Crowdin účet',
       ],
+      'error' => [
+        'heading' => 'The account was not linked',
+        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
+        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
+      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'Klíče API',
     'description' => 'Klíče API umožňují programům generovat časová razítka a měnit nastavení aplikace pro jeden z vašich propojených účtů Discordu. Řídí se nastavením tohoto účtu stejně jako příkazy aplikace.',
     'none' => 'Zatím jste nevytvořili žádné klíče API.',
-    'limitReached' => 'Můžete mít maximálně :max API klíčů; pokud chcete vytvořit nový, musíte jeden zrušit.',
     'newKey' => [
       'heading' => 'Váš nový klíč API ":name"',
       'warning' => 'Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it.',
@@ -115,11 +129,11 @@ return [
   ],
   'deletion' => [
     'heading' => 'Smazání účtu',
-    'description' => 'Po smazání vašeho účtu budou všechny jeho údaje a související obsah trvale odstraněny. Před smazáním účtu si prosím stáhněte veškerá data nebo informace, které si přejete ponechat.',
+    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
     'deleteButton' => 'Smazat účet',
     'confirmDialog' => [
       'header' => 'Opravdu chcete svůj účet smazat?',
-      'body' => 'Po smazání vašeho účtu budou všechny jeho údaje a související obsah trvale odstraněny.',
+      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
     ],
   ],
 ];

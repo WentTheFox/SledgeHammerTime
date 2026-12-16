@@ -16,6 +16,16 @@ return [
     'discord' => 'Discord Konten',
     'crowdin' => 'Crowdin-Konten',
     'noConnectedAccounts' => 'Du hast zur Zeit keine Konten verbunden',
+    'unlink' => [
+      'button' => 'Unlink',
+      'discord' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
+        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
+      ],
+      'crowdin' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+    ],
     'linkAdditional' => [
       'heading' => 'Zusätzliche Konten verknüpfen',
       'description' => 'Nutze die Knöpfe unten, um weitere Konten mit deinem aktuellen HammerTime-Konto zu verbinden.',
@@ -27,13 +37,17 @@ return [
         'description' => 'Wenn du als Übersetzer für das Projekt tätig bist, kannst du durch die Verknüpfung deines Crowdin-Kontos anpassen, wie dein Name in den Übersetzungs-Credits erscheint. Ausserdem dient es als zusätzliche Verifizierung, dass diese Konten dir gehören, falls du dem Discord-Server des Projekts beitrittst.',
         'authorize' => 'Crowdin-Konto autorisieren',
       ],
+      'error' => [
+        'heading' => 'The account was not linked',
+        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
+        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
+      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'API-Schlüssel',
     'description' => 'Mithilfe von API-Schlüsseln können Programme Zeitstempel generieren und die App-Einstellungen eines Ihrer verknüpften Discord-Konten ändern. Dabei richten sie sich nach den Einstellungen dieses Kontos, genau wie die App-Befehle.',
     'none' => 'Du hast noch keine API-Schlüssel erstellt.',
-    'limitReached' => 'Sie können höchstens :max API-Schlüssel besitzen; um einen neuen zu erstellen, müssen Sie einen bestehenden widerrufen.',
     'newKey' => [
       'heading' => 'Ihr neuer API-Schlüssel „:name“',
       'warning' => 'Notieren Sie sich diesen Schlüssel jetzt, er wird nicht erneut angezeigt. Jeder, der über diesen Schlüssel verfügt, kann im Rahmen der von Ihnen erteilten Berechtigungen im Namen des Discord-Kontos handeln, für das der Schlüssel erstellt wurde.',
@@ -115,11 +129,11 @@ return [
   ],
   'deletion' => [
     'heading' => 'Konto-Löschung',
-    'description' => 'Sobald dein Konto gelöscht wurde, werden alle seine Ressourcen und Daten dauerhaft gelöscht. Bevor du dein Konto löschst, lade bitte alle Daten oder Informationen herunter, die du behalten möchtest.',
+    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
     'deleteButton' => 'Konto löschen',
     'confirmDialog' => [
       'header' => 'Bist du dir sicher, dass du deinen Account löschen willst?',
-      'body' => 'Sobald dein Konto gelöscht ist, werden alle Ressourcen und Daten dauerhaft gelöscht.',
+      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
     ],
   ],
 ];

@@ -8,6 +8,6 @@ return [
   ],
   "guild" => [
     "title" => "Add to Server",
-    "description" => 'Customise your server by adding this app',
+    "description" => "Customise your server by adding this app",
   ],
 ];
