@@ -11,7 +11,7 @@ use serde_json::json;
 use laravel::time::Timestamp;
 
 use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
-use crate::models::{DiscordUser, Setting, User};
+use crate::models::{DiscordUser, Setting, Translator, User};
 use crate::support::{crowdin, discord};
 
 /// Accounts are checked again when the profile is opened an hour after the last time
@@ -111,9 +111,29 @@ pub async fn destroy(auth: Auth<User>) -> laravel::Result<Redirect> {
         }
     }
 
+    // Translation credits are public and not tied to the website account, so a Crowdin account that has any is only unlinked
+    let mut credited = Vec::new();
+    for account in user.crowdin_users().get().await? {
+        if Translator::first_where(Translator::crowdin_user_id.eq(account.id))
+            .await?
+            .is_some()
+        {
+            crowdin::clear_legacy_tokens(account.id).await;
+            credited.push(account);
+        }
+    }
+
     auth.logout().await?;
 
     db::transaction(async |_| {
+        for mut account in credited {
+            update!(account {
+                user_id: None::<i64>,
+                oauth_token: None::<Token>
+            })
+            .await?;
+        }
+
         // Api keys go with the account through their foreign key. The Discord accounts stay without an owner, the bot keeps using
         // them, but their settings and tokens do not outlive the account they were made for.
         for mut discord_user in discord_users {

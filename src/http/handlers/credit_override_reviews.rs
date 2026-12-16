@@ -86,7 +86,12 @@ async fn approve(proposal: TranslationCreditOverrideProposal, reviewer: &User) -
     let is_blank = proposal.display_name.is_none() && proposal.avatar_url.is_none() && proposal.url.is_none();
 
     match (existing, is_blank) {
-        (Some(row), true) => row.delete().await?,
+        (Some(row), true) => {
+            if row.hide {
+                crowdin::set_credit_hidden(row.crowdin_user_id, &row.language_code, false).await?;
+            }
+            row.delete().await?
+        }
         (None, true) => {}
         (existing, false) => {
             let (display_name, avatar_url, url) = (

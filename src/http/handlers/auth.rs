@@ -117,7 +117,8 @@ async fn link_crowdin(profile: &social::User, user: &User) -> laravel::Result<Re
         return link_failed(LINK_LINKED_ELSEWHERE);
     }
 
-    save_crowdin_user(profile, user).await?;
+    let account = save_crowdin_user(profile, user).await?;
+    crate::support::crowdin::restore_hide_overrides(account.id, user.id).await?;
 
     Ok(Redirect::to("/profile"))
 }

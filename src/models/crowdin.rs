@@ -44,6 +44,9 @@ pub struct Translator {
     pub translated: i32,
     pub approved: i32,
     pub voted: i32,
+    /// Left out of the credits. Kept here because the credit override that asked for it goes with the website account.
+    #[default]
+    pub hide: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 
