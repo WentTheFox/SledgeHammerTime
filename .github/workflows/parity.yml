@@ -57,6 +57,9 @@ jobs:
         env:
           REGISTRY: parity.local
           TAGS: dev
+          # Without a hash the sidebar has no build label, unlike production's. It is masked, so any value does.
+          GIT_COMMIT_HASH: parity0
+          GIT_COMMIT_DATE: '2026-01-01T00:00:00Z'
         with:
           files: docker/docker-bake.hcl
           load: true
