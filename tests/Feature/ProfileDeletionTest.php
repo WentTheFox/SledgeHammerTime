@@ -7,6 +7,7 @@ use App\Enums\SettingNames;
 use App\Models\CrowdinUser;
 use App\Models\DiscordUser;
 use App\Models\PersonalAccessToken;
+use App\Models\Translator;
 use App\Models\User;
 use App\Services\ApiKeys\ApiKeyService;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
@@ -62,6 +63,36 @@ class ProfileDeletionTest extends TestCase {
     $this->assertSame(0, $discordUser->settings()->count(), 'The Discord account\'s settings are deleted with the website account');
 
     $this->assertNull(CrowdinUser::find($crowdinUser->id));
+  }
+
+  public function test_a_translator_can_delete_their_account():void {
+    $user = $this->createUser('Leaving');
+    $crowdinUser = CrowdinUser::create([
+      'id' => random_int(1_000_000, 4_999_999),
+      'username' => 'leaving',
+      'user_id' => $user->id,
+      'access_token' => 'crowdin-access-token',
+      'refresh_token' => 'crowdin-refresh-token',
+      'scopes' => 'project',
+      'token_expires' => now()->addWeek(),
+    ]);
+    $translator = $crowdinUser->translators()->create(['project_id' => 1, 'language_code' => 'hu']);
+    $other = $this->createUser('Staying');
+    $otherCrowdinUser = CrowdinUser::create(['id' => random_int(5_000_000, 9_999_999), 'username' => 'staying', 'user_id' => $other->id]);
+    $otherTranslator = $otherCrowdinUser->translators()->create(['project_id' => 1, 'language_code' => 'hu']);
+
+    $this->actingAs($user)->delete('/profile')->assertRedirect('/');
+
+    $this->assertNull(User::find($user->id));
+    $this->assertNotNull(Translator::find($translator->id), 'Translation credits are public and outlive the website account');
+    $crowdinUser = CrowdinUser::findOrFail($crowdinUser->id);
+    $this->assertNull($crowdinUser->user_id);
+    $this->assertNull($crowdinUser->access_token);
+    $this->assertNull($crowdinUser->refresh_token);
+    $this->assertNull($crowdinUser->scopes);
+    $this->assertNull($crowdinUser->token_expires);
+    $this->assertNotNull(Translator::find($otherTranslator->id));
+    $this->assertSame($other->id, CrowdinUser::findOrFail($otherCrowdinUser->id)->user_id);
   }
 
   public function test_deleting_an_account_leaves_other_accounts_alone():void {
