@@ -61,7 +61,7 @@ class ApiKeyScopesTest extends TestCase {
       'discord_user_id' => (string)$discordUser->id,
       'scopes' => $scopes,
       'expires_in_days' => 30,
-    ])->assertRedirect();
+    ])->assertOk();
 
     $key = PersonalAccessToken::where('name', 'Scoped')->sole();
     $this->assertSame($scopes, $key->abilities);

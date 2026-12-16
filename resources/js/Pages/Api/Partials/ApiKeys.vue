@@ -18,7 +18,7 @@ import HtInput from '@/Reusable/HtInput.vue';
 import { faArrowsRotate, faPlus, faTimes, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { isApiKeyExpired } from '@/utils/api-keys';
-import { useForm, usePage } from '@inertiajs/vue3';
+import { router, useForm, useHttp } from '@inertiajs/vue3';
 import { computed, nextTick, ref, useTemplateRef, watch } from 'vue';
 
 export interface ApiKeyInfo {
@@ -49,13 +49,8 @@ const props = defineProps<{
 }>();
 
 const route = useRoute();
-const page = usePage();
-
-// Flashed by the server after creating a key, so it is only there for the one response that follows
-const newKey = computed<NewApiKey | null>(() => {
-  const flashed = page.flash?.newApiKey as Partial<NewApiKey> | undefined;
-  return typeof flashed?.token === 'string' ? flashed as NewApiKey : null;
-});
+// Comes back in the response to our own request and lives only here: in flash data or a prop it could be rendered into another page
+const newKey = ref<NewApiKey | null>(null);
 
 const newKeyAlert = useTemplateRef<HTMLElement>('new-key-alert');
 
@@ -76,18 +71,31 @@ watch(newKey, async (value) => {
   newKeyAlert.value?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 });
 
-const form = useForm({
+const showNewKey = (key: NewApiKey) => {
+  newKey.value = key;
+  router.reload({ only: ['apiKeys'] });
+};
+
+const form = useHttp<{
+  name: string;
+  discord_user_id: string;
+  scopes: string[];
+  expires_in_days: number | null;
+}, NewApiKey>({
   name: '',
   discord_user_id: props.discordUsers[0]?.id ?? '',
-  scopes: ['timestamps:create'] as string[],
-  expires_in_days: 90 as number | null,
+  scopes: ['timestamps:create'],
+  expires_in_days: 90,
 });
 
 const submit = () => {
   form.post(route('api-keys.store'), {
-    preserveScroll: true,
-    onSuccess: () => form.reset('name'),
-  });
+    onSuccess: (key) => {
+      form.reset('name');
+      showNewKey(key);
+    },
+  // Validation errors end up in the form and server errors in a toast
+  }).catch(() => undefined);
 };
 
 const handleScopeChange = (e: Event) => {
@@ -108,20 +116,18 @@ const formatDate = (iso: string) => iso.slice(0, 10);
 
 const isExpired = (key: ApiKeyInfo) => isApiKeyExpired(key);
 
-const actionForm = useForm({});
+const rotateForm = useHttp<Record<string, never>, NewApiKey>({});
+const revokeForm = useForm({});
 const confirming = ref<{ id: string; action: 'rotate' | 'revoke' } | null>(null);
 
 const runAction = (key: ApiKeyInfo, action: 'rotate' | 'revoke') => {
-  const options = {
-    preserveScroll: true,
-    onFinish: () => {
-      confirming.value = null;
-    },
+  const onFinish = () => {
+    confirming.value = null;
   };
   if (action === 'rotate') {
-    actionForm.post(route('api-keys.rotate', { tokenId: key.id }), options);
+    rotateForm.post(route('api-keys.rotate', { tokenId: key.id }), { onSuccess: showNewKey, onFinish }).catch(() => undefined);
   } else {
-    actionForm.delete(route('api-keys.destroy', { tokenId: key.id }), options);
+    revokeForm.delete(route('api-keys.destroy', { tokenId: key.id }), { preserveScroll: true, onFinish });
   }
 };
 
@@ -235,8 +241,8 @@ const canCreate = computed(() => props.discordUsers.length > 0);
             <HtButton
               v-if="confirming?.action"
               :color="confirming?.action === 'revoke' ? 'danger' : 'warning'"
-              :disabled="actionForm.processing"
-              :aria-busy="actionForm.processing ? 'true' : undefined"
+              :disabled="(rotateForm.processing || revokeForm.processing)"
+              :aria-busy="(rotateForm.processing || revokeForm.processing) ? 'true' : undefined"
               :icon-start="confirming?.action === 'revoke' ? faTrash : faArrowsRotate"
               @click="runAction(key, confirming?.action)"
             >

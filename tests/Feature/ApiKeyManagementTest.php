@@ -83,7 +83,10 @@ class ApiKeyManagementTest extends TestCase {
     $user = $this->createUser();
     $discordUser = $this->createDiscordUser($user);
 
-    $this->actingAs($user)->post('/api-keys', $this->validPayload($discordUser->id))->assertRedirect($this->apiPageUri());
+    $response = $this->actingAs($user)->postJson('/api-keys', $this->validPayload($discordUser->id))
+      ->assertOk()
+      ->assertJsonPath('name', 'My script');
+    $this->assertStringContainsString('no-store', (string)$response->headers->get('Cache-Control'));
 
     $key = PersonalAccessToken::where('name', 'My script')->firstOrFail();
     $this->assertSame((string)$discordUser->id, $key->discord_user_id);
@@ -91,25 +94,22 @@ class ApiKeyManagementTest extends TestCase {
     $this->assertTrue($key->expires_at->between(now()->addDays(29), now()->addDays(31)));
 
     // The only time the plaintext key is shown, and it is a working key
-    $response = $this->actingAs($user)->get($this->apiPageUri());
-    $response->assertInertia(fn(Assert $page) => $page->hasFlash('newApiKey.name', 'My script')->hasFlash('newApiKey.token'));
-    $token = $this->pageData($response)['flash']['newApiKey']['token'];
+    $token = $response->json('token');
     $this->assertMatchesRegularExpression('/^\d+\|htk_/', $token);
     $this->assertNotNull(app(ApiKeyService::class)->validate($token));
     $this->assertNotSame($token, $key->token, 'Only a hash is stored');
-
-    $this->actingAs($user)->get($this->apiPageUri())->assertInertia(fn(Assert $page) => $page->missingFlash('newApiKey'));
   }
 
-  public function test_it_redirects_to_the_api_page_in_the_url_locale_so_the_key_survives_to_the_page():void {
+  public function test_a_new_key_is_kept_out_of_the_session_and_of_every_page():void {
     $user = $this->createUser();
     $discordUser = $this->createDiscordUser($user);
 
-    // en-GB is the locale in the URL, en_GB the one the app runs in, and a redirect to the latter is redirected again
-    $response = $this->actingAs($user)->withSession(['app_locale' => 'en_GB'])->post('/api-keys', $this->validPayload($discordUser->id));
+    $token = $this->actingAs($user)->postJson('/api-keys', $this->validPayload($discordUser->id))->json('token');
 
-    $response->assertRedirect(route('api', ['locale' => 'en-GB']));
-    $this->assertNotSame(302, $this->actingAs($user)->get($response->headers->get('Location'))->getStatusCode(), 'No second redirect');
+    $this->assertStringNotContainsString($token, json_encode(session()->all(), JSON_THROW_ON_ERROR));
+    $response = $this->actingAs($user)->get($this->apiPageUri());
+    $response->assertInertia(fn(Assert $page) => $page->missingFlash('newApiKey'));
+    $this->assertStringNotContainsString($token, json_encode($this->pageData($response), JSON_THROW_ON_ERROR));
   }
 
   public function test_it_rotates_a_key_into_a_new_one_with_the_same_settings():void {
@@ -119,7 +119,9 @@ class ApiKeyManagementTest extends TestCase {
     $old = $service->create($user, $discordUser, 'Rotating', [ApiKeyScope::SETTINGS_READ->value], now()->addDays(30));
     $oldPlain = $old->plainTextToken;
 
-    $this->actingAs($user)->post("/api-keys/{$old->accessToken->getKey()}/rotate")->assertRedirect($this->apiPageUri());
+    $response = $this->actingAs($user)->postJson("/api-keys/{$old->accessToken->getKey()}/rotate")
+      ->assertOk()
+      ->assertJsonPath('name', 'Rotating');
 
     $new = PersonalAccessToken::where('name', 'Rotating')->sole();
     $this->assertNotEquals($old->accessToken->getKey(), $new->getKey());
@@ -127,10 +129,8 @@ class ApiKeyManagementTest extends TestCase {
     $this->assertSame([ApiKeyScope::SETTINGS_READ->value], $new->abilities);
     $this->assertTrue($new->expires_at->between(now()->addDays(29), now()->addDays(31)));
     $this->assertNull($service->validate($oldPlain), 'The old key stops working at once');
-
-    $response = $this->actingAs($user)->get($this->apiPageUri());
-    $response->assertInertia(fn(Assert $page) => $page->hasFlash('newApiKey.name', 'Rotating'));
-    $this->assertNotNull($service->validate($this->pageData($response)['flash']['newApiKey']['token']));
+    $this->assertNotNull($service->validate($response->json('token')));
+    $this->assertStringNotContainsString($response->json('token'), json_encode(session()->all(), JSON_THROW_ON_ERROR));
   }
 
   public function test_a_key_without_an_expiry_stays_that_way_when_rotated():void {
@@ -138,7 +138,7 @@ class ApiKeyManagementTest extends TestCase {
     $discordUser = $this->createDiscordUser($user);
     $old = app(ApiKeyService::class)->create($user, $discordUser, 'Forever', [ApiKeyScope::SETTINGS_READ->value]);
 
-    $this->actingAs($user)->post("/api-keys/{$old->accessToken->getKey()}/rotate")->assertRedirect();
+    $this->actingAs($user)->post("/api-keys/{$old->accessToken->getKey()}/rotate")->assertOk();
 
     $this->assertNull(PersonalAccessToken::where('name', 'Forever')->sole()->expires_at);
   }
@@ -159,7 +159,7 @@ class ApiKeyManagementTest extends TestCase {
     $user = $this->createUser();
     $discordUser = $this->createDiscordUser($user);
 
-    $this->actingAs($user)->post('/api-keys', $this->validPayload($discordUser->id, ['expires_in_days' => null]))->assertRedirect();
+    $this->actingAs($user)->post('/api-keys', $this->validPayload($discordUser->id, ['expires_in_days' => null]))->assertOk();
 
     $this->assertNull(PersonalAccessToken::where('name', 'My script')->firstOrFail()->expires_at);
   }
