@@ -44,7 +44,7 @@ const props = defineProps<{
     windowHours: number;
 }>();
 
-const { t } = useTranslation();
+const { t, transChoice } = useTranslation();
 const theme = inject(themeInject);
 const currentLanguage = inject(currentLanguageInject);
 const localSettings = inject(localSettingsInject);
@@ -318,7 +318,7 @@ const hasData = computed(() => (props.stats ?? []).length > 0);
         </template>
 
         <p class="mb-3">
-            {{ t('botInfo.webhookDeliveryStats.description', { count: windowHours }) }}
+            {{ transChoice('botInfo.webhookDeliveryStats.description', windowHours) }}
         </p>
 
         <div class="webhook-delivery-stats-charts">

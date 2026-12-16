@@ -4,13 +4,13 @@ use laravel::auth::Auth;
 use laravel::inertia::{self, props};
 use laravel::prelude::*;
 use laravel::validation::{Field, RuleError, ValidationRule};
-use laravel_rust_i18n::laravel::translator;
+use laravel_rust_i18n::laravel::namespaces;
 use serde_json::{Value, json};
 
 use crate::models::{BotTimezone, DiscordUser, User};
-use crate::support::{bot_settings, locales};
+use crate::support::bot_settings;
 
-pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Response> {
+pub async fn edit(auth: Auth<User>) -> laravel::Result<Response> {
     let Some(user) = auth.user().await? else {
         return Ok(Redirect::to("/oauth/redirect/discord").into_response());
     };
@@ -23,12 +23,10 @@ pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Respons
         }));
     }
 
-    let locale = locales::for_request(&request);
-
     Ok(inertia::render(
         "Settings/IndexComponent",
         props! {
-            translations => translator().namespaces(locale, &["global", "actions", "botInfo", "botSettings", "timestampPicker"]),
+            translations => namespaces(&["global", "actions", "botInfo", "botSettings", "timestampPicker"]),
             userSettings => user_settings,
             defaultSettings => bot_settings::defaults(),
             formatOptions => bot_settings::TIMESTAMP_FORMATS,

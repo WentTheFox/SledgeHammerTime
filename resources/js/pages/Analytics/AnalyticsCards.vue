@@ -309,7 +309,7 @@ const byLocaleChartOptions = computed<ChartOptions<'doughnut'>>(() => ({
             </h1>
         </template>
         <p class="mb-2">
-            {{ $t('analytics.description', { count: windowDays }) }}
+            {{ $tChoice('analytics.description', windowDays) }}
         </p>
         <p class="mb-2">
             {{ $t('analytics.collectionMethod') }}

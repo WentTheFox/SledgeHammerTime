@@ -1,14 +1,9 @@
 use laravel::inertia::{self, Page, props};
-use laravel::prelude::*;
+use laravel_rust_i18n::laravel::namespaces;
 
-use laravel_rust_i18n::laravel::translator;
-
-pub async fn show(request: Request) -> Page {
-    let i18n = translator();
-    let locale = i18n.resolve_locale(request.header("accept-language"));
-
+pub async fn show() -> Page {
     inertia::render(
         "Localization",
-        props! { translations => i18n.namespaces(locale, &["global", "actions", "botInfo", "timestampPicker", "profile"]) },
+        props! { translations => namespaces(&["global", "actions", "botInfo", "timestampPicker", "profile"]) },
     )
 }

@@ -1,10 +1,12 @@
 use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia, model};
+use laravel_rust_i18n::laravel::I18nServiceProvider;
+use laravel_rust_ziggy::laravel::{Ziggy, ZiggyServiceProvider};
 
 use crate::config::site::Site;
 use crate::http::middleware::{
     HandleInertiaRequests, add_content_security_policy, add_trace_id_header, block_writes_in_read_only_mode,
-    cache_page, clean_query_strings, example_middleware, respect_trace_opt_out, track_page_views,
+    cache_page, clean_query_strings, example_middleware, respect_trace_opt_out, track_page_views, use_request_locale,
 };
 use crate::models::User;
 use crate::routes;
@@ -22,6 +24,15 @@ pub fn configure() -> ApplicationBuilder {
     Application::configure()
         .with_migrations(migrations())
         .with_schema(laravel::db::schema!("database/schema"))
+        .with_providers(|providers| {
+            providers
+                .add(I18nServiceProvider::new())
+                .add(ZiggyServiceProvider::new());
+        })
+        .with_config(|config, _| {
+            // The framework's own routes (workflow callbacks, broadcasting) and the 404 fallback are not the frontend's to link to
+            config.section_mut::<Ziggy>().except = vec!["laravel.*".into(), "not_found.show".into()];
+        })
         .with_services(|app| {
             app.social().extend("discord", |_| Discord);
             // The same Discord application again, with its own redirect URI for people who are already logged in
@@ -68,7 +79,8 @@ pub fn configure() -> ApplicationBuilder {
                 .append(block_writes_in_read_only_mode);
             middleware.web(|web| {
                 // The page cache wraps Inertia: the page only turns into HTML (and is server-rendered) at the end of this chain
-                web.append(clean_query_strings)
+                web.append(use_request_locale)
+                    .append(clean_query_strings)
                     .append(track_page_views)
                     .append(cache_page)
                     .append(inertia::middleware(HandleInertiaRequests))

@@ -1,17 +1,16 @@
 use laravel::auth::Auth;
 use laravel::config::Section;
 use laravel::inertia::{self, Page, props};
-use laravel::prelude::*;
-use laravel_rust_i18n::laravel::translator;
+use laravel_rust_i18n::laravel::namespaces;
 use serde_json::{Value, json};
 
 use crate::config::site::Site;
 use crate::models::{DiscordUser, User};
-use crate::support::{api_keys, locales, public_api_spec};
+use crate::support::{api_keys, public_api_spec};
 
 /// Everything about the public API and the MCP server in one place. The page is public, the keys only show for someone who is
 /// logged in.
-pub async fn show(auth: Auth<User>, site: Section<Site>, request: Request) -> laravel::Result<Page> {
+pub async fn show(auth: Auth<User>, site: Section<Site>) -> laravel::Result<Page> {
     let user = auth.user().await?;
     let (keys, discord_users) = match &user {
         Some(user) => (
@@ -25,12 +24,10 @@ pub async fn show(auth: Auth<User>, site: Section<Site>, request: Request) -> la
         ),
         None => (Vec::new(), Vec::new()),
     };
-    let locale = locales::for_request(&request);
-
     Ok(inertia::render(
         "Api/IndexComponent",
         props! {
-            translations => translator().namespaces(locale, &["global", "actions", "botInfo", "api", "profile", "timestampPicker"]),
+            translations => namespaces(&["global", "actions", "botInfo", "api", "profile", "timestampPicker"]),
             openApi => public_api_spec::get().await,
             authenticated => user.is_some(),
             apiUrl => site.public_api_url.trim_end_matches('/').to_owned(),

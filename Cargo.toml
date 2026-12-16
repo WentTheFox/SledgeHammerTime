@@ -13,7 +13,8 @@ name = "app"
 base64 = "0.22"
 hex = "0.4.3"
 laravel-rust = { version = "0.3", features = ["database-postgres", "redis", "sqs", "opentelemetry"] }
-laravel-rust-i18n = { version = "0.6", features = ["laravel"] }
+laravel-rust-i18n = { version = "0.7", features = ["laravel"] }
+laravel-rust-ziggy = { version = "0.3", features = ["laravel"] }
 mimalloc = "0.1"
 inertia-laravel-rust = { version = "0.1.2", default-features = false, features = ["ssr"] }
 opentelemetry = "0.33"
@@ -37,4 +38,3 @@ debug = false
 
 [dev-dependencies]
 opentelemetry_sdk = { version = "0.33", features = ["testing"] }
-laravel-rust-ziggy = { version = "0.2", features = ["laravel"] }

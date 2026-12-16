@@ -3,13 +3,11 @@ use laravel::config::Section;
 use laravel::db;
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
-use laravel_rust_i18n::laravel::translator;
+use laravel_rust_i18n::laravel::namespaces;
 use serde_json::{Value, json};
 use std::time::Duration;
 
 use crate::config::analytics::Analytics;
-use crate::support::locales;
-
 const CACHE_KEY: &str = "analytics-page-data-v2";
 
 #[derive(db::FromRow)]
@@ -35,14 +33,12 @@ struct ByLocale {
 }
 
 /// The page carries no data, because its HTML is cached for everyone: it loads the numbers from `data`
-pub async fn show(config: Section<Analytics>, request: Request) -> laravel::Result<Page> {
+pub async fn show(config: Section<Analytics>) -> laravel::Result<Page> {
     laravel::abort_unless(config.enabled, 404)?;
-
-    let locale = locales::for_request(&request);
 
     Ok(inertia::render(
         "Analytics/IndexComponent",
-        props! { translations => translator().namespaces(locale, &["global", "actions", "botInfo", "analytics", "timestampPicker"]) },
+        props! { translations => namespaces(&["global", "actions", "botInfo", "analytics", "timestampPicker"]) },
     ))
 }
 

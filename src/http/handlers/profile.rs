@@ -4,7 +4,7 @@ use laravel::db;
 use laravel::inertia::{self, props};
 use laravel::model::update;
 use laravel::prelude::*;
-use laravel_rust_i18n::laravel::translator;
+use laravel_rust_i18n::laravel::namespaces;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
@@ -12,14 +12,14 @@ use laravel::time::Timestamp;
 
 use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
 use crate::models::{Setting, User};
-use crate::support::{crowdin, discord, locales};
+use crate::support::{crowdin, discord};
 
 /// Accounts are checked again when the profile is opened an hour after the last time
 fn stale(updated_at: &Timestamp) -> bool {
     laravel::now().timestamp().as_second() - updated_at.as_second() > 3600
 }
 
-pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Response> {
+pub async fn edit(auth: Auth<User>) -> laravel::Result<Response> {
     let Some(user) = auth.user().await? else {
         return Ok(Redirect::to("/auth/discord/redirect").into_response());
     };
@@ -38,12 +38,10 @@ pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Respons
         discord_users.push(info);
     }
     let crowdin_users = crowdin::profile_accounts(&user).await?;
-    let locale = locales::for_request(&request);
-
     Ok(inertia::render(
         "Profile/IndexComponent",
         props! {
-            translations => translator().namespaces(locale, &["global", "actions", "botInfo", "profile", "timestampPicker"]),
+            translations => namespaces(&["global", "actions", "botInfo", "profile", "timestampPicker"]),
             discordUsers => discord_users,
             crowdinUsers => crowdin_users,
         },

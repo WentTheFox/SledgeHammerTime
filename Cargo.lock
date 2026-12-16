@@ -2540,9 +2540,9 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-i18n"
-version = "0.6.0"
+version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d76942ddfa8cfc5d994b36287c209a5e4881d158905a45c8132e4c9618a689bd"
+checksum = "6c82b7c5647ef43780dd9ae64e5846721901e5e4b13bf5af15bb98050043175a"
 dependencies = [
  "fixed_decimal",
  "icu_locale",
@@ -2777,12 +2777,13 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-ziggy"
-version = "0.2.0"
+version = "0.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9c4e10b1b6129d5bfd7eef4e18898cc09a1f3892d9e94a429c897bf8f23415bb"
+checksum = "d4cd2c0f95a6ac77d65ca15ddef91cb315e0e29f2aeee723eb7bb2ebf590e3e6"
 dependencies = [
  "laravel-rust",
  "serde",
+ "serde_json",
 ]
 
 [[package]]

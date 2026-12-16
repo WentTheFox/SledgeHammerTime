@@ -298,7 +298,7 @@ const canCreate = computed(() => props.discordUsers.length > 0);
                         <HtFormControl id="api-key-expiry" :label="$t('profile.apiKeys.create.expiry')">
                             <HtFormSelect v-model="form.expires_in_days" name="expires_in_days">
                                 <option v-for="days of EXPIRY_DAYS" :key="days" :value="days">
-                                    {{ $t('profile.apiKeys.create.expiresInDays', { count: days }) }}
+                                    {{ $tChoice('profile.apiKeys.create.expiresInDays', days) }}
                                 </option>
                                 <option :value="null">
                                     {{ $t('profile.apiKeys.create.neverExpires') }}

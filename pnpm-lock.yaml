@@ -58,11 +58,11 @@ importers:
         specifier: ^15.0.0
         version: 15.0.0(vue@3.5.45(typescript@5.9.3))
       '@went.tf/laravel-rust-i18n':
-        specifier: ^0.5.0
-        version: 0.5.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))(vue@3.5.45(typescript@5.9.3))
+        specifier: ^0.7.0
+        version: 0.7.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))(vue@3.5.45(typescript@5.9.3))
       '@went.tf/laravel-rust-ziggy':
-        specifier: ^0.1.0
-        version: 0.1.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))
+        specifier: ^0.3.0
+        version: 0.3.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))
       chart.js:
         specifier: ^4.6.1
         version: 4.6.1
@@ -1654,8 +1654,8 @@ packages:
     resolution: {integrity: sha512-bOQadNx+ymZ1rmTSj5YfmeNF9yHjSiz8GzQvPp5l8fNdTeXJNSOdfLcLwBLOVHEWZkU6tyOD5ADS6uPMUsgvCA==}
     engines: {node: '>=24'}
 
-  '@went.tf/laravel-rust-i18n@0.5.0':
-    resolution: {integrity: sha512-rcOsRa0w2vHbAdg7KlRGNQcyIUflbyGni7srhIJZpT1OI6YLHI+KaWhv2iQiNgCvaAAU5ydAxzOeqQCQKkTMPw==}
+  '@went.tf/laravel-rust-i18n@0.7.0':
+    resolution: {integrity: sha512-WekednA9tlVzFlgfD95ro8/UgXREx4GoZjDcmWGSNRl3rYGH9Ops9pnanR08WfOcQ3lCUvQas/yEE3CJO5soXg==}
     engines: {node: '>=24'}
     peerDependencies:
       '@inertiajs/react': '>=2'
@@ -1672,8 +1672,8 @@ packages:
       vue:
         optional: true
 
-  '@went.tf/laravel-rust-ziggy@0.1.0':
-    resolution: {integrity: sha512-Mn1iQY5ye8YA6+UIZUXHOAdQx2LUGzs5INdxe5i0Wiamo8YlFsvHQM8jErh1mbVee9VegsqHtm/0tuDTDpBJ/Q==}
+  '@went.tf/laravel-rust-ziggy@0.3.0':
+    resolution: {integrity: sha512-Ky/ZCttYppw5VdsoRFhcGqISJtSJZcPi3fz0QuZa5BA/mSRp8kSXTbM0WOc9uqFPIC/wvUhcT13BO9hsUbBaQg==}
     engines: {node: '>=24'}
     peerDependencies:
       '@inertiajs/vue3': '>=2'
@@ -4019,14 +4019,14 @@ snapshots:
     dependencies:
       the-new-css-reset: 1.11.3
 
-  '@went.tf/laravel-rust-i18n@0.5.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))(vue@3.5.45(typescript@5.9.3))':
+  '@went.tf/laravel-rust-i18n@0.7.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))(vue@3.5.45(typescript@5.9.3))':
     dependencies:
       intl-messageformat: 12.2.0
     optionalDependencies:
       '@inertiajs/vue3': 3.11.0(vue@3.5.45(typescript@5.9.3))
       vue: 3.5.45(typescript@5.9.3)
 
-  '@went.tf/laravel-rust-ziggy@0.1.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))':
+  '@went.tf/laravel-rust-ziggy@0.3.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))':
     optionalDependencies:
       '@inertiajs/vue3': 3.11.0(vue@3.5.45(typescript@5.9.3))
 

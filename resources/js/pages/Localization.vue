@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Trans, useTranslation } from '@went.tf/laravel-rust-i18n/inertia/vue';
 
-const { t, locale } = useTranslation();
+const { t, transChoice, locale } = useTranslation();
 
 const labels = ['date', 'time', 'dateAndTime', 'timezone'];
 const counts = [0, 1, 2, 5];
@@ -27,7 +27,7 @@ const counts = [0, 1, 2, 5];
 
         <ul class="list-disc pl-6">
             <li v-for="count in counts" :key="count">
-                {{ t('profile.apiKeys.create.expiresInDays', { count }) }}
+                {{ transChoice('profile.apiKeys.create.expiresInDays', count) }}
             </li>
         </ul>
     </main>
