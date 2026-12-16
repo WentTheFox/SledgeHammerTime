@@ -8,6 +8,7 @@ use laravel_rust_i18n::Translator;
 use laravel_rust_i18n::laravel::translator;
 
 use crate::config::site::Site;
+use crate::http::middleware::current_trace_id;
 use crate::models::User;
 use crate::support::{crowdin, local_settings, locales, read_only, trace_opt_out};
 
@@ -50,6 +51,11 @@ impl inertia::Middleware for HandleInertiaRequests {
             alternateLanguages => alternate_languages(app_url),
             languageRoutes => language_routes,
             developerUrl => site.developer_url.clone(),
+            discordInviteUrl => site.discord_invite_url.clone(),
+            // Not on the pages that are cached and served to everyone
+            traceId => (!locales::is_language_home(request.path()) && !trace_opt_out::opted_out(request))
+                .then(current_trace_id)
+                .flatten(),
             developerAvatarUrl => site.developer_avatar_url.clone(),
             app => json!({ "crowdinProjectId": site.crowdin_project_identifier, "statusPageUrl": site.status_page_url, "readOnly": read_only::is_active(), "theme": local_settings::theme(request) }),
             crowdinData => crowdin_data,

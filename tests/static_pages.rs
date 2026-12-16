@@ -114,3 +114,24 @@ async fn every_page_carries_the_labels_its_navigation_needs(app: Application) {
             .equals("translations.botInfo.heading", "Discord App");
     }
 }
+
+fn app_with_a_discord_invite() -> Application {
+    app::testing::configure()
+        .with_env("DISCORD_INVITE_URL", "https://discord.gg/example")
+        .create()
+}
+
+#[laravel::test(app = app_with_a_discord_invite)]
+async fn a_missing_page_gets_the_sites_not_found_page(app: Application) {
+    // One path that no language matches, one below a language that no route answers
+    for path in ["/definitely-not-a-page", "/de/definitely-not-a-page"] {
+        app.get(path)
+            .await
+            .assert_status(404)
+            .assert_inertia()
+            .component("Error")
+            .equals("error.status", 404)
+            .equals("discordInviteUrl", "https://discord.gg/example")
+            .has("translations.global.notFound.suggestions.heading");
+    }
+}

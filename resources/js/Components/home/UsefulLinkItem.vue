@@ -11,6 +11,8 @@ const props = defineProps<{
     desc?: string;
     allowReferrer?: boolean;
     smallSize?: boolean;
+    // A page of this site, which opens in the same tab
+    isLocal?: boolean;
 }>();
 
 const displayName = computed(() => {
@@ -31,7 +33,12 @@ const displayName = computed(() => {
 
 <template>
     <div :class="['useful-link', { 'small-size': smallSize }]">
-        <a :href="href" target="_blank" :rel="`noopener${allowReferrer ? '' : ' noreferrer'}`" class="link-wrap">
+        <a
+            :href="href"
+            :target="isLocal ? undefined : '_blank'"
+            :rel="isLocal ? undefined : `noopener${allowReferrer ? '' : ' noreferrer'}`"
+            class="link-wrap"
+        >
             <div class="link-card">
                 <div class="card-top-half">
                     <HtOptimizedImage :src="image" :class="darkImage ? 'theme-light-image' : undefined" alt="" />

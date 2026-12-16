@@ -21,6 +21,10 @@ export type PageProps<T extends Record<string, unknown> = Record<string, unknown
     /** Who translated the current language and how far along it is */
     crowdinData?: LocaleReportData | null;
     developerUrl?: string;
+    /** The invite to the Discord server, when one is configured */
+    discordInviteUrl?: string | null;
+    /** The trace of the request that rendered the page, to quote in bug reports */
+    traceId?: string | null;
     developerAvatarUrl?: string;
     app?: {
         crowdinProjectId: string;
