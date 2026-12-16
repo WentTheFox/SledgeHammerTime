@@ -45,7 +45,11 @@ allowBuilds:
   '@vgpu/adapter-node': false
   # A transitive dependency of the OpenTelemetry SDK (docker/otel.cjs); its install script only sets up optional CLI tooling
   protobufjs: false
+  # Comes with tsx; its install script only verifies the binary that its platform-specific optional dependency already provides
+  esbuild: false
   webgpu: false
 
 overrides:
   vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  # vgpu pins 2.0.0, which has known denial-of-service and information disclosure vulnerabilities
+  '@modelcontextprotocol/server': 2.3.1
