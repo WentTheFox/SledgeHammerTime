@@ -57,6 +57,7 @@ Route::middleware('auth')->group(function () use ($loginEnabled) {
   Route::post('logout', [AuthController::class, 'logout'])->name(RouteName::LOGOUT->value);
   if ($loginEnabled){
     Route::get('/oauth/callback-auth/{provider}', [AuthController::class, 'callbackAuthenticated']);
+    Route::post('/profile/account-links/{provider}', [AuthController::class, 'startLinking'])->name(RouteName::ACCOUNT_LINKS_STORE->value);
   }
 
   Route::middleware('translator')->group(function () {
@@ -88,7 +89,8 @@ Route::get('/discord', [RedirectController::class, 'discord']);
 Route::get('/bot-login', [NotFoundController::class, 'notFound']);
 Route::get('/bot-login/{discordUserId}', [NotFoundController::class, 'notFound']);
 if ($loginEnabled){
-  Route::get('/bot-login/{discordUserId}/{locale}', [AuthController::class, 'botLogin'])->name(RouteName::BOT_LOGIN->value);
+  Route::get('/bot-login/{discordUserId}/{locale}', [AuthController::class, 'confirmBotLogin'])->name(RouteName::BOT_LOGIN->value);
+  Route::post('/bot-login/{discordUserId}/{locale}', [AuthController::class, 'botLogin']);
 }
 Route::get('/', [HomeController::class, 'localeRedirect'])->name(RouteName::ROOT->value);
 Route::get('/{locale}', [HomeController::class, 'index'])->whereIn('locale', $uiLocaleValues)->name(RouteName::HOME->value);

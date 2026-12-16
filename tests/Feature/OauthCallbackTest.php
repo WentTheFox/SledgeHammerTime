@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Http\Controllers\AuthController;
 use App\Models\CrowdinUser;
 use App\Models\DiscordUser;
+use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Http;
 use Laravel\Socialite\Facades\Socialite;
@@ -34,6 +35,15 @@ class OauthCallbackTest extends TestCase {
     $this->forgetCreatedDiscordUsersSettings();
     Mockery::close();
     parent::tearDown();
+  }
+
+  /**
+   * The session of someone who pressed the link button on their profile
+   *
+   * @return array<string, array{provider: string, user_id: int|string}>
+   */
+  private static function startedLinking(User $user, string $provider = 'discord'):array {
+    return ['account_link' => ['provider' => $provider, 'user_id' => $user->id]];
   }
 
   private static function randomDiscordId():int {
@@ -74,6 +84,7 @@ class OauthCallbackTest extends TestCase {
 
     // The attack: a callback URL with a code that belongs to someone else, opened by a logged-in visitor who never left the site
     $this->actingAs($victim)
+      ->withSession(self::startedLinking($victim))
       ->get("/oauth/callback-auth/discord?code=someone-elses-code&state=forged")
       ->assertRedirect(route('profile.edit', ['locale' => 'en']))
       ->assertSessionHas('inertia.flash_data.'.AuthController::ACCOUNT_LINK_ERROR_FLASH_KEY, AuthController::ACCOUNT_LINK_ERROR_EXPIRED);
@@ -87,7 +98,7 @@ class OauthCallbackTest extends TestCase {
     $user = $this->createUser();
 
     $this->actingAs($user)
-      ->withSession(['state' => 'the-real-one'])
+      ->withSession(['state' => 'the-real-one', ...self::startedLinking($user)])
       ->get('/oauth/callback-auth/discord?code=some-code&state=a-different-one')
       ->assertRedirect(route('profile.edit', ['locale' => 'en']));
 
@@ -107,6 +118,7 @@ class OauthCallbackTest extends TestCase {
     $this->fakeProviderUser('discord', self::discordAccount($owned->id));
 
     $this->actingAs($other)
+      ->withSession(self::startedLinking($other))
       ->get('/oauth/callback-auth/discord?code=valid&state=valid')
       ->assertRedirect(route('profile.edit', ['locale' => 'en']))
       ->assertSessionHas('inertia.flash_data.'.AuthController::ACCOUNT_LINK_ERROR_FLASH_KEY, AuthController::ACCOUNT_LINK_ERROR_LINKED_ELSEWHERE);
@@ -122,6 +134,7 @@ class OauthCallbackTest extends TestCase {
     $this->fakeProviderUser('discord', self::discordAccount($discordId));
 
     $this->actingAs($user)
+      ->withSession(self::startedLinking($user))
       ->get('/oauth/callback-auth/discord?code=valid&state=valid')
       ->assertRedirect(route('profile.edit', ['locale' => 'en']))
       ->assertSessionMissing('inertia.flash_data.'.AuthController::ACCOUNT_LINK_ERROR_FLASH_KEY);
@@ -136,6 +149,7 @@ class OauthCallbackTest extends TestCase {
     $this->fakeProviderUser('discord', self::discordAccount($discordUser->id));
 
     $this->actingAs($user)
+      ->withSession(self::startedLinking($user))
       ->get('/oauth/callback-auth/discord?code=valid&state=valid')
       ->assertRedirect(route('profile.edit', ['locale' => 'en']))
       ->assertSessionMissing('inertia.flash_data.'.AuthController::ACCOUNT_LINK_ERROR_FLASH_KEY);
@@ -159,6 +173,7 @@ class OauthCallbackTest extends TestCase {
       ->setAccessTokenResponseBody([]));
 
     $this->actingAs($other)
+      ->withSession(self::startedLinking($other, 'crowdin'))
       ->get('/oauth/callback-auth/crowdin?code=valid&state=valid')
       ->assertRedirect(route('profile.edit', ['locale' => 'en']))
       ->assertSessionHas('inertia.flash_data.'.AuthController::ACCOUNT_LINK_ERROR_FLASH_KEY, AuthController::ACCOUNT_LINK_ERROR_LINKED_ELSEWHERE);
@@ -167,4 +182,74 @@ class OauthCallbackTest extends TestCase {
     $this->assertSame($owner->id, $crowdinUser->user_id);
     $this->assertSame('translator', $crowdinUser->username);
   }
+
+  public function test_nothing_is_linked_unless_linking_was_started_from_the_profile():void {
+    $user = $this->createUser();
+    $discordId = self::randomDiscordId();
+    $this->fakeProviderUser('discord', self::discordAccount($discordId));
+
+    $this->actingAs($user)
+      ->get('/oauth/callback-auth/discord?code=valid&state=valid')
+      ->assertRedirect(route('profile.edit', ['locale' => 'en']))
+      ->assertSessionHas('inertia.flash_data.'.AuthController::ACCOUNT_LINK_ERROR_FLASH_KEY, AuthController::ACCOUNT_LINK_ERROR_EXPIRED);
+
+    $this->assertNull(DiscordUser::find($discordId));
+  }
+
+  public function test_a_plain_link_cannot_start_linking():void {
+    $user = $this->createUser();
+
+    foreach (['discord', 'crowdin'] as $provider){
+      $this->actingAs($user)
+        ->get("/en/oauth/redirect/$provider")
+        ->assertRedirect(route('profile.edit', ['locale' => 'en']));
+    }
+  }
+
+  public function test_linking_started_by_one_person_does_not_finish_for_another():void {
+    $starter = $this->createUser('Starter');
+    $other = $this->createUser('Other');
+    $discordId = self::randomDiscordId();
+    $this->fakeProviderUser('discord', self::discordAccount($discordId));
+
+    $this->actingAs($other)
+      ->withSession(self::startedLinking($starter))
+      ->get('/oauth/callback-auth/discord?code=valid&state=valid');
+
+    $this->assertNull(DiscordUser::find($discordId));
+  }
+
+  public function test_linking_started_for_one_provider_does_not_finish_for_another():void {
+    $user = $this->createUser();
+    $discordId = self::randomDiscordId();
+    $this->fakeProviderUser('discord', self::discordAccount($discordId));
+
+    $this->actingAs($user)
+      ->withSession(self::startedLinking($user, 'crowdin'))
+      ->get('/oauth/callback-auth/discord?code=valid&state=valid');
+
+    $this->assertNull(DiscordUser::find($discordId));
+  }
+
+  public function test_one_start_links_one_account():void {
+    $user = $this->createUser();
+    $discordUser = $this->createDiscordUser($user);
+    $this->fakeProviderUser('discord', self::discordAccount($discordUser->id));
+
+    $this->actingAs($user)
+      ->withSession(self::startedLinking($user))
+      ->get('/oauth/callback-auth/discord?code=valid&state=valid')
+      ->assertSessionMissing('account_link');
+  }
+
+  public function test_the_profile_button_is_sent_on_to_the_provider_with_a_full_page_visit():void {
+    $user = $this->createUser();
+
+    $this->actingAs($user)
+      ->post('/profile/account-links/crowdin?locale=de', [], ['X-Inertia' => 'true'])
+      ->assertStatus(409)
+      ->assertHeader('X-Inertia-Location', route('oauthRedirect', ['locale' => 'de', 'provider' => 'crowdin']))
+      ->assertSessionHas('account_link', ['provider' => 'crowdin', 'user_id' => $user->id]);
+  }
+
 }

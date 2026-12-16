@@ -36,7 +36,7 @@ class BotLoginTest extends TestCase {
   public function test_a_visitor_with_a_valid_link_is_logged_in_as_the_account():void {
     $discordUserId = random_int(100_000_000_000_000_000, 900_000_000_000_000_000);
 
-    $this->get($this->signedLink($discordUserId))->assertRedirect(route('settings', ['locale' => 'en']));
+    $this->post($this->signedLink($discordUserId))->assertRedirect(route('settings', ['locale' => 'en']));
 
     $discordUser = DiscordUser::findOrFail($discordUserId);
     $this->assertSame('tester', $discordUser->name);
@@ -44,11 +44,31 @@ class BotLoginTest extends TestCase {
     $this->assertAuthenticatedAs($discordUser->user);
   }
 
+  public function test_opening_a_link_asks_first_and_logs_nobody_in():void {
+    $discordUserId = random_int(100_000_000_000_000_000, 900_000_000_000_000_000);
+
+    $this->get($this->signedLink($discordUserId))
+      ->assertOk()
+      ->assertSee('Tester')
+      ->assertSee('method="post"', escape: false);
+
+    $this->assertGuest();
+    $this->assertNull(DiscordUser::find($discordUserId));
+  }
+
+  public function test_a_link_works_once():void {
+    $user = $this->createUser('Existing');
+    $link = $this->signedLink($this->createDiscordUser($user)->id);
+
+    $this->post($link)->assertRedirect();
+    $this->post($link)->assertUnauthorized();
+  }
+
   public function test_a_linked_account_logs_in_as_its_existing_user():void {
     $user = $this->createUser('Existing');
     $discordUser = $this->createDiscordUser($user);
 
-    $this->get($this->signedLink($discordUser->id))->assertRedirect();
+    $this->post($this->signedLink($discordUser->id))->assertRedirect();
 
     $this->assertAuthenticatedAs($user);
     $this->assertSame($user->id, $discordUser->fresh()->user_id);
@@ -59,6 +79,7 @@ class BotLoginTest extends TestCase {
     $link = $this->signedLink($discordUserId);
 
     $this->get(str_replace('name=tester', 'name=admin', $link))->assertUnauthorized();
+    $this->post(str_replace('name=tester', 'name=admin', $link))->assertUnauthorized();
     $this->get($this->signedLink($discordUserId, expiresIn: '-1 minute'))->assertUnauthorized();
     $this->get(route('botLogin', ['discordUserId' => $discordUserId, 'locale' => 'en', ...self::ACCOUNT]))->assertUnauthorized();
 
@@ -79,7 +100,7 @@ class BotLoginTest extends TestCase {
     // Whoever opens it is a visitor, not the bot: separate requests in production, so drop what the first one set up
     $this->app['auth']->forgetGuards();
     $this->app['auth']->shouldUse('web');
-    $this->withToken('')->get($response->json('loginUrl'))->assertRedirect(route('settings', ['locale' => 'en']));
+    $this->withToken('')->post($response->json('loginUrl'))->assertRedirect(route('settings', ['locale' => 'en']));
     $this->assertSame((string)$discordUserId, (string)DiscordUser::findOrFail($discordUserId)->id);
   }
 

@@ -65,8 +65,9 @@ const accountLinkError = computed<AccountLinkError | null>(() => {
       <HtLinkButton
         color="primary"
         :icon-start="faDiscord"
-        :href="safeRoute('login', route, {routeParams})"
-        :external="true"
+        :href="safeRoute('account-links.store', route, {routeParams, additionalParameters: { provider: 'discord' }})"
+        method="post"
+        as="button"
       >
         {{ $t('profile.accounts.linkAdditional.discord.authorize') }}
       </HtLinkButton>
@@ -80,8 +81,9 @@ const accountLinkError = computed<AccountLinkError | null>(() => {
 
       <HtLinkButton
         color="success"
-        :href="safeRoute('oauthRedirect', route, {routeParams, additionalParameters: { provider: 'crowdin' }})"
-        :external="true"
+        :href="safeRoute('account-links.store', route, {routeParams, additionalParameters: { provider: 'crowdin' }})"
+        method="post"
+        as="button"
       >
         {{ $t('profile.accounts.linkAdditional.crowdin.authorize') }}
       </HtLinkButton>

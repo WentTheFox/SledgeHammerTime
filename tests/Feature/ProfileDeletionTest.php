@@ -137,7 +137,7 @@ class ProfileDeletionTest extends TestCase {
       'name' => 'tester',
       'discriminator' => 0,
     ]);
-    $this->get($link)->assertRedirect();
+    $this->post($link)->assertRedirect();
 
     $discordUser->refresh();
     $this->assertNotNull($discordUser->user_id, 'A fresh website account is created on the next login');

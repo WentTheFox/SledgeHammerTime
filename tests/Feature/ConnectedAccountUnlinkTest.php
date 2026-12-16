@@ -251,6 +251,7 @@ class ConnectedAccountUnlinkTest extends TestCase {
 
     $this->fakeProviderUser('discord', self::discordAccount((int)$moved->id));
     $this->actingAs($to)
+      ->withSession(['account_link' => ['provider' => 'discord', 'user_id' => $to->id]])
       ->get('/oauth/callback-auth/discord?code=valid&state=valid')
       ->assertRedirect(route('profile.edit', ['locale' => 'en']))
       ->assertSessionMissing('inertia.flash_data.'.AuthController::ACCOUNT_LINK_ERROR_FLASH_KEY);
@@ -268,6 +269,7 @@ class ConnectedAccountUnlinkTest extends TestCase {
 
     $this->fakeProviderUser('crowdin', self::crowdinAccount((int)$moved->id));
     $this->actingAs($to)
+      ->withSession(['account_link' => ['provider' => 'crowdin', 'user_id' => $to->id]])
       ->get('/oauth/callback-auth/crowdin?code=valid&state=valid')
       ->assertRedirect(route('profile.edit', ['locale' => 'en']))
       ->assertSessionMissing('inertia.flash_data.'.AuthController::ACCOUNT_LINK_ERROR_FLASH_KEY);
@@ -285,6 +287,7 @@ class ConnectedAccountUnlinkTest extends TestCase {
     $this->fakeProviderUser('discord', self::discordAccount((int)$orphaned->id));
 
     $this->actingAs($other)
+      ->withSession(['account_link' => ['provider' => 'discord', 'user_id' => $other->id]])
       ->get('/oauth/callback-auth/discord?code=valid&state=valid')
       ->assertRedirect(route('profile.edit', ['locale' => 'en']))
       ->assertSessionMissing('inertia.flash_data.'.AuthController::ACCOUNT_LINK_ERROR_FLASH_KEY);

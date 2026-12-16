@@ -16,6 +16,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Inertia\Inertia;
 use Laravel\Socialite\Contracts\Provider as ProviderContract;
@@ -31,11 +32,38 @@ class AuthController extends Controller {
   protected const string LOGIN_LOCALE_SESSION_KEY = 'login_locale';
 
   /**
+   * Who asked to link an account of which provider. Without it anyone who could get a person to open a link could have an
+   * account attached to whichever session that person's browser happens to hold.
+   */
+  protected const string ACCOUNT_LINK_SESSION_KEY = 'account_link';
+
+  /**
    * Flashed to the profile page when linking an account did not happen, the value says why
    */
   public const string ACCOUNT_LINK_ERROR_FLASH_KEY = 'accountLinkError';
   public const string ACCOUNT_LINK_ERROR_EXPIRED = 'expired';
   public const string ACCOUNT_LINK_ERROR_LINKED_ELSEWHERE = 'linkedElsewhere';
+
+  private static function wasLinkingStarted(mixed $intent, string $provider, User $user):bool {
+    return $intent === ['provider' => $provider, 'user_id' => $user->id];
+  }
+
+  /**
+   * Starts linking another account. It is a POST, so that only the site's own pages can send it.
+   */
+  public function startLinking(OauthProviderRequest $request):Response {
+    /** @var User $user */
+    $user = Auth::user();
+    $provider = $request->validated()['provider'];
+
+    $locale = $request->query('locale');
+    $locale = is_string($locale) && array_key_exists($locale, config('languages.ui_locale_map')) ? $locale : self::toUrlLocale(App::getLocale());
+
+    session()->put(self::ACCOUNT_LINK_SESSION_KEY, ['provider' => $provider, 'user_id' => $user->id]);
+    session()->put(self::LOGIN_LOCALE_SESSION_KEY, $locale);
+
+    return Inertia::location(route('oauthRedirect', ['locale' => $locale, 'provider' => $provider]));
+  }
 
   private static function createRedirectUrl(string $provider):string {
     $baseUrl = config('app.url');
@@ -112,6 +140,13 @@ class AuthController extends Controller {
 
   public function redirect(OauthProviderRequest $request): \Symfony\Component\HttpFoundation\RedirectResponse {
     $validated = $request->validated();
+    /** @var User|null $user */
+    $user = Auth::user();
+    $isLinking = $user !== null || $validated['provider'] !== SocialProvider::Discord->value;
+    if ($isLinking && ($user === null || !self::wasLinkingStarted(session(self::ACCOUNT_LINK_SESSION_KEY), $validated['provider'], $user))){
+      return redirect()->route('profile.edit', ['locale' => self::toUrlLocale(App::getLocale())]);
+    }
+
     $driver = self::createSocialiteDriver($validated['provider']);
     switch ($validated['provider']){
       case SocialProvider::Discord->value:
@@ -175,9 +210,13 @@ class AuthController extends Controller {
     }
 
     $validated = $request->validated();
+    $login_locale = session()->pull(self::LOGIN_LOCALE_SESSION_KEY) ?? App::getLocale();
+    if (!self::wasLinkingStarted(session()->pull(self::ACCOUNT_LINK_SESSION_KEY), $validated['provider'], $user)){
+      return $this->accountLinkFailed(self::ACCOUNT_LINK_ERROR_EXPIRED, $login_locale);
+    }
+
     $driver = self::createSocialiteDriver($validated['provider']);
     $data = self::getCallbackUser($driver);
-    $login_locale = session()->pull(self::LOGIN_LOCALE_SESSION_KEY) ?? App::getLocale();
     if ($data === null){
       return $this->accountLinkFailed(self::ACCOUNT_LINK_ERROR_EXPIRED, $login_locale);
     }
@@ -281,8 +320,30 @@ class AuthController extends Controller {
     return redirect('/');
   }
 
+  /**
+   * Asks before a bot link logs anyone in: the link works for whoever opens it, and it may have come from someone else
+   */
+  public function confirmBotLogin(BotLoginRequest $request): Response {
+    if (!$request->hasValidSignature()){
+      abort(401);
+    }
+
+    $data = $request->validated();
+    $locale = (string)$request->route('locale');
+    $locale = config('languages.locale_route_alias')[$locale] ?? $locale;
+    $appLocale = config('languages.ui_locale_map')[$locale] ?? config('app.fallback_locale');
+
+    return response()
+      ->view('auth.bot-login', ['locale' => $appLocale, 'name' => $data['display_name'] ?? $data['name']])
+      ->header('Cache-Control', 'no-store');
+  }
+
   public function botLogin(BotLoginRequest $request): Response {
     if (!$request->hasValidSignature()){
+      abort(401);
+    }
+    // A link logs in once. The key outlives the link.
+    if (!Cache::add('bot-login-used-'.hash('sha256', (string)$request->query('signature')), true, now()->addMinutes(10))){
       abort(401);
     }
 

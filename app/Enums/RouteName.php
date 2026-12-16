@@ -3,6 +3,7 @@
 namespace App\Enums;
 
 enum RouteName: string {
+  case ACCOUNT_LINKS_STORE = 'account-links.store';
   case ADD_BOT = 'addBot';
   case ADD_BOT_NO_LOCALE = 'addBotNoLocale';
   case ADD_BOT_REDIRECT = 'addBotRedirect';
