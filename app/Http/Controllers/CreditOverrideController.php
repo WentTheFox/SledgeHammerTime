@@ -219,6 +219,15 @@ class CreditOverrideController extends Controller {
       ->first();
   }
 
+  /**
+   * Text a person chose, kept on its line of the announcement and shown as it is written
+   */
+  private static function inline(string $text):string {
+    $singleLine = trim((string)preg_replace('/\s+/u', ' ', $text));
+
+    return (string)preg_replace('/[\\*_~`|<>\[\]()#]/', '\\\\$0', $singleLine);
+  }
+
   protected function sendDiscordWebhook(TranslationCreditOverrideProposal $proposal, CrowdinUser $crowdinUser, string $languageCode):void {
     $webhookUrl = config('services.discord.credits_webhook_url');
     if (!$webhookUrl){
@@ -229,8 +238,8 @@ class CreditOverrideController extends Controller {
     $pingRoleId = config('services.discord.credits_reviewer_role_id');
 
     $name = ($crowdinUser->full_name
-      ? "{$crowdinUser->full_name} ({$crowdinUser->username})"
-      : $crowdinUser->username
+      ? self::inline($crowdinUser->full_name).' ('.self::inline($crowdinUser->username).')'
+      : self::inline($crowdinUser->username)
     );
     $profileUrl = $crowdinUser->getProfileUrl();
 
@@ -241,7 +250,7 @@ class CreditOverrideController extends Controller {
     $content = [];
     $mediaGallery = null;
     if ($proposal->display_name !== null){
-      $content[] = "Display name: {$proposal->display_name}";
+      $content[] = 'Display name: '.self::inline($proposal->display_name);
     }
     if ($proposal->url !== null){
       $content[] = "URL: {$proposal->url}";
@@ -312,6 +321,10 @@ class CreditOverrideController extends Controller {
 
     $result = Http::asJson()->post("$webhookUrl?with_components=true", [
       'flags' => 1 << 15,
+      'allowed_mentions' => [
+        'parse' => [],
+        'roles' => $pingRoleId !== null ? [(string)$pingRoleId] : [],
+      ],
       'components' => [
         $component
       ],
