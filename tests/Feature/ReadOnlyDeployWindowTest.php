@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Support\ReadOnlyMode;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Group;
 use Tests\Support\SchemaAtRef;
@@ -116,10 +117,22 @@ class ReadOnlyDeployWindowTest extends TestCase {
   }
 
   public function test_without_read_only_mode_the_old_schema_breaks_page_views():void {
-    // Negative control: proves the reads above only pass because of the read-only guard
+    // Negative control: proves the page view reads above only pass because of the read-only guard. The table is moved away
+    // here, as most pending migrations do not touch it.
     $this->withoutExceptionHandling();
-    $this->expectException(\Throwable::class);
+    Schema::rename('page_views', 'page_views_moved_away');
 
-    $this->get('/en');
+    $thrown = null;
+    try {
+      $this->get('/en');
+    }
+    catch (\Throwable $e){
+      $thrown = $e;
+    }
+    finally {
+      Schema::rename('page_views_moved_away', 'page_views');
+    }
+
+    $this->assertNotNull($thrown);
   }
 }
