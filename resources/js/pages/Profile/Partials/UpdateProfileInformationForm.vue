@@ -12,7 +12,7 @@ import HtFormSubmitButton from '@/Reusable/HtFormSubmitButton.vue';
 import HtInput from '@/Reusable/HtInput.vue';
 import { route } from '@/utils/route';
 import { useForm, usePage } from '@inertiajs/vue3';
-import { computed, inject } from 'vue';
+import { computed, inject, nextTick, onMounted, useTemplateRef } from 'vue';
 
 const user = usePage().props.auth?.user;
 const dtl = inject(dateTimeLibraryInject);
@@ -21,6 +21,10 @@ const form = useForm({
     name: user?.name ?? '',
     hidden_formats: (user?.hiddenFormats ?? []) as string[],
 });
+
+// The input is disabled until hydration, which is too late for the autofocus attribute
+const nameInput = useTemplateRef<InstanceType<typeof HtInput>>('name-input');
+onMounted(() => nextTick(() => nameInput.value?.focus()));
 
 const now = computed(() => dtl?.value.now());
 const formats = [...validMessageTimestampFormats] as MessageTimestampFormat[];
@@ -53,11 +57,11 @@ const handleHiddenChange = (e: Event) => {
                     <HtFormControl id="name" :label="$t('profile.information.displayName')">
                         <HtInput
                             id="name"
+                            ref="name-input"
                             v-model="form.name"
                             type="text"
                             class="mt-1"
                             required
-                            autofocus
                             autocomplete="name"
                         />
                         <template #message>

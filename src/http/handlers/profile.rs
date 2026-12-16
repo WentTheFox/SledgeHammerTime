@@ -11,7 +11,7 @@ use serde_json::json;
 use laravel::time::Timestamp;
 
 use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
-use crate::models::{Setting, User};
+use crate::models::{DiscordUser, Setting, User};
 use crate::support::{crowdin, discord};
 
 /// Accounts are checked again when the profile is opened an hour after the last time
@@ -25,7 +25,13 @@ pub async fn edit(auth: Auth<User>) -> laravel::Result<Response> {
     };
 
     let mut discord_users = Vec::new();
-    for account in user.discord_users().get().await? {
+    for account in user
+        .discord_users()
+        .order_by(DiscordUser::name.asc())
+        .order_by(DiscordUser::id.asc())
+        .get()
+        .await?
+    {
         let mut info = account.for_display();
         if stale(&account.updated_at) {
             info["staleAt"] = json!(laravel::now().timestamp().to_string());

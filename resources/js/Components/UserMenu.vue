@@ -66,11 +66,19 @@ const page = usePage();
                     </Link>
                     <template v-if="user">
                         <hr class="nav-divider" />
-                        <Link :href="route('settings.edit', languageParams())" class="nav-link" @click.passive="hide">
+                        <Link
+                            :href="route('settings.edit', languageParams())"
+                            :class="['nav-link', { current: page.component === 'Settings/IndexComponent' }]"
+                            @click.passive="hide"
+                        >
                             <PageIcon :page="PageName.Settings" :fixed-width="true" />
                             <span>{{ $t('global.nav.botSettings') }}</span>
                         </Link>
-                        <Link :href="route('profile.edit', languageParams())" class="nav-link" @click.passive="hide">
+                        <Link
+                            :href="route('profile.edit', languageParams())"
+                            :class="['nav-link', { current: page.component === 'Profile/IndexComponent' }]"
+                            @click.passive="hide"
+                        >
                             <PageIcon :page="PageName.Profile" :fixed-width="true" />
                             <span>{{ $t('global.nav.profile') }}</span>
                         </Link>

@@ -79,6 +79,6 @@ defineProps<{ discordAppId: string | null }>();
         <p class="mt-3 mb-3">
             {{ $t('botInfo.shareableLink') }}
         </p>
-        <HtCopyableText :data="route('static_pages.add_bot')" :monospace="false" />
+        <HtCopyableText :data="route('static_pages.add_bot', {}, true)" :monospace="false" />
     </HtCard>
 </template>

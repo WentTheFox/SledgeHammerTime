@@ -16,6 +16,8 @@ pub async fn show(auth: Auth<User>, site: Section<Site>) -> laravel::Result<Page
         Some(user) => (
             api_keys::list(user).await?.iter().map(key_for_display).collect(),
             user.discord_users()
+                .order_by(DiscordUser::name.asc())
+                .order_by(DiscordUser::id.asc())
                 .get()
                 .await?
                 .iter()

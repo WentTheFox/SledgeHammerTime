@@ -5,10 +5,12 @@ use std::time::Duration;
 use crate::support::locales;
 
 const CACHE_KEY: &str = "sitemap-xml";
-const PAGES: [(&str, &str, &str); 4] = [
+const PAGES: [(&str, &str, &str); 6] = [
     ("", "weekly", "1.0"),
     ("/app", "monthly", "0.8"),
+    ("/api", "monthly", "0.6"),
     ("/add-bot", "monthly", "0.7"),
+    ("/analytics", "daily", "0.5"),
     ("/legal", "monthly", "0.1"),
 ];
 

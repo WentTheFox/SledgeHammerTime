@@ -1,9 +1,9 @@
 <script setup lang="ts">
 import DiscordUserInfo, { type DiscordUserInfoProps } from '@/Components/DiscordUserInfo.vue';
 import FormMessage from '@/Components/FormMessage.vue';
-import TimeZoneSelect from '@/Components/TimeZoneSelect.vue';
 import { useLanguageParams } from '@/composables/useLanguageParams';
 import type { UserSettings } from '@/model/user-settings';
+import ControlledTimeZoneInput from '@/pages/Settings/ControlledTimeZoneInput.vue';
 import FormatComboboxAddon from '@/pages/Settings/FormatComboboxAddon.vue';
 import HtAlert from '@/Reusable/HtAlert.vue';
 import HtButton from '@/Reusable/HtButton.vue';
@@ -92,7 +92,7 @@ const formatComboboxOptions = computed(
                     :full-width="true"
                     :has-combobox="true"
                 >
-                    <TimeZoneSelect v-model="settingsForm.timezone" name="timezone" class="mt-1" />
+                    <ControlledTimeZoneInput v-model="settingsForm.timezone" name="timezone" />
                     <template #message>
                         <FormMessage type="error" class="mt-2" :message="settingsForm.errors.timezone" />
                     </template>
