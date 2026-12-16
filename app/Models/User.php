@@ -45,14 +45,14 @@ class User extends Authenticatable {
    * @return HasMany<DiscordUser, $this>
    */
   public function discordUsers():HasMany {
-    return $this->hasMany(DiscordUser::class);
+    return $this->hasMany(DiscordUser::class)->orderBy('name')->orderBy('id');
   }
 
   /**
    * @return HasMany<CrowdinUser, $this>
    */
   public function crowdinUsers():HasMany {
-    return $this->hasMany(CrowdinUser::class);
+    return $this->hasMany(CrowdinUser::class)->orderBy('username')->orderBy('id');
   }
 
   /**
