@@ -66,6 +66,8 @@ class CachePageResponse {
    * 2. Must contain data-server-rendered="true" - the sole reliable SSR indicator.
    * 3. The inline page-data script must contain parseable Inertia JSON with a
    *    "component" key; a truncated payload would break client-side hydration.
+   * 4. The page data must hold nothing of one visitor. This also runs on cache hits,
+   *    so an entry stored before the check existed is evicted instead of served.
    */
   private function isValidPageContent(string|false $content): bool {
     if ($content === false || $content === '') return false;
@@ -81,12 +83,28 @@ class CachePageResponse {
 
     // Extract and validate the Inertia page JSON from the inline script tag.
     // Inertia escapes "/" as "\/" in the JSON so "</script>" never appears inside it.
-    if (!preg_match('/<script\b[^>]*\btype="application\/json"[^>]*>(.+?)<\/script>/si', $content, $matches)) {
+    // Not just the first JSON script: the head can have one of its own, the Discord embed
+    if (!preg_match('/<script\b[^>]*\bdata-page="app"[^>]*>(.+?)<\/script>/si', $content, $matches)) {
       return false;
     }
 
     $pageData = json_decode($matches[1], true);
-    return is_array($pageData) && isset($pageData['component']);
+    return is_array($pageData) && isset($pageData['component']) && $this->isSharedPage($pageData);
+  }
+
+  /**
+   * Flash data is not a prop, and can hold secrets such as a newly created API key
+   *
+   * @param array<array-key, mixed> $pageData
+   */
+  private function isSharedPage(array $pageData):bool {
+    $props = is_array($pageData['props'] ?? null) ? $pageData['props'] : [];
+    $auth = is_array($props['auth'] ?? null) ? $props['auth'] : [];
+
+    return empty($pageData['flash'])
+      && empty($props['errors'])
+      && ($props['status'] ?? null) === null
+      && ($auth['user'] ?? null) === null;
   }
 
   /** @return array<string, string> */
