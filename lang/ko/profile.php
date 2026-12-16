@@ -77,7 +77,7 @@ return [
     'updateMethodCopyLabel' => '다른 언어에서 가져오기',
     'updateMethodEditLabel' => '개별 값 지정',
     'creditSourceLanguage' => '복사할 언어',
-    'displayName' => '표시 이름',
+    'displayName' => '공개 이름',
     'avatarProvider' => '아바타',
     'avatarProviders' => [
         'discord' => '디스코드',

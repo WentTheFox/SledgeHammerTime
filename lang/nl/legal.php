@@ -85,6 +85,6 @@ return [
   ],
   'contact' => [
     'heading' => 'Contacteer ons',
-    'whereToContact' => 'Als u vragen heeft over deze Documenten of wilt vragen om een van de PII die wij opslaan te verwijderen, naam dan contact met ons op via <1>de Discord server van Bot<1/> of via een de methoden die op <3>de website van de Ontwikkelaar<3/> vermeld staan.',
+    'whereToContact' => 'Als u vragen heeft over deze Documenten of wilt vragen om een van de PII die wij opslaan te verwijderen, naam dan contact met ons op via <1>de Discord server van de Bot</1> of via een van de methoden die op <3>de website van de Ontwikkelaar</3> vermeld staan.',
   ],
 ];

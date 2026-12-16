@@ -55,7 +55,7 @@ return [
   ],
   'nav' => [
     'menu' => 'メニュー',
-    'botSettings' => 'アカウント設定',
+    'botSettings' => 'アプリ設定',
     'profile' => 'プロフィール',
     'api' => 'API',
     'legal' => '法的情報',

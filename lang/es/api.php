@@ -23,7 +23,7 @@ return [
     'description' => 'Una clave tiene los permisos con los que fue creada, y el resto de esta página se refiere a ellos por estos códigos.',
     'me' => 'Cada clave puede llamar a <1/>, independientemente de sus permisos, para averiguar cuáles tiene.',
     'columns' => [
-      'permission' => 'Permiso',
+      'permission' => 'Permisos',
       'allows' => 'Permite',
     ],
     'scopes' => [

@@ -44,7 +44,7 @@ return [
     'noKey' => 'Nincs szükség kulcsra',
     'requestBody' => 'Kérés body-ja (JSON)',
     'responses' => 'Válaszok',
-    'nullable' => 'Can be null',
+    'nullable' => 'Lehet null',
   ],
   'mcp' => [
     'heading' => 'Az MCP-kiszolgáló használata',

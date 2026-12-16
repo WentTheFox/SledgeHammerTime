@@ -72,7 +72,7 @@ return [
   ],
   'terms' => [
     'heading' => 'Termos e Condições',
-    'license' => 'To o código-fonte do projeto está disponível no GitHub, sem qualquer garantia ou responsabilidade. Para acessar os termos completos da licença,  veja  <1>MIT license<1>',
+    'license' => 'Todo o código-fonte do projeto está disponível no GitHub, sem qualquer garantia ou responsabilidade. Para acessar os termos completos da licença,  veja  <1>MIT license</1>',
     'noAbuse' => 'Você não deve configurar automações para executar comandos repetidamente por meio da instância. Este bot não foi projetado para ser usado por ferramentas automatizadas, como outros bots, ou qualquer outro software desenvolvido para simular a atividade legítima de um usuário. Em vez de depender da saída do nosso bot para fins de automação, consulte a documentação da linguagem de programação usada pelo seu bot para obter informações sobre como gerar e manipular data e hora UNIX.',
     'fuckWeb3' => 'Esta instância não deve ser usada para auxiliar no processo de treinamento de modelos generativos de IA, nem para facilitar quaisquer eventos e/ou transações relacionadas a tokens não fungíveis ("NFTs") ou qualquer forma de criptomoeda (por exemplo, Ethereum, Bitcoin).',
     'accessRevocation' => 'Seu acesso à Instância poderá ser revogado por qualquer motivo (inclusive sem motivo algum), a critério do Desenvolvedor. Os motivos podem incluir, mas não se limitam a: violação destes termos, uso indevido intencional dos recursos da Instância, ameaças de violência contra o Desenvolvedor ou qualquer um dos colaboradores do Projeto, uso da Instância para fins maliciosos.',

@@ -40,7 +40,7 @@ return [
     ],
     'create' => [
       'heading' => 'API Anahtarı Oluştur',
-      'name' => 'İsim',
+      'name' => 'Ad',
       'namePlaceholder' => 'Ne amaçla kullanılacak?',
       'account' => 'İşlem yapılacak Discord hesabı',
       'scopes' => 'İzinler',

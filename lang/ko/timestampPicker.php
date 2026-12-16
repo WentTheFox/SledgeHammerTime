@@ -14,7 +14,7 @@ return [
     ],
     'button' => [
       'jumpToToday' => '이번 달로',
-      'contextRange' => '<0/>–<2/>',
+      'contextRange' => '<0/> ~ <2/>',
     ],
     'tooltip' => [
       'setToCurrent' => '현재 시간으로 설정',

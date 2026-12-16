@@ -23,7 +23,7 @@ return [
     'description' => 'Een sleutel heeft de rechten waarmee het is gemaakt en de rest van deze pagina verwijst naar hen door middel van deze codes.',
     'me' => 'Elke sleutel kan <1/> aanroepen om te achterhalen welke rechten hij heeft, ongeacht de bijbehorende rechten.',
     'columns' => [
-      'permission' => 'Recht',
+      'permission' => 'Rechten',
       'allows' => 'Staat toe',
     ],
     'scopes' => [

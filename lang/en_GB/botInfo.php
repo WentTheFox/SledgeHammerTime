@@ -3,8 +3,8 @@
 return [
   'heading' => 'Discord App',
   'description' => 'The HammerTime App lets you obtain easy-to-copy timestamp codes from within the Discord user interface using slash and context menu commands.',
-  'customizeSettingsGuest' => 'Some of its functionality can also be customized by <1>logging in</1>, then visiting the <3>App Settings</3> page (also available by clicking your username in the sidebar).',
-  'customizeSettingsAuthenticated' => 'Some of its functionality can also be customized by visiting the <1>App Settings</1> page (also available by clicking your username in the sidebar).',
+  'customizeSettingsGuest' => 'Some of its functionality can also be customised by <1>logging in</1>, then visiting the <3>App Settings</3> page (also available by clicking your username in the sidebar).',
+  'customizeSettingsAuthenticated' => 'Some of its functionality can also be customised by visiting the <1>App Settings</1> page (also available by clicking your username in the sidebar).',
   'addAppLead' => 'Add the app to your server or your account and use it whenever you need a timestamp but don\'t feel like opening the browser.',
   'appDiscoveryLead' => 'The app can be found on Discord\'s App Discovery page, which you can check out here:',
   'appDiscoveryCta' => 'View on App Discovery',

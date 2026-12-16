@@ -114,7 +114,7 @@ return [
         'potentiallyWrong' => 'Sistem saatiniz yanlış olabilir.',
         'value' => 'Yerel ile sunucu saati arasındaki fark :offset\'dir.',
       ],
-      'details' => 'Ayrıntılar',
+      'details' => 'Detaylar',
       'syncButtonLabel' => 'Senkronize et',
       'roundTripDuration' => 'Gidiş-dönüş süresi',
       't0' => 'İsteğin, istemci tarafından gönderildiği ana ait zaman damgası.',

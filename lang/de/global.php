@@ -101,7 +101,7 @@ return [
         'label' => 'Erster Tag der Woche',
         'description' => 'Ändere, welcher Tag als erster Tag der Woche im Kalender der benutzerdefinierte Eingabe, gelten soll.',
         'options' => [
-          'default' => 'Betriebssystem Standard',
+          'default' => 'Sprachstandard',
         ],
       ],
       'advancedSettings' => 'Erweiterte Eingabeeinstellungen',
@@ -114,7 +114,7 @@ return [
         'potentiallyWrong' => 'Deine Systemuhr könnte falsch eingestellt sein.',
         'value' => 'Der Unterschied zwischen der lokalen und der Serverzeit ist :offset.',
       ],
-      'details' => 'Details',
+      'details' => 'Einzelheiten',
       'syncButtonLabel' => 'Synchronisieren',
       'roundTripDuration' => 'Rundfahrt Dauer',
       't0' => 'Der Zeitstempel des Clients für die Übertragung der Anfrage',

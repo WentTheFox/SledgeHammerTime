@@ -24,7 +24,7 @@ return [
   'commandsReference' => [
     'title' => 'Přehled příkazů',
     'description' => 'Níže najdete seznam všech příkazů a jejich možností pro vaši informaci. Tato stránka momentálně zobrazuje stejné popisy, jaké byste viděli na Discordu při spuštění příkazu. V budoucnu může být rozšířena o další informace a příklady.',
-    'commandType' => 'Typ',
+    'commandType' => 'Datový typ',
     'commandTypeNames' => [
       1 => 'lomítkový příkaz',
       2 => 'user context menu command',

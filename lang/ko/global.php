@@ -114,7 +114,7 @@ return [
         'potentiallyWrong' => '시스템 시간이 틀렸을 수 있습니다.',
         'value' => '시스템 시간과 서버 시간의 차이가 :offset입니다.',
       ],
-      'details' => '세부 사항',
+      'details' => '세부',
       'syncButtonLabel' => '동기화',
       'roundTripDuration' => '왕복 시간',
       't0' => '요청 전송 시점의 클라이언트 타임스탬프',

@@ -68,7 +68,7 @@ return [
     'in'                     => ':Attribute és invàlid',
     'in_array'               => 'El camp :attribute no existeix dintre de :other.',
     'in_array_keys'          => 'El camp :attribute ha de contenir almenys una de les tecles següents: :values.',
-    'integer'                => ':Attribute ha de ser un nombre enter.',
+    'integer'                => ':attribute ha de ser un nombre enter.',
     'ip'                     => ':Attribute ha de ser una adreça IP vàlida.',
     'ipv4'                   => ':Attribute ha de ser una adreça IPv4 vàlida.',
     'ipv6'                   => ':Attribute ha de ser una adreça IPv6 vàlida.',
@@ -156,7 +156,7 @@ return [
     'unique'                 => ':Attribute ja està registrat i no es pot repetir.',
     'uploaded'               => ':Attribute ha fallat al pujar.',
     'uppercase'              => 'El :attribute ha d\'anar en majúscula.',
-    'url'                    => ':Attribute no és una adreça web vàlida.',
+    'url'                    => ':attribute no és una adreça web vàlida.',
     'uuid'                   => 'El :attribute ha de ser un indentificador únic universal (UUID) vàlid.',
     'attributes'             => [
         'address'                  => 'adreça',

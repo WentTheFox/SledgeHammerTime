@@ -55,7 +55,7 @@ return [
   ],
   'nav' => [
     'menu' => 'Valikko',
-    'botSettings' => 'Sovelluksen asetukset',
+    'botSettings' => 'Asetukset',
     'profile' => 'Profiili',
     'api' => 'API',
     'legal' => 'Lailliset tiedot',

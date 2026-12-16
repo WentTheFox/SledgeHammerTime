@@ -55,7 +55,7 @@ return [
   ],
   'nav' => [
     'menu' => 'Menú',
-    'botSettings' => 'Ajustes de aplicación',
+    'botSettings' => 'Ajustes de la aplicación',
     'profile' => 'Perfil',
     'api' => 'API',
     'legal' => 'Información legal',
