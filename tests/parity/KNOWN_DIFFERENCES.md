@@ -23,6 +23,10 @@ Findings from the parity suite that were not simply fixed in the Rust app. Delet
 - **A format the bot has registered no name for** is a blank row in the PHP app's format dropdown and the raw letter (`d`, `t`, …) in
   the Rust app's. The bot registers all of them, and so does the fixture.
 
+- **Names of the languages** in the language selector. The PHP app takes them from `laravel-lang/native-locale-names`, the Rust app
+  from `nativeName` in `lang/config.json`. They differ for ar, zh, zh-TW, hi, he, id, lv, lt, ms, pt-BR and nb (for example `العربية` in
+  PHP and `اللغة العربية` in Rust). The name of the current language is in the sidebar, so this fails the `ar` page tests.
+
 ## Intended
 
 - `/frontend/user-info` answers `null` to a signed-out visitor instead of 401, because the cached pages ask it on every load.
