@@ -1,0 +1,10 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Test API", "version": "1.0.0" },
+  "tags": [{ "name": "Timestamps", "description": "Timestamp endpoints" }],
+  "paths": {
+    "/timestamps": {
+      "get": { "tags": ["Timestamps"], "summary": "List timestamps", "responses": { "200": { "description": "OK" } } }
+    }
+  }
+}
