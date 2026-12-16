@@ -30,6 +30,45 @@ everyone at once.
 
 English and Hungarian translations have been included, so no translators will be needed for these two languages.
 
+### Plurals
+
+Crowdin doesn't give you a separate input box for each plural form. Text that changes with a number is one string, with
+all of its forms written inside it using the [ICU message format]. An English string looks like this:
+
+```
+{count, plural, one {# day} other {# days}}
+```
+
+- `count` is the name of the number, and `plural` says that the text depends on it. Don't translate or rename either.
+- `one` and `other` are plural categories. Don't translate these words, only the text inside the `{}` after each.
+- `#` is replaced with the number itself. You can move it within a form to wherever it reads naturally.
+
+**Your translation needs the categories your language uses, which may not be the ones English uses.** Look up your
+language in the [CLDR plural rules] (the "cardinal" rows) to see which of `zero`, `one`, `two`, `few`, `many` and
+`other` it has and which numbers fall into each, then add or remove forms to match. `other` is always required.
+The same string in a few languages:
+
+```
+Japanese:  {count, plural, other {#日}}
+Hungarian: {count, plural, one {# nap} other {# nap}}
+Russian:   {count, plural, one {# день} few {# дня} many {# дней} other {# дней}}
+```
+
+A few things that are easy to miss:
+
+- `one` doesn't always mean exactly 1. In Russian it also covers 21, 31, 101 and so on, so keep the `#` in it instead
+  of writing out "1", even if the English text leaves the number out.
+- In longer strings the whole sentence is often repeated in each form. Translate every copy, including any words
+  outside of the number that have to agree with it.
+- Every `{` needs a matching `}`. If you copy the source into the editor and change only the text inside the forms,
+  the structure will stay intact.
+
+If you're not sure about a string, leave a comment on it in Crowdin or ask in your language's Discord channel.
+
+[icu message format]: https://unicode-org.github.io/icu/userguide/format_parse/messages/
+
+[cldr plural rules]: https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
+
 ### Credits
 
 - 🇸🇦 Arabic
