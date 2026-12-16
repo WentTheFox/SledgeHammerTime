@@ -140,10 +140,13 @@ pub fn is_shared_page(html: &str) -> bool {
     props["status"].is_null()
         && props["auth"]["user"].is_null()
         && props["errors"].as_object().is_none_or(|errors| errors.is_empty())
+        // Flash data is not a prop, and can hold secrets such as a newly created API key
+        && page["flash"].as_object().is_none_or(|flash| flash.is_empty())
 }
 
 fn page_data(html: &str) -> Option<Value> {
-    let marker = html.find(r#"type="application/json""#)?;
+    // Not just the first JSON script: the head has one of its own, the Discord embed
+    let marker = html.find(r#"<script data-page="app""#)?;
     let start = marker + html[marker..].find('>')? + 1;
     let end = start + html[start..].find("</script>")?;
 

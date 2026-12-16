@@ -1,8 +1,9 @@
 //! Needs a running SSR server (`pnpm run build:ssr && node bootstrap/ssr/app.js`, or the Vite dev server): run it with
 //! `cargo test --test page_cache_ssr -- --ignored`
+use laravel::auth::social::{self, Provider};
 use laravel::cache;
 use laravel::testing::prelude::*;
-use serde_json::Value;
+use serde_json::{Value, json};
 
 /// The commit the SSR bundle was built from, which is what a plain `pnpm run build:ssr` puts into it
 fn commit() -> String {
@@ -43,4 +44,26 @@ async fn a_server_rendered_page_is_stored_and_served_again(app: Application) {
         .assert_ok()
         .assert_see(r#"data-server-rendered="true""#)
         .assert_header_present("last-modified");
+}
+
+#[ignore = "needs a running SSR server"]
+#[laravel::test(app = app_with_ssr_and_page_cache)]
+async fn a_flashed_api_key_is_not_served_to_other_visitors(app: Application) {
+    let _social = social::fake().with(
+        Provider::new("discord"),
+        social::User::fake("111").raw(json!({ "username": "fox", "discriminator": "0" })),
+    );
+    let login = app.get("/oauth/callback/discord").await;
+    app.post("/api-keys")
+        .json(json!({ "name": "CI", "discord_user_id": 111, "scopes": ["settings:write"] }))
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect();
+
+    app.get("/en")
+        .with_cookies_from(&login)
+        .await
+        .assert_ok()
+        .assert_see("htk_");
+    app.get("/en").await.assert_ok().assert_dont_see("htk_");
 }

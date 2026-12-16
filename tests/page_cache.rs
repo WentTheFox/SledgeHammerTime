@@ -134,6 +134,32 @@ fn a_page_showing_one_visitors_flash_or_errors_is_not_shared() {
     ));
 }
 
+#[test]
+fn a_page_with_flashed_data_is_not_shared() {
+    let page = |flash: &str| {
+        PAGE.replace(
+            r#""component":"Picker","#,
+            &format!(r#""component":"Picker","flash":{flash},"#),
+        )
+    };
+
+    assert!(is_shared_page(&page("{}")));
+    assert!(!is_shared_page(&page(r#"{"newApiKey":{"token":"1|htk_secret"}}"#)));
+    assert!(!is_shared_page(&page(r#"{"accountLinkError":"expired"}"#)));
+}
+
+#[test]
+fn the_page_data_is_not_confused_with_the_discord_embed() {
+    let embed = r#"<script type="application/json" id="discord:component-embed">{"component":{"type":17}}</script>"#;
+    let with_embed = |page: &str| page.replace("<body>", &format!("<head>{embed}</head><body>"));
+
+    assert!(is_shared_page(&with_embed(PAGE)));
+    assert!(!is_shared_page(&with_embed(
+        &PAGE.replace(r#""status":null"#, r#""status":"Saved""#)
+    )));
+    assert!(!is_complete_page(&with_embed(&PAGE.replace("component", "components"))));
+}
+
 #[laravel::test(app = app_with_page_cache)]
 async fn a_cached_page_still_remembers_the_visitors_language(app: Application) {
     store("page-html-test-pt_BR-system-v0", PAGE, 1_796_000_000).await;
