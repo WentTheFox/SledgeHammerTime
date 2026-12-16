@@ -156,7 +156,8 @@ class ProfileController extends Controller {
   /**
    * Delete the user's account.
    *
-   * Crowdin accounts and credit overrides are removed by their foreign keys. API keys (a polymorphic relation), the
+   * Crowdin accounts and credit overrides are removed by their foreign keys, except Crowdin accounts with translation
+   * credits: those are public and not tied to the website account, so they are only unlinked. API keys (a polymorphic relation), the
    * link to Discord accounts (no foreign key) and those accounts' bot settings are not, so those are cleaned up here.
    * The Discord accounts themselves stay, unlinked and without their OAuth tokens (revoked with Discord where
    * possible) and without their settings: the Discord app keeps using the accounts, at their defaults.
@@ -177,6 +178,13 @@ class ProfileController extends Controller {
       $user->tokens()->delete();
       Settings::whereIn('discord_user_id', $discordUsers->modelKeys())->delete();
       $user->discordUsers()->update([
+        'user_id' => null,
+        'access_token' => null,
+        'refresh_token' => null,
+        'scopes' => null,
+        'token_expires' => null,
+      ]);
+      $user->crowdinUsers()->whereHas('translators')->update([
         'user_id' => null,
         'access_token' => null,
         'refresh_token' => null,
