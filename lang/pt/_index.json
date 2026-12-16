@@ -2,14 +2,14 @@
   "actions": {
     "confirm": "confirme",
     "cancel": "Cancelar",
-    "save_and_close": "Salvar fechar",
+    "save_and_close": "Salvar e fechar",
     "log_in": "Conecte-se",
     "close": "Fechar",
     "select": "Selecione",
     "save": "Salvar",
     "restore": "Restaurar",
     "log_out": "Sair",
-    "home": "Lar"
+    "home": "Início"
   },
   "addApp": {
     "title": "Selecione onde gostaria de adicionar a aplicação",

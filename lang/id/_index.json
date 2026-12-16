@@ -3,13 +3,13 @@
     "confirm": "Mengonfirmasi",
     "cancel": "Membatalkan",
     "save_and_close": "Simpan & Tutup",
-    "log_in": "Gabung",
+    "log_in": "Masuk",
     "close": "Menutup",
     "select": "Pilih",
     "save": "Menyimpan",
     "restore": "Memulihkan",
     "log_out": "Keluar",
-    "home": "Rumah"
+    "home": "Beranda"
   },
   "addApp": {
     "title": "Pilih tempat Anda ingin menambahkan aplikasi",

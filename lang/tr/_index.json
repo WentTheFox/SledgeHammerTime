@@ -2,14 +2,14 @@
   "actions": {
     "confirm": "Onaylamak",
     "cancel": "İptal etmek",
-    "save_and_close": "Kaydet kapat",
+    "save_and_close": "Kaydet ve kapat",
     "log_in": "Giriş yapmak",
-    "close": "Kapalı",
-    "select": "Seçme",
+    "close": "Kapat",
+    "select": "Seç",
     "save": "Kaydetmek",
     "restore": "Eski haline getirmek",
     "log_out": "Çıkış Yap",
-    "home": "Ev"
+    "home": "Ana sayfa"
   },
   "addApp": {
     "title": "Uygulamayı eklemek istediğin yeri seç",

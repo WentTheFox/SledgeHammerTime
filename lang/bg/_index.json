@@ -3,13 +3,13 @@
     "confirm": "Потвърдете",
     "cancel": "Отказ",
     "save_and_close": "Запазване и затваряне",
-    "log_in": "Влизам",
-    "close": "Близо",
+    "log_in": "Вход",
+    "close": "Затвори",
     "select": "Изберете",
     "save": "Запазване",
     "restore": "Възстанови",
     "log_out": "Излез от профила си",
-    "home": "У дома"
+    "home": "Начало"
   },
   "addApp": {
     "title": "Select where you would like to add the app",

@@ -1,7 +1,7 @@
 {
   "actions": {
     "confirm": "Bekräfta",
-    "cancel": "Annullera",
+    "cancel": "Avbryt",
     "save_and_close": "Spara & Stäng",
     "log_in": "Logga in",
     "close": "Stänga",

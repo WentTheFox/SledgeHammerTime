@@ -1,15 +1,15 @@
 {
   "actions": {
     "confirm": "Potvrdi",
-    "cancel": "Otkazati",
+    "cancel": "Odustani",
     "save_and_close": "Spremi i zatvori",
     "log_in": "Prijaviti se",
     "close": "Zatvoriti",
     "select": "Izaberi",
-    "save": "Uštedjeti",
+    "save": "Spremi",
     "restore": "Vratiti",
     "log_out": "Odjavite se",
-    "home": "Dom"
+    "home": "Početna"
   },
   "addApp": {
     "title": "Odaberite gdje želite dodati aplikaciju",

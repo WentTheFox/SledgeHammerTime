@@ -1,10 +1,10 @@
 {
   "actions": {
     "confirm": "Bekræfte",
-    "cancel": "Afbestille",
+    "cancel": "Annuller",
     "save_and_close": "Gem og luk",
     "log_in": "Log på",
-    "close": "Tæt",
+    "close": "Luk",
     "select": "Vælg",
     "save": "Gemme",
     "restore": "Gendan",

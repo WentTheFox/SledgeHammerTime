@@ -4,12 +4,12 @@
     "cancel": "Peruuttaa",
     "save_and_close": "Tallenna ja sulje",
     "log_in": "Kirjaudu sisään",
-    "close": "kiinni",
+    "close": "Sulje",
     "select": "Valitse",
     "save": "Tallentaa",
     "restore": "Palauttaa",
     "log_out": "Kirjautua ulos",
-    "home": "Koti"
+    "home": "Etusivu"
   },
   "addApp": {
     "title": "Valitse minne haluaisit lisätä sovelluksen",
