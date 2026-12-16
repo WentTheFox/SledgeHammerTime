@@ -76,7 +76,7 @@ class CrowdinUser extends Model implements AvatarUrlProvider, ProfileUrlProvider
    * @return HasMany<Translator, $this>
    */
   function translators():HasMany {
-    return $this->hasMany(Translator::class);
+    return $this->hasMany(Translator::class)->orderBy('language_code');
   }
 
   /**
