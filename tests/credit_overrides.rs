@@ -230,3 +230,168 @@ async fn the_profile_lists_the_translators_with_their_credit(app: Application) {
     page.equals("crowdinUsers.0.translators.0.languageCode", "de")
         .equals("crowdinUsers.0.translators.0.override.displayName", "Countess Ada");
 }
+
+async fn stored_hide() -> Vec<bool> {
+    Translator::query()
+        .filter(Translator::language_code.eq("de"))
+        .get()
+        .await
+        .unwrap()
+        .into_iter()
+        .map(|row| row.hide)
+        .collect()
+}
+
+async fn credits_of_german() -> usize {
+    crowdin::invalidate_cache().await.unwrap();
+
+    crowdin::locale_data("de").await.unwrap()["credits"]
+        .as_array()
+        .unwrap()
+        .len()
+}
+
+#[laravel::test]
+async fn hiding_and_unhiding_is_stored_on_the_translator(app: Application) {
+    let _social = discord_login();
+    let (login, _) = translator(&app).await;
+
+    app.put("/credit-overrides/7/de")
+        .json(json!({ "hide": true }))
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect();
+    assert_eq!(stored_hide().await, [true]);
+
+    app.put("/credit-overrides/7/de")
+        .json(json!({ "hide": false }))
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect();
+    assert_eq!(stored_hide().await, [false]);
+
+    app.put("/credit-overrides/7/de")
+        .json(json!({ "hide": true }))
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect();
+    app.delete("/credit-overrides/7/de")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect();
+    assert_eq!(stored_hide().await, [false]);
+}
+
+#[laravel::test]
+async fn removing_an_override_that_does_not_hide_leaves_a_hidden_translator_hidden(app: Application) {
+    let _social = discord_login();
+    let (login, user) = translator(&app).await;
+    crowdin::set_credit_hidden(7, "de", true).await.unwrap();
+    create!(TranslationCreditOverride {
+        crowdin_user_id: 7,
+        language_code: "de",
+        created_by: user.id,
+        display_name: "Countess Ada",
+        ..
+    })
+    .await
+    .unwrap();
+
+    app.delete("/credit-overrides/7/de")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect();
+
+    assert_eq!(stored_hide().await, [true]);
+}
+
+#[laravel::test]
+async fn a_translator_who_deletes_their_account_stays_credited(app: Application) {
+    let _social = discord_login();
+    let (login, _) = translator(&app).await;
+
+    app.delete("/profile").with_cookies_from(&login).await.assert_redirect();
+
+    assert_eq!(User::query().count().await.unwrap(), 0);
+    let account = CrowdinUser::find(7)
+        .await
+        .unwrap()
+        .expect("the Crowdin account is kept");
+    assert_eq!(account.user_id, None);
+    assert!(account.oauth_token.is_none());
+    assert_eq!(credits_of_german().await, 1);
+}
+
+#[laravel::test]
+async fn a_hidden_credit_stays_hidden_after_the_account_is_deleted(app: Application) {
+    let _social = discord_login();
+    let (login, _) = translator(&app).await;
+
+    app.put("/credit-overrides/7/de")
+        .json(json!({ "hide": true }))
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect();
+    app.delete("/profile").with_cookies_from(&login).await.assert_redirect();
+
+    assert_eq!(TranslationCreditOverride::query().count().await.unwrap(), 0);
+    assert_eq!(stored_hide().await, [true]);
+    assert_eq!(credits_of_german().await, 0);
+}
+
+#[laravel::test]
+async fn a_crowdin_account_without_credits_goes_with_the_account(app: Application) {
+    let _social = discord_login();
+    let (login, _) = translator(&app).await;
+    Translator::query().delete().await.unwrap();
+
+    app.delete("/profile").with_cookies_from(&login).await.assert_redirect();
+
+    assert!(CrowdinUser::find(7).await.unwrap().is_none());
+}
+
+#[laravel::test]
+async fn the_import_keeps_a_hidden_translator_hidden(app: Application) {
+    let _social = discord_login();
+    translator(&app).await;
+    crowdin::set_credit_hidden(7, "de", true).await.unwrap();
+    let report = |language: &str| {
+        json!({ "data": [{
+            "user": { "id": 7, "username": "ada" },
+            "translated": 9,
+            "languages": [{ "id": language }],
+        }] })
+    };
+
+    crowdin::persist_translators(&report("de"), 0, None).await.unwrap();
+    assert_eq!(stored_hide().await, [true]);
+
+    crowdin::persist_translators(&report("fr"), 0, None).await.unwrap();
+    assert_eq!(
+        stored_hide().await,
+        [true],
+        "missing from one report does not forget the choice"
+    );
+
+    crowdin::persist_translators(&report("de"), 5, None).await.unwrap();
+    assert_eq!(
+        stored_hide().await,
+        [true, true],
+        "another project's row of the language is hidden too"
+    );
+}
+
+#[laravel::test]
+async fn linking_the_crowdin_account_again_brings_back_the_hide_setting(app: Application) {
+    let _social = discord_login();
+    let (_, user) = translator(&app).await;
+    crowdin::set_credit_hidden(7, "de", true).await.unwrap();
+
+    crowdin::restore_hide_overrides(7, user.id).await.unwrap();
+    crowdin::restore_hide_overrides(7, user.id).await.unwrap();
+
+    let row = TranslationCreditOverride::query().first().await.unwrap().unwrap();
+    assert!(row.hide);
+    assert_eq!(row.created_by, user.id);
+    assert_eq!(TranslationCreditOverride::query().count().await.unwrap(), 1);
+}

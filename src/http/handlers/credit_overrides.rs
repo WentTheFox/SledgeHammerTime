@@ -217,10 +217,12 @@ pub async fn upsert(
         Change::Nothing => return Ok(Redirect::back()),
         Change::Hide(hide) => match existing {
             Some(row) => {
+                crowdin::set_credit_hidden(params.crowdin_user, language_code, hide).await?;
                 let wanted = Submission { hide, ..stored(&row) };
                 save_or_remove(row, wanted).await?;
             }
             None if hide => {
+                crowdin::set_credit_hidden(params.crowdin_user, language_code, true).await?;
                 create!(TranslationCreditOverride {
                     crowdin_user_id: params.crowdin_user,
                     language_code,
@@ -235,12 +237,18 @@ pub async fn upsert(
         Change::Removal => {
             drop_proposal(params.crowdin_user, language_code).await?;
             if let Some(row) = existing {
+                if row.hide != submitted.hide {
+                    crowdin::set_credit_hidden(params.crowdin_user, language_code, submitted.hide).await?;
+                }
                 save_or_remove(row, submitted).await?;
             }
         }
         Change::Clear => {
             drop_proposal(params.crowdin_user, language_code).await?;
             if let Some(row) = existing {
+                if row.hide {
+                    crowdin::set_credit_hidden(params.crowdin_user, language_code, false).await?;
+                }
                 row.delete().await?;
             }
         }
@@ -293,8 +301,16 @@ pub async fn copy(
     };
 
     match find_override(params.crowdin_user, language_code).await? {
-        Some(target) => save_or_remove(target, stored(&source)).await?,
+        Some(target) => {
+            if target.hide != source.hide {
+                crowdin::set_credit_hidden(params.crowdin_user, language_code, source.hide).await?;
+            }
+            save_or_remove(target, stored(&source)).await?;
+        }
         None => {
+            if source.hide {
+                crowdin::set_credit_hidden(params.crowdin_user, language_code, true).await?;
+            }
             create!(TranslationCreditOverride {
                 crowdin_user_id: params.crowdin_user,
                 language_code,
@@ -319,6 +335,9 @@ pub async fn destroy(Params(params): Params<OverrideParams>, auth: Auth<User>) -
 
     drop_proposal(params.crowdin_user, &params.language_code).await?;
     if let Some(row) = find_override(params.crowdin_user, &params.language_code).await? {
+        if row.hide {
+            crowdin::set_credit_hidden(params.crowdin_user, &params.language_code, false).await?;
+        }
         row.delete().await?;
     }
     crowdin::invalidate_cache().await?;

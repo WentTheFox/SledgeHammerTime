@@ -7,6 +7,7 @@ use serde_json::Value;
 use super::bot_token::console_user;
 use crate::config::services::DiscordBot;
 use crate::models::{CrowdinUser, TranslationCreditOverride};
+use crate::support::crowdin;
 use crate::support::env_file::write_value;
 
 /// Import the credit overrides of the languages from lang/config.json, as approved by the console user
@@ -78,6 +79,9 @@ async fn import_overrides(
                 )
             };
             let (approved_by, approved_at) = (Some(console_user.id), Some(laravel::now().timestamp()));
+            if hide || existing.as_ref().is_some_and(|row| row.hide) {
+                crowdin::set_credit_hidden(crowdin_user_id, language_code, hide).await?;
+            }
 
             match existing {
                 Some(mut row) => {

@@ -4,7 +4,7 @@ use std::time::Duration;
 use laravel::cache;
 use laravel::db;
 use laravel::http::client::{self, PendingRequest};
-use laravel::model::create;
+use laravel::model::{create, update};
 use laravel::prelude::*;
 use serde_json::{Value, json};
 
@@ -31,7 +31,11 @@ async fn build_locale_data(code: &str) -> laravel::Result<Value> {
     let project_id = laravel::config().section::<Crowdin>().project_id.unwrap_or_default();
 
     let translators = Translator::query()
-        .filter(Translator::language_code.eq(code) & (Translator::translated.gt(0) | Translator::voted.gt(0)))
+        .filter(
+            Translator::language_code.eq(code)
+                & Translator::hide.eq(false)
+                & (Translator::translated.gt(0) | Translator::voted.gt(0)),
+        )
         .get()
         .await?;
 
@@ -213,7 +217,7 @@ pub async fn indexed_report_data() -> laravel::Result<Value> {
 async fn build_indexed_report_data() -> laravel::Result<Value> {
     let project_id = laravel::config().section::<Crowdin>().project_id.unwrap_or_default();
     let translators = Translator::query()
-        .filter(Translator::translated.gt(0) | Translator::voted.gt(0))
+        .filter(Translator::hide.eq(false) & (Translator::translated.gt(0) | Translator::voted.gt(0)))
         .get()
         .await?;
     let user_ids: Vec<i64> = translators
@@ -354,10 +358,10 @@ async fn top_members_report(api: &PendingRequest, project_id: i64) -> laravel::R
     Ok(client::get(url).ensure_successful().await?.json()?)
 }
 
-async fn persist_translators(report: &Value, project_id: i64, developer_id: Option<i64>) -> laravel::Result<usize> {
+pub async fn persist_translators(report: &Value, project_id: i64, developer_id: Option<i64>) -> laravel::Result<usize> {
     let mut kept = Vec::new();
-    let hidden: std::collections::HashSet<(i64, String)> = TranslationCreditOverride::query()
-        .filter(TranslationCreditOverride::hide.eq(true))
+    let hidden: std::collections::HashSet<(i64, String)> = Translator::query()
+        .filter(Translator::hide.eq(true))
         .get()
         .await?
         .into_iter()
@@ -395,11 +399,6 @@ async fn persist_translators(report: &Value, project_id: i64, developer_id: Opti
 
         for language in entry["languages"].as_array().into_iter().flatten() {
             let Some(code) = language["id"].as_str() else { continue };
-            // Someone who asked to be left out of a language's credits is not stored for it at all
-            if hidden.contains(&(id, code.to_owned())) {
-                continue;
-            }
-
             let translator = Translator::update_or_create(
                 Translator::project_id.eq(project_id)
                     & Translator::crowdin_user_id.eq(id)
@@ -408,6 +407,7 @@ async fn persist_translators(report: &Value, project_id: i64, developer_id: Opti
                     translated: entry["translated"].as_i64().unwrap_or_default() as i32,
                     approved: entry["approved"].as_i64().unwrap_or_default() as i32,
                     voted: entry["voted"].as_i64().unwrap_or_default() as i32,
+                    hide: hidden.contains(&(id, code.to_owned())),
                     ..
                 }),
             )
@@ -417,11 +417,69 @@ async fn persist_translators(report: &Value, project_id: i64, developer_id: Opti
     }
 
     Translator::query()
-        .filter(Translator::project_id.eq(project_id) & Translator::id.is_not_in(&kept))
+        .filter(Translator::project_id.eq(project_id) & Translator::hide.eq(false) & Translator::id.is_not_in(&kept))
         .delete()
         .await?;
 
     Ok(kept.len())
+}
+
+/// Stores whether a translator wants to be credited for a language
+pub async fn set_credit_hidden(crowdin_user_id: i64, language_code: &str, hide: bool) -> laravel::Result<()> {
+    let rows = Translator::query()
+        .filter(Translator::crowdin_user_id.eq(crowdin_user_id) & Translator::language_code.eq(language_code))
+        .get()
+        .await?;
+
+    if rows.is_empty() && hide {
+        let project_id = laravel::config().section::<Crowdin>().project_id.unwrap_or_default();
+        create!(Translator {
+            project_id,
+            crowdin_user_id,
+            language_code,
+            translated: 0,
+            approved: 0,
+            voted: 0,
+            hide: true,
+        })
+        .await?;
+    }
+    for mut row in rows {
+        update!(row { hide }).await?;
+    }
+
+    Ok(())
+}
+
+/// Credits hidden from an account that has since been deleted get their setting back when the Crowdin account is linked again, so
+/// they can be unhidden
+pub async fn restore_hide_overrides(crowdin_user_id: i64, user_id: i64) -> laravel::Result<()> {
+    let hidden = Translator::query()
+        .filter(Translator::crowdin_user_id.eq(crowdin_user_id) & Translator::hide.eq(true))
+        .get()
+        .await?;
+
+    for translator in hidden {
+        let language_code = translator.language_code.as_str();
+        let exists = TranslationCreditOverride::first_where(
+            TranslationCreditOverride::crowdin_user_id.eq(crowdin_user_id)
+                & TranslationCreditOverride::language_code.eq(language_code),
+        )
+        .await?
+        .is_some();
+        if !exists {
+            create!(TranslationCreditOverride {
+                crowdin_user_id,
+                language_code,
+                created_by: user_id,
+                hide: true,
+                ..
+            })
+            .await?;
+        }
+    }
+
+    Ok(())
 }
 
 async fn persist_progress(api: &PendingRequest, project_id: i64) -> laravel::Result<usize> {
