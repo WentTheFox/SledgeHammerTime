@@ -16,6 +16,16 @@ return [
     'discord' => 'Discord Fiókok',
     'crowdin' => 'Crowdin Fiókok',
     'noConnectedAccounts' => 'Jelenleg nincs összekapcsolt fiókod',
+    'unlink' => [
+      'button' => 'Unlink',
+      'discord' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
+        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
+      ],
+      'crowdin' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+    ],
     'linkAdditional' => [
       'heading' => 'További Fiókok Összekapcsolása',
       'description' => 'Az alábbi gombok segítségével további fiókokat kapcsolhatsz össze a jelenlegi HammerTime fiókoddal.',
@@ -27,13 +37,17 @@ return [
         'description' => 'Ha fordíttója vagy a projektnek, a Crowdin-fiókod összekapcsolásával testreszabhatod, hogy a neved hogyan jelenjen meg a projekt névjegyében, és egy másodlagos igazolásként is szolgál, hogy ezek a fiókok hozzád tartoznak, ha csatlakozol a projekt Discord-szerveréhez.',
         'authorize' => 'Crowdin fiók összekapcsolása',
       ],
+      'error' => [
+        'heading' => 'The account was not linked',
+        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
+        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
+      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'API kulcsok',
     'description' => 'Az API-kulcsok segítségével a programok időbélyegeket generálhatnak, és módosíthatják az egyik összekapcsolt Discord-fiókod app beállításait. Ezek az adott fiók beállításait követik, ugyanúgy, mint az app parancsai.',
     'none' => 'Még nem hoztál létre API-kulcsokat.',
-    'limitReached' => 'Legfeljebb :max API-kulcsod lehet. Vonj vissza egyet, ha létre szeretnél hozni egy másikat.',
     'newKey' => [
       'heading' => 'Az új API-kulcsod: „:name”',
       'warning' => 'Másold ki most, mert többé nem jelenik meg. Bárki, aki rendelkezik ezzel a kulccsal, a számodra megadott jogosultságok keretein belül úgy járhat el, mintha az a Discord-fiók lenne, amelyhez a kulcsot létrehozták.',
@@ -115,11 +129,11 @@ return [
   ],
   'deletion' => [
     'heading' => 'Fiók törlése',
-    'description' => 'Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.',
+    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
     'deleteButton' => 'Fiók törlése',
     'confirmDialog' => [
       'header' => 'Biztosan törölni szeretné a fiókját?',
-      'body' => 'Once your account is deleted, all of its resources and data will be permanently deleted.',
+      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
     ],
   ],
 ];

@@ -18,6 +18,16 @@ return [
     'discord' => 'Discord 계정',
     'crowdin' => 'Crowdin 계정',
     'noConnectedAccounts' => '현재 연결 된 계정이 없습니다',
+    'unlink' => [
+      'button' => 'Unlink',
+      'discord' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
+        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
+      ],
+      'crowdin' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+    ],
     'linkAdditional' => [
       'heading' => '다른 계정 연결',
       'description' => '아래의 버튼으로 현재 HammerTime 계정에 다른 계정 들을 연결합니다.',
@@ -29,13 +39,17 @@ return [
         'description' => '이 프로젝트의 번역가라면, Crowdin 계정을 연동하면 번역 크레딧에 표시될 이름을 직접 설정할 수 있을 뿐만 아니라, 프로젝트의 Discord 서버에 가입할 경우 해당 계정이 본인의 것임을 확인하는 추가적인 수단으로도 활용됩니다.',
         'authorize' => 'Crowdin 계정 연결',
       ],
+      'error' => [
+        'heading' => 'The account was not linked',
+        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
+        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
+      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'API Keys',
     'description' => 'API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account\'s settings, the same way the app commands do.',
     'none' => 'You have not created any API keys yet.',
-    'limitReached' => 'You can have at most :max API keys, revoke one to create another.',
     'newKey' => [
       'heading' => 'Your new API key ":name"',
       'warning' => 'Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it.',
@@ -117,11 +131,11 @@ return [
   ],
   'deletion' => [
     'heading' => '계정 삭제 안내',
-    'description' => '계정 삭제 후엔 모든 데이터와 리소스가 영구 삭제 됩니다. 계정 삭제 전에 필요하신 데이터와 정보들을 다운로드 해주십시오.',
+    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
     'deleteButton' => '계정 삭제',
     'confirmDialog' => [
       'header' => '정말로 계정을 삭제하시겠습니까?',
-      'body' => '계정 삭제 후엔 모든 데이터와 리소스가 영구 삭제 됩니다.',
+      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
     ],
   ],
 ];

@@ -16,6 +16,16 @@ return [
     'discord' => 'Λογαριασμοί Discord',
     'crowdin' => 'Λογαριασμοί Crowdin',
     'noConnectedAccounts' => 'Δεν έχετε κανέναν λογαριασμό συνδεδεμένο αυτή τη στιγμή',
+    'unlink' => [
+      'button' => 'Unlink',
+      'discord' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
+        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
+      ],
+      'crowdin' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+    ],
     'linkAdditional' => [
       'heading' => 'Συνδέστε επιπλέον λογαριασμούς',
       'description' => 'Χρησιμοποιήστε τα παρακάτω κουμπιά για να συνδέσετε επιπλέον λογαριασμούς στον τρέχοντα λογαριασμό σας HammerTime.',
@@ -27,13 +37,17 @@ return [
         'description' => 'Αν είστε μεταφραστής για το HammerTime, η σύνδεση του λογαριασμού σας στο Crowdin θα σας επιτρέψει να προσαρμόσετε τον τρόπο με τον οποίο εμφανίζεται το όνομά σας στα credits της μετάφρασης, και χρησιμεύει επίσης ως ένα επιπλέον επίπεδο επαλήθευσης ότι αυτοί οι λογαριασμοί σας ανήκουν σε περίπτωση που συμμετάσχετε στον διακομιστή Discord του HammerTime.',
         'authorize' => 'Εξουσιοδότηση λογαριασμού Crowdin',
       ],
+      'error' => [
+        'heading' => 'The account was not linked',
+        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
+        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
+      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'Κλειδιά API',
     'description' => 'Τα κλειδιά API επιτρέπουν στα προγράμματα να δημιουργούν χρονικές σημάνσεις και να τροποποιούν τις ρυθμίσεις της εφαρμογής σε έναν από τους συνδεδεμένους λογαριασμούς σας στο Discord. Ακολουθούν τις ρυθμίσεις του συγκεκριμένου λογαριασμού, με τον ίδιο τρόπο που το κάνουν και οι εντολές της εφαρμογής.',
     'none' => 'Δεν έχετε δημιουργήσει ακόμη κλειδιά API.',
-    'limitReached' => 'Μπορείτε να έχετε το πολύ :max κλειδιά API, ανακαλέστε το ένα για να δημιουργήσετε το άλλο.',
     'newKey' => [
       'heading' => 'Το νέο σας κλειδί API ":name"',
       'warning' => 'Αντιγράψτε το τώρα, δεν θα εμφανιστεί ξανά. Οποιοσδήποτε με αυτό το κλειδί μπορεί να λειτουργήσει ως λογαριασμός Discord για τον οποίο δημιουργήθηκε, στο πλαίσιο των δικαιωμάτων που του δώσατε.',
@@ -115,11 +129,11 @@ return [
   ],
   'deletion' => [
     'heading' => 'Διαγραφή Λογαριασμού',
-    'description' => 'Μόλις διαγραφεί ο λογαριασμός σας, όλες οι ρυθμίσεις και τα δεδομένα του θα διαγραφούν οριστικά. Πριν διαγράψετε τον λογαριασμό σας, παρακαλούμε κατεβάστε τυχόν δεδομένα ή πληροφορίες που επιθυμείτε να διατηρήσετε.',
+    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
     'deleteButton' => 'Διαγραφή Λογαριασμού',
     'confirmDialog' => [
       'header' => 'Σίγουρα θέλετε να διαγράψετε τον λογαριασμό σας;',
-      'body' => 'Μόλις διαγραφεί ο λογαριασμός σας, όλες οι ρυθμίσεις και τα δεδομένα του θα διαγραφούν οριστικά.',
+      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
     ],
   ],
 ];

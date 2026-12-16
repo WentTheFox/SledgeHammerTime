@@ -16,6 +16,16 @@ return [
     'discord' => 'Cuentas de Discord',
     'crowdin' => 'Cuentas de Crowdin',
     'noConnectedAccounts' => 'No tienes ninguna cuenta conectada en este momento',
+    'unlink' => [
+      'button' => 'Unlink',
+      'discord' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
+        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
+      ],
+      'crowdin' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+    ],
     'linkAdditional' => [
       'heading' => 'Vincular cuentas adicionales',
       'description' => 'Utiliza los botones de abajo para conectar cuentas adicionales a tu cuenta actual de HammerTime.',
@@ -27,13 +37,17 @@ return [
         'description' => 'Si eres traductor/a del proyecto, vincular tu cuenta de Crowdin te permite personalizar cómo aparece tu nombre en los créditos de traducción y, además, sirve como una forma adicional de verificar que estas cuentas te pertenecen en caso de que te unas al servidor de Discord del proyecto.',
         'authorize' => 'Autorizar cuenta de Crowdin',
       ],
+      'error' => [
+        'heading' => 'The account was not linked',
+        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
+        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
+      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'Claves API',
     'description' => 'Las claves API permiten a los programas generar marcas de tiempo y cambiar las configuraciones de los bots de una de tus cuentas de Discord ligadas. Estas siguen las configuraciones de dicha cuenta, de la misma forma que lo hacen los comandos de la aplicación.',
     'none' => 'Aún no has creado ninguna clave de API.',
-    'limitReached' => 'Puedes tener como máximo :max claves API, revoca una para crear otra.',
     'newKey' => [
       'heading' => 'Tu nueva clave API ":name"',
       'warning' => 'Copia ahora, no será mostrada nuevamente. Cualquiera con esta clave puede actuar como la cuenta de Discord para la que fue creada, dentro de los permisos que le concediste.',
@@ -115,11 +129,11 @@ return [
   ],
   'deletion' => [
     'heading' => 'Eliminación de cuenta',
-    'description' => 'Una vez que tu cuenta sea eliminada, todos sus recursos y datos serán eliminados permanentemente. Antes de eliminar tu cuenta, por favor descarga cualquier dato o información que desees conservar.',
+    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
     'deleteButton' => 'Eliminar cuenta',
     'confirmDialog' => [
       'header' => '¿Estás seguro de que quieres eliminar tu cuenta?',
-      'body' => 'Una vez que tu cuenta sea eliminada, todos sus recursos y datos serán eliminados permanentemente.',
+      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
     ],
   ],
 ];
