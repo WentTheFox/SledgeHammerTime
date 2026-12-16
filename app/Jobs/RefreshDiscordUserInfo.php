@@ -4,7 +4,7 @@ namespace App\Jobs;
 
 use App\Models\DiscordUser;
 use App\Services\Discord\DiscordUserService;
-use DragonCode\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Queue\Middleware\WithoutOverlapping;
