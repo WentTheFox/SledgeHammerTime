@@ -26,19 +26,11 @@ for (const colorScheme of ['dark', 'light'] as const) {
     }
 }
 
-// Pages with strings that were corrected for the Rust app and are not deployed to the live one yet
-const awaitingTranslations: Record<string, string[]> = {
-    hu: ['home', 'app', 'api', 'legal', 'design', 'analytics', 'not-found'],
-    ar: ['home', 'app', 'api', 'legal', 'design', 'analytics', 'not-found'],
-    ja: ['api', 'legal'],
-};
-
 // A translated page per script family: accented Latin, right to left, CJK
 for (const locale of ['hu', 'ar', 'ja']) {
     test.describe(locale, () => {
         for (const [name, path] of Object.entries(pages)) {
             test(name, async ({ pair }) => {
-                test.fail(awaitingTranslations[locale].includes(name), 'KNOWN_DIFFERENCES.md: waiting for a deploy of main');
                 await pair.visit(`/${locale}${path}`);
                 await pair.checkpoint(name, { fullPage: true });
             });

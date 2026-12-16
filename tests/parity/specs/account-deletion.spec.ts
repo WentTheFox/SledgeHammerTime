@@ -20,7 +20,6 @@ test.describe('account deletion', () => {
         ['keys', 'api_tokens'],
     ] as const) {
         test(`deleting ${person} removes the account and signs it out`, async ({ pair }) => {
-            test.fail(person === 'translator', 'KNOWN_DIFFERENCES.md: translators cannot delete their account in the PHP app');
             await pair.loginAs(person);
             await pair.visit('/en/profile');
             await pair.both((page) => page.getByRole('button', { name: 'Delete Account' }).click());
