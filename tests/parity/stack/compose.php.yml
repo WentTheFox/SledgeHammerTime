@@ -1,0 +1,105 @@
+# One instance of the PHP app, shaped like the production pod: nginx, php-fpm and SSR share a network namespace.
+# Redis owns the namespace (and the published port), so it is also what the other three wait for.
+x-env: &env
+  APP_NAME: HammerTime
+  APP_ENV: production
+  APP_DEBUG: 'false'
+  APP_KEY: base64:cGFyaXR5cGFyaXR5cGFyaXR5cGFyaXR5cGFyaXR5cGE=
+  APP_URL: http://hammertime.localhost
+  APP_TIMEZONE: UTC
+  APP_PAGE_CACHE_ENABLED: 'false'
+  APP_CONSOLE_USER_UUID: 00000000-0000-4000-8000-000000000999
+  APP_READ_ONLY: 'false'
+  LOG_CHANNEL: stderr
+  DB_CONNECTION: pgsql
+  DB_HOST: parity-pg
+  DB_PORT: '5432'
+  DB_DATABASE: ${PARITY_DB}
+  DB_USERNAME: postgres
+  DB_PASSWORD: ''
+  CACHE_DRIVER: redis
+  # Nothing works the queue: page views stay uncounted, so visiting a page never changes what the analytics page shows
+  QUEUE_CONNECTION: redis
+  SESSION_DRIVER: cookie
+  REDIS_CLIENT: phpredis
+  REDIS_HOST: 127.0.0.1
+  REDIS_PORT: '6379'
+  INERTIA_SSR_URL: http://127.0.0.1:13714
+  ANALYTICS_ENABLED: 'true'
+  ANALYTICS_CACHE_ENABLED: 'false'
+  ANALYTICS_WINDOW_DAYS: '180'
+  DISCORD_CLIENT_ID: '100000000000000000'
+  DISCORD_CLIENT_SECRET: parity
+  DISCORD_INVITE_URL: https://discord.example/invite
+  CROWDIN_CLIENT_ID: parity
+  CROWDIN_CLIENT_SECRET: parity
+  CROWDIN_API_KEY: parity
+  CROWDIN_PROJECT_ID: '1'
+  CROWDIN_PROJECT_IDENTIFIER: sledgehammertime
+  CROWDIN_PROJECT_IDENTIFIERS_FOR_CREDITS: sledgehammertime
+  PUBLIC_API_URL: http://parity-api-stub
+  DEVELOPER_URL: https://went.tf
+  DEVELOPER_CONTACT_URL: https://went.tf/#contact
+  DEVELOPER_AVATAR_URL: https://avatars.example/developer.png
+  APP_STATUS_PAGE_URL: https://status.hammertime.cyou
+  GIT_COMMIT_HASH: parity0
+
+services:
+  pod:
+    image: redis:8-alpine
+    ports:
+      - '127.0.0.1:${PARITY_PORT}:8080'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 1s
+      retries: 30
+    networks: [parity]
+
+  app:
+    image: ghcr.io/wentthefox/sledgehammertime-fpm:sha-${PARITY_PHP_TAG}
+    network_mode: service:pod
+    environment: *env
+    # Shared with nginx, which serves the webfont the app downloads through the `storage:link` symlink
+    volumes:
+      - /var/www/html/public
+      - /var/www/html/storage/app/public
+    depends_on:
+      pod:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'php', '-r', 'exit(@fsockopen("127.0.0.1", 9000) ? 0 : 1);']
+      interval: 1s
+      retries: 30
+
+  ssr:
+    image: ghcr.io/wentthefox/sledgehammertime-ssr:sha-${PARITY_PHP_TAG}
+    network_mode: service:pod
+    environment: *env
+    depends_on:
+      pod:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'node', '-e', 'fetch("http://127.0.0.1:13714/health").then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))']
+      interval: 1s
+      retries: 30
+
+  web:
+    image: ghcr.io/wentthefox/sledgehammertime-web:sha-${PARITY_PHP_TAG}
+    network_mode: service:pod
+    volumes_from:
+      - app:ro
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      app:
+        condition: service_healthy
+      ssr:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:8080/status']
+      interval: 1s
+      retries: 60
+
+networks:
+  parity:
+    external: true

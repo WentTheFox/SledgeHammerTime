@@ -1,0 +1,69 @@
+import type { BrowserContext } from '@playwright/test';
+import { NOW } from '../db/fixture';
+import { HOST } from '../stack/env';
+
+/** A 1x1 grey PNG, served for every remote image */
+const PIXEL = Buffer.from(
+    'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNsaGioBwAFhAKATuq4OQAAAABJRU5ErkJggg==',
+    'base64',
+);
+
+function webhookStats() {
+    const slot = 5 * 60_000;
+    const last = Math.floor(NOW.getTime() / slot) * slot;
+
+    return Array.from({ length: 144 }, (_, i) => {
+        const bucket = new Date(last - (143 - i) * slot).toISOString();
+        if (i % 12 !== 0) {
+            return { bucket, requestCount: 0, errorRate: 0, avgDurationMs: null, medianDurationMs: null, p95DurationMs: null };
+        }
+        const duration = 120 + ((i * 13) % 70);
+
+        return { bucket, requestCount: 40, errorRate: i % 48 === 0 ? 0.02 : 0, avgDurationMs: duration, medianDurationMs: duration, p95DurationMs: duration + 40 };
+    });
+}
+
+export async function makeDeterministic(context: BrowserContext, port: number) {
+    await context.clock.setFixedTime(NOW);
+    await context.addInitScript(() => {
+        // Constant rather than seeded: the two apps do not call it the same number of times before a chart is drawn
+        Math.random = () => 0.42;
+
+        // Vue tells an event's first listener from its later ones by Date.now(). With the clock pinned that always says the
+        // event predates them, and an element with two handlers for one event would only ever run the first.
+        for (const type of ['click', 'input', 'change', 'keydown']) {
+            window.addEventListener(type, (event) => Object.assign(event, { _vts: Number.MAX_SAFE_INTEGER }), true);
+        }
+    });
+
+    await context.route(
+        (url) => url.hostname !== HOST,
+        (route) =>
+            route.request().resourceType() === 'image'
+                ? route.fulfill({ contentType: 'image/png', body: PIXEL })
+                : route.abort(),
+    );
+    // The slots of the latency chart end at the server's clock. What each app answers is compared in routes.spec.ts.
+    await context.route(
+        (url) => url.hostname === HOST && url.pathname === '/frontend/webhook-delivery-stats',
+        (route) => route.fulfill({ json: webhookStats() }),
+    );
+    // Without this the clock offset the picker shows would be the difference between the pinned clock and the server's
+    await context.route(
+        (url) => url.hostname === HOST && url.pathname === '/frontend/ntp',
+        (route) => route.fulfill({ json: { requestTs: NOW.getTime(), responseTs: NOW.getTime() } }),
+    );
+    // The time the numbers were collected is the server's. One that the browser cannot parse is left alone, so it still shows.
+    await context.route(
+        (url) => url.hostname === HOST && url.pathname === '/frontend/analytics',
+        async (route) => {
+            // Sent from Node, where the browser's host mapping does not apply
+            const url = new URL(route.request().url());
+            url.host = `127.0.0.1:${port}`;
+            const response = await route.fetch({ url: url.href, headers: { ...route.request().headers(), host: HOST } });
+            const data = await response.json();
+            if (!Number.isNaN(Date.parse(data.lastUpdated))) data.lastUpdated = new Date(NOW.getTime() - 3_600_000).toISOString();
+            await route.fulfill({ response, json: data });
+        },
+    );
+}

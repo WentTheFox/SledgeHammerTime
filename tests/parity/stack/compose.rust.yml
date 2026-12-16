@@ -1,0 +1,62 @@
+# One instance of the Rust app with its SSR sidecar, which it expects at 127.0.0.1:13714. The SSR container owns the namespace.
+services:
+  pod:
+    image: ${PARITY_RUST_SSR_IMAGE}
+    ports:
+      - '127.0.0.1:${PARITY_PORT}:8000'
+    healthcheck:
+      test: ['CMD', 'node', '-e', 'fetch("http://127.0.0.1:13714/health").then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))']
+      interval: 1s
+      retries: 30
+    networks: [parity]
+
+  app:
+    image: ${PARITY_RUST_APP_IMAGE}
+    network_mode: service:pod
+    environment:
+      APP_NAME: HammerTime
+      APP_ENV: production
+      APP_DEBUG: 'false'
+      APP_KEY: base64:cGFyaXR5cGFyaXR5cGFyaXR5cGFyaXR5cGFyaXR5cGE=
+      APP_URL: http://hammertime.localhost
+      APP_PAGE_CACHE_ENABLED: 'false'
+      DB_CONNECTION: postgres
+      DATABASE_URL: postgres://postgres@parity-pg:5432/${PARITY_DB}
+      CACHE_STORE: database
+      SESSION_DRIVER: database
+      # Nothing works the queue: page views stay uncounted, so visiting a page never changes what the analytics page shows
+      QUEUE_CONNECTION: database
+      INERTIA_SSR: 'true'
+      ANALYTICS_ENABLED: 'true'
+      ANALYTICS_CACHE_ENABLED: 'false'
+      ANALYTICS_WINDOW_DAYS: '180'
+      DISCORD_CLIENT_ID: '100000000000000000'
+      DISCORD_CLIENT_SECRET: parity
+      DISCORD_REDIRECT_URI: /oauth/callback/discord
+      DISCORD_AUTH_CLIENT_ID: '100000000000000000'
+      DISCORD_AUTH_CLIENT_SECRET: parity
+      DISCORD_AUTH_REDIRECT_URI: /oauth/callback-auth/discord
+      DISCORD_INVITE_URL: https://discord.example/invite
+      CROWDIN_CLIENT_ID: parity
+      CROWDIN_CLIENT_SECRET: parity
+      CROWDIN_REDIRECT_URI: /oauth/callback-auth/crowdin
+      CROWDIN_API_KEY: parity
+      CROWDIN_PROJECT_ID: '1'
+      CROWDIN_PROJECT_IDENTIFIER: sledgehammertime
+      PUBLIC_API_URL: http://parity-api-stub
+      DEVELOPER_URL: https://went.tf
+      DEVELOPER_CONTACT_URL: https://went.tf/#contact
+      DEVELOPER_AVATAR_URL: https://avatars.example/developer.png
+      APP_STATUS_PAGE_URL: https://status.hammertime.cyou
+      GIT_COMMIT_HASH: parity0
+    depends_on:
+      pod:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'bash', '-c', 'exec 3<>/dev/tcp/127.0.0.1/8000']
+      interval: 1s
+      retries: 60
+
+networks:
+  parity:
+    external: true
