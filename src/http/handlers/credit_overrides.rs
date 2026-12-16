@@ -9,6 +9,7 @@ use serde_json::{Value, json};
 
 use crate::config::services::CreditsReview;
 use crate::models::{CrowdinUser, TranslationCreditOverride, TranslationCreditOverrideProposal, User};
+use crate::support::discord_component_embed::escape_markdown;
 use crate::support::{avatars, crowdin};
 
 /// The path names the translator's Crowdin account and the language the credit is for
@@ -367,8 +368,8 @@ async fn announce(proposal: &TranslationCreditOverrideProposal) -> laravel::Resu
         return Ok(());
     };
     let name = match &crowdin_user.full_name {
-        Some(full_name) => format!("{full_name} ({})", crowdin_user.username),
-        None => crowdin_user.username.clone(),
+        Some(full_name) => format!("{} ({})", inline(full_name), inline(&crowdin_user.username)),
+        None => inline(&crowdin_user.username),
     };
 
     let avatar = match &proposal.avatar_url {
@@ -378,7 +379,7 @@ async fn announce(proposal: &TranslationCreditOverrideProposal) -> laravel::Resu
 
     let mut lines = Vec::new();
     if let Some(display_name) = &proposal.display_name {
-        lines.push(format!("Display name: {display_name}"));
+        lines.push(format!("Display name: {}", inline(display_name)));
     }
     if let Some(url) = &proposal.url {
         lines.push(format!("URL: {url}"));
@@ -418,11 +419,20 @@ async fn announce(proposal: &TranslationCreditOverrideProposal) -> laravel::Resu
     }));
 
     client::post(format!("{webhook_url}?with_components=true"))
-        .json(json!({ "flags": 1 << 15, "components": [{ "type": 17, "components": components }] }))
+        .json(json!({
+            "flags": 1 << 15,
+            "allowed_mentions": { "parse": [], "roles": settings.reviewer_role_id.iter().collect::<Vec<_>>() },
+            "components": [{ "type": 17, "components": components }],
+        }))
         .ensure_successful()
         .await?;
 
     Ok(())
+}
+
+/// Text a person chose, kept on its line of the announcement and shown as it is written
+fn inline(text: &str) -> String {
+    escape_markdown(&text.split_whitespace().collect::<Vec<_>>().join(" "))
 }
 
 #[cfg(test)]

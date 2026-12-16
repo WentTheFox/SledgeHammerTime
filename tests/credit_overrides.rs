@@ -1,6 +1,7 @@
 use app::models::{CrowdinUser, TranslationCreditOverride, TranslationCreditOverrideProposal, Translator, User};
 use app::support::crowdin;
 use laravel::auth::social::{self, Provider};
+use laravel::http::client;
 use laravel::model::create;
 use laravel::testing::TestResponse;
 use laravel::testing::prelude::*;
@@ -394,4 +395,39 @@ async fn linking_the_crowdin_account_again_brings_back_the_hide_setting(app: App
     assert!(row.hide);
     assert_eq!(row.created_by, user.id);
     assert_eq!(TranslationCreditOverride::query().count().await.unwrap(), 1);
+}
+
+fn with_review_webhook() -> Application {
+    app::testing::configure()
+        .with_envs([
+            (
+                "DISCORD_CREDITS_WEBHOOK_URL",
+                "https://discord.com/api/webhooks/1/token",
+            ),
+            ("DISCORD_CREDITS_REVIEWER_ROLE_ID", "4242"),
+        ])
+        .create()
+}
+
+#[laravel::test(app = with_review_webhook)]
+async fn a_proposed_name_cannot_ping_anyone_or_add_lines_to_the_announcement(app: Application) {
+    let _social = discord_login();
+    let (login, _) = translator(&app).await;
+    let http = client::fake().with("discord.com/api/webhooks/1/token", json!({}));
+
+    app.put("/credit-overrides/7/de")
+        .json(json!({ "display_name": "@everyone [click](https://evil.example)\nURL: https://fine.example" }))
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect();
+
+    http.assert_sent(|request| {
+        let sent = request.data();
+        let content = sent["components"][0]["components"][0]["content"]
+            .as_str()
+            .unwrap_or_default();
+
+        sent["allowed_mentions"] == json!({ "parse": [], "roles": ["4242"] })
+            && content.contains(r"Display name: @everyone \[click\]\(https://evil.example\) URL: https://fine.example")
+    });
 }
