@@ -3167,6 +3167,7 @@ dependencies = [
  "portable-atomic",
  "rand 0.9.5",
  "thiserror",
+ "tokio",
 ]
 
 [[package]]
@@ -3909,11 +3910,13 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "hex",
+ "inertia-laravel-rust",
  "laravel-rust",
  "laravel-rust-i18n",
  "laravel-rust-ziggy",
  "mimalloc",
  "opentelemetry",
+ "opentelemetry-otlp",
  "opentelemetry_sdk",
  "regex",
  "serde",

@@ -4,12 +4,12 @@ use laravel::{Application, inertia, model};
 use crate::config::site::Site;
 use crate::http::middleware::{
     HandleInertiaRequests, add_content_security_policy, add_trace_id_header, block_writes_in_read_only_mode,
-    cache_page, clean_query_strings, example_middleware, track_page_views,
+    cache_page, clean_query_strings, example_middleware, respect_trace_opt_out, track_page_views,
 };
 use crate::models::User;
 use crate::routes;
 use crate::support::discord::{Crowdin, DISCORD_LINK, Discord};
-use crate::support::social_preview;
+use crate::support::{social_preview, trace_opt_out};
 use laravel::view::minijinja::Value;
 
 laravel::db::migrations!(fn migrations = "database/migrations");
@@ -38,6 +38,11 @@ pub fn configure() -> ApplicationBuilder {
                 });
             });
         })
+        .with_logging(|logging, config| {
+            if let Some(provider) = trace_opt_out::tracer_provider(config) {
+                logging.tracer_provider(provider);
+            }
+        })
         .with_auth(|auth, _| {
             auth.session::<model::Users<User>>();
         })
@@ -57,6 +62,7 @@ pub fn configure() -> ApplicationBuilder {
                 .expect("TRUSTED_PROXIES must list IP addresses, CIDR ranges or *");
 
             middleware
+                .append(respect_trace_opt_out)
                 .append(add_trace_id_header)
                 .append(add_content_security_policy)
                 .append(block_writes_in_read_only_mode);

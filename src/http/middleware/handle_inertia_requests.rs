@@ -9,7 +9,7 @@ use laravel_rust_i18n::laravel::translator;
 
 use crate::config::site::Site;
 use crate::models::User;
-use crate::support::{crowdin, local_settings, locales, read_only};
+use crate::support::{crowdin, local_settings, locales, read_only, trace_opt_out};
 
 pub struct HandleInertiaRequests;
 
@@ -55,6 +55,10 @@ impl inertia::Middleware for HandleInertiaRequests {
             crowdinData => crowdin_data,
             translations => i18n.namespaces(locale, &["global", "actions", "botInfo"]),
         })
+    }
+
+    fn configure(&self, config: inertia::Config) -> inertia::Config {
+        trace_opt_out::without_ssr(config)
     }
 
     fn error_page(&self) -> Option<&str> {

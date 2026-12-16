@@ -19,7 +19,7 @@ pub use page_cache::{cache_page, is_complete_page, is_rendered_by, is_shared_pag
 pub use page_views::track_page_views;
 pub use query_strings::clean_query_strings;
 pub use read_only::block_writes_in_read_only_mode;
-pub use trace_id::add_trace_id_header;
+pub use trace_id::{add_trace_id_header, current_trace_id, respect_trace_opt_out};
 
 #[middleware]
 pub async fn example_middleware(request: Request, next: Next) -> Response {

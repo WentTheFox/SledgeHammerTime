@@ -15,7 +15,10 @@ hex = "0.4.3"
 laravel-rust = { version = "0.3", features = ["database-postgres", "redis", "sqs", "opentelemetry"] }
 laravel-rust-i18n = { version = "0.6", features = ["laravel"] }
 mimalloc = "0.1"
+inertia-laravel-rust = { version = "0.1.2", default-features = false, features = ["ssr"] }
 opentelemetry = "0.33"
+opentelemetry-otlp = { version = "0.33", default-features = false, features = ["trace", "http-proto", "reqwest-blocking-client", "internal-logs"] }
+opentelemetry_sdk = "0.33"
 tracing-opentelemetry = "0.34"
 regex = "1"
 serde = { version = "1", features = ["derive"] }
@@ -33,5 +36,5 @@ debug = "line-tables-only"
 debug = false
 
 [dev-dependencies]
-opentelemetry_sdk = "0.33"
+opentelemetry_sdk = { version = "0.33", features = ["testing"] }
 laravel-rust-ziggy = { version = "0.2", features = ["laravel"] }

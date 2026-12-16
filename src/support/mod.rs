@@ -14,3 +14,4 @@ pub mod public_api_spec;
 pub mod read_only;
 pub mod social_preview;
 pub mod telemetry;
+pub mod trace_opt_out;
