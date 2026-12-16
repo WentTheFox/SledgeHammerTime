@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { DateTimeLibraryValue } from '@/classes/DateTimeLibraryValue';
+import { useLanguageParams } from '@/composables/useLanguageParams';
 import TimestampPreview from '@/Components/home/table/TimestampPreview.vue';
 import { MessageTimestampFormat } from '@/model/message-timestamp-format';
 import LegalHeading from '@/pages/Legal/LegalHeading.vue';
@@ -11,7 +12,8 @@ import HtExternalLink from '@/Reusable/HtExternalLink.vue';
 import { Trans } from '@went.tf/laravel-rust-i18n/inertia/vue';
 import { DEVELOPER_NAME } from '@/utils/app';
 import { getGdprArticle6Url, LegalSectionIds } from '@/utils/legal';
-import { usePage } from '@inertiajs/vue3';
+import { route } from '@/utils/route';
+import { Link, usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
 defineProps<{
@@ -19,6 +21,7 @@ defineProps<{
 }>();
 
 const page = usePage();
+const languageParams = useLanguageParams();
 const developerUrl = computed(() => page.props.developerUrl ?? '');
 const gdprArticle6Url = computed(() => getGdprArticle6Url(page.props.languageTag ?? 'en'));
 </script>
@@ -128,7 +131,13 @@ const gdprArticle6Url = computed(() => getGdprArticle6Url(page.props.languageTag
                     {{ $t('legal.privacy.telemetry.statsCollection') }}
                 </p>
                 <p>
-                    <Trans i18n-key="legal.privacy.telemetry.telemetryOptOut" />
+                    <Trans i18n-key="legal.privacy.telemetry.telemetryOptOut">
+                        <template #t1>
+                            <Link :href="route('settings.edit', languageParams())">
+                                {{ $t('global.nav.botSettings') }}
+                            </Link>
+                        </template>
+                    </Trans>
                 </p>
             </section>
 

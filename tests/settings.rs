@@ -1,5 +1,6 @@
-use app::models::{DiscordUser, Setting};
+use app::models::{BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation, DiscordUser, Setting};
 use laravel::auth::social::{self, Provider};
+use laravel::model::create;
 use laravel::testing::TestResponse;
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
@@ -127,4 +128,72 @@ async fn nobody_edits_the_settings_of_another_account(app: Application) {
 
     assert_eq!(DiscordUser::query().count().await.unwrap(), 2);
     assert_eq!(Setting::query().count().await.unwrap(), 0);
+}
+
+#[laravel::test]
+async fn the_choices_are_named_the_way_the_bot_names_them(app: Application) {
+    let command = create!(BotCommand {
+        id: 42,
+        name: "at",
+        kind: 1,
+        ..
+    })
+    .await
+    .unwrap();
+    let option = create!(BotCommandOption {
+        bot_command_id: command.id,
+        name: "format",
+        kind: 3,
+        ..
+    })
+    .await
+    .unwrap();
+    create!(BotCommandOptionChoice {
+        bot_command_option_id: option.id,
+        value: json!("f"),
+        name: "Short date/time",
+        ..
+    })
+    .await
+    .unwrap();
+    let translated = create!(BotCommandOptionChoice {
+        bot_command_option_id: option.id,
+        value: json!("F"),
+        name: "Long date/time",
+        ..
+    })
+    .await
+    .unwrap();
+    create!(BotCommandTranslation {
+        command_id: command.id,
+        option_id: Some(option.id),
+        choice_id: Some(translated.id),
+        locale: "hu",
+        field: "name",
+        value: "Hosszú dátum és idő",
+        ..
+    })
+    .await
+    .unwrap();
+    let _social = discord_login("111");
+    let login = app.get("/oauth/callback/discord").await;
+
+    let choices_in = async |path: &str| {
+        let page = app
+            .get(path)
+            .with_cookies_from(&login)
+            .await
+            .assert_ok()
+            .assert_inertia();
+        page.prop("botTranslations").unwrap()["formatOptionChoices"].clone()
+    };
+
+    assert_eq!(
+        choices_in("/en/settings").await,
+        json!({ "f": "Short date/time", "F": "Long date/time" })
+    );
+    assert_eq!(
+        choices_in("/hu/settings").await,
+        json!({ "f": "Short date/time", "F": "Hosszú dátum és idő" })
+    );
 }

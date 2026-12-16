@@ -24,9 +24,9 @@ defineProps<{
 
         <UpdateProfileInformationForm />
 
-        <ConnectedAccounts :discord-users="discordUsers" :crowdin-users="crowdinUsers" />
-
         <TranslationCreditsOverrides :crowdin-users="crowdinUsers" :discord-users="discordUsers" />
+
+        <ConnectedAccounts :discord-users="discordUsers" :crowdin-users="crowdinUsers" />
 
         <LinkAdditionalAccounts />
 

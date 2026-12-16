@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import TimestampTableRow, { IconType } from '@/Components/home/table/TimestampTableRow.vue';
+import { useUserInfo } from '@/composables/useUserInfo';
 import { localSettingsInject, timestampInject } from '@/injection-keys';
 import { MessageTimestampFormat } from '@/model/message-timestamp-format';
 import HtButton from '@/Reusable/HtButton.vue';
@@ -15,7 +16,8 @@ const localSettings = inject(localSettingsInject);
 const currentTimestamp = computed(() => ts!.currentTimestamp?.value ?? undefined);
 const unixTs = computed(() => currentTimestamp.value?.getUnixSeconds());
 
-const serverHiddenFormats = computed(() => new Set<string>());
+const { user } = useUserInfo();
+const serverHiddenFormats = computed(() => new Set(user.value?.hiddenFormats ?? []));
 
 const editMode = ref(false);
 

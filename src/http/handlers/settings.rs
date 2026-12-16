@@ -7,16 +7,24 @@ use laravel::validation::{Field, RuleError, ValidationRule};
 use laravel_rust_i18n::laravel::namespaces;
 use serde_json::{Value, json};
 
-use crate::models::{BotTimezone, DiscordUser, User};
-use crate::support::bot_settings;
+use crate::models::{
+    BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation, BotTimezone, DiscordUser, User,
+};
+use crate::support::{bot_settings, locales};
 
-pub async fn edit(auth: Auth<User>) -> laravel::Result<Response> {
+pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Response> {
     let Some(user) = auth.user().await? else {
         return Ok(Redirect::to("/oauth/redirect/discord").into_response());
     };
 
     let mut user_settings = Vec::new();
-    for discord_user in user.discord_users().get().await? {
+    for discord_user in user
+        .discord_users()
+        .order_by(DiscordUser::name.asc())
+        .order_by(DiscordUser::id.asc())
+        .get()
+        .await?
+    {
         user_settings.push(json!({
             "user": discord_user.for_display(),
             "settings": bot_settings::stored(&discord_user).await?,
@@ -31,18 +39,108 @@ pub async fn edit(auth: Auth<User>) -> laravel::Result<Response> {
             defaultSettings => bot_settings::defaults(),
             formatOptions => bot_settings::TIMESTAMP_FORMATS,
             columnsOptions => bot_settings::MESSAGE_COLUMNS,
-            botTranslations => json!({
-                "atCommandName": "at",
-                "at12CommandName": "at12",
-                "hourOptionName": "hour",
-                "minuteOptionName": "minute",
-                "secondOptionName": "second",
-                "formatOptionChoices": {},
-                "columnsOptionChoices": {},
-            }),
+            botTranslations => bot_translations(locales::for_request(&request)).await?,
         },
     )
     .into_response())
+}
+
+/// What the bot calls its commands, options and choices, so the form names them the way Discord does
+async fn bot_translations(locale: &str) -> laravel::Result<Value> {
+    let commands = BotCommand::query()
+        .filter(BotCommand::name.is_in(["at", "at12"]))
+        .get()
+        .await?;
+    let command_ids: Vec<i64> = commands.iter().map(|command| command.id).collect();
+    let options = BotCommandOption::query()
+        .filter(BotCommandOption::bot_command_id.is_in(&command_ids))
+        .get()
+        .await?;
+    let option_ids: Vec<_> = options.iter().map(|option| option.id).collect();
+    let choices = BotCommandOptionChoice::query()
+        .filter(BotCommandOptionChoice::bot_command_option_id.is_in(&option_ids))
+        .get()
+        .await?;
+
+    let route = locales::route_for_locale(locale).unwrap_or(locale);
+    let candidates = [locale, &locale.replace('_', "-"), locales::crowdin_code(route)];
+    let translations = BotCommandTranslation::query()
+        .filter(BotCommandTranslation::command_id.is_in(&command_ids))
+        .filter(BotCommandTranslation::locale.is_in(candidates))
+        .filter(BotCommandTranslation::field.eq("name"))
+        .get()
+        .await?;
+
+    let mut names = json!({
+        "atCommandName": "at",
+        "at12CommandName": "at12",
+        "hourOptionName": "hour",
+        "minuteOptionName": "minute",
+        "secondOptionName": "second",
+    });
+    let mut format_choices = serde_json::Map::new();
+    let mut columns_choices = serde_json::Map::new();
+
+    let choices_of = |choice: &BotCommandOptionChoice| {
+        let option = options
+            .iter()
+            .find(|option| option.id == choice.bot_command_option_id)?;
+        Some((option.name.clone(), choice.value.as_str()?.to_owned()))
+    };
+    // The names the bot registered, which a translation into the visitor's language then replaces
+    for choice in &choices {
+        match choices_of(choice) {
+            Some((option, value)) if option == "format" => {
+                format_choices.entry(value).or_insert(json!(choice.name));
+            }
+            Some((option, value)) if option == "columns" => {
+                columns_choices.entry(value).or_insert(json!(choice.name));
+            }
+            _ => {}
+        }
+    }
+
+    for translation in &translations {
+        let Some(option_id) = translation.option_id else {
+            if let Some(command) = commands.iter().find(|command| command.id == translation.command_id) {
+                names[format!("{}CommandName", command.name)] = json!(translation.value);
+            }
+            continue;
+        };
+        let Some(option) = options.iter().find(|option| option.id == option_id) else {
+            continue;
+        };
+
+        match translation.choice_id {
+            None if matches!(option.name.as_str(), "hour" | "minute" | "second") => {
+                names[format!("{}OptionName", option.name)] = json!(translation.value);
+            }
+            Some(choice_id) => {
+                let Some((option, value)) = choices
+                    .iter()
+                    .find(|choice| choice.id == choice_id)
+                    .and_then(choices_of)
+                else {
+                    continue;
+                };
+                match option.as_str() {
+                    "format" => {
+                        format_choices.insert(value, json!(translation.value));
+                    }
+                    "columns" => {
+                        columns_choices.insert(value, json!(translation.value));
+                    }
+                    _ => {}
+                }
+            }
+            None => {}
+        }
+    }
+
+    names["formatOptionChoices"] = format_choices.into();
+    names["columnsOptionChoices"] = columns_choices.into();
+
+    Ok(names)
 }
 
 /// A UTC offset such as `GMT+05:30`, or the name of a time zone

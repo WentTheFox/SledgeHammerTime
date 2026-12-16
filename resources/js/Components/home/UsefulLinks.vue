@@ -1,5 +1,8 @@
 <script setup lang="ts">
+import { useLanguageParams } from '@/composables/useLanguageParams';
 import { route } from '@/utils/route';
+import usefulLinksBotDark from '@img/useful-links/dark/bot.png';
+import usefulLinksBotLight from '@img/useful-links/light/bot.png';
 import UsefulLinkItem from '@/Components/home/UsefulLinkItem.vue';
 import UsefulLinksCard from '@/Components/home/UsefulLinksCard.vue';
 import { usePage } from '@inertiajs/vue3';
@@ -35,6 +38,7 @@ import usefulLinksTextcolorDark from '@img/screenshots/dark/rebane2001com-discor
 import usefulLinksTextcolorLight from '@img/screenshots/light/rebane2001com-discord-colored-text-generator.png';
 
 const page = usePage();
+const languageParams = useLanguageParams();
 // The old site uses the same language URLs, and English lives at its root
 const oldSiteUrl = computed(
     () => 'https://old.hammertime.cyou' + (page.props.homeUrl === '/en' ? '' : (page.props.homeUrl ?? '')),
@@ -55,6 +59,14 @@ const oldSiteUrl = computed(
             :href="route('discord.show')"
             :image="usefulLinksServerLight"
             :dark-image="usefulLinksServerDark"
+        />
+        <UsefulLinkItem
+            :name="$t('timestampPicker.usefulLinks.bot.header')"
+            :desc="$t('timestampPicker.usefulLinks.bot.p')"
+            :href="route('bot_info.show', languageParams())"
+            :is-local="true"
+            :image="usefulLinksBotLight"
+            :dark-image="usefulLinksBotDark"
         />
         <UsefulLinkItem
             :name="$t('timestampPicker.usefulLinks.oldSite.header')"

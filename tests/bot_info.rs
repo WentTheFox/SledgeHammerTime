@@ -220,6 +220,8 @@ async fn the_sitemap_lists_every_language(app: Application) {
     assert!(xml.starts_with("<?xml"));
     assert!(xml.contains("/zh-TW/app</loc>"));
     assert!(xml.contains("/en/legal</loc>"));
+    assert!(xml.contains("/en/api</loc>"));
+    assert!(xml.contains("/en/analytics</loc>"));
 }
 
 #[laravel::test]

@@ -86,7 +86,7 @@ async fn collect(window_days: i64) -> laravel::Result<Value> {
     .await?;
 
     Ok(json!({
-        "lastUpdated": now.to_string(),
+        "lastUpdated": now.timestamp().to_string(),
         "windowDays": window_days,
         "dailyTotals": daily.iter().map(|row| json!({
             "date": row.date, "route": row.route_name, "crawler": row.is_crawler, "total": row.total,

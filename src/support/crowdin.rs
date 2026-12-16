@@ -99,7 +99,13 @@ pub async fn profile_accounts(user: &User) -> laravel::Result<Vec<Value>> {
     let project_id = laravel::config().section::<Crowdin>().project_id.unwrap_or_default();
     let mut accounts = Vec::new();
 
-    for account in user.crowdin_users().get().await? {
+    for account in user
+        .crowdin_users()
+        .order_by(CrowdinUser::username.asc())
+        .order_by(CrowdinUser::id.asc())
+        .get()
+        .await?
+    {
         let translators = Translator::query()
             .filter(Translator::crowdin_user_id.eq(account.id))
             .get()
