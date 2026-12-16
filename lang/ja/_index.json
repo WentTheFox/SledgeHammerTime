@@ -1,4 +1,16 @@
 {
+  "actions": {
+    "confirm": "確認",
+    "cancel": "キャンセル",
+    "save_and_close": "保存して閉じる",
+    "log_in": "ログイン",
+    "close": "閉じる",
+    "select": "選択",
+    "save": "保存",
+    "restore": "復元",
+    "log_out": "ログアウト",
+    "home": "ホーム"
+  },
   "addApp": {
     "title": "アプリを追加したい場所を選択してください",
     "user": {
@@ -475,6 +487,16 @@
       "discord": "Discordアカウント",
       "crowdin": "Crowdinアカウント",
       "noConnectedAccounts": "現在、接続されているアカウントはありません",
+      "unlink": {
+        "button": "Unlink",
+        "discord": {
+          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and linking it again later will require authorizing it again.",
+          "onlyAccount": "This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead."
+        },
+        "crowdin": {
+          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again."
+        }
+      },
       "linkAdditional": {
         "heading": "連携アカウントの追加",
         "description": "以下のボタンを使用して、現在のHammerTimeアカウントに追加のアカウントを接続してください。",
@@ -485,6 +507,11 @@
         "crowdin": {
           "description": "プロジェクトの翻訳者の方はCrowdinアカウントを連携していただくと、翻訳クレジットでの名前の表示形式の変更が可能なほか、プロジェクトのDiscordサーバーに参加された際により高位の認証を得ることができます。",
           "authorize": "Crowdinアカウントを認証する"
+        },
+        "error": {
+          "heading": "The account was not linked",
+          "expired": "This authorization was not started from this browser, or it was already used. Use the buttons below to try again.",
+          "linkedElsewhere": "This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here."
         }
       }
     },
@@ -492,7 +519,6 @@
       "heading": "APIキー",
       "description": "APIキーを使用すると、タイムスタンプの生成・連携しているDiscordアカウントのアプリ設定の変更をプログラムから行うことができます。アプリコマンドと同様、動作はアカウントの設定に従います。",
       "none": "作成したAPIキーがありません。",
-      "limitReached": "APIキーの保持数上限は {max} 個です。新しく作成するには、一つを削除してください。",
       "newKey": {
         "heading": "新しいAPIキー「{name}」",
         "warning": "これは再表示できません。忘れずにコピーしてください。このキーを持つ人は誰でも、与えた権限の範囲内で、作成されたDiscordアカウントとして動作することができます。"
@@ -574,11 +600,11 @@
     },
     "deletion": {
       "heading": "アカウント削除",
-      "description": "アカウントを削除すると、そのアカウントに関連するすべてのリソースとデータが完全に削除されます。アカウントを削除する前に、保存したいデータや情報は必ずダウンロードしてください。",
+      "description": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.",
       "deleteButton": "アカウントを削除する",
       "confirmDialog": {
         "header": "アカウントを削除してもよろしいですか？",
-        "body": "アカウントが削除されると、そのアカウントに関連するすべてのリソースとデータは永久に削除されます。"
+        "body": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted."
       }
     }
   },
@@ -665,8 +691,31 @@
     "max_length": "{attribute}の文字数は、{max}文字以下である必要があります。",
     "min_value": "{attribute}には、{min}以上の数値を指定してください。",
     "max_value": "{attribute}は、{max}以下の数値である必要があります。",
+    "min_items": "The {attribute} field must have at least {min, plural, one {# item} other {# items}}.",
+    "custom": {
+      "discord_account_not_linked": "That Discord account is not linked to you.",
+      "invalid_lifespan": "Choose one of the offered lifespans.",
+      "proposal_pending": "A proposal is already pending approval for this translator.",
+      "no_source_override": "No override found for the selected source language.",
+      "avatar_invalid_uri": "The avatar is not a valid provider URI.",
+      "avatar_id_not_numeric": "The {provider} ID must be numeric.",
+      "avatar_not_connected": "The {provider} ID does not match any of your connected accounts.",
+      "avatar_invalid_hash": "The {provider} hash must be a 32-character hexadecimal MD5 string."
+    },
     "attributes": {
-      "name": "名前"
+      "name": "名前",
+      "display_name": "display name",
+      "url": "URL",
+      "discord_user_id": "Discord account",
+      "scopes": "scopes",
+      "source_language": "source language",
+      "timezone": "timezone",
+      "format": "format",
+      "columns": "columns",
+      "default_at_hour": "default hour",
+      "default_at12_hour": "default hour",
+      "default_at_minute": "default minute",
+      "default_at_second": "default second"
     }
   }
 }

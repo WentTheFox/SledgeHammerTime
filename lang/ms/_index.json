@@ -1,4 +1,16 @@
 {
+  "actions": {
+    "confirm": "sahkan",
+    "cancel": "Batal",
+    "save_and_close": "Simpan & Tutup",
+    "log_in": "Log masuk",
+    "close": "tutup",
+    "select": "Pilih",
+    "save": "Jimat",
+    "restore": "Pulihkan",
+    "log_out": "Log keluar",
+    "home": "Rumah"
+  },
   "addApp": {
     "title": "Pilih di manakah anda ingin tambahkan apl",
     "user": {
@@ -475,6 +487,16 @@
       "discord": "Akaun Discord",
       "crowdin": "Akaun Crowdin",
       "noConnectedAccounts": "Anda tidak mempunyai sebarang akaun yang tersambung ketika ini",
+      "unlink": {
+        "button": "Unlink",
+        "discord": {
+          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and linking it again later will require authorizing it again.",
+          "onlyAccount": "This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead."
+        },
+        "crowdin": {
+          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again."
+        }
+      },
       "linkAdditional": {
         "heading": "Pautkan Akaun Tambahan",
         "description": "Gunakan butang di bawah untuk menyambungkan akaun tembahan ke akaun HammerTime anda yang semasa.",
@@ -485,6 +507,11 @@
         "crowdin": {
           "description": "Sekiranya anda seorang penterjemah bagi projek ini, pemautan akaun Crowdin anda membolehkan anda mengubah suai cara nama anda dipaparkan pada penghargaan terjemahan, dan juga memberikan tahap pengesahan tambahan bahawa akaun ini dimiliki oleh anda sekiranya anda menyertai pelayan Discord projek.",
           "authorize": "Beri keizinan akaun Crowdin"
+        },
+        "error": {
+          "heading": "The account was not linked",
+          "expired": "This authorization was not started from this browser, or it was already used. Use the buttons below to try again.",
+          "linkedElsewhere": "This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here."
         }
       }
     },
@@ -492,7 +519,6 @@
       "heading": "Kunci API",
       "description": "Kunci API membolehkan atur cara menjana cap masa dan mengubah tetapan aplikasi bagi salah satu akaun Discord anda yang terpaut. Kunci API ini mengikuti tetapan akaun tersebut, dengan cara yang sama seperti perintah aplikasi.",
       "none": "Anda masih belum mencipta sebarang kunci API.",
-      "limitReached": "Anda boleh mempunyai maksimum {max} kunci API, batalkan satu untuk cipta kunci yang lain.",
       "newKey": {
         "heading": "Kunci API anda yang baharu \"{name}\"",
         "warning": "Salinnya sekarang, ia tidak akan ditunjukkan lagi. Sesiapa yang mempunyai kunci ini boleh bertindak sebagai akaun Discord yang mana kunci ini diciptakan, mengikut keizinan yang anda berikan kepada kunci tersebut."
@@ -574,11 +600,11 @@
     },
     "deletion": {
       "heading": "Pemadaman Akaun",
-      "description": "Apabila akaun anda dipadamkan, kesemua sumber dan datanya akan dipadamkan secara kekal. Sebelum memadam akaun anda, sila muat turun sebarang data atau maklumat yang anda ingin simpan.",
+      "description": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.",
       "deleteButton": "Padam Akaun",
       "confirmDialog": {
         "header": "Adakah anda pasti anda ingin memadamkan akaun anda?",
-        "body": "Apabila akaun anda dipadam, kesemua sumber dan datanya akan dipadamkan secara kekal."
+        "body": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted."
       }
     }
   },
@@ -665,8 +691,31 @@
     "max_length": "Jumlah {attribute} mesti tidak melebihi {max} aksara.",
     "min_value": "Jumlah {attribute} mesti sekurang-kurangnya {min}.",
     "max_value": "Jumlah {attribute} mesti tidak melebihi {max}.",
+    "min_items": "The {attribute} field must have at least {min, plural, one {# item} other {# items}}.",
+    "custom": {
+      "discord_account_not_linked": "That Discord account is not linked to you.",
+      "invalid_lifespan": "Choose one of the offered lifespans.",
+      "proposal_pending": "A proposal is already pending approval for this translator.",
+      "no_source_override": "No override found for the selected source language.",
+      "avatar_invalid_uri": "The avatar is not a valid provider URI.",
+      "avatar_id_not_numeric": "The {provider} ID must be numeric.",
+      "avatar_not_connected": "The {provider} ID does not match any of your connected accounts.",
+      "avatar_invalid_hash": "The {provider} hash must be a 32-character hexadecimal MD5 string."
+    },
     "attributes": {
-      "name": "nama"
+      "name": "nama",
+      "display_name": "display name",
+      "url": "URL",
+      "discord_user_id": "Discord account",
+      "scopes": "scopes",
+      "source_language": "source language",
+      "timezone": "timezone",
+      "format": "format",
+      "columns": "columns",
+      "default_at_hour": "default hour",
+      "default_at12_hour": "default hour",
+      "default_at_minute": "default minute",
+      "default_at_second": "default second"
     }
   }
 }

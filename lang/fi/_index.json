@@ -1,4 +1,16 @@
 {
+  "actions": {
+    "confirm": "Vahvistaa",
+    "cancel": "Peruuttaa",
+    "save_and_close": "Tallenna ja sulje",
+    "log_in": "Kirjaudu sisään",
+    "close": "kiinni",
+    "select": "Valitse",
+    "save": "Tallentaa",
+    "restore": "Palauttaa",
+    "log_out": "Kirjautua ulos",
+    "home": "Koti"
+  },
   "addApp": {
     "title": "Valitse minne haluaisit lisätä sovelluksen",
     "user": {
@@ -475,6 +487,16 @@
       "discord": "Discord tilit",
       "crowdin": "Crowdin tilit",
       "noConnectedAccounts": "Sinulla ei tällä hetkellä ole yhdistettyjä tilejä",
+      "unlink": {
+        "button": "Unlink",
+        "discord": {
+          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and linking it again later will require authorizing it again.",
+          "onlyAccount": "This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead."
+        },
+        "crowdin": {
+          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again."
+        }
+      },
       "linkAdditional": {
         "heading": "Yhdistä lisätilejä",
         "description": "Käytä alla olevia nappeja yhdistääksesi lisätilejä nykyiseen HammerTime tiliisi.",
@@ -485,6 +507,11 @@
         "crowdin": {
           "description": "Jos olet projektin kääntäjä, Crowdin käyttäjäsi yhdistäminen antaa sinun muokata miten nimesi näkyy krediiteissä, ja myös palvelee ylimääräisenä varmistustapana, että käyttäjät kuuluvat sinulle, siltä varalta että liityt projektin Discord palvelimelle.",
           "authorize": "Valtuuta Crowdin tili"
+        },
+        "error": {
+          "heading": "The account was not linked",
+          "expired": "This authorization was not started from this browser, or it was already used. Use the buttons below to try again.",
+          "linkedElsewhere": "This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here."
         }
       }
     },
@@ -492,7 +519,6 @@
       "heading": "API-avaimet",
       "description": "API-avainten avulla ohjelmat voivat luoda aikaleimoja ja vaihtaa jonkun sinun linkitetyn Discord-tilin apin asetuksia. Ne noudattavat kyseisen tilin asetuksia, samalla tavalla kuin apin komennot tekee.",
       "none": "Et ole vielä luonut API-avaimia.",
-      "limitReached": "Sinulla voi olla enintään {max} API-avainta, mitätöi yksi luodaksesi toisen.",
       "newKey": {
         "heading": "Uusi API-avaimesi \"{name}\"",
         "warning": "Kopio se nyt, sitä ei näytetä uudelleen. Kuka tahansa jolla tämä avain on hallussa voi toimia sen Discord-tilin nimissä, jolle avain oli luotu, myöntämiesi käyttöoikeuksien sisällä."
@@ -574,11 +600,11 @@
     },
     "deletion": {
       "heading": "Käyttäjän poistaminen",
-      "description": "Kun tilisi poistetaan, kaikki sen resurssit ja tiedot poistetaan pysyvästi. Ennen kuin poistat tilisi, lataa tiedot mitä haluat säilyttää.",
+      "description": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.",
       "deleteButton": "Poista käyttäjä",
       "confirmDialog": {
         "header": "Oletko varma, että haluat poistaa tilisi?",
-        "body": "Kun tilisi poistetaan, kaikki sen resurssit ja tiedot poistetaan pysyvästi."
+        "body": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted."
       }
     }
   },
@@ -665,8 +691,31 @@
     "max_length": "Kentän {attribute} arvon tulee olla enintään {max} merkkiä pitkä.",
     "min_value": "Kentän {attribute} arvon tulee olla vähintään {min}.",
     "max_value": "Kentän arvon {attribute} tulee olla enintään {max}.",
+    "min_items": "The {attribute} field must have at least {min, plural, one {# item} other {# items}}.",
+    "custom": {
+      "discord_account_not_linked": "That Discord account is not linked to you.",
+      "invalid_lifespan": "Choose one of the offered lifespans.",
+      "proposal_pending": "A proposal is already pending approval for this translator.",
+      "no_source_override": "No override found for the selected source language.",
+      "avatar_invalid_uri": "The avatar is not a valid provider URI.",
+      "avatar_id_not_numeric": "The {provider} ID must be numeric.",
+      "avatar_not_connected": "The {provider} ID does not match any of your connected accounts.",
+      "avatar_invalid_hash": "The {provider} hash must be a 32-character hexadecimal MD5 string."
+    },
     "attributes": {
-      "name": "nimi"
+      "name": "nimi",
+      "display_name": "display name",
+      "url": "URL",
+      "discord_user_id": "Discord account",
+      "scopes": "scopes",
+      "source_language": "source language",
+      "timezone": "timezone",
+      "format": "format",
+      "columns": "columns",
+      "default_at_hour": "default hour",
+      "default_at12_hour": "default hour",
+      "default_at_minute": "default minute",
+      "default_at_second": "default second"
     }
   }
 }

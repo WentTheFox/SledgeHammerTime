@@ -1,4 +1,16 @@
 {
+  "actions": {
+    "confirm": "Potwierdź",
+    "cancel": "Anuluj",
+    "save_and_close": "Zapisz i zamknij",
+    "log_in": "Zaloguj sie",
+    "close": "Zamknij",
+    "select": "Wybierz",
+    "save": "Zapisz",
+    "restore": "Przywróć",
+    "log_out": "Wyloguj",
+    "home": "Strona główna"
+  },
   "addApp": {
     "title": "Wybierz, gdzie chcesz dodać aplikację",
     "user": {
@@ -475,6 +487,16 @@
       "discord": "Konta Discord",
       "crowdin": "Konta Crowdin",
       "noConnectedAccounts": "W tej chwili nie masz żadnych połączonych kont",
+      "unlink": {
+        "button": "Unlink",
+        "discord": {
+          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and linking it again later will require authorizing it again.",
+          "onlyAccount": "This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead."
+        },
+        "crowdin": {
+          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again."
+        }
+      },
       "linkAdditional": {
         "heading": "Połącz Dodatkowe Konta",
         "description": "Użyj przycisków poniżej, aby połączyć dodatkowe konta do swojego obecnego konta HammerTime.",
@@ -485,6 +507,11 @@
         "crowdin": {
           "description": "Jeśli jesteś tłumaczem dla projektu, połączenie konta Crowdin pozwoli Ci dostosować Twoją nazwę w podziękowaniach dla tłumaczów, a także służy jako dodatkowy poziom weryfikacji, że te konta należą do Ciebie, jeśli dołączysz do serwera Discord projektu.",
           "authorize": "Autoryzuj konto Crowdin"
+        },
+        "error": {
+          "heading": "The account was not linked",
+          "expired": "This authorization was not started from this browser, or it was already used. Use the buttons below to try again.",
+          "linkedElsewhere": "This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here."
         }
       }
     },
@@ -492,7 +519,6 @@
       "heading": "API Keys",
       "description": "API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account's settings, the same way the app commands do.",
       "none": "You have not created any API keys yet.",
-      "limitReached": "You can have at most {max} API keys, revoke one to create another.",
       "newKey": {
         "heading": "Your new API key \"{name}\"",
         "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
@@ -574,11 +600,11 @@
     },
     "deletion": {
       "heading": "Usunięcie konta",
-      "description": "Po usunięciu Twojego konta, wszystkie jego zasoby i dane zostaną trwale usunięte. Przed usunięciem konta pobierz wszelkie dane lub informacje, które chcesz zachować.",
+      "description": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.",
       "deleteButton": "Usuń konto",
       "confirmDialog": {
         "header": "Na pewno chcesz usunąć swoje konto?",
-        "body": "Po usunięciu Twojego konta, wszystkie jego zasoby i dane zostaną trwale usunięte."
+        "body": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted."
       }
     }
   },
@@ -665,8 +691,31 @@
     "max_length": "Pole {attribute} nie może być dłuższe niż {max} znaków.",
     "min_value": "Pole {attribute} musi być nie mniejsze od {min}.",
     "max_value": "Pole {attribute} nie może być większe niż {max}.",
+    "min_items": "The {attribute} field must have at least {min, plural, one {# item} other {# items}}.",
+    "custom": {
+      "discord_account_not_linked": "That Discord account is not linked to you.",
+      "invalid_lifespan": "Choose one of the offered lifespans.",
+      "proposal_pending": "A proposal is already pending approval for this translator.",
+      "no_source_override": "No override found for the selected source language.",
+      "avatar_invalid_uri": "The avatar is not a valid provider URI.",
+      "avatar_id_not_numeric": "The {provider} ID must be numeric.",
+      "avatar_not_connected": "The {provider} ID does not match any of your connected accounts.",
+      "avatar_invalid_hash": "The {provider} hash must be a 32-character hexadecimal MD5 string."
+    },
     "attributes": {
-      "name": "nazwa"
+      "name": "nazwa",
+      "display_name": "display name",
+      "url": "URL",
+      "discord_user_id": "Discord account",
+      "scopes": "scopes",
+      "source_language": "source language",
+      "timezone": "timezone",
+      "format": "format",
+      "columns": "columns",
+      "default_at_hour": "default hour",
+      "default_at12_hour": "default hour",
+      "default_at_minute": "default minute",
+      "default_at_second": "default second"
     }
   }
 }
