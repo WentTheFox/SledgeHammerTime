@@ -111,7 +111,8 @@ class CrowdinCreditsService {
       $translators->where('language_code', $locale);
     }
 
-    return $translators->with(['crowdinUser'])->get();
+    // Filtered here rather than in the query, so reads keep working before the column exists
+    return $translators->with(['crowdinUser'])->get()->reject(fn(Translator $translator) => $translator->hide)->values();
   }
 
   /**
