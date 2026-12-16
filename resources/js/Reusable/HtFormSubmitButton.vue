@@ -15,8 +15,7 @@ const props = withDefaults(
         successText: string;
         disabled?: boolean;
         saveIcon?: IconDefinition;
-        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- more specific types cause errors at each usage
-        form: InertiaFormProps<any>;
+        form: Pick<InertiaFormProps<object>, 'processing' | 'recentlySuccessful'>;
     }>(),
     {
         saveText: undefined,

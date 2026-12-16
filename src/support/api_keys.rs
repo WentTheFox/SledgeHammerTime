@@ -23,7 +23,7 @@ pub struct NewKey {
 }
 
 impl NewKey {
-    pub fn for_flash(&self) -> Value {
+    pub fn reveal(&self) -> Value {
         json!({ "id": self.token.id.to_string(), "name": self.token.name, "token": self.plain_text })
     }
 }

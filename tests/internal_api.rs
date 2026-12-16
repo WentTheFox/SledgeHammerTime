@@ -26,7 +26,7 @@ async fn user_key(app: &Application, scopes: serde_json::Value) -> String {
         .json(json!({ "name": "CI", "discord_user_id": 111, "scopes": scopes }))
         .with_cookies_from(&login)
         .await
-        .assert_redirect();
+        .assert_ok();
     let key = ApiToken::query().first().await.unwrap().unwrap();
     // The page showed the secret once, so a test sets its own
     let mut key = key;

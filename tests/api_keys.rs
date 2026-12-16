@@ -35,7 +35,7 @@ async fn a_key_is_created_for_a_linked_account_and_shown_once(app: Application) 
         .json(new_key())
         .with_cookies_from(&login)
         .await
-        .assert_redirect();
+        .assert_ok();
 
     let token = ApiToken::query().first().await.unwrap().unwrap();
     assert_eq!(token.discord_user_id, Some(111));
@@ -51,6 +51,27 @@ async fn a_key_is_created_for_a_linked_account_and_shown_once(app: Application) 
         .equals("authenticated", true)
         .equals("apiKeys.0.name", "CI")
         .equals("discordUsers.0.id", "111");
+}
+
+#[laravel::test]
+async fn a_new_key_is_only_in_the_response_that_created_it(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+
+    app.post("/api-keys")
+        .json(new_key())
+        .with_cookies_from(&login)
+        .await
+        .assert_ok()
+        .assert_header("cache-control", "no-store")
+        .assert_see("htk_");
+
+    app.get("/en/api")
+        .with_cookies_from(&login)
+        .await
+        .assert_ok()
+        .assert_dont_see("htk_")
+        .assert_dont_see("newApiKey");
 }
 
 #[laravel::test]
@@ -95,7 +116,7 @@ async fn a_person_can_have_more_keys_than_the_former_limit(app: Application) {
             .json(new_key())
             .with_cookies_from(&login)
             .await
-            .assert_redirect();
+            .assert_ok();
     }
 
     assert_eq!(ApiToken::query().count().await.unwrap(), 11);
@@ -109,7 +130,7 @@ async fn expired_keys_can_still_be_rotated_until_they_are_pruned(app: Applicatio
         .json(new_key())
         .with_cookies_from(&login)
         .await
-        .assert_redirect();
+        .assert_ok();
     let mut key = ApiToken::query().first().await.unwrap().unwrap();
     let expires_at = Some(laravel::now().timestamp() - 1.hours());
     laravel::model::update!(key { expires_at }).await.unwrap();
@@ -122,7 +143,7 @@ async fn expired_keys_can_still_be_rotated_until_they_are_pruned(app: Applicatio
     app.post(format!("/api-keys/{}/rotate", key.id))
         .with_cookies_from(&login)
         .await
-        .assert_redirect();
+        .assert_ok();
 
     assert_eq!(ApiToken::query().count().await.unwrap(), 1);
 }
@@ -135,13 +156,13 @@ async fn a_rotated_key_replaces_the_old_one(app: Application) {
         .json(new_key())
         .with_cookies_from(&login)
         .await
-        .assert_redirect();
+        .assert_ok();
     let old = ApiToken::query().first().await.unwrap().unwrap();
 
     app.post(format!("/api-keys/{}/rotate", old.id))
         .with_cookies_from(&login)
         .await
-        .assert_redirect();
+        .assert_ok();
 
     let keys = ApiToken::query().get().await.unwrap();
     assert_eq!(keys.len(), 1);
@@ -163,7 +184,7 @@ async fn a_key_can_be_revoked_only_by_its_owner(app: Application) {
         .json(new_key())
         .with_cookies_from(&login)
         .await
-        .assert_redirect();
+        .assert_ok();
     let key = ApiToken::query().first().await.unwrap().unwrap();
 
     let _other = social::fake().with(

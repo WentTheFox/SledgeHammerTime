@@ -48,14 +48,14 @@ async fn a_server_rendered_page_is_stored_and_served_again(app: Application) {
 
 #[ignore = "needs a running SSR server"]
 #[laravel::test(app = app_with_ssr_and_page_cache)]
-async fn a_flashed_api_key_is_not_served_to_other_visitors(app: Application) {
+async fn flash_data_is_not_served_to_other_visitors(app: Application) {
     let _social = social::fake().with(
         Provider::new("discord"),
         social::User::fake("111").raw(json!({ "username": "fox", "discriminator": "0" })),
     );
     let login = app.get("/oauth/callback/discord").await;
-    app.post("/api-keys")
-        .json(json!({ "name": "CI", "discord_user_id": 111, "scopes": ["settings:write"] }))
+    // A linking callback nobody started leaves an error message in the flash data
+    app.get("/oauth/callback-auth/discord")
         .with_cookies_from(&login)
         .await
         .assert_redirect();
@@ -64,6 +64,6 @@ async fn a_flashed_api_key_is_not_served_to_other_visitors(app: Application) {
         .with_cookies_from(&login)
         .await
         .assert_ok()
-        .assert_see("htk_");
-    app.get("/en").await.assert_ok().assert_dont_see("htk_");
+        .assert_see("accountLinkError");
+    app.get("/en").await.assert_ok().assert_dont_see("accountLinkError");
 }

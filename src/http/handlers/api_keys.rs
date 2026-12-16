@@ -1,5 +1,4 @@
 use laravel::auth::Auth;
-use laravel::inertia;
 use laravel::prelude::*;
 use laravel_rust_i18n::laravel::__;
 use serde::{Deserialize, Serialize};
@@ -28,7 +27,7 @@ pub struct NewApiKey {
     expires_in_days: Option<i32>,
 }
 
-pub async fn store(auth: Auth<User>, Valid(form): Valid<NewApiKey>) -> laravel::Result<Redirect> {
+pub async fn store(auth: Auth<User>, Valid(form): Valid<NewApiKey>) -> laravel::Result<Response> {
     let user = signed_in(&auth).await?;
     let mut errors = laravel::validation::InvalidInput::new();
 
@@ -67,16 +66,16 @@ pub async fn store(auth: Auth<User>, Valid(form): Valid<NewApiKey>) -> laravel::
 
     let key = api_keys::create_key(&user, form.discord_user_id, &form.name, &unique(scopes), expires_at).await?;
 
-    back_to_the_page(key)
+    Ok(shown_once(key))
 }
 
-pub async fn rotate(auth: Auth<User>, Params(token_id): Params<i64>) -> laravel::Result<Redirect> {
+pub async fn rotate(auth: Auth<User>, Params(token_id): Params<i64>) -> laravel::Result<Response> {
     let user = signed_in(&auth).await?;
     let Some(key) = api_keys::rotate(&user, token_id).await? else {
         laravel::abort!(404)
     };
 
-    back_to_the_page(key)
+    Ok(shown_once(key))
 }
 
 pub async fn destroy(auth: Auth<User>, Params(token_id): Params<i64>) -> laravel::Result<Redirect> {
@@ -96,11 +95,9 @@ async fn signed_in(auth: &Auth<User>) -> laravel::Result<User> {
     }
 }
 
-/// Flashed rather than a prop, because the key is shown once and must not come back with the browser's back button
-fn back_to_the_page(key: NewKey) -> laravel::Result<Redirect> {
-    inertia::flash("newApiKey", key.for_flash())?;
-
-    Ok(Redirect::back())
+/// Only ever in this response: flash data is rendered into whichever page the session loads next
+fn shown_once(key: NewKey) -> Response {
+    ([("cache-control", "no-store")], Json(key.reveal())).into_response()
 }
 
 fn unique(mut scopes: Vec<String>) -> Vec<String> {
