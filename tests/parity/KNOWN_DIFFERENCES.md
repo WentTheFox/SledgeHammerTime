@@ -23,6 +23,10 @@ Findings from the parity suite that were not simply fixed in the Rust app. Delet
 - **A format the bot has registered no name for** is a blank row in the PHP app's format dropdown and the raw letter (`d`, `t`, …) in
   the Rust app's. The bot registers all of them, and so does the fixture.
 
+- **Names of the languages** in the language selector. The PHP app takes them from `laravel-lang/native-locale-names`, the Rust app
+  from `nativeName` in `lang/config.json`. They differ for ar, zh, zh-TW, hi, he, id, lv, lt, ms, pt-BR and nb (for example `العربية` in
+  PHP and `اللغة العربية` in Rust). The name of the current language is in the sidebar, so this fails the `ar` page tests.
+
 ## Intended
 
 - `/frontend/user-info` answers `null` to a signed-out visitor instead of 401, because the cached pages ask it on every load.
@@ -40,21 +44,9 @@ These render identically, so the suite passes. Fixing one means fixing it in bot
 - **The display name field on the profile page is only sometimes focused on load.** It has an `autofocus` attribute on an input that
   is disabled until hydration. The Rust app focuses it after mounting. The suite blurs it before comparing.
 
-- **A translator cannot delete their account.** `DELETE /profile` answers 500: deleting the user cascades to their `crowdin_users`
-  row, and `translators.crowdin_user_id` references that row without `ON DELETE`, so the transaction is rolled back. Affects anyone
-  with a linked Crowdin account that has contributed translations. The Rust schema has no such key.
-
 - **`/settings` answers 500 until the bot has registered both the `format` and the `columns` option**
   (`Undefined array key "columns"`, `BotSettingsController::getBotTranslations`). The Rust app renders. The fixture registers both.
 - **The advanced settings form reads the wrong defaults**: `defaultAt12Hour` starts from the stored `defaultAtHour`, and `columns`
   starts from the first *format* option (`UserSettingsForm.vue`). The Rust port does not do this.
 
 - **`/frontend/local-settings` answers 500 to a GET without a session.** The Rust app answers 200.
-
-## Waiting for a deploy of `main`
-
-The suite compares against the published production image, so these fail until the matching changes on `main` are live.
-
-- Corrected translations from the Rust branch, ported to the PHP language files: fails the `hu`, `ar` and `ja` page tests.
-- Connected accounts and translation credit languages are listed in a stable order. The fixture inserts them in that order, so
-  this does not fail anything in the meantime.
