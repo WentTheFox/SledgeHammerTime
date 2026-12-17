@@ -26,9 +26,14 @@ permissions:
 
 jobs:
   parity:
-    name: 'Compare against production'
+    name: 'Compare against production (${{ matrix.shard }}/4)'
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 45
+    # Every shard builds from the same cache and starts its own pair of apps; a difference in one must not hide the others'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [ 1, 2, 3, 4 ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -75,7 +80,7 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium
 
       - name: Compare
-        run: pnpm run test:parity
+        run: pnpm run test:parity --shard=${{ matrix.shard }}/4
         env:
           PARITY_SKIP_BUILD: '1'
           PARITY_WORKERS: '2'
@@ -85,7 +90,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
-          name: parity-differences
+          name: parity-differences-${{ matrix.shard }}
           path: |
             tests/parity/.output/results
             tests/parity/.output/blob
