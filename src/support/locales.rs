@@ -2,11 +2,12 @@ use laravel::prelude::*;
 use laravel_rust_i18n::laravel::translator;
 
 /// The language segment of a URL and the catalog locale it shows, e.g. `/zh` shows `zh_CN`
-const ROUTES: [(&str, &str); 41] = [
+const ROUTES: [(&str, &str); 42] = [
     ("ar", "ar"),
     ("bg", "bg"),
     ("ca", "ca"),
     ("cs", "cs"),
+    ("cy", "cy"),
     ("da", "da"),
     ("de", "de"),
     ("el", "el"),

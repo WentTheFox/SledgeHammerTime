@@ -40,6 +40,7 @@ const localeImports: Record<string, () => Promise<Locale>> = {
     zhTW: () => import('date-fns/locale/zh-TW').then((m) => m.zhTW),
     hr: () => import('date-fns/locale/hr').then((m) => m.hr),
     cs: () => import('date-fns/locale/cs').then((m) => m.cs),
+    cy: () => import('date-fns/locale/cy').then((m) => m.cy),
     da: () => import('date-fns/locale/da').then((m) => m.da),
     nl: () => import('date-fns/locale/nl').then((m) => m.nl),
     enGB: () => import('date-fns/locale/en-GB').then((m) => m.enGB),
