@@ -15,6 +15,12 @@ return [
       "discordButton" => "Word lid van de Discord server",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "Doorgaan",
+  ],
   "maintenanceMode" => [
     "heading" => "Onderhoudsmodus",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Vertalingen door <1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'Open-source software',
       'viewSourceCode' => 'Bekijk de source code',
       'notAffiliated' => 'Dit project is niet geassocieerd met Discord.',

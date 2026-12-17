@@ -15,6 +15,7 @@ return [
     'description' => 'Se svým účtem HammerTime můžete propojit několik účtů a všechny je spravovat na jednom místě. Základní informace o uživateli zobrazované zde se automaticky aktualizují pokaždé, když načtete tuto stránku, maximálně jednou za hodinu.',
     'discord' => 'Discord účty',
     'crowdin' => 'Crowdin účty',
+    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => 'V současné době nemáte propojené žádné účty',
     'unlink' => [
       'button' => 'Unlink',
@@ -24,6 +25,9 @@ return [
       ],
       'crowdin' => [
         'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+      'github' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
       ],
     ],
     'linkAdditional' => [
@@ -36,6 +40,10 @@ return [
       'crowdin' => [
         'description' => 'Pokud jste překladatelem tohoto projektu, propojení vašeho Crowdin účtu vám umožní upravit, jak se vaše jméno zobrazí v seznamu zásluh. Propojení zároveň slouží jako dodatečná úroveň k ověření, že tyto účty patří vám, kdybyste se připojili na Discord server tohoto projektu.',
         'authorize' => 'Autorizovat Crowdin účet',
+      ],
+      'github' => [
+        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
+        'authorize' => 'Authorize GitHub account',
       ],
       'error' => [
         'heading' => 'The account was not linked',

@@ -15,6 +15,12 @@ return [
       "discordButton" => "Csatlakozz a Discord szerverhez",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "Folytatni",
+  ],
   "maintenanceMode" => [
     "heading" => "Karbantartás Mód",
     "content" => [

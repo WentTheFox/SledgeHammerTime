@@ -15,6 +15,12 @@ return [
       "discordButton" => "加入 Discord 伺服器",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "繼續",
+  ],
   "maintenanceMode" => [
     "heading" => "維護模式",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => '譯者：<1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => '開源軟體',
       'viewSourceCode' => '檢視原始碼',
       'notAffiliated' => '本專案與 Discord 並無任何關聯。',

@@ -15,6 +15,7 @@ return [
     'description' => 'Voit yhdistää useita tilejä HammerTime tiliisi jotta voit hallita niitä yhdessä paikassa. Käyttäjän perustiedot päivittyvät automaattisesti enintään kerran tunnissa, kun lataat tämän sivun.',
     'discord' => 'Discord tilit',
     'crowdin' => 'Crowdin tilit',
+    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => 'Sinulla ei tällä hetkellä ole yhdistettyjä tilejä',
     'unlink' => [
       'button' => 'Unlink',
@@ -24,6 +25,9 @@ return [
       ],
       'crowdin' => [
         'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+      'github' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
       ],
     ],
     'linkAdditional' => [
@@ -36,6 +40,10 @@ return [
       'crowdin' => [
         'description' => 'Jos olet projektin kääntäjä, Crowdin käyttäjäsi yhdistäminen antaa sinun muokata miten nimesi näkyy krediiteissä, ja myös palvelee ylimääräisenä varmistustapana, että käyttäjät kuuluvat sinulle, siltä varalta että liityt projektin Discord palvelimelle.',
         'authorize' => 'Valtuuta Crowdin tili',
+      ],
+      'github' => [
+        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
+        'authorize' => 'Authorize GitHub account',
       ],
       'error' => [
         'heading' => 'The account was not linked',

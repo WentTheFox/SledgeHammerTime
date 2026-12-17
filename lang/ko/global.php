@@ -15,6 +15,12 @@ return [
       "discordButton" => "Discord 서버 참가하기",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "계속하다",
+  ],
   "maintenanceMode" => [
     "heading" => "점검 모드",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => '번역: <1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => '오픈 소스 소프트웨어',
       'viewSourceCode' => '소스 코드 보기',
       'notAffiliated' => '이 프로젝트는 Discord와 관련이 없습니다.',

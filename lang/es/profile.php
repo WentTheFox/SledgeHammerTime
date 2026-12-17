@@ -15,6 +15,7 @@ return [
     'description' => 'Puedes vincular varias cuentas a tu cuenta de HammerTime para poder gestionarlas todas en un solo lugar. La información básica de usuario que se muestra aquí se actualiza automáticamente como máximo una vez por hora al cargar esta página.',
     'discord' => 'Cuentas de Discord',
     'crowdin' => 'Cuentas de Crowdin',
+    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => 'No tienes ninguna cuenta conectada en este momento',
     'unlink' => [
       'button' => 'Unlink',
@@ -24,6 +25,9 @@ return [
       ],
       'crowdin' => [
         'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+      'github' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
       ],
     ],
     'linkAdditional' => [
@@ -36,6 +40,10 @@ return [
       'crowdin' => [
         'description' => 'Si eres traductor/a del proyecto, vincular tu cuenta de Crowdin te permite personalizar cómo aparece tu nombre en los créditos de traducción y, además, sirve como una forma adicional de verificar que estas cuentas te pertenecen en caso de que te unas al servidor de Discord del proyecto.',
         'authorize' => 'Autorizar cuenta de Crowdin',
+      ],
+      'github' => [
+        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
+        'authorize' => 'Authorize GitHub account',
       ],
       'error' => [
         'heading' => 'The account was not linked',

@@ -15,6 +15,12 @@ return [
       "discordButton" => "Join the Discord Server",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "Continue",
+  ],
   "maintenanceMode" => [
     "heading" => "Maintenance Mode",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Prevod <1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'Softver otvorenog koda',
       'viewSourceCode' => 'Pogledajte izvorni kod',
       'notAffiliated' => 'Ovaj projekat nije povezan sa Discord-om.',

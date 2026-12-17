@@ -15,6 +15,7 @@ return [
     'description' => 'Tek bir yerden yönetebilmek için HammerTime hesabınıza birden fazla hesap bağlayabilirsiniz. Burada görüntülenen temel kullanıcı bilgileri, bu sayfayı yüklediğinizde saatte en fazla bir kez otomatik olarak güncellenir.',
     'discord' => 'Discord Hesapları',
     'crowdin' => 'Crowdin Hesapları',
+    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => 'Şu anda bağlı bir hesabınız yok',
     'unlink' => [
       'button' => 'Unlink',
@@ -24,6 +25,9 @@ return [
       ],
       'crowdin' => [
         'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+      'github' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
       ],
     ],
     'linkAdditional' => [
@@ -36,6 +40,10 @@ return [
       'crowdin' => [
         'description' => 'Projenin çevirmenlerinden biriyseniz, Crowdin hesabınızı bağlamak, çeviri katkılarında adınızın nasıl görüneceğini özelleştirmenizi sağlar ve projenin Discord sunucusuna katılmanız durumunda bu hesapların size ait olduğuna dair ekstra bir doğrulama katmanı sunar.',
         'authorize' => 'Crowdin hesabını yetkilendir',
+      ],
+      'github' => [
+        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
+        'authorize' => 'Authorize GitHub account',
       ],
       'error' => [
         'heading' => 'The account was not linked',
