@@ -40,7 +40,7 @@ pub async fn store(
     pairs.extend(form.avatar.map(|avatar| ("avatar", avatar)));
 
     let expires_at = laravel::now() + 5.minutes();
-    let expires_unix = expires_at.timestamp();
+    let expires_unix = expires_at.timestamp().as_second();
     let login_url = url::temporary_signed_route(bot_logins::show, expires_at, pairs)?;
 
     Ok(Json(json!({ "loginUrl": login_url, "expiresAt": expires_unix })))

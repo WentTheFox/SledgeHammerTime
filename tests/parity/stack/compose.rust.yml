@@ -23,6 +23,7 @@ services:
       APP_CONSOLE_USER_UUID: 00000000-0000-4000-8000-000000000999
       # No main developer, so "Developed by" shows the same link and picture as in the PHP app
       GITHUB_DEVELOPER_ID: "0"
+      INTERNAL_API_SECRET: parity-internal-secret
       DB_CONNECTION: postgres
       DATABASE_URL: postgres://postgres@parity-pg:5432/${PARITY_DB}
       CACHE_STORE: database

@@ -140,6 +140,16 @@ export class Pair {
         expect(b.rows).toEqual(a.rows);
     }
 
+    /** Where one app listens, for requests that are not made by a browser */
+    address(side: Side) {
+        return { host: '127.0.0.1', port: this.backends[side].instance.port, headers: { Host: HOST } };
+    }
+
+    /** Runs the same statement on both databases, to set a test up */
+    async execute(sql: string) {
+        await Promise.all(SIDES.map((side) => this.backends[side].db.query(sql)));
+    }
+
     kind(side: Side) {
         return this.backends[side].instance.kind;
     }
@@ -252,7 +262,7 @@ export class Pair {
             SIDES.map((side) => {
                 const { instance: i } = this.backends[side];
 
-                return execApp(i, i.kind === 'php' ? ['php', 'artisan', 'readonly', state] : ['/app/sledgehammertime', 'readonly', state]);
+                return execApp(i, i.kind === 'php' ? ['php', 'artisan', 'app:readonly', state] : ['/app/sledgehammertime', 'readonly', state]);
             }),
         );
     }

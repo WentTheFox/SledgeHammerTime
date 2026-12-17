@@ -10,6 +10,7 @@ x-env: &env
   APP_PAGE_CACHE_ENABLED: 'false'
   APP_CONSOLE_USER_UUID: 00000000-0000-4000-8000-000000000999
   APP_READ_ONLY: 'false'
+  INTERNAL_API_SECRET: parity-internal-secret
   LOG_CHANNEL: stderr
   DB_CONNECTION: pgsql
   DB_HOST: parity-pg

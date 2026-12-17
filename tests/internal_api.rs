@@ -70,7 +70,7 @@ async fn a_key_is_described_to_the_api_server(app: Application) {
         .await
         .assert_ok()
         .assert_json_path("kind", "user")
-        .assert_json_path("discord_user_id", 111)
+        .assert_json_path("discord_user_id", "111")
         .assert_json_path("user_id", owner.id.to_string())
         .assert_json_path("scopes.0", "timestamps:create")
         .assert_json_path("scopes.1", "settings:read");

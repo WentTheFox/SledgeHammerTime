@@ -37,3 +37,6 @@ export type Instance = ReturnType<typeof instance>;
 
 export const ORIGIN = 'http://hammertime.localhost';
 export const HOST = 'hammertime.localhost';
+
+/** The same value as in both compose files */
+export const INTERNAL_API_SECRET = 'parity-internal-secret';

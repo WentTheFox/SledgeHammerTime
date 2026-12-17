@@ -20,7 +20,14 @@ pub async fn ntp() -> Json<serde_json::Value> {
 
 /// Who the token belongs to
 pub async fn user(auth: Auth<User>) -> laravel::Result<Json<Value>> {
-    Ok(Json(auth.user().await?.map_or(Value::Null, |user| user.for_display())))
+    let Some(user) = auth.user().await? else {
+        return Ok(Json(Value::Null));
+    };
+    // The pages have no use for this one, but it has always been part of the API's answer
+    let mut info = user.for_display();
+    info["horizonAccess"] = json!(user.horizon_access);
+
+    Ok(Json(info))
 }
 
 /// Who translated what in every language, for the bot's credits

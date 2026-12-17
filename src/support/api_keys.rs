@@ -137,14 +137,17 @@ pub async fn validate(plain_text: &str) -> laravel::Result<Option<Value>> {
         return Ok(None);
     };
 
-    let key = if token.can(ACT_AS_DISCORD_USER) {
+    // By name only: a wildcard is not a key for the API server, neither as the bot's nor with a person's scopes
+    let abilities = token.ability_names();
+    let has = |ability: &str| abilities.iter().any(|name| name == ability);
+    let key = if has(ACT_AS_DISCORD_USER) {
         if !owner.is_console() {
             return Ok(None);
         }
         // The bot only gets to run commands, never to change settings or manage keys
         json!({ "kind": "service", "discord_user_id": null, "user_id": null, "scopes": [SCOPES[0]], "key_id": token.id.to_string() })
     } else {
-        let scopes: Vec<&str> = SCOPES.into_iter().filter(|scope| token.can(scope)).collect();
+        let scopes: Vec<&str> = SCOPES.into_iter().filter(|scope| has(scope)).collect();
         let Some(discord_user_id) = token.discord_user_id.filter(|_| !scopes.is_empty()) else {
             return Ok(None);
         };
@@ -158,7 +161,7 @@ pub async fn validate(plain_text: &str) -> laravel::Result<Option<Value>> {
         }
         json!({
             "kind": "user",
-            "discord_user_id": discord_user_id,
+            "discord_user_id": discord_user_id.to_string(),
             "user_id": owner.id.to_string(),
             "scopes": scopes,
             "key_id": token.id.to_string(),
