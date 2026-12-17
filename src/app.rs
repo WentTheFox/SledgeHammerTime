@@ -5,8 +5,9 @@ use laravel_rust_ziggy::laravel::{Ziggy, ZiggyServiceProvider};
 
 use crate::config::site::Site;
 use crate::http::middleware::{
-    HandleInertiaRequests, add_content_security_policy, add_trace_id_header, block_writes_in_read_only_mode,
-    cache_page, clean_query_strings, example_middleware, respect_trace_opt_out, track_page_views, use_request_locale,
+    HandleInertiaRequests, add_content_security_policy, add_trace_id_header, adopt_php_session,
+    block_writes_in_read_only_mode, cache_page, clean_query_strings, example_middleware, respect_trace_opt_out,
+    track_page_views, use_request_locale,
 };
 use crate::models::Users;
 use crate::routes;
@@ -81,7 +82,8 @@ pub fn configure() -> ApplicationBuilder {
                 .append(block_writes_in_read_only_mode);
             middleware.web(|web| {
                 // The page cache wraps Inertia: the page only turns into HTML (and is server-rendered) at the end of this chain
-                web.append(use_request_locale)
+                web.append(adopt_php_session)
+                    .append(use_request_locale)
                     .append(clean_query_strings)
                     .append(track_page_views)
                     .append(cache_page)
