@@ -4,6 +4,7 @@ import { createInertiaApp } from '@inertiajs/vue3';
 import createServer from '@inertiajs/vue3/server';
 import { renderToString } from '@vue/server-renderer';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+import { fallbackPlurals } from '@/utils/fallback-plurals';
 import { i18nVue } from 'laravel-vue-i18n';
 import { createSSRApp, DefineComponent, h } from 'vue';
 import { ZiggyVue } from 'ziggy-js';
@@ -39,7 +40,8 @@ createServer(
               }
               return result.default as Record<string, string>;
             },
-          });
+          })
+          .use(fallbackPlurals);
       },
     });
   },

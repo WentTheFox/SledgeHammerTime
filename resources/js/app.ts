@@ -8,6 +8,7 @@ import { renewTraceOptOut } from '@/utils/trace-opt-out';
 import { xhrHttpClient } from '@inertiajs/core';
 import { createInertiaApp } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
+import { fallbackPlurals } from '@/utils/fallback-plurals';
 import { i18nVue } from 'laravel-vue-i18n';
 
 import { createApp, createSSRApp, DefineComponent, h } from 'vue';
@@ -70,7 +71,8 @@ createInertiaApp({
             renewTraceOptOut();
           });
         },
-      });
+      })
+      .use(fallbackPlurals);
   },
   progress: {
     color: '#5865F2',
