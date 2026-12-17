@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { CrowdinUserInfoProps } from '@/Components/CrowdinUserInfo.vue';
 import type { DiscordUserInfoProps } from '@/Components/DiscordUserInfo.vue';
+import type { GithubUserInfoProps } from '@/Components/GithubUserInfo.vue';
 import DefaultLayout from '@/Layouts/DefaultLayout.vue';
 import ConnectedAccounts from '@/pages/Profile/Partials/ConnectedAccounts.vue';
 import DeleteUserForm from '@/pages/Profile/Partials/DeleteUserForm.vue';
@@ -13,6 +14,7 @@ import { Head } from '@inertiajs/vue3';
 defineProps<{
     discordUsers: DiscordUserInfoProps[];
     crowdinUsers: CrowdinUserInfoProps[];
+    githubUsers: GithubUserInfoProps[];
 }>();
 </script>
 
@@ -26,7 +28,7 @@ defineProps<{
 
         <TranslationCreditsOverrides :crowdin-users="crowdinUsers" :discord-users="discordUsers" />
 
-        <ConnectedAccounts :discord-users="discordUsers" :crowdin-users="crowdinUsers" />
+        <ConnectedAccounts :discord-users="discordUsers" :crowdin-users="crowdinUsers" :github-users="githubUsers" />
 
         <LinkAdditionalAccounts />
 

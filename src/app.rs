@@ -11,6 +11,7 @@ use crate::http::middleware::{
 use crate::models::User;
 use crate::routes;
 use crate::support::discord::{Crowdin, DISCORD_LINK, Discord};
+use crate::support::github::Github;
 use crate::support::{social_preview, trace_opt_out};
 use laravel::view::minijinja::Value;
 
@@ -38,6 +39,7 @@ pub fn configure() -> ApplicationBuilder {
             // The same Discord application again, with its own redirect URI for people who are already logged in
             app.social().extend(DISCORD_LINK, |_| Discord);
             app.social().extend("crowdin", |_| Crowdin);
+            app.social().extend("github", |_| Github);
         })
         .with_views(|views, _| {
             views.minijinja(|environment| {

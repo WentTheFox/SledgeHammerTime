@@ -10,7 +10,7 @@ use laravel_rust_i18n::laravel::translator;
 use crate::config::site::Site;
 use crate::http::middleware::current_trace_id;
 use crate::models::User;
-use crate::support::{crowdin, local_settings, locales, read_only, trace_opt_out};
+use crate::support::{crowdin, github, local_settings, locales, read_only, trace_opt_out};
 
 pub struct HandleInertiaRequests;
 
@@ -59,6 +59,7 @@ impl inertia::Middleware for HandleInertiaRequests {
             developerAvatarUrl => site.developer_avatar_url.clone(),
             app => json!({ "crowdinProjectId": site.crowdin_project_identifier, "statusPageUrl": site.status_page_url, "readOnly": read_only::is_active(), "theme": local_settings::theme(request) }),
             crowdinData => crowdin_data,
+            contributors => github::contributors().await,
             translations => i18n.namespaces(locale, &["global", "actions", "botInfo"]),
         })
     }

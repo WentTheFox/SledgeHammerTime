@@ -2,6 +2,7 @@
 import { Link, usePage } from '@inertiajs/vue3';
 import { useCrowdinData } from '@/composables/useCrowdinData';
 import { useLanguageParams } from '@/composables/useLanguageParams';
+import ContributorCredits from '@/Components/sidebar/ContributorCredits.vue';
 import DeveloperCredit from '@/Components/sidebar/DeveloperCredit.vue';
 import TranslationCredits from '@/Components/sidebar/TranslationCredits.vue';
 import HtExternalLink from '@/Reusable/HtExternalLink.vue';
@@ -11,6 +12,7 @@ import { faGithub, faOsi } from '@fortawesome/free-brands-svg-icons';
 import {
     faBan,
     faCode,
+    faCodeBranch,
     faFileContract,
     faHeartPulse,
     faInfo,
@@ -60,6 +62,18 @@ const libraries = [
                 <Trans i18n-key="global.sidebar.credits.developedBy">
                     <template #t1>
                         <DeveloperCredit />
+                    </template>
+                </Trans>
+            </div>
+        </div>
+        <div v-if="page.props.contributors?.length" class="credits-block" data-testid="contributor-credits">
+            <div class="credits-block-icon">
+                <FontAwesomeIcon :icon="faCodeBranch" :fixed-width="true" />
+            </div>
+            <div class="credits-block-content">
+                <Trans i18n-key="global.sidebar.credits.contributionsBy">
+                    <template #t1>
+                        <ContributorCredits :contributors="page.props.contributors" />
                     </template>
                 </Trans>
             </div>

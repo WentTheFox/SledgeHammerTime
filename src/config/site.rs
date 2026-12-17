@@ -56,6 +56,10 @@ pub struct Site {
     #[env("CSP_ENFORCE", default = false)]
     pub csp_enforce: bool,
 
+    /// Image hosts the policy allows on top of the built-in ones, separated by spaces
+    #[env("CSP_IMG_SRC_EXTRA", default = "")]
+    pub csp_img_src_extra: String,
+
     /// When off, every route that starts or completes a login is left out, so it is a 404 and the links to it disappear
     #[env("AUTH_LOGIN_ENABLED", default = true)]
     pub login_enabled: bool,

@@ -24,6 +24,7 @@ pub async fn store(Params(provider): Params<String>, auth: Auth<User>, request: 
     let driver = match provider.as_str() {
         "discord" => DISCORD_LINK,
         "crowdin" => "crowdin",
+        "github" => "github",
         _ => laravel::abort!(404),
     };
 

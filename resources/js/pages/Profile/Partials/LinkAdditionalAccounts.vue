@@ -4,7 +4,7 @@ import HtAlert from '@/Reusable/HtAlert.vue';
 import HtCard from '@/Reusable/HtCard.vue';
 import HtLinkButton from '@/Reusable/HtLinkButton.vue';
 import { route } from '@/utils/route';
-import { faDiscord } from '@fortawesome/free-brands-svg-icons';
+import { faDiscord, faGithub } from '@fortawesome/free-brands-svg-icons';
 import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
@@ -68,7 +68,7 @@ const accountLinkError = computed<AccountLinkError | null>(() => {
                 </HtLinkButton>
             </section>
 
-            <section>
+            <section class="mb-3">
                 <ConnectedAccountsHeading service="crowdin" />
                 <p class="mb-3">
                     {{ $t('profile.accounts.linkAdditional.crowdin.description') }}
@@ -81,6 +81,22 @@ const accountLinkError = computed<AccountLinkError | null>(() => {
                     as="button"
                 >
                     {{ $t('profile.accounts.linkAdditional.crowdin.authorize') }}
+                </HtLinkButton>
+            </section>
+
+            <section>
+                <ConnectedAccountsHeading service="github" />
+                <p class="mb-3">
+                    {{ $t('profile.accounts.linkAdditional.github.description') }}
+                </p>
+
+                <HtLinkButton
+                    :icon-start="faGithub"
+                    :href="route('account_links.store', { provider: 'github' })"
+                    method="post"
+                    as="button"
+                >
+                    {{ $t('profile.accounts.linkAdditional.github.authorize') }}
                 </HtLinkButton>
             </section>
         </template>

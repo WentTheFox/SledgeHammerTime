@@ -9,7 +9,7 @@ import { computed, ref } from 'vue';
 
 const props = withDefaults(
     defineProps<{
-        provider: 'discord' | 'crowdin';
+        provider: 'discord' | 'crowdin' | 'github';
         accountId: string | number;
         accountName: string;
         /**
@@ -23,11 +23,16 @@ const props = withDefaults(
     },
 );
 
-const url = computed(() =>
-    props.provider === 'discord'
-        ? route('profile_discord_users.destroy', { discord_user_id: props.accountId })
-        : route('profile_crowdin_users.destroy', { crowdin_user_id: props.accountId }),
-);
+const url = computed(() => {
+    switch (props.provider) {
+        case 'discord':
+            return route('profile_discord_users.destroy', { discord_user_id: props.accountId });
+        case 'crowdin':
+            return route('profile_crowdin_users.destroy', { crowdin_user_id: props.accountId });
+        case 'github':
+            return route('profile_github_users.destroy', { github_user_id: props.accountId });
+    }
+});
 
 const form = useForm({});
 const confirming = ref(false);

@@ -5,7 +5,7 @@ use laravel::model::{create, update};
 use laravel::prelude::*;
 
 use super::account_links;
-use crate::models::{CrowdinUser, DiscordUser, User};
+use crate::models::{CrowdinUser, DiscordUser, GithubUser, User};
 use crate::support::discord::DISCORD_LINK;
 
 /// Flashed to the profile page when linking an account did not happen, the value says why
@@ -23,7 +23,7 @@ pub async fn redirect(
     auth: Auth<User>,
     request: Request,
 ) -> laravel::Result<Redirect> {
-    for driver in [DISCORD_LINK, "crowdin"] {
+    for driver in [DISCORD_LINK, "crowdin", "github"] {
         if provider != Provider::new(driver) {
             continue;
         }
@@ -43,8 +43,8 @@ pub async fn callback(
     auth: Auth<User>,
     request: Request,
 ) -> laravel::Result<Redirect> {
-    // Crowdin returns here when its redirect URI is the framework's default one, and it only ever links an account
-    if provider == Provider::new("crowdin") {
+    // Crowdin and GitHub return here when their redirect URI is the framework's default one, and they only ever link an account
+    if provider == Provider::new("crowdin") || provider == Provider::new("github") {
         return callback_authenticated(Params(provider), auth, request).await;
     }
     if provider != Provider::new("discord") {
@@ -67,7 +67,7 @@ pub async fn callback(
     Ok(Redirect::to("/"))
 }
 
-/// The return of an already logged-in person who added a Discord or Crowdin account from their profile
+/// The return of an already logged-in person who added a Discord, Crowdin or GitHub account from their profile
 pub async fn callback_authenticated(
     Params(provider): Params<Provider>,
     auth: Auth<User>,
@@ -93,6 +93,16 @@ pub async fn callback_authenticated(
         }
         match social::user(provider).await {
             Ok(profile) => link_crowdin(&profile, &user).await,
+            Err(social::Error::Denied) => Ok(Redirect::to("/profile")),
+            Err(social::Error::InvalidState) => link_failed(LINK_EXPIRED),
+            Err(error) => Err(error.into()),
+        }
+    } else if provider == Provider::new("github") {
+        if !account_links::finish(&request, "github", &user)? {
+            return link_failed(LINK_EXPIRED);
+        }
+        match social::user(provider).await {
+            Ok(profile) => link_github(&profile, &user).await,
             Err(social::Error::Denied) => Ok(Redirect::to("/profile")),
             Err(social::Error::InvalidState) => link_failed(LINK_EXPIRED),
             Err(error) => Err(error.into()),
@@ -143,6 +153,31 @@ async fn link_crowdin(profile: &social::User, user: &User) -> laravel::Result<Re
 
     let account = save_crowdin_user(profile, user).await?;
     crate::support::crowdin::restore_hide_overrides(account.id, user.id).await?;
+
+    Ok(Redirect::to("/profile"))
+}
+
+async fn link_github(profile: &social::User, user: &User) -> laravel::Result<Redirect> {
+    let id = account_id(profile, "GitHub")?;
+    let owner_id = GithubUser::first_where(GithubUser::id.eq(id))
+        .await?
+        .map(|account| account.user_id);
+    if linked_elsewhere(owner_id, user).await? {
+        return link_failed(LINK_LINKED_ELSEWHERE);
+    }
+
+    let Some(login) = profile.raw["login"].as_str() else {
+        return Err(laravel::Error::msg("GitHub sent a profile without a login"));
+    };
+    GithubUser::update_or_create(
+        GithubUser::id.eq(id),
+        create!(GithubUser {
+            login,
+            name: profile.raw["name"].as_str(),
+            user_id: user.id,
+        }),
+    )
+    .await?;
 
     Ok(Redirect::to("/profile"))
 }

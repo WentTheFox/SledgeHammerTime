@@ -1,4 +1,4 @@
-use app::models::{CrowdinUser, DiscordUser, User};
+use app::models::{CrowdinUser, DiscordUser, GithubUser, User};
 use laravel::auth::social::{self, Provider};
 use laravel::model::create;
 use laravel::testing::prelude::*;
@@ -157,7 +157,7 @@ async fn crowdin_can_return_to_the_default_callback_path(app: Application) {
         .with_cookies_from(&login)
         .await
         .assert_redirect_to("/profile");
-    app.get("/auth/github/callback")
+    app.get("/auth/gitlab/callback")
         .with_cookies_from(&login)
         .await
         .assert_status(404);
@@ -168,7 +168,7 @@ async fn unknown_providers_cannot_be_added(app: Application) {
     let _social = discord_login();
     let login = app.get("/oauth/callback/discord").await;
 
-    app.get("/oauth/callback-auth/github")
+    app.get("/oauth/callback-auth/gitlab")
         .with_cookies_from(&login)
         .await
         .assert_status(404);
@@ -428,4 +428,111 @@ async fn the_profile_button_is_sent_on_to_the_provider_with_a_full_page_visit(ap
         .await
         .assert_status(409)
         .assert_header("x-inertia-location", "/auth/discord-auth/redirect");
+}
+
+fn github_account() -> social::SocialFake {
+    social::fake().with(
+        Provider::new("github"),
+        social::User::fake("65928584").raw(json!({ "login": "kev-renamed", "name": "Kevin" })),
+    )
+}
+
+#[laravel::test]
+async fn a_linked_github_account_updates_the_contributor_credits(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+
+    let home = app
+        .get("/profile")
+        .with_cookies_from(&login)
+        .await
+        .assert_ok()
+        .assert_inertia();
+    home.has_count("githubUsers", 0)
+        .equals("contributors.1.login", "thatkev");
+
+    let login = app
+        .post("/profile/account-links/github")
+        .with_cookies_from(&login)
+        .await;
+    let _github = github_account();
+    app.get("/oauth/callback-auth/github")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    let page = app
+        .get("/profile")
+        .with_cookies_from(&login)
+        .await
+        .assert_ok()
+        .assert_inertia();
+    page.has_count("githubUsers", 1)
+        .equals("contributors.1.login", "kev-renamed")
+        .equals("contributors.1.name", "Kevin")
+        .equals("contributors.1.url", "https://github.com/kev-renamed");
+
+    app.delete("/profile/github-users/65928584")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+    assert_eq!(GithubUser::query().count().await.unwrap(), 0);
+}
+
+#[laravel::test]
+async fn a_github_account_is_not_linked_unless_linking_was_started_from_the_profile(app: Application) {
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+
+    let _github = github_account();
+    app.get("/oauth/callback-auth/github")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/profile");
+
+    assert_eq!(GithubUser::query().count().await.unwrap(), 0);
+}
+
+#[laravel::test]
+async fn a_github_account_of_another_person_cannot_be_taken_or_unlinked(app: Application) {
+    let owner = create!(User { name: "owner" }).await.unwrap();
+    create!(GithubUser {
+        id: 65928584,
+        login: "thatkev",
+        name: None::<&str>,
+        user_id: owner.id
+    })
+    .await
+    .unwrap();
+
+    let first = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    drop(first);
+    let login = app
+        .post("/profile/account-links/github")
+        .with_cookies_from(&login)
+        .await;
+
+    let _github = github_account();
+    let github = app.get("/oauth/callback-auth/github").with_cookies_from(&login).await;
+    github.assert_redirect_to("/profile");
+    app.get("/profile")
+        .with_cookies_from(&github)
+        .await
+        .assert_inertia()
+        .flash("accountLinkError", "linkedElsewhere");
+
+    app.delete("/profile/github-users/65928584")
+        .with_cookies_from(&login)
+        .await
+        .assert_status(404);
+
+    let account = GithubUser::first_where(GithubUser::id.eq(65928584))
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(account.user_id, owner.id);
+    assert_eq!(account.login, "thatkev");
 }

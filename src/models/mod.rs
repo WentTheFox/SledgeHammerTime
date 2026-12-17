@@ -3,6 +3,7 @@ mod bot_command;
 mod crowdin;
 mod discord_user;
 mod faq_entry;
+mod github_user;
 mod setting;
 mod telemetry;
 mod user;
@@ -14,6 +15,7 @@ pub use crowdin::{
 };
 pub use discord_user::{DiscordUser, DiscordUserFactory};
 pub use faq_entry::{FaqEntry, FaqEntryFactory};
+pub use github_user::GithubUser;
 pub use setting::Setting;
 pub use telemetry::{PageView, TelemetryCommandExecution, TelemetryCommandOptionUse, TelemetryUsage, WebhookDelivery};
 pub use user::{User, UserFactory};

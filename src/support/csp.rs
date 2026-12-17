@@ -56,7 +56,12 @@ pub fn inline_script_hashes(html: &str) -> Vec<String> {
 }
 
 /// The policy that allows this site, the avatar hosts and the given inline scripts, and nothing else for scripts
-pub fn build(script_hashes: &[String], report_uri: &str) -> String {
+pub fn build(script_hashes: &[String], report_uri: &str, extra_image_hosts: &str) -> String {
+    let image_hosts: Vec<&str> = IMAGE_HOSTS
+        .into_iter()
+        .chain(extra_image_hosts.split_whitespace())
+        .collect();
+
     [
         "default-src 'self'".to_owned(),
         format!("script-src 'self' {}", script_hashes.join(" "))
@@ -65,7 +70,7 @@ pub fn build(script_hashes: &[String], report_uri: &str) -> String {
         "script-src-attr 'none'".to_owned(),
         // Components and the markdown preview set style attributes; styles are not where scripts get injected from
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com".to_owned(),
-        format!("img-src 'self' data: {}", IMAGE_HOSTS.join(" ")),
+        format!("img-src 'self' data: {}", image_hosts.join(" ")),
         "font-src 'self' data: https://fonts.gstatic.com".to_owned(),
         "connect-src 'self'".to_owned(),
         "object-src 'none'".to_owned(),

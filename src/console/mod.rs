@@ -4,6 +4,7 @@ mod bot_lists;
 mod bot_token;
 mod credits;
 mod crowdin;
+mod github;
 mod inspire;
 mod page_cache;
 mod read_only;
@@ -21,6 +22,10 @@ use crate::support::read_only::is_active as read_only_is_active;
 fn schedule(schedule: &mut Schedule) {
     schedule.command("inspire").hourly();
     schedule.command("crowdin:fetch-translators").hourly();
+    schedule
+        .command("github:refresh-users")
+        .daily()
+        .skip(async || read_only_is_active());
     schedule.command("telemetry:calculate-usage").hourly();
     schedule.command("analytics:compress-page-views").daily();
     schedule.command("webhooks:compress-deliveries").daily();

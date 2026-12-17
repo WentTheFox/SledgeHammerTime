@@ -27,6 +27,7 @@ pub async fn add_content_security_policy(request: Request, next: Next) -> Respon
     let policy = csp::build(
         &csp::inline_script_hashes(&String::from_utf8_lossy(&bytes)),
         &site.csp_report_uri,
+        &site.csp_img_src_extra,
     );
     let header_name = if site.csp_enforce {
         "content-security-policy"

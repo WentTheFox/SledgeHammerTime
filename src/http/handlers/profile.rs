@@ -11,7 +11,7 @@ use serde_json::json;
 use laravel::time::Timestamp;
 
 use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
-use crate::models::{DiscordUser, Setting, Translator, User};
+use crate::models::{DiscordUser, GithubUser, Setting, Translator, User};
 use crate::support::{crowdin, discord};
 
 /// Accounts are checked again when the profile is opened an hour after the last time
@@ -44,12 +44,21 @@ pub async fn edit(auth: Auth<User>) -> laravel::Result<Response> {
         discord_users.push(info);
     }
     let crowdin_users = crowdin::profile_accounts(&user).await?;
+    let github_users: Vec<_> = user
+        .github_users()
+        .order_by(GithubUser::login.asc())
+        .get()
+        .await?
+        .iter()
+        .map(GithubUser::for_display)
+        .collect();
     Ok(inertia::render(
         "Profile/IndexComponent",
         props! {
             translations => namespaces(&["global", "actions", "botInfo", "profile", "timestampPicker"]),
             discordUsers => discord_users,
             crowdinUsers => crowdin_users,
+            githubUsers => github_users,
         },
     )
     .into_response())

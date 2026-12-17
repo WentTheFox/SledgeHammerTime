@@ -26,6 +26,7 @@ export type PageProps<T extends Record<string, unknown> = Record<string, unknown
     /** The trace of the request that rendered the page, to quote in bug reports */
     traceId?: string | null;
     developerAvatarUrl?: string;
+    contributors?: import('@/Components/GithubUserInfo.vue').GithubUserInfoProps[];
     app?: {
         crowdinProjectId: string;
         statusPageUrl: string | null;

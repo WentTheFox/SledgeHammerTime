@@ -37,7 +37,7 @@ fn external_scripts_data_blocks_empty_scripts_and_duplicates_are_left_out() {
 
 #[test]
 fn the_policy_allows_only_this_site_and_the_listed_hashes_for_scripts() {
-    let policy = build(&[hash("a"), hash("b")], "https://csp.example/r");
+    let policy = build(&[hash("a"), hash("b")], "https://csp.example/r", "");
 
     assert!(policy.contains(&format!("script-src 'self' {} {};", hash("a"), hash("b"))));
     for part in [
@@ -109,4 +109,16 @@ async fn without_a_report_endpoint_there_is_no_policy(app: Application) {
             .header("content-security-policy-report-only")
             .is_none()
     );
+}
+
+#[test]
+fn configured_image_hosts_are_added_to_the_built_in_ones() {
+    let policy = build(
+        &[],
+        "https://csp.example/r",
+        " https://one.example  https://two.example ",
+    );
+
+    assert!(policy.contains("https://cdn.discordapp.com"));
+    assert!(policy.contains(" https://one.example https://two.example; font-src"));
 }

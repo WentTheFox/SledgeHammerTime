@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import CrowdinUserInfo, { type CrowdinUserInfoProps } from '@/Components/CrowdinUserInfo.vue';
 import DiscordUserInfo, { type DiscordUserInfoProps } from '@/Components/DiscordUserInfo.vue';
+import GithubUserInfo, { type GithubUserInfoProps } from '@/Components/GithubUserInfo.vue';
 import ConnectedAccountsHeading from '@/pages/Profile/Partials/ConnectedAccountsHeading.vue';
 import UnlinkConnectedAccount from '@/pages/Profile/Partials/UnlinkConnectedAccount.vue';
 import HtAlert from '@/Reusable/HtAlert.vue';
@@ -10,9 +11,12 @@ import { computed } from 'vue';
 const props = defineProps<{
     discordUsers: DiscordUserInfoProps[];
     crowdinUsers: CrowdinUserInfoProps[];
+    githubUsers: GithubUserInfoProps[];
 }>();
 
-const connectedAccountCount = computed(() => props.discordUsers.length + props.crowdinUsers.length);
+const connectedAccountCount = computed(
+    () => props.discordUsers.length + props.crowdinUsers.length + props.githubUsers.length,
+);
 </script>
 
 <template>
@@ -48,6 +52,19 @@ const connectedAccountCount = computed(() => props.discordUsers.length + props.c
                             provider="crowdin"
                             :account-id="info.id"
                             :account-name="info.fullName || info.username"
+                        />
+                    </div>
+                </div>
+            </section>
+            <section v-if="githubUsers.length > 0" class="connected-accounts-section">
+                <ConnectedAccountsHeading service="github" />
+                <div class="account-list">
+                    <div v-for="info of githubUsers" :key="info.id" class="account-list-item">
+                        <GithubUserInfo v-bind="info" />
+                        <UnlinkConnectedAccount
+                            provider="github"
+                            :account-id="info.id"
+                            :account-name="info.name || info.login"
                         />
                     </div>
                 </div>

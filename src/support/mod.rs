@@ -8,6 +8,7 @@ pub mod discord;
 pub mod discord_component_embed;
 pub mod discord_markdown;
 pub mod env_file;
+pub mod github;
 pub mod local_settings;
 pub mod locales;
 pub mod public_api_spec;

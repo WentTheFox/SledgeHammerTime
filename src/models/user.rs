@@ -3,7 +3,7 @@ use laravel::hash::PasswordHash;
 use laravel::model::{Faker, HasMany, IntoCreate, create, factory, model};
 use laravel::time::Timestamp;
 
-use crate::models::{CrowdinUser, DiscordUser};
+use crate::models::{CrowdinUser, DiscordUser, GithubUser};
 
 #[model]
 #[derive(Authenticatable)]
@@ -28,6 +28,8 @@ pub struct User {
     pub discord_users: HasMany<DiscordUser>,
     #[has_many]
     pub crowdin_users: HasMany<CrowdinUser>,
+    #[has_many]
+    pub github_users: HasMany<GithubUser>,
 }
 
 impl User {

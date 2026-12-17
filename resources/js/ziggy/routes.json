@@ -419,6 +419,14 @@
         "DELETE"
       ]
     },
+    "profile_github_users.destroy": {
+      "uris": [
+        "/profile/github-users/{github_user_id}"
+      ],
+      "methods": [
+        "DELETE"
+      ]
+    },
     "public_files.favicon": {
       "uris": [
         "/favicon.ico"
