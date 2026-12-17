@@ -28,6 +28,7 @@ use RuntimeException;
 use SocialiteProviders\Discord\Provider;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use Symfony\Component\HttpFoundation\Response as SymfonyResponse;
 
 class AuthController extends Controller {
   protected const string LOGIN_LOCALE_SESSION_KEY = 'login_locale';
@@ -326,14 +327,15 @@ class AuthController extends Controller {
   /**
    * Destroy an authenticated session.
    */
-  public function logout(Request $request):RedirectResponse {
+  public function logout(Request $request):SymfonyResponse {
     Auth::guard('web')->logout();
 
     $request->session()->invalidate();
 
     $request->session()->regenerateToken();
 
-    return redirect('/');
+    // A full page load: an Inertia visit that lands on the same page keeps its components, and with them the user they show
+    return Inertia::location('/');
   }
 
   /**
