@@ -1,4 +1,6 @@
 import type { BrowserContext } from '@playwright/test';
+import fs from 'node:fs';
+import path from 'node:path';
 import { NOW } from '../db/fixture';
 import { HOST } from '../stack/env';
 
@@ -7,6 +9,19 @@ const PIXEL = Buffer.from(
     'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNsaGioBwAFhAKATuq4OQAAAABJRU5ErkJggg==',
     'base64',
 );
+
+const FONT_PATH = '/__parity-font/';
+const FONT_DIR = path.join(import.meta.dirname, '../../../node_modules/@fontsource-variable/montserrat');
+
+/**
+ * The PHP app downloads Montserrat from Google Fonts while the Rust app bundles it, and Google does not always answer with the same
+ * file. Declared after both apps' own rules, so both families resolve to the bundled files.
+ */
+function fontFaces() {
+    const bundled = fs.readFileSync(path.join(FONT_DIR, 'wght.css'), 'utf8').replaceAll('./files/', FONT_PATH);
+
+    return bundled + bundled.replaceAll("'Montserrat Variable'", "'Montserrat'");
+}
 
 function webhookStats() {
     const slot = 5 * 60_000;
@@ -25,6 +40,13 @@ function webhookStats() {
 
 export async function makeDeterministic(context: BrowserContext, port: number) {
     await context.clock.setFixedTime(NOW);
+    await context.addInitScript((css) => {
+        document.addEventListener('DOMContentLoaded', () => {
+            const style = document.createElement('style');
+            style.textContent = css;
+            document.head.append(style);
+        });
+    }, fontFaces());
     await context.addInitScript(() => {
         // Constant rather than seeded: the two apps do not call it the same number of times before a chart is drawn
         Math.random = () => 0.42;
@@ -42,6 +64,10 @@ export async function makeDeterministic(context: BrowserContext, port: number) {
             route.request().resourceType() === 'image'
                 ? route.fulfill({ contentType: 'image/png', body: PIXEL })
                 : route.abort(),
+    );
+    await context.route(
+        (url) => url.hostname === HOST && url.pathname.startsWith(FONT_PATH),
+        (route) => route.fulfill({ path: path.join(FONT_DIR, 'files', path.basename(new URL(route.request().url()).pathname)) }),
     );
     // The slots of the latency chart end at the server's clock. What each app answers is compared in routes.spec.ts.
     await context.route(
