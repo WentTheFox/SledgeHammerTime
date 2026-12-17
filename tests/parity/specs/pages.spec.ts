@@ -11,6 +11,8 @@ const pages = {
     'not-found': '/this-page-does-not-exist',
 };
 
+const privacyPolicy = 'KNOWN_DIFFERENCES.md: the privacy policy on contributor credits';
+
 for (const colorScheme of ['dark', 'light'] as const) {
     for (const [size, viewport] of Object.entries(VIEWPORTS)) {
         test.describe(`en, ${colorScheme}, ${size}`, () => {
@@ -18,6 +20,7 @@ for (const colorScheme of ['dark', 'light'] as const) {
 
             for (const [name, path] of Object.entries(pages)) {
                 test(name, async ({ pair }) => {
+                    test.fail(name === 'legal', privacyPolicy);
                     await pair.visit(`/en${path}`);
                     await pair.checkpoint(name, { fullPage: true });
                 });
@@ -31,6 +34,7 @@ for (const locale of ['hu', 'ar', 'ja']) {
     test.describe(locale, () => {
         for (const [name, path] of Object.entries(pages)) {
             test(name, async ({ pair }) => {
+                test.fail(name === 'legal' && locale === 'hu', privacyPolicy);
                 await pair.visit(`/${locale}${path}`);
                 await pair.checkpoint(name, { fullPage: true });
             });

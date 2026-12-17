@@ -244,6 +244,8 @@ test('every user-facing route is covered', () => {
         '/oauth/callback-auth/{provider}': 'needs a completed Discord consent',
         '/profile/account-links/{provider}': 'starts a consent at the provider',
         '/profile/github-users/{github_user_id}': 'needs an account linked through a completed GitHub consent',
+        '/contributor-credits/{github_id}': 'Rust only: tests/contributor_credits.rs',
+        '/contributor-credits/{github_id}/proposal': 'Rust only: tests/contributor_credits.rs',
         '/welcome': 'Rust only',
         '/localization': 'Rust only',
     };

@@ -25,6 +25,8 @@ Findings from the parity suite that were not simply fixed in the Rust app. Delet
 
 ## Intended
 
+- **The privacy policy on contributor credits.** Code contributors can change or hide their credit themselves in the Rust app, and
+  its policy says so, in English and Hungarian. Ends with the cutover.
 - `/frontend/user-info` answers `null` to a signed-out visitor instead of 401, because the cached pages ask it on every load.
 
 ## Look wrong in both apps
