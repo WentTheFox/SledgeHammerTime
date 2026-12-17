@@ -1,7 +1,7 @@
 import type { LocaleReportData } from '@/utils/crowdin';
 
 export interface User {
-    id: number;
+    id: string;
     name: string;
     hiddenFormats?: string[] | null;
 }

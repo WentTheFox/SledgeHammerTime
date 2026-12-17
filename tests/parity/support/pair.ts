@@ -134,6 +134,12 @@ export class Pair {
         }
     }
 
+    /** Runs a read on both databases and asserts that they answer the same */
+    async storedAlike(sql: string) {
+        const [a, b] = await Promise.all(SIDES.map((side) => this.backends[side].db.query(sql)));
+        expect(b.rows).toEqual(a.rows);
+    }
+
     kind(side: Side) {
         return this.backends[side].instance.kind;
     }
@@ -292,7 +298,7 @@ export const test = base.extend<Options & { pair: Pair }, { backends: Record<Sid
         const contexts = {} as Record<Side, BrowserContext>;
         for (const side of SIDES) {
             const { instance: i, browser, db } = backends[side];
-            await reset(db, i.kind);
+            await reset(db);
             if (i.kind === 'php') await flushRedis(i);
             contexts[side] = await browser.newContext({
                 viewport,

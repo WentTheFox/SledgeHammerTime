@@ -17,7 +17,7 @@ test.describe('account deletion', () => {
     for (const [person, leftovers] of [
         ['plain', null],
         ['translator', 'translation_credit_override_proposals'],
-        ['keys', 'api_tokens'],
+        ['keys', 'personal_access_tokens'],
     ] as const) {
         test(`deleting ${person} removes the account and signs it out`, async ({ pair }) => {
             await pair.loginAs(person);
@@ -26,12 +26,10 @@ test.describe('account deletion', () => {
             await pair.submit((page) => page.getByRole('button', { name: 'Confirm' }).last());
 
             await pair.stored(usersNamed(people[person].name), [{ count: 0 }]);
-            if (leftovers === 'api_tokens') {
-                await pair.stored(
-                    (kind) =>
-                        `SELECT count(*)::int AS count FROM ${kind === 'php' ? 'personal_access_tokens' : 'api_tokens'} WHERE id IN (2, 3)`,
-                    [{ count: 0 }],
-                );
+            if (leftovers === 'personal_access_tokens') {
+                await pair.stored(`SELECT count(*)::int AS count FROM personal_access_tokens WHERE id IN (2, 3)`, [
+                    { count: 0 },
+                ]);
             } else if (leftovers) {
                 await pair.stored(`SELECT count(*)::int AS count FROM ${leftovers}`, [{ count: 0 }]);
             }

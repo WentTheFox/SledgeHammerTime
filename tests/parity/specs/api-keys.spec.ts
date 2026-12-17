@@ -2,8 +2,7 @@ import type { Page } from '@playwright/test';
 import type { Side } from '../stack/env';
 import { expect, type Pair, test } from '../support/pair';
 
-const table = (kind: string) => (kind === 'php' ? 'personal_access_tokens' : 'api_tokens');
-const keyNames = (kind: string) => `SELECT name FROM ${table(kind)} WHERE id <> 1 ORDER BY name`;
+const keyNames = 'SELECT name FROM personal_access_tokens WHERE id <> 1 ORDER BY name';
 const item = (page: Page, name: string) => page.locator('.api-keys > *', { hasText: name }).first();
 
 /**
@@ -57,8 +56,7 @@ test.describe('API keys', () => {
         });
         await pair.checkpoint('confirming-rotate', { fullPage: true });
 
-        const hash = (kind: string) =>
-            `SELECT count(*)::int AS count FROM ${table(kind)} WHERE ${kind === 'php' ? 'token' : 'token_hash'} = encode(sha256('parity-key-2'), 'hex')`;
+        const hash = `SELECT count(*)::int AS count FROM personal_access_tokens WHERE token = encode(sha256('parity-key-2'), 'hex')`;
         await pair.stored(hash, [{ count: 1 }]);
         await pair.submit((page) => item(page, 'Home server').getByRole('button', { name: 'Confirm' }));
         await takeTokens(pair);

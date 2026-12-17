@@ -20,6 +20,7 @@ services:
       APP_KEY: base64:cGFyaXR5cGFyaXR5cGFyaXR5cGFyaXR5cGFyaXR5cGE=
       APP_URL: http://hammertime.localhost
       APP_PAGE_CACHE_ENABLED: 'false'
+      APP_CONSOLE_USER_UUID: 00000000-0000-4000-8000-000000000999
       DB_CONNECTION: postgres
       DATABASE_URL: postgres://postgres@parity-pg:5432/${PARITY_DB}
       CACHE_STORE: database
