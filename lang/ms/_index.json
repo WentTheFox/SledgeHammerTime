@@ -404,6 +404,18 @@
         "heading": "Pengumpulan dan Penggunaan Maklumat",
         "pii": "Ketika anda menggunakan Projek ini, kami tidak meminta mahupun menggalakkan anda untuk memberikan kami sebarang Maklumat Pengenalan Peribadi (\"PII\", \"Maklumat Peribadi\") yang boleh digunakan untuk mengenal pasti diri anda sebagai seorang individu. PII boleh termasuk, tetapi tidak terhad kepada: nama anda, tarikh lahir, nombor pengenalan kebangsaan, lokasi, nombor telefon.",
         "auth": "Log masuk disediakan menggunakan API OAuth 2 Discord (\"API\") yang disulitkan menggunakan HTTPS juga. Ketika proses pengesahan OAuth, Laman kami tidak menerima nama pengguna mahupun kata laluan, sebaliknya hanya suatu token yang boleh digunakan untuk mengesah betul identiti pengguna menggunakan API ini. Untuk tujuan prestasi kami menyimpan maklumat asas yang disediakan oleh API tersebut (ID pengguna, nama pengguna semasa, nama paparan, pautan avatar) secara tempatan.",
+        "linkedAccounts": {
+          "heading": "Linked accounts.",
+          "text": "You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information."
+        },
+        "publicCredits": {
+          "heading": "Public credits.",
+          "text": "The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits."
+        },
+        "avatars": {
+          "heading": "Avatars.",
+          "text": "Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies."
+        },
         "removal": "Maklumat ini tidak dikeluarkan daripada pangkalan data kami secara automatiknya sekiranya anda menyahaktifkan akaun Discord anda, jadi sila pastikan anda menghubungi kami sekiranya anda ingin data anda dikeluarkan."
       },
       "logData": {

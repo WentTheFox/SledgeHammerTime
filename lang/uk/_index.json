@@ -154,7 +154,7 @@
       "usageGraphNoData": "Не знайдено останніх даних про використання",
       "usageSources": {
         "discord-bot": "Discord app",
-        "api": "API",
+        "api": "АПІ",
         "mcp": "MCP"
       },
       "additionalDescription": {
@@ -285,7 +285,7 @@
       "menu": "Меню",
       "botSettings": "Налаштування",
       "profile": "Профіль",
-      "api": "API",
+      "api": "АПІ",
       "legal": "Юридична інформація",
       "analytics": "Аналітика"
     },
@@ -297,11 +297,11 @@
           "description": "Дозволити керувати вибраним часовим позначенням за допомогою природної мови (наприклад, «через 5 годин») через додаткове поле для введення вільного тексту. Аналогічно до нового тегу @time у Discord. Підтримується лише обмежена кількість мов."
         },
         "customDateInput": {
-          "label": "Custom date input",
-          "description": "Replace the browser default date input with a custom one."
+          "label": "Покращене поле введення дати",
+          "description": "Замінити базове браузерне поле введення дати на покращене."
         },
         "customTimeInput": {
-          "label": "Custom time input",
+          "label": "Покращене поле введення часу",
           "description": "Замініть час за замовчуванням у браузері на власний. Це особливо корисно, якщо у вас виникають проблеми з вибором часу в мобільних браузерах."
         },
         "separateInputs": {
@@ -309,7 +309,7 @@
           "description": "Відображення двох різних введень для дати та часу замість комбінованого (це не підтримується в деяких браузерах)"
         },
         "flatUi": {
-          "label": "Flatten interface",
+          "label": "Спрощений інтерфейс",
           "description": "Вимкнути ефекти тіні та висоти для полів введення та кнопок"
         },
         "timezoneStickyHeaders": {
@@ -322,7 +322,7 @@
           "options": {
             "default": "Мова за замовчуванням",
             "h12": "12-hour",
-            "h24": "24-hour"
+            "h24": "24-години"
           }
         },
         "firstDayOfWeek": {
@@ -344,7 +344,7 @@
         },
         "details": "Подробиці",
         "syncButtonLabel": "Синхронізувати",
-        "roundTripDuration": "Round-trip duration",
+        "roundTripDuration": "Тривалість поїздки туди й назад",
         "t0": "Часовий штамп передачі запиту клієнтом",
         "t1": "Часовий штамп сервера, що фіксує момент отримання запиту",
         "t2": "Часовий штамп сервера, зафіксований під час передачі відповіді",
@@ -404,6 +404,18 @@
         "heading": "Information Collection And Use",
         "pii": "While using the Project we do not ask nor encourage you to provide us with any Personally Identifiable Information (\"PII\", \"Personal Information\") that can be used to identify you as an individual. PII may include, but is not limited to: your name, birth date, national identification numbers, location, phone number.",
         "auth": "Sign in is provided using Discord's OAuth 2 API (\"API\") which is also secured using HTTPS. During the OAuth authentication process our Site does not receive the username or password, only a token that can be used to verify the user's identity using this API. For performance reasons we store the basic information provided by the API (user ID, current username, display name, avatar link) locally.",
+        "linkedAccounts": {
+          "heading": "Linked accounts.",
+          "text": "You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information."
+        },
+        "publicCredits": {
+          "heading": "Public credits.",
+          "text": "The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits."
+        },
+        "avatars": {
+          "heading": "Avatars.",
+          "text": "Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies."
+        },
         "removal": "This information is not removed from our database automatically if you deactivate your Discord account, so be sure to reach out to us if you would like your data removed."
       },
       "logData": {

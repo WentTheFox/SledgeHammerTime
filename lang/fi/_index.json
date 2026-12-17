@@ -65,8 +65,8 @@
       },
       "scopes": {
         "timestamps:create": "Aikaleimojen luominen aikaleima-päätepisteillä ja MCP-työkaluilla, Discord-tilinä jona avain toimii.",
-        "settings:read": "Lukee käyttäjän apin asetuksia.",
-        "settings:write": "Vaihtaa käyttäjän apin asetuksia, vain kentät jotka lähetettiin."
+        "settings:read": "Lukee tilin apin asetuksia.",
+        "settings:write": "Vaihtaa tilin apin asetuksia, vain kentät jotka lähetettiin."
       }
     },
     "reference": {
@@ -97,7 +97,7 @@
     "description": "HammerTime-appi antaa sinulle helposti kopioitavan aikaleimakoodin Discordin käyttöliittymästä käyttämällä kauttaviiva ja kontekstivalikon komentoja.",
     "customizeSettingsGuest": "Osia sen toiminnalisuudesta voi muokata <t1>kirjautumalla sisään</t1>, sitten vierailemalla <t3>sovelluksen asetuksissa</t3> (myös käytettävissä napsauttamalla käyttäjätunnustasi sivupalkissa).",
     "customizeSettingsAuthenticated": "Osia sen toiminnalisuudesta voi myös muokata vierailemalla <t1>apin asetukset</t1> sivulla (myös käytettävissä napsauttamalla käyttäjänimeäsi sivupalkissa).",
-    "addAppLead": "Lisää appi palvelimellesi tai käyttäjällesi kun haluat aikaleiman mutta et halua avata selainta.",
+    "addAppLead": "Lisää appi palvelimellesi tai tilillesi, kun haluat aikaleiman mutta et halua avata selainta.",
     "appDiscoveryLead": "Apin voit löytää Discordin App-hakemisto sivulla, jonka voit tarkistaa täällä:",
     "appDiscoveryCta": "Näytä App-hakemistossa",
     "shareableLink": "Voit myös jakaa alhaalta löytyvän linkin joka antaa heidän lisätä apin ilman mitään häiriötekijöitä:",
@@ -172,7 +172,7 @@
   },
   "botSettings": {
     "title": "Asetukset",
-    "description": "Alla näet tämänhetkiset asetukset HammerTime apissa jokaiselle yhdistetylle käyttäjälle.",
+    "description": "Alla näet tämänhetkiset asetukset HammerTime apissa jokaiselle yhdistetylle tilille.",
     "learnMore": "Et ole varma mikä appi on tai kiinnostunut siitä mitä se voi tehdä? Vieraile <t1>Discord apin</t1> linkissä oppiaksesi lisää.",
     "advancedSettings": {
       "toggleText": "Edistyneet asetukset"
@@ -404,7 +404,19 @@
         "heading": "Tietojen keruu ja käyttö",
         "pii": "Projektia käyttäessä, emme kysy emmekä kannusta sinua antamaan meille mitään henkilötietoja joita voi käyttää sinun tunnistamiseen yksilönä. Henkilötiedot voivat sisältää, mutta eivät rajoitu sinun: syntymäpäivän, henkilötunnuksen, sijainnin, puhelinnumeron.",
         "auth": "Sisään kirjautumisen tarjoaa Discordin OAuth 2 API (ohjelmointirajapinta) joka on myös turvattu käyttäen HTTPS-protokollaa. OAuth todennuksen aikana, sivumme ei saa käyttäjänimeäsi eikä salasanaasi, vain tokenin henkilöllisyytesi todistamiseen tätä ohjelmointirajapintaa käyttäen. Suorituskykysyistä, tallennamme ohjelmointirajapinnan antamat perustiedot (käyttäjätunnus, nykyinen käyttäjänimi, näyttönimi, avatarin linkki) paikallisesti.",
-        "removal": "Näitä tietoja ei poisteta tietokannastamme automaattisesti jos deaktivoit Discord käyttäjäsi, joten ota meihin yhteyttä jos haluat tietosi poistettua."
+        "linkedAccounts": {
+          "heading": "Linked accounts.",
+          "text": "You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information."
+        },
+        "publicCredits": {
+          "heading": "Public credits.",
+          "text": "The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits."
+        },
+        "avatars": {
+          "heading": "Avatars.",
+          "text": "Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies."
+        },
+        "removal": "Näitä tietoja ei poisteta tietokannastamme automaattisesti, jos deaktivoit Discord-tilisi, joten ota meihin yhteyttä, jos haluat tietosi poistettua."
       },
       "logData": {
         "heading": "Lokitiedot",
@@ -416,7 +428,7 @@
       "performance": {
         "heading": "Suorituskyvyn seuranta",
         "intro": "Löytääksemme virheitä ja hitaita sivuja, tallennamme suorituskykyjälkiä: lyhyitä tallenteita siitä, miten sivustolle lähetetty pyyntö käsiteltiin.",
-        "serverTraces": "Sivustolle lähetetyn pyynnön jälki sisältää pyydetyn sivuston osoitteen (mukaan lukien sen kyselymerkkijonon), selaimen tyypin (käyttäjäagentti), aikatiedot, kyseessä olevien tietokantakyselyjen rakenteen (joka voi sisältää tietueiden tunnisteita), sekä jos pyynnön lähetti käyttäjä joka on kirjautunut sisään (mutta ei sitä, että kuka). Kyselyparametrien arvot, jotka näyttävät tunnistetiedoilta (kuten koodit, tokenit ja avaimet), korvataan ennen tallennusta, eikä IP-osoitteita sisällytetä jälkiin.",
+        "serverTraces": "Sivustolle lähetetyn pyynnön jälki sisältää pyydetyn sivuston osoitteen (mukaan lukien sen kyselymerkkijonon), selaimen tyypin (käyttäjäagentti), aikatiedot, kyseessä olevien tietokantakyselyjen rakenteen (joka voi sisältää tietueiden tunnisteita), sekä jos pyynnön lähetti käyttäjä, joka on kirjautunut sisään (mutta ei sitä, että kuka). Kyselyparametrien arvot, jotka näyttävät tunnistetiedoilta (kuten koodit, tokenit ja avaimet), korvataan ennen tallennusta, eikä IP-osoitteita sisällytetä jälkiin.",
         "legalBasis": "Teemme tätä perustuen oikeutettuun etuumme pitää sivusto toiminnassa ja nopeana (<t1>GDPR 6 artikla(1)(f)</t1>).",
         "reporting": "Kun pyyntö epäonnistuu, sen jäljitystiedon viite (jäljitystunnus) näkyy viestissä, jotta voit mainita sen ongelmaa ilmoittaessasi.",
         "retention": "Jäljet säilytetään 14 päivän ajan, jonka jälkeen ne poistetaan automaattisesti. Ne tallennetaan ainoastaan omalle palvelimellemme, vain kehittäjä voi lukea niitä, eikä niitä jaeta kolmansien osapuolien kanssa. Koska yksittäisiä jälkiä ei voida poistaa ennen kuin ne vanhenevat, pyyntö niiden poistamisesta toteutetaan niiden voimassaolon päättyessä."
@@ -480,25 +492,25 @@
   },
   "profile": {
     "title": "Profiili",
-    "intro": "Profiili-sivulla voit hallita käyttäjäsi erityisesti sivuun liittyvia tietoja. Jos etsit missä vaihtaa oletuksia ja muita asetuksia Discord appia varten, vieraile <t1>apin asetukset</t1> sivulla.",
+    "intro": "Profiili-sivulla voit hallita tiliäsi erityisesti sivuun liittyvia tietoja. Jos etsit missä vaihtaa oletuksia ja muita asetuksia Discord appia varten, vieraile <t1>apin asetukset</t1> sivulla.",
     "information": {
       "heading": "Profiilin tiedot",
-      "description": "Päivitä käyttäjäsi profiilitietoja.",
+      "description": "Päivitä tilisi profiilitietoja.",
       "displayName": "Näyttönimi",
       "hiddenFormats": "Muodot piiloitettu valintataulukosta",
       "saveSuccess": "Profiilisi on päivitetty onnistuneesti."
     },
     "accounts": {
       "heading": "Yhdistetyt tilit",
-      "description": "Voit yhdistää useita tilejä HammerTime tiliisi jotta voit hallita niitä yhdessä paikassa. Käyttäjän perustiedot päivittyvät automaattisesti enintään kerran tunnissa, kun lataat tämän sivun.",
+      "description": "Voit yhdistää useita tilejä HammerTime tiliisi jotta voit hallita niitä yhdessä paikassa. Tilin perustiedot päivittyvät automaattisesti enintään kerran tunnissa, kun lataat tämän sivun.",
       "discord": "Discord tilit",
       "crowdin": "Crowdin tilit",
       "noConnectedAccounts": "Sinulla ei tällä hetkellä ole yhdistettyjä tilejä",
       "unlink": {
-        "button": "Unlink",
+        "button": "Poista linkitys",
         "discord": {
           "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site's access to the account is revoked, so linking it again later will require authorizing it again.",
-          "onlyAccount": "This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead."
+          "onlyAccount": "Tämä on ainoa Discord-tili jolla kirjaudut sisään, eli sen linkitystä ei voida poistaa. Linkitä toinen Discord-tili ensin, jos haluat poistaa tämän, tai käytä Poista tili -nappia sivun pohjalla, jos haluat poistaa HammerTime-tilisi sen sijaan."
         },
         "crowdin": {
           "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again."
@@ -511,17 +523,17 @@
         "heading": "Yhdistä lisätilejä",
         "description": "Käytä alla olevia nappeja yhdistääksesi lisätilejä nykyiseen HammerTime tiliisi.",
         "discord": {
-          "description": "Jos profiilikuvasi tai näyttönimesi on muuttunut, voit myös käyttää tätä päivittäksesi tieto mille vain Discord käyttäjälle, joka on jo linkitetty.",
+          "description": "Jos profiilikuvasi tai näyttönimesi on muuttunut, voit myös käyttää tätä päivittäksesi tieto mille vain Discord-tilille, joka on jo linkitetty.",
           "authorize": "Valtuuta Discord tili"
         },
         "crowdin": {
-          "description": "Jos olet projektin kääntäjä, Crowdin käyttäjäsi yhdistäminen antaa sinun muokata miten nimesi näkyy krediiteissä, ja myös palvelee ylimääräisenä varmistustapana, että käyttäjät kuuluvat sinulle, siltä varalta että liityt projektin Discord palvelimelle.",
+          "description": "Jos olet projektin kääntäjä, Crowdin-tilisi yhdistäminen antaa sinun muokata miten nimesi näkyy krediiteissä, ja myös palvelee ylimääräisenä varmistustapana, että tilit kuuluvat sinulle, siltä varalta että liityt projektin Discord palvelimelle.",
           "authorize": "Valtuuta Crowdin tili"
         },
         "error": {
-          "heading": "The account was not linked",
-          "expired": "This authorization was not started from this browser, or it was already used. Use the buttons below to try again.",
-          "linkedElsewhere": "This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here."
+          "heading": "Tiliä ei linkitetty",
+          "expired": "Tätä valtuutusta ei aloitettu tältä selaimelta, tai se käytettiin jo. Käytä alla olevia nappeja yrittääksesi uudelleen.",
+          "linkedElsewhere": "Tämä tili on jo linkitetty toiseen HammerTime-tiliin. Kirjaudu sisään sille HammerTime-tilille, poista sen linkitys, ja valtuuta se täällä uudelleen."
         },
         "github": {
           "description": "If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.",
@@ -586,7 +598,7 @@
       "gravatarEmail": "Sähköpostiosoite",
       "gravatarDescription": "<t1>Gravatar</t1> antaa sinun käyttää tiettyä avataria useilla sivustoilla, jotka sitä sallivat. Sähköpostisi tallennetaan MD5-hashina.",
       "libravatarDescription": "<t1>Libravatar</t1> on ilmainen ja avoimen lähdekoodin työkalu vaihtoehto Gravatarille, joka sallii sinun käyttävän samaa avatarilla useilla sitä tukevilla sivustoilla. Sähköpostiosoitteesi tallennetaan MD5-tiivisteenä.",
-      "avatarAccount": "Käyttäjä",
+      "avatarAccount": "Tili",
       "url": "Linkki",
       "visibility": "Näkyvyys",
       "submit": "Lähetä hyväksyttäväksi",
@@ -614,12 +626,12 @@
       }
     },
     "deletion": {
-      "heading": "Käyttäjän poistaminen",
+      "heading": "Tilin poistaminen",
       "description": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.",
-      "deleteButton": "Poista käyttäjä",
+      "deleteButton": "Poista tili",
       "confirmDialog": {
         "header": "Oletko varma, että haluat poistaa tilisi?",
-        "body": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted."
+        "body": "Kun tilisi on poistettu, API-avaimesi ja linkitettyjen tilien tiedot poistetaan pysyvästi."
       }
     }
   },
