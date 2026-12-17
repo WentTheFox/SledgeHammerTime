@@ -161,7 +161,7 @@ defineExpose<TimeZonePickerApi>({
                 <HtButton color="primary" justify="center" type="submit">
                     {{ saveOnClose ? $t('actions.save_and_close') : $t('actions.select') }}
                 </HtButton>
-                <HtButton :justify-center="true" @click="close">
+                <HtButton justify="center" @click="close">
                     {{ $t('actions.close') }}
                 </HtButton>
             </HtButtonGroup>

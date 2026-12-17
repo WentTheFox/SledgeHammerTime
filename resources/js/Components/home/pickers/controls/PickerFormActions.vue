@@ -12,7 +12,7 @@ const emit = defineEmits<{
         <HtButton color="primary" justify="center" type="submit" data-testid="picker-form-submit-button">
             {{ $t('actions.save_and_close') }}
         </HtButton>
-        <HtButton :justify-center="true" data-testid="picker-form-close-button" @click="emit('close')">
+        <HtButton justify="center" data-testid="picker-form-close-button" @click="emit('close')">
             {{ $t('actions.close') }}
         </HtButton>
     </HtButtonGroup>
