@@ -104,6 +104,24 @@ class BotLoginTest extends TestCase {
     $this->assertSame((string)$discordUserId, (string)DiscordUser::findOrFail($discordUserId)->id);
   }
 
+  public function test_a_link_requested_over_the_cluster_network_points_at_the_public_site():void {
+    $consoleUser = $this->createUser('Console');
+    config(['app.console_user_uuid' => $consoleUser->id]);
+    $discordUserId = random_int(100_000_000_000_000_000, 900_000_000_000_000_000);
+
+    $loginUrl = $this->withToken($consoleUser->createToken('Bot token')->plainTextToken)
+      ->postJson("http://web.sledgehammertime.svc/api/login-link/$discordUserId/en", self::ACCOUNT)
+      ->assertOk()
+      ->json('loginUrl');
+
+    $this->assertStringStartsWith(rtrim(config('app.url'), '/').'/', $loginUrl);
+
+    $this->app['auth']->forgetGuards();
+    $this->app['auth']->shouldUse('web');
+    $this->withToken('')->post($loginUrl)->assertRedirect();
+    $this->assertNotNull(DiscordUser::find($discordUserId), 'The signature holds at the public address');
+  }
+
   public function test_only_the_bot_can_create_a_link():void {
     config(['app.console_user_uuid' => $this->createUser('Console')->id]);
     $someoneElse = $this->createUser('Someone else');

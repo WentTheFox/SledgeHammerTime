@@ -33,8 +33,8 @@ use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Routing\UrlGenerator;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\URL;
 
 class BotApiController extends Controller {
   public function __construct(
@@ -57,7 +57,13 @@ class BotApiController extends Controller {
     $data = $request->validated();
 
     $expiresAt = now()->addMinutes(5);
-    $loginUrl = URL::temporarySignedRoute(
+    // The bot asks over the cluster network, and routes are generated for the host of the request. This link is for a
+    // person to open, so it is built for the site's own address.
+    $appUrl = (string)config('app.url');
+    $urls = clone app(UrlGenerator::class);
+    $urls->forceRootUrl($appUrl);
+    $urls->forceScheme(parse_url($appUrl, PHP_URL_SCHEME) ?: 'https');
+    $loginUrl = $urls->temporarySignedRoute(
       'botLogin',
       $expiresAt,
       array_merge([
