@@ -366,7 +366,7 @@
         "viewSourceCode": "Forráskód megtekintése",
         "notAffiliated": "A projektnek semmilyen kapcsolata nincs a Discord-al.",
         "status": "Szolgáltatás állapota",
-        "contributionsBy": "Közreműködők: <t1></t1>"
+        "contributionsBy": "<t1></t1> közreműködésével"
       },
       "themeButton": {
         "dark": "Sötét Téma",

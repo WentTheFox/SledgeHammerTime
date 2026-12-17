@@ -15,6 +15,7 @@ defineProps<{
     discordUsers: DiscordUserInfoProps[];
     crowdinUsers: CrowdinUserInfoProps[];
     githubUsers: GithubUserInfoProps[];
+    githubLinkingEnabled: boolean;
 }>();
 </script>
 
@@ -30,7 +31,7 @@ defineProps<{
 
         <ConnectedAccounts :discord-users="discordUsers" :crowdin-users="crowdinUsers" :github-users="githubUsers" />
 
-        <LinkAdditionalAccounts />
+        <LinkAdditionalAccounts :github-linking-enabled="githubLinkingEnabled" />
 
         <DeleteUserForm />
     </DefaultLayout>

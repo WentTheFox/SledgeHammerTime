@@ -19,6 +19,23 @@ pub struct Crowdin {
     pub developer_id: Option<i64>,
 }
 
+/// The OAuth App for linking GitHub accounts. The social driver reads the same variables, this is for knowing whether to offer it.
+#[derive(Debug, Clone, Section)]
+pub struct Github {
+    #[env("GITHUB_CLIENT_ID")]
+    pub client_id: Option<String>,
+    #[env("GITHUB_CLIENT_SECRET")]
+    pub client_secret: Option<String>,
+}
+
+impl Github {
+    pub fn configured(&self) -> bool {
+        [&self.client_id, &self.client_secret]
+            .iter()
+            .all(|value| value.as_deref().is_some_and(|value| !value.is_empty()))
+    }
+}
+
 #[derive(Debug, Clone, Section)]
 pub struct CreditsReview {
     /// Where a proposed change to the credits is posted for the reviewers

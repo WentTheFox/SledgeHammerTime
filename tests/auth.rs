@@ -536,3 +536,36 @@ async fn a_github_account_of_another_person_cannot_be_taken_or_unlinked(app: App
     assert_eq!(account.user_id, owner.id);
     assert_eq!(account.login, "thatkev");
 }
+
+fn with_github_credentials() -> Application {
+    app::testing::configure()
+        .with_envs([("GITHUB_CLIENT_ID", "1"), ("GITHUB_CLIENT_SECRET", "secret")])
+        .create()
+}
+
+async fn assert_github_linking_offered(app: &Application, offered: bool) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+    app.get("/profile")
+        .with_cookies_from(&login)
+        .await
+        .assert_ok()
+        .assert_inertia()
+        .equals("githubLinkingEnabled", offered);
+}
+
+#[laravel::test(app = with_github_credentials)]
+async fn github_linking_is_offered_when_the_credentials_are_set(app: Application) {
+    assert_github_linking_offered(&app, true).await;
+}
+
+fn without_github_credentials() -> Application {
+    app::testing::configure()
+        .with_envs([("GITHUB_CLIENT_ID", ""), ("GITHUB_CLIENT_SECRET", "")])
+        .create()
+}
+
+#[laravel::test(app = without_github_credentials)]
+async fn github_linking_is_not_offered_without_the_credentials(app: Application) {
+    assert_github_linking_offered(&app, false).await;
+}

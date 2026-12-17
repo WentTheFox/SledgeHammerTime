@@ -366,7 +366,7 @@
         "viewSourceCode": "View source code",
         "notAffiliated": "This project is not affiliated with Discord.",
         "status": "Service status",
-        "contributionsBy": "Contributions by <t1></t1>"
+        "contributionsBy": "With the help of <t1></t1>"
       },
       "themeButton": {
         "dark": "Dark Theme",

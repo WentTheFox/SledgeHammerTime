@@ -10,6 +10,7 @@ use serde_json::json;
 
 use laravel::time::Timestamp;
 
+use crate::config::services::Github;
 use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
 use crate::models::{DiscordUser, GithubUser, Setting, Translator, User};
 use crate::support::{crowdin, discord};
@@ -59,6 +60,7 @@ pub async fn edit(auth: Auth<User>) -> laravel::Result<Response> {
             discordUsers => discord_users,
             crowdinUsers => crowdin_users,
             githubUsers => github_users,
+            githubLinkingEnabled => laravel::config().section::<Github>().configured(),
         },
     )
     .into_response())

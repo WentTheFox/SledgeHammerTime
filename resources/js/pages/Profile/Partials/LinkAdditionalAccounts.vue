@@ -8,6 +8,10 @@ import { faDiscord, faGithub } from '@fortawesome/free-brands-svg-icons';
 import { usePage } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
+defineProps<{
+    githubLinkingEnabled: boolean;
+}>();
+
 const page = usePage();
 
 /**
@@ -68,7 +72,7 @@ const accountLinkError = computed<AccountLinkError | null>(() => {
                 </HtLinkButton>
             </section>
 
-            <section class="mb-3">
+            <section :class="{ 'mb-3': githubLinkingEnabled }">
                 <ConnectedAccountsHeading service="crowdin" />
                 <p class="mb-3">
                     {{ $t('profile.accounts.linkAdditional.crowdin.description') }}
@@ -84,7 +88,7 @@ const accountLinkError = computed<AccountLinkError | null>(() => {
                 </HtLinkButton>
             </section>
 
-            <section>
+            <section v-if="githubLinkingEnabled" data-testid="github-account-linking">
                 <ConnectedAccountsHeading service="github" />
                 <p class="mb-3">
                     {{ $t('profile.accounts.linkAdditional.github.description') }}
