@@ -15,6 +15,12 @@ return [
       "discordButton" => "Připojit se na Discord server",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "Pokračovat",
+  ],
   "maintenanceMode" => [
     "heading" => "Režim údržby",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Přeložili <1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'Otevřený software',
       'viewSourceCode' => 'Zobrazit zdrojový kód',
       'notAffiliated' => 'Tento projekt není nijak přidružen k společnosti Discord.',

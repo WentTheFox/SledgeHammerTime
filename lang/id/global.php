@@ -15,6 +15,12 @@ return [
       "discordButton" => "Gabung ke Server Discord",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "Lanjut",
+  ],
   "maintenanceMode" => [
     "heading" => "Mode Pemeliharaan",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Terjemahan oleh <1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'Perangkat lunak sumber terbuka',
       'viewSourceCode' => 'Lihat kode sumber',
       'notAffiliated' => 'Proyek ini tidak berafiliasi dengan Discord.',

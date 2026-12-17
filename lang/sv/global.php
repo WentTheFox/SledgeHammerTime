@@ -15,6 +15,12 @@ return [
       "discordButton" => "Gå med i vår Discord-server",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "Fortsätta",
+  ],
   "maintenanceMode" => [
     "heading" => "Underhållsläge",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Översättningar av <1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'Öppen källkod',
       'viewSourceCode' => 'Se källkoden',
       'notAffiliated' => 'Detta projekt är inte kopplat till Discord.',

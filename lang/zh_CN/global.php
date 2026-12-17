@@ -15,6 +15,12 @@ return [
       "discordButton" => "加入 Discord 服务器",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "继续请求",
+  ],
   "maintenanceMode" => [
     "heading" => "服务不可用",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => '翻译者 <1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => '开源软件',
       'viewSourceCode' => '查看源代码',
       'notAffiliated' => '此项目不隶属于 Discord。',

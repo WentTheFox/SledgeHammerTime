@@ -15,6 +15,12 @@ return [
       "discordButton" => "เข้าร่วมเซิร์ฟเวอร์ Discord",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "ดำเนินการต่อ",
+  ],
   "maintenanceMode" => [
     "heading" => "โหมดการบำรุงรักษา",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'แปลโดย <1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'ซอฟต์แวร์แบบโอเพ่นซอร์ส',
       'viewSourceCode' => 'ดูรหัสต้นฉบับ',
       'notAffiliated' => 'เว็บไซต์ไม่ได้สร้างหรือเกี่ยวข้องกับ Discord แต่อย่างใด',

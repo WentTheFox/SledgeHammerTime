@@ -15,6 +15,12 @@ return [
       "discordButton" => "Γίνετε μέλος του διακομιστή Discord",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "Να συνεχίσει",
+  ],
   "maintenanceMode" => [
     "heading" => "Λειτουργία Συντήρησης",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Μετάφραση από <1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'Λογισμικό ανοικτού κώδικα',
       'viewSourceCode' => 'Προβολή πηγαίου κώδικα',
       'notAffiliated' => 'Αυτό το πρότζεκτ δεν σχετίζεται με το Discord.',

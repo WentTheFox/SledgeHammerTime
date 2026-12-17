@@ -15,6 +15,12 @@ return [
       "discordButton" => "Tritt unserem Discord Server bei",
     ],
   ],
+  "botLogin" => [
+    "heading" => "Log in to HammerTime",
+    "account" => "You are about to log in as:",
+    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "continue" => "Weiter",
+  ],
   "maintenanceMode" => [
     "heading" => "Wartungsmodus",
     "content" => [
@@ -140,6 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Übersetzungen von <1></1>',
+      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'Open-Source Software',
       'viewSourceCode' => 'Quellcode anzeigen',
       'notAffiliated' => 'Dieses Projekt ist nicht mit Discord assoziiert.',

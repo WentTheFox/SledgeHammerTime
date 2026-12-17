@@ -17,6 +17,7 @@ return [
 변경 된 기본 정보들은 최대 한 시간에 한번씩 자동으로 업데이트 됩니다.',
     'discord' => 'Discord 계정',
     'crowdin' => 'Crowdin 계정',
+    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => '현재 연결 된 계정이 없습니다',
     'unlink' => [
       'button' => 'Unlink',
@@ -26,6 +27,9 @@ return [
       ],
       'crowdin' => [
         'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+      'github' => [
+        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
       ],
     ],
     'linkAdditional' => [
@@ -38,6 +42,10 @@ return [
       'crowdin' => [
         'description' => '이 프로젝트의 번역가라면, Crowdin 계정을 연동하면 번역 크레딧에 표시될 이름을 직접 설정할 수 있을 뿐만 아니라, 프로젝트의 Discord 서버에 가입할 경우 해당 계정이 본인의 것임을 확인하는 추가적인 수단으로도 활용됩니다.',
         'authorize' => 'Crowdin 계정 연결',
+      ],
+      'github' => [
+        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
+        'authorize' => 'Authorize GitHub account',
       ],
       'error' => [
         'heading' => 'The account was not linked',
