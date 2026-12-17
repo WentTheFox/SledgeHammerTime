@@ -19,6 +19,9 @@ import { computed, inject, onMounted, ref } from 'vue';
 import { Tippy } from 'vue-tippy';
 
 const searchParams = ref<URLSearchParams | null>(null);
+// The list is not server-rendered: hydrating stale HTML against a newer set of languages
+// updates the labels but not the flag classes
+const listMounted = ref(false);
 
 const route = useRoute();
 const currentLanguage = inject(currentLanguageInject);
@@ -101,6 +104,9 @@ const navigateListener = () => {
   searchParams.value = new URLSearchParams(window.location.search);
 };
 onMounted(router.on('success', navigateListener));
+onMounted(() => {
+  listMounted.value = true;
+});
 </script>
 
 <template>
@@ -150,7 +156,7 @@ onMounted(router.on('success', navigateListener));
             </HtButton>
           </template>
           <template #content>
-            <nav class="nav">
+            <nav v-if="listMounted" class="nav">
               <a
                 v-for="[sortedLocale, config] in sortedLanguages"
                 :key="sortedLocale"
