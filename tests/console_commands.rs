@@ -243,3 +243,26 @@ async fn expired_api_keys_are_pruned_after_the_retention_period(app: Application
     names.sort();
     assert_eq!(names, ["recently expired", "working"]);
 }
+
+fn with_a_crowdin_project() -> Application {
+    app::testing::configure()
+        .with_env("CROWDIN_PROJECT_ID", "750053")
+        .create()
+}
+
+#[laravel::test(app = with_a_crowdin_project)]
+async fn the_translator_report_is_requested_with_a_date_crowdin_accepts(app: Application) {
+    let http = client::fake().with("api.crowdin.com/api/v2/projects/750053/reports", 400);
+
+    app.command("crowdin:fetch-translators").await.assert_failed();
+
+    http.assert_sent(|request| {
+        let date = request.data()["schema"]["dateTo"]
+            .as_str()
+            .unwrap_or_default()
+            .to_owned();
+        let shape: String = date.chars().map(|c| if c.is_ascii_digit() { '0' } else { c }).collect();
+
+        shape == "0000-00-00T00:00:00+00:00"
+    });
+}

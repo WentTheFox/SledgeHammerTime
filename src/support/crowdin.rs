@@ -333,7 +333,7 @@ async fn top_members_report(api: &PendingRequest, project_id: i64) -> laravel::R
                 "unit": "strings",
                 "format": "json",
                 "dateFrom": "1970-01-01T00:00:00+00:00",
-                "dateTo": laravel::now().to_string(),
+                "dateTo": laravel::now().strftime("%Y-%m-%dT%H:%M:%S+00:00").to_string(),
             },
         }))
         .await?
