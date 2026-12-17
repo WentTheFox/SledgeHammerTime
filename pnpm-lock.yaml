@@ -190,8 +190,8 @@ importers:
         specifier: 3.3.1
         version: 3.3.1(typescript@6.0.3)
       ziggy-js:
-        specifier: ^2.6.4
-        version: 2.6.4
+        specifier: ^2.7.0
+        version: 2.7.0
 
 packages:
 
@@ -2394,8 +2394,8 @@ packages:
     resolution: {integrity: sha512-+Owyggi9IxT1ePKGafcI87ubSmxol6smwJ+RAHDQlx9+9cPwFWDiKFFCPuWhr9ignlGpZ9vDQLw67N4dcTVFEA==}
     engines: {node: '>=20'}
 
-  qs-esm@7.0.3:
-    resolution: {integrity: sha512-8jbjCR0PPbqoQcv83C2K/zvVeytRPwPpt3WPDbq51qyLAxcWGtXVRjSe6GHtLCoVbg9+NEFkv7GyUxqjcDIJzw==}
+  qs-esm@8.0.2:
+    resolution: {integrity: sha512-1usFLrE/VS+23TxRpOJvELzt67e4LqbrtjvQSlsnIX0vQta1QCucxa0hcUdPiOWA5SvBLK/0JwKYHH5h7lEnVQ==}
     engines: {node: '>=18'}
 
   queue-microtask@1.2.3:
@@ -2945,8 +2945,8 @@ packages:
     resolution: {integrity: sha512-4LCcse/U2MHZ63HAJVE+v71o7yOdIe4cZ70Wpf8D/IyjDKYQLV5GD46B+hSTjJsvV5PztjvHoU580EftxjDZFQ==}
     engines: {node: '>=12.20'}
 
-  ziggy-js@2.6.4:
-    resolution: {integrity: sha512-JIOpCCo0kA2f6cQa5F8cMBKsuFTc3MNrLtaf0RyYywQ30hRR6mq6F51h71woCs3O6MukzpeEpBVRfnlbmwfBNQ==}
+  ziggy-js@2.7.0:
+    resolution: {integrity: sha512-AdZ+1rT9pZIdB3CGTqM/c+zp1zaQPL/uEovEtfp5AnzMEnOSfnvtnJDUPs7SG/IyLd2AJ27nP6UCM65z7Yji0Q==}
 
 snapshots:
 
@@ -5050,7 +5050,7 @@ snapshots:
     dependencies:
       hookified: 2.2.0
 
-  qs-esm@7.0.3: {}
+  qs-esm@8.0.2: {}
 
   queue-microtask@1.2.3: {}
 
@@ -5584,6 +5584,6 @@ snapshots:
 
   yocto-queue@1.2.2: {}
 
-  ziggy-js@2.6.4:
+  ziggy-js@2.7.0:
     dependencies:
-      qs-esm: 7.0.3
+      qs-esm: 8.0.2
