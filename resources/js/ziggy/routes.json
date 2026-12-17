@@ -231,6 +231,30 @@
         "POST"
       ]
     },
+    "contributor_credits.cancel_proposal": {
+      "uris": [
+        "/contributor-credits/{github_id}/proposal"
+      ],
+      "methods": [
+        "DELETE"
+      ]
+    },
+    "contributor_credits.destroy": {
+      "uris": [
+        "/contributor-credits/{github_id}"
+      ],
+      "methods": [
+        "DELETE"
+      ]
+    },
+    "contributor_credits.upsert": {
+      "uris": [
+        "/contributor-credits/{github_id}"
+      ],
+      "methods": [
+        "PUT"
+      ]
+    },
     "credit_override_reviews.store": {
       "uris": [
         "/api/credit-overrides/{proposal}/review"

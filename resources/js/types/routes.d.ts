@@ -30,6 +30,9 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'bot_logins.store': { 'discord_user_id': string | number; 'locale': string | number };
             'bot_timezones.update': Record<never, never>;
             'command_telemetry.store': Record<never, never>;
+            'contributor_credits.cancel_proposal': { 'github_id': string | number };
+            'contributor_credits.destroy': { 'github_id': string | number };
+            'contributor_credits.upsert': { 'github_id': string | number };
             'credit_override_reviews.store': { 'proposal': string | number };
             'credit_overrides.cancel_proposal': { 'crowdin_user': string | number; 'language_code': string | number };
             'credit_overrides.copy': { 'crowdin_user': string | number; 'language_code': string | number };

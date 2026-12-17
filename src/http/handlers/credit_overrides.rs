@@ -8,7 +8,10 @@ use serde::Deserialize;
 use serde_json::{Value, json};
 
 use crate::config::services::CreditsReview;
-use crate::models::{CrowdinUser, TranslationCreditOverride, TranslationCreditOverrideProposal, User};
+use crate::models::{
+    ContributorCreditOverrideProposal, CrowdinUser, GithubUser, TranslationCreditOverride,
+    TranslationCreditOverrideProposal, User,
+};
 use crate::support::discord_component_embed::escape_markdown;
 use crate::support::{avatars, crowdin};
 
@@ -354,8 +357,63 @@ pub async fn cancel_proposal(Params(params): Params<OverrideParams>, auth: Auth<
     Ok(Redirect::back())
 }
 
-/// Posts the proposal to the reviewers' Discord channel, with the buttons the bot answers
 async fn announce(proposal: &TranslationCreditOverrideProposal) -> laravel::Result<()> {
+    let Some(crowdin_user) = CrowdinUser::first_where(CrowdinUser::id.eq(proposal.crowdin_user_id)).await? else {
+        return Ok(());
+    };
+    let name = match &crowdin_user.full_name {
+        Some(full_name) => format!("{} ({})", inline(full_name), inline(&crowdin_user.username)),
+        None => inline(&crowdin_user.username),
+    };
+    let header = format!(
+        "User: [{name}](<{}>)\nLanguage: {}",
+        crowdin_user.profile_url(),
+        proposal.language_code
+    );
+
+    send_for_review(Announcement {
+        id: proposal.id,
+        header,
+        display_name: proposal.display_name.as_deref(),
+        avatar_url: proposal.avatar_url.as_deref(),
+        url: proposal.url.as_deref(),
+    })
+    .await
+}
+
+pub(crate) async fn announce_contributor(
+    proposal: &ContributorCreditOverrideProposal,
+    account: &GithubUser,
+) -> laravel::Result<()> {
+    let login = inline(&account.login);
+    let name = match &account.name {
+        Some(name) => format!("{} ({login})", inline(name)),
+        None => login,
+    };
+
+    send_for_review(Announcement {
+        id: proposal.id,
+        header: format!(
+            "User: [{name}](<https://github.com/{}>)\nCredit: Code contributions",
+            account.login
+        ),
+        display_name: proposal.display_name.as_deref(),
+        avatar_url: proposal.avatar_url.as_deref(),
+        url: proposal.url.as_deref(),
+    })
+    .await
+}
+
+struct Announcement<'a> {
+    id: laravel::str::Uuid,
+    header: String,
+    display_name: Option<&'a str>,
+    avatar_url: Option<&'a str>,
+    url: Option<&'a str>,
+}
+
+/// Posts a proposal to the reviewers' Discord channel, with the buttons the bot answers
+async fn send_for_review(proposal: Announcement<'_>) -> laravel::Result<()> {
     let config = laravel::config();
     let settings = config.section::<CreditsReview>();
     let Some(webhook_url) = &settings.webhook_url else {
@@ -364,27 +422,19 @@ async fn announce(proposal: &TranslationCreditOverrideProposal) -> laravel::Resu
         return Ok(());
     };
 
-    let Some(crowdin_user) = CrowdinUser::first_where(CrowdinUser::id.eq(proposal.crowdin_user_id)).await? else {
-        return Ok(());
-    };
-    let name = match &crowdin_user.full_name {
-        Some(full_name) => format!("{} ({})", inline(full_name), inline(&crowdin_user.username)),
-        None => inline(&crowdin_user.username),
-    };
-
-    let avatar = match &proposal.avatar_url {
+    let avatar = match proposal.avatar_url {
         Some(uri) => avatars::resolve_uri(uri).await?,
         None => None,
     };
 
     let mut lines = Vec::new();
-    if let Some(display_name) = &proposal.display_name {
+    if let Some(display_name) = proposal.display_name {
         lines.push(format!("Display name: {}", inline(display_name)));
     }
-    if let Some(url) = &proposal.url {
+    if let Some(url) = proposal.url {
         lines.push(format!("URL: {url}"));
     }
-    if let (Some(uri), Some(avatar)) = (&proposal.avatar_url, &avatar) {
+    if let (Some(uri), Some(avatar)) = (proposal.avatar_url, &avatar) {
         lines.push(format!("Avatar: <{avatar}> (from `{uri}`)"));
     }
 
@@ -398,12 +448,7 @@ async fn announce(proposal: &TranslationCreditOverrideProposal) -> laravel::Resu
     // Discord's component types: 17 container, 10 text, 12 media gallery, 14 separator, 1 action row, 2 button
     let mut components: Vec<Value> = vec![json!({
         "type": 10,
-        "content": format!(
-            "User: [{name}](<{}>)\nLanguage: {}\n{}",
-            crowdin_user.profile_url(),
-            proposal.language_code,
-            lines.join("\n")
-        ),
+        "content": format!("{}\n{}", proposal.header, lines.join("\n")),
     })];
     if let Some(avatar) = avatar {
         components.push(json!({ "type": 12, "items": [{ "media": { "url": avatar } }] }));

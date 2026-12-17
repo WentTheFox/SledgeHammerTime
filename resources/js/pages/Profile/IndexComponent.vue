@@ -3,6 +3,8 @@ import type { CrowdinUserInfoProps } from '@/Components/CrowdinUserInfo.vue';
 import type { DiscordUserInfoProps } from '@/Components/DiscordUserInfo.vue';
 import type { GithubUserInfoProps } from '@/Components/GithubUserInfo.vue';
 import DefaultLayout from '@/Layouts/DefaultLayout.vue';
+import type { ContributorCredit } from '@/model/contributor-credit';
+import ContributorCredits from '@/pages/Profile/Partials/ContributorCredits.vue';
 import ConnectedAccounts from '@/pages/Profile/Partials/ConnectedAccounts.vue';
 import DeleteUserForm from '@/pages/Profile/Partials/DeleteUserForm.vue';
 import LinkAdditionalAccounts from '@/pages/Profile/Partials/LinkAdditionalAccounts.vue';
@@ -16,6 +18,7 @@ defineProps<{
     crowdinUsers: CrowdinUserInfoProps[];
     githubUsers: GithubUserInfoProps[];
     githubLinkingEnabled: boolean;
+    contributorCredits: ContributorCredit[];
 }>();
 </script>
 
@@ -28,6 +31,8 @@ defineProps<{
         <UpdateProfileInformationForm />
 
         <TranslationCreditsOverrides :crowdin-users="crowdinUsers" :discord-users="discordUsers" />
+
+        <ContributorCredits :credits="contributorCredits" :crowdin-users="crowdinUsers" :discord-users="discordUsers" />
 
         <ConnectedAccounts :discord-users="discordUsers" :crowdin-users="crowdinUsers" :github-users="githubUsers" />
 

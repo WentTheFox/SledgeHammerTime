@@ -16,7 +16,7 @@ pub use crowdin::{
 };
 pub use discord_user::{DiscordUser, DiscordUserFactory};
 pub use faq_entry::{FaqEntry, FaqEntryFactory};
-pub use github_contributor::GithubContributor;
+pub use github_contributor::{ContributorCreditOverride, ContributorCreditOverrideProposal, GithubContributor};
 pub use github_user::GithubUser;
 pub use setting::Setting;
 pub use telemetry::{PageView, TelemetryCommandExecution, TelemetryCommandOptionUse, TelemetryUsage, WebhookDelivery};

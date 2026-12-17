@@ -24,6 +24,8 @@ const props = defineProps<{
     crowdinUsers: CrowdinUserInfoProps[];
     discordUsers: DiscordUserInfoProps[];
     defaultCrowdinId?: string;
+    /** Adds a first option that overrides nothing */
+    defaultLabel?: string;
     disabled?: boolean;
     errors: Record<string, string | undefined>;
 }>();
@@ -137,6 +139,16 @@ provide(avatarUrlMapInject, providedAvatarUrlMap);
         :label="$t('profile.creditOverrides.avatarProvider')"
         :label-icon="faCircleUser"
     >
+        <HtFormRadio
+            v-if="defaultLabel"
+            :id="`avatar-provider-${translatorId}-default`"
+            :name="`avatar-provider-${translatorId}`"
+            value=""
+            :label="defaultLabel"
+            :checked="selectedProvider === null"
+            :disabled="disabled"
+            @change="selectedProvider = null"
+        />
         <HtFormRadio
             v-for="provider in AVATAR_PROVIDERS"
             :id="`avatar-provider-${translatorId}-${provider}`"

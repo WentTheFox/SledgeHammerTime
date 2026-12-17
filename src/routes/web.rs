@@ -2,9 +2,9 @@ use laravel::prelude::*;
 
 use crate::http::handlers::{
     account_links, add_bot, analytics, api, api_info, api_keys, auth, bot_info, bot_info_usage, bot_logins,
-    credit_overrides, discord, frontend, local_settings, local_user_infos, localization, not_found, picker, profile,
-    profile_crowdin_users, profile_discord_users, profile_github_users, public_files, settings, sitemap, static_pages,
-    status, translation_progress, webhook_delivery_stats, welcome,
+    contributor_credits, credit_overrides, discord, frontend, local_settings, local_user_infos, localization,
+    not_found, picker, profile, profile_crowdin_users, profile_discord_users, profile_github_users, public_files,
+    settings, sitemap, static_pages, status, translation_progress, webhook_delivery_stats, welcome,
 };
 use crate::http::middleware::{redirect_to_detected_language, require_language_in_url};
 
@@ -48,6 +48,12 @@ pub fn routes(route: &mut Router, login_enabled: bool) {
         route.get("/bot-login/{discord_user_id}/{locale}", bot_logins::show);
         route.post("/bot-login/{discord_user_id}/{locale}", bot_logins::store);
     }
+    route.put("/contributor-credits/{github_id}", contributor_credits::upsert);
+    route.delete("/contributor-credits/{github_id}", contributor_credits::destroy);
+    route.delete(
+        "/contributor-credits/{github_id}/proposal",
+        contributor_credits::cancel_proposal,
+    );
     route.post("/logout", auth::logout);
     route.get("/settings", settings::edit);
     route.put("/settings/{discord_user_id}", settings::update);

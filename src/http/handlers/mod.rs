@@ -12,6 +12,7 @@ pub mod bot_login_links;
 pub mod bot_logins;
 pub mod bot_timezones;
 pub mod command_telemetry;
+pub mod contributor_credits;
 pub mod credit_override_reviews;
 pub mod credit_overrides;
 pub mod discord;

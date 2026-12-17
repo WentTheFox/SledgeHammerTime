@@ -12,6 +12,7 @@ pub mod github;
 pub mod local_settings;
 pub mod locales;
 pub mod oauth_tokens;
+pub mod page_cache;
 pub mod php_session;
 pub mod public_api_spec;
 pub mod read_only;

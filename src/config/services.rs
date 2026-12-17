@@ -26,6 +26,9 @@ pub struct Github {
     pub client_id: Option<String>,
     #[env("GITHUB_CLIENT_SECRET")]
     pub client_secret: Option<String>,
+    /// The main developer's GitHub user ID: the person behind the "Developed by" credit
+    #[env("GITHUB_DEVELOPER_ID", default = "81610442")]
+    pub developer_id: String,
     /// People who asked not to be in the contributor credits: GitHub logins or user IDs, separated by spaces or commas
     #[env("GITHUB_CONTRIBUTORS_EXCLUDE", default = "")]
     pub contributors_exclude: String,

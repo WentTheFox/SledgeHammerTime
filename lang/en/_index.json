@@ -410,7 +410,7 @@
         },
         "publicCredits": {
           "heading": "Public credits.",
-          "text": "The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits."
+          "text": "The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators and code contributors can change or hide their credit from their profile page. Code contributors need to link their GitHub account to do so, and unlinking it does not remove them from the credits."
         },
         "avatars": {
           "heading": "Avatars.",
@@ -578,6 +578,12 @@
         "revoke": "Revoke",
         "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
       }
+    },
+    "contributorCredits": {
+      "heading": "Contributor Credits",
+      "description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+      "defaultAvatar": "Default",
+      "deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information."
     },
     "creditOverrides": {
       "heading": "Translation Credits",

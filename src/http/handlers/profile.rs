@@ -11,8 +11,10 @@ use laravel::time::Timestamp;
 
 use crate::config::services::Github;
 use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
-use crate::models::{ApiToken, DiscordUser, GithubUser, Setting, Translator, USER_TYPE, User};
-use crate::support::{crowdin, discord};
+use crate::models::{
+    ApiToken, ContributorCreditOverride, DiscordUser, GithubUser, Setting, Translator, USER_TYPE, User,
+};
+use crate::support::{crowdin, discord, github};
 
 /// Accounts are checked again when the profile is opened an hour after the last time
 fn stale(updated_at: &Timestamp) -> bool {
@@ -59,6 +61,7 @@ pub async fn edit(auth: Auth<User>) -> laravel::Result<Response> {
             discordUsers => discord_users,
             crowdinUsers => crowdin_users,
             githubUsers => github_users,
+            contributorCredits => github::credits_of(&user).await?,
             githubLinkingEnabled => laravel::config().section::<Github>().configured(),
         },
     )
@@ -138,6 +141,24 @@ pub async fn destroy(auth: Auth<User>) -> laravel::Result<Redirect> {
                 user_id: None::<laravel::str::Uuid>
             })
             .await?;
+        }
+
+        // Someone who hid their code credit stays hidden, what they chose to be shown as goes with the account
+        for mut credit in ContributorCreditOverride::query()
+            .filter(ContributorCreditOverride::created_by.eq(user.id))
+            .get()
+            .await?
+        {
+            if credit.hide {
+                update!(credit {
+                    display_name: None::<String>,
+                    avatar_url: None::<String>,
+                    url: None::<String>
+                })
+                .await?;
+            } else {
+                credit.delete().await?;
+            }
         }
 
         // Api keys belong to the account polymorphically, so no foreign key removes them

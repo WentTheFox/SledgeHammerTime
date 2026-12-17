@@ -1,7 +1,8 @@
 import { test } from '../support/pair';
 
-// What the Rust app adds for the framework's own use; everything else has to be exactly what the PHP app has
-const rustOnly = `('sessions', 'cache', 'cache_locks', 'jobs', 'rust_failed_jobs', 'job_batches', 'job_batch_jobs')`;
+// What only the Rust app has: the framework's tables and the contributor credit overrides. Everything else has to be exactly
+// what the PHP app has.
+const rustOnly = `('sessions', 'cache', 'cache_locks', 'jobs', 'rust_failed_jobs', 'job_batches', 'job_batch_jobs', 'contributor_credit_overrides', 'contributor_credit_override_proposals')`;
 
 test.describe('the two apps share a database schema', () => {
     test('columns', async ({ pair }) => {
@@ -32,7 +33,7 @@ test.describe('the two apps share a database schema', () => {
     test('migration names, so neither app has anything to run on the other\'s database', async ({ pair }) => {
         await pair.storedAlike(`
             SELECT migration FROM migrations
-            WHERE migration <> '2026_12_18_000000_create_framework_tables'
+            WHERE migration NOT IN ('2026_12_18_000000_create_framework_tables', '2026_12_18_000100_create_contributor_credit_override_tables')
             ORDER BY migration`);
     });
 });

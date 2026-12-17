@@ -60,6 +60,7 @@ impl inertia::Middleware for HandleInertiaRequests {
             app => json!({ "crowdinProjectId": site.crowdin_project_identifier, "statusPageUrl": site.status_page_url, "readOnly": read_only::is_active(), "theme": local_settings::theme(request) }),
             crowdinData => crowdin_data,
             contributors => github::contributors().await,
+            developerCredit => github::developer().await,
             translations => i18n.namespaces(locale, &["global", "actions", "botInfo"]),
         })
     }

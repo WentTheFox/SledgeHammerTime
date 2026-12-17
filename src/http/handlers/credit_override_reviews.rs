@@ -3,8 +3,31 @@ use laravel::prelude::*;
 use laravel::str::Uuid;
 use serde_json::json;
 
-use crate::models::{DiscordUser, TranslationCreditOverride, TranslationCreditOverrideProposal, User};
-use crate::support::crowdin;
+use crate::models::{
+    ContributorCreditOverride, ContributorCreditOverrideProposal, DiscordUser, TranslationCreditOverride,
+    TranslationCreditOverrideProposal, User,
+};
+use crate::support::{crowdin, page_cache};
+
+/// The bot's buttons only carry the ID, which is a translator's or a code contributor's proposal
+enum Proposal {
+    Translator(TranslationCreditOverrideProposal),
+    Contributor(ContributorCreditOverrideProposal),
+}
+
+async fn find(id: Uuid) -> laravel::Result<Option<Proposal>> {
+    if let Some(proposal) =
+        TranslationCreditOverrideProposal::first_where(TranslationCreditOverrideProposal::id.eq(id)).await?
+    {
+        return Ok(Some(Proposal::Translator(proposal)));
+    }
+
+    Ok(
+        ContributorCreditOverrideProposal::first_where(ContributorCreditOverrideProposal::id.eq(id))
+            .await?
+            .map(Proposal::Contributor),
+    )
+}
 
 #[derive(Clone, Copy, Debug, serde::Serialize, serde::Deserialize, Enum)]
 #[serde(rename_all = "lowercase")]
@@ -39,9 +62,7 @@ pub async fn store(
     let (Some(decision), Some(approver)) = (review.decision, review.approver) else {
         laravel::abort!(422);
     };
-    let Some(mut proposal) =
-        TranslationCreditOverrideProposal::first_where(TranslationCreditOverrideProposal::id.eq(proposal_id)).await?
-    else {
+    let Some(proposal) = find(proposal_id).await? else {
         laravel::abort!(404);
     };
 
@@ -58,13 +79,24 @@ pub async fn store(
         ));
     };
 
-    match decision {
-        Decision::Approve => {
+    let (rejected_by, rejected_at) = (reviewer.id, laravel::now());
+    match (decision, proposal) {
+        (Decision::Approve, Proposal::Translator(proposal)) => {
             approve(proposal, &reviewer).await?;
             crowdin::invalidate_cache().await?;
         }
-        Decision::Reject => {
-            let (rejected_by, rejected_at) = (reviewer.id, laravel::now());
+        (Decision::Approve, Proposal::Contributor(proposal)) => {
+            approve_contributor(proposal, &reviewer).await?;
+            page_cache::clear().await?;
+        }
+        (Decision::Reject, Proposal::Translator(mut proposal)) => {
+            update!(proposal {
+                rejected_by,
+                rejected_at
+            })
+            .await?;
+        }
+        (Decision::Reject, Proposal::Contributor(mut proposal)) => {
             update!(proposal {
                 rejected_by,
                 rejected_at
@@ -128,6 +160,46 @@ async fn approve(proposal: TranslationCreditOverrideProposal, reviewer: &User) -
                     .await?;
                 }
             }
+        }
+    }
+
+    proposal.delete().await
+}
+
+async fn approve_contributor(proposal: ContributorCreditOverrideProposal, reviewer: &User) -> laravel::Result<()> {
+    let existing =
+        ContributorCreditOverride::first_where(ContributorCreditOverride::github_id.eq(proposal.github_id)).await?;
+    let (display_name, avatar_url, url) = (
+        proposal.display_name.clone(),
+        proposal.avatar_url.clone(),
+        proposal.url.clone(),
+    );
+    let (created_by, approved_by, approved_at) = (proposal.proposed_by, reviewer.id, laravel::now());
+
+    match existing {
+        Some(mut row) => {
+            update!(row {
+                created_by,
+                approved_by,
+                approved_at,
+                display_name,
+                avatar_url,
+                url
+            })
+            .await?;
+        }
+        None => {
+            create!(ContributorCreditOverride {
+                github_id: proposal.github_id,
+                created_by,
+                approved_by,
+                approved_at,
+                display_name,
+                avatar_url,
+                url,
+                ..
+            })
+            .await?;
         }
     }
 

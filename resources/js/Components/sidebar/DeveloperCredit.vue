@@ -8,10 +8,10 @@ const page = usePage();
 </script>
 
 <template>
-    <HtExternalLink class="developer-credit" :href="page.props.developerUrl ?? ''">
+    <HtExternalLink class="developer-credit" :href="page.props.developerCredit?.url ?? page.props.developerUrl ?? ''">
         <div class="developer-avatar">
-            <HtAvatar :src="page.props.developerAvatarUrl" />
+            <HtAvatar :src="page.props.developerCredit?.avatarUrl ?? page.props.developerAvatarUrl" />
         </div>
-        <span class="developer-name">{{ DEVELOPER_NAME }}</span>
+        <span class="developer-name">{{ page.props.developerCredit?.name || DEVELOPER_NAME }}</span>
     </HtExternalLink>
 </template>
