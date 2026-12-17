@@ -242,6 +242,8 @@ test('every user-facing route is covered', () => {
         '/auth/{provider}/redirect': 'Rust only: the framework spelling of /oauth/redirect/{provider}',
         '/auth/{provider}/callback': 'Rust only: the framework spelling of /oauth/callback/{provider}',
         '/oauth/callback-auth/{provider}': 'needs a completed Discord consent',
+        '/profile/account-links/{provider}': 'starts a consent at the provider',
+        '/profile/github-users/{github_user_id}': 'needs an account linked through a completed GitHub consent',
         '/welcome': 'Rust only',
         '/localization': 'Rust only',
     };

@@ -3,7 +3,7 @@
   "languages": {
     "ar": {
       "name": "Arabic",
-      "nativeName": "اللغة العربية",
+      "nativeName": "العربية",
       "countryCode": "AE",
       "emoji": "🇸🇦",
       "rtl": true,
@@ -22,7 +22,7 @@
     },
     "zh-CN": {
       "name": "Chinese Simplified",
-      "nativeName": "中文",
+      "nativeName": "中文 (中国)",
       "countryCode": "CN",
       "emoji": "🇨🇳",
       "crowdinLocale": "zh-CN",
@@ -33,7 +33,7 @@
     },
     "zh-TW": {
       "name": "Chinese Traditional",
-      "nativeName": "繁體中文",
+      "nativeName": "中文 (台湾)",
       "countryCode": "TW",
       "emoji": "🇹🇼",
       "laravelLocale": "zh_TW",
@@ -99,13 +99,13 @@
     },
     "hi": {
       "name": "Hindi",
-      "nativeName": "हिंदी",
+      "nativeName": "हिन्दी",
       "countryCode": "IN",
       "emoji": "🇮🇳"
     },
     "he": {
       "name": "Hebrew",
-      "nativeName": "עִברִית",
+      "nativeName": "עברית",
       "countryCode": "IL",
       "emoji": "🇮🇱",
       "rtl": true,
@@ -126,7 +126,7 @@
     },
     "id": {
       "name": "Indonesian",
-      "nativeName": "Bahasa Indonesia",
+      "nativeName": "Indonesia",
       "countryCode": "ID",
       "emoji": "🇮🇩"
     },
@@ -158,19 +158,19 @@
     },
     "lv": {
       "name": "Latvian",
-      "nativeName": "Latviski",
+      "nativeName": "Latviešu",
       "countryCode": "LV",
       "emoji": "🇱🇻"
     },
     "lt": {
       "name": "Lithuanian",
-      "nativeName": "Lietuviškai",
+      "nativeName": "Lietuvių",
       "countryCode": "LT",
       "emoji": "🇱🇹"
     },
     "ms": {
       "name": "Malay",
-      "nativeName": "Bahasa Melayu",
+      "nativeName": "Melayu",
       "countryCode": "MY",
       "emoji": "🇲🇾",
       "firstDayOfWeek": 0,
@@ -210,7 +210,7 @@
     },
     "pt-BR": {
       "name": "Portuguese, Brazilian",
-      "nativeName": "Português do Brasil",
+      "nativeName": "Português (Brasil)",
       "countryCode": "BR",
       "emoji": "🇧🇷",
       "calendarWeekdayFormat": "ddd"
@@ -296,7 +296,7 @@
     },
     "nb": {
       "name": "Norwegian",
-      "nativeName": "Norsk",
+      "nativeName": "Norsk Bokmål",
       "countryCode": "NO",
       "emoji": "🇳🇴"
     },

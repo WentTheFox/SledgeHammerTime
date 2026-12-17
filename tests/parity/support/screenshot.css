@@ -20,3 +20,13 @@
     animation: none !important;
     transition: none !important;
 }
+
+/* Not on hammertime.cyou yet: KNOWN_DIFFERENCES.md, "Waiting for a deploy of `main`" */
+[data-testid='contributor-credits'],
+[data-testid='github-account-linking'] {
+    display: none !important;
+}
+
+section:has(+ [data-testid='github-account-linking']) {
+    margin-bottom: 0 !important;
+}
