@@ -20,6 +20,9 @@ const noTranslationsNeededLanguages = new Set(['en', 'en-GB', 'hu']);
 
 const page = usePage();
 const { tag } = useTranslation();
+// The list is not server-rendered: hydrating stale HTML against a newer set of languages
+// updates the labels but not the flag classes
+const listMounted = ref(false);
 const currentLanguage = inject(currentLanguageInject);
 const search = ref('');
 
@@ -63,6 +66,7 @@ const contributeUrl = computed(() => {
 });
 
 onMounted(() => {
+    listMounted.value = true;
     search.value = window.location.search;
     return router.on('success', () => {
         search.value = window.location.search;
@@ -109,7 +113,7 @@ onMounted(() => {
                         </HtButton>
                     </template>
                     <template #content>
-                        <nav class="nav">
+                        <nav v-if="listMounted" class="nav">
                             <a
                                 v-for="[language, config] in sortedLanguages"
                                 :key="language"
