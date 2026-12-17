@@ -223,6 +223,12 @@
     "title": "Design Language"
   },
   "global": {
+    "botLogin": {
+      "heading": "Log in to HammerTime",
+      "account": "You are about to log in as:",
+      "warning": "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+      "continue": "Nastaviti"
+    },
     "seoDescription": "Generirajte indikatore vremenske oznake za Discord chat poruke",
     "changeLanguage": "Promjeni jezik",
     "notFound": {
@@ -365,7 +371,8 @@
         "openSourceSoftware": "Softver otvorenog koda",
         "viewSourceCode": "Pogledaj izvorni kod",
         "notAffiliated": "Ovaj projekt nije povezan s Discordom.",
-        "status": "Service status"
+        "status": "Service status",
+        "contributionsBy": "With the help of <t1></t1>"
       },
       "themeButton": {
         "dark": "Dark Theme",
@@ -490,11 +497,14 @@
       "unlink": {
         "button": "Unlink",
         "discord": {
-          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and linking it again later will require authorizing it again.",
+          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site's access to the account is revoked, so linking it again later will require authorizing it again.",
           "onlyAccount": "This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead."
         },
         "crowdin": {
           "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again."
+        },
+        "github": {
+          "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date."
         }
       },
       "linkAdditional": {
@@ -512,8 +522,13 @@
           "heading": "The account was not linked",
           "expired": "This authorization was not started from this browser, or it was already used. Use the buttons below to try again.",
           "linkedElsewhere": "This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here."
+        },
+        "github": {
+          "description": "If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.",
+          "authorize": "Authorize GitHub account"
         }
-      }
+      },
+      "github": "GitHub Accounts"
     },
     "apiKeys": {
       "heading": "API Keys",
