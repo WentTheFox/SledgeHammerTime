@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Http\Controllers\AuthController;
+use App\Models\GithubContributor;
 use App\Models\GithubUser;
 use App\Models\User;
 use App\Services\Github\GithubContributorsService;
@@ -29,6 +30,7 @@ class GithubAccountLinkingTest extends TestCase {
     config(['inertia.ssr.enabled' => false]);
     Http::preventStrayRequests();
     GithubUser::query()->delete();
+    GithubContributor::query()->delete();
   }
 
   protected function tearDown():void {
@@ -126,7 +128,10 @@ class GithubAccountLinkingTest extends TestCase {
   public function test_the_refresh_picks_up_a_new_name():void {
     $user = $this->createUser();
     GithubUser::create(['id' => self::ID, 'login' => 'thatkev', 'user_id' => $user->id]);
-    Http::fake(['api.github.com/user/'.self::ID => Http::response(['login' => 'kev-again', 'name' => 'Kev'])]);
+    Http::fake([
+      'api.github.com/user/'.self::ID => Http::response(['login' => 'kev-again', 'name' => 'Kev']),
+      'api.github.com/repos/*' => Http::response([]),
+    ]);
 
     $this->artisan('github:refresh-users')->assertSuccessful();
 

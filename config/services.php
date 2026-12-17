@@ -66,6 +66,8 @@ return [
     'client_secret' => env('GITHUB_CLIENT_SECRET'),
     // Changed in controllers, but required in config
     'redirect' => 'https://example.com',
+    // People who asked not to be in the contributor credits: GitHub logins or user IDs, separated by spaces or commas
+    'contributors_exclude' => env('GITHUB_CONTRIBUTORS_EXCLUDE', ''),
   ],
 
   'top-gg' => [
