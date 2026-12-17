@@ -127,12 +127,7 @@ const deleteOverride = () => {
             </HtBadge>
         </template>
 
-        <HtAlert
-            v-if="credit.override !== null"
-            type="info"
-            class="credit-override-approved-values"
-            :closable="false"
-        >
+        <HtAlert v-if="credit.override !== null" type="info" class="credit-override-approved-values" :closable="false">
             <template #title>
                 {{ $t('profile.creditOverrides.currentlyApproved') }}
             </template>
