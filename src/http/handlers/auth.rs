@@ -113,11 +113,12 @@ pub async fn callback_authenticated(
     }
 }
 
-pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Redirect> {
+/// A full page load: an Inertia visit that lands on the same page keeps its components, and with them the user they show.
+pub async fn logout(auth: Auth<User>, inertia: Inertia) -> laravel::Result<Response> {
     auth.logout().await?;
     inertia.clear_history();
 
-    Ok(Redirect::to("/"))
+    Ok(inertia.location("/").into_response())
 }
 
 async fn link_discord(profile: &social::User, user: &User) -> laravel::Result<Redirect> {

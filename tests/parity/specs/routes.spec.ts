@@ -93,18 +93,23 @@ test.describe('sign in and out', () => {
         await pair.checkpoint('menu-open');
     });
 
-    test('logging out from the user menu', async ({ pair }) => {
-        await pair.loginAs('plain');
-        await pair.visit('/en/profile');
-        await pair.both((page) => page.locator('.user-menu button').first().click());
-        await pair.both(async (page) => {
-            const loggedOut = page.waitForRequest((request) => new URL(request.url()).pathname.endsWith('/logout') && request.method() === 'POST');
-            await page.getByText('Log Out', { exact: true }).dispatchEvent('click');
-            await (await loggedOut).response();
+    for (const from of ['/en', '/en/profile']) {
+        test(`logging out from the user menu on ${from}`, async ({ pair }) => {
+            await pair.loginAs('plain');
+            await pair.visit(from);
+            await pair.both((page) => expect(page.locator('.user-menu')).toContainText(people.plain.name));
+            await pair.both((page) => page.locator('.user-menu button').first().click());
+            await pair.both(async (page) => {
+                const loggedOut = page.waitForRequest((request) => new URL(request.url()).pathname.endsWith('/logout') && request.method() === 'POST');
+                await page.getByText('Log Out', { exact: true }).dispatchEvent('click');
+                await (await loggedOut).response();
+            });
+            // Before any reload: the menu that is already on screen has to notice
+            await pair.both((page) => expect(page.locator('.user-menu')).not.toContainText(people.plain.name));
+            await pair.visit('/en');
+            await pair.both((page) => expect(page.locator('.user-menu')).not.toContainText(people.plain.name));
         });
-        await pair.visit('/en');
-        await pair.both((page) => expect(page.locator('.user-menu')).not.toContainText(people.plain.name));
-    });
+    }
 });
 
 test.describe('unlinking accounts', () => {

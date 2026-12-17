@@ -62,6 +62,20 @@ async fn logging_out_ends_the_session(app: Application) {
 }
 
 #[laravel::test]
+async fn logging_out_from_an_inertia_page_loads_the_home_page_anew(app: Application) {
+    let _social = discord_login();
+    let login = app.get("/oauth/callback/discord").await;
+
+    let logout = app
+        .post("/logout")
+        .header("x-inertia", "true")
+        .with_cookies_from(&login)
+        .await;
+
+    logout.assert_status(409).assert_header("x-inertia-location", "/");
+}
+
+#[laravel::test]
 async fn the_frameworks_default_callback_path_logs_in_too(app: Application) {
     let _social = discord_login();
 
