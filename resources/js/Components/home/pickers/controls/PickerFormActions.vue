@@ -18,7 +18,7 @@ const emit = defineEmits<{
       {{ $t('actions.save_and_close') }}
     </HtButton>
     <HtButton
-      :justify-center="true"
+      justify="center"
       data-testid="picker-form-close-button"
       @click="emit('close')"
     >
