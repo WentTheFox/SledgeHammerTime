@@ -18,6 +18,18 @@ return [
       'heading' => 'การเก็บรวบรวมและการใช้งานข้อมูล',
       'pii' => 'ขณะใช้งานโปรเจ็กต์นี้ เรา จะไม่ร้องขอหรือสนับสนุน ให้คุณให้ข้อมูลส่วนบุคคลที่สามารถระบุตัวตนของคุณได้ (“ข้อมูลส่วนบุคคล” หรือ “PII”) PII ข้อมูลส่วนบุคคลอาจรวมถึง: ชื่อของคุณ, วันเกิด, หมายเลขประจำตัวประชาชน, ตำแหน่งที่อยู่, หรือหมายเลขโทรศัพท์',
       'auth' => 'การลงชื่อเข้าใช้ดำเนินการผ่าน Discord’s OAuth 2 API (“API”) ซึ่งมีการรักษาความปลอดภัยด้วย HTTPS เช่นกัน ในระหว่างกระบวนการยืนยันตัวตนผ่าน OAuth เว็บไซต์ของเรา จะไม่ได้รับชื่อผู้ใช้หรือรหัสผ่าน แต่จะได้รับเพียงโทเค็นที่ใช้สำหรับตรวจสอบตัวตนของผู้ใช้ผ่าน API นี้เท่านั้น เพื่อประสิทธิภาพในการทำงาน เราจะจัดเก็บข้อมูลพื้นฐานบางส่วนที่ได้จาก API ไว้ในระบบชั่วคราว เช่น (รหัสผู้ใช้,ชื่อผู้ใช้ปัจจุบัน,ชื่อที่แสดง และ ลิงก์รูปโปรไฟล์)',
+      'linkedAccounts' => [
+        'heading' => 'Linked accounts.',
+        'text' => 'You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information.',
+      ],
+      'publicCredits' => [
+        'heading' => 'Public credits.',
+        'text' => 'The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits.',
+      ],
+      'avatars' => [
+        'heading' => 'Avatars.',
+        'text' => 'Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies.',
+      ],
       'removal' => 'ข้อมูลเหล่านี้จะ ไม่ถูกลบออกจากฐานข้อมูลของเราโดยอัตโนมัติ หากคุณปิดใช้งานบัญชี Discord ของคุณ
 ดังนั้น หากคุณต้องการให้เราลบข้อมูลของคุณ โปรดติดต่อเราโดยตรง เพื่อดำเนินการลบข้อมูลดังกล่าว',
     ],

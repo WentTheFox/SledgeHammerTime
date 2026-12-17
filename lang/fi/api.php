@@ -28,8 +28,8 @@ return [
     ],
     'scopes' => [
       'timestamps:create' => 'Aikaleimojen luominen aikaleima-päätepisteillä ja MCP-työkaluilla, Discord-tilinä jona avain toimii.',
-      'settings:read' => 'Lukee käyttäjän apin asetuksia.',
-      'settings:write' => 'Vaihtaa käyttäjän apin asetuksia, vain kentät jotka lähetettiin.',
+      'settings:read' => 'Lukee tilin apin asetuksia.',
+      'settings:write' => 'Vaihtaa tilin apin asetuksia, vain kentät jotka lähetettiin.',
     ],
   ],
   'reference' => [

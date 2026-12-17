@@ -14,6 +14,18 @@ return [
       'heading' => 'Raccolta e uso delle informazioni',
       'pii' => 'Durante l\'utilizzo del Progetto, non le chiediamo né la incoraggiamo a fornirci alcuna informazione di identificazione personale ("PII", "Informazioni personali") che possa essere utilizzata per identificarla come individuo. Le PII possono includere, a titolo esemplificativo ma non esaustivo: il suo nome, la data di nascita, i numeri di identificazione nazionale, l\'ubicazione, il numero di telefono.',
       'auth' => 'L\'accesso viene fornito utilizzando l\'API OAuth 2 di Discord ("API"), che è anche protetta tramite HTTPS. Durante il processo di autenticazione OAuth, il nostro Sito non riceve il nome utente o la password, ma solo un token che può essere utilizzato per verificare l\'identità dell\'utente utilizzando questa API. Per motivi di performance, memorizziamo le informazioni di base fornite dall\'API (ID utente, nome utente corrente, nome visualizzato, link avatar) a livello locale.',
+      'linkedAccounts' => [
+        'heading' => 'Linked accounts.',
+        'text' => 'You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information.',
+      ],
+      'publicCredits' => [
+        'heading' => 'Public credits.',
+        'text' => 'The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits.',
+      ],
+      'avatars' => [
+        'heading' => 'Avatars.',
+        'text' => 'Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies.',
+      ],
       'removal' => 'Queste informazioni non vengono rimosse automaticamente dal nostro database se disattivi il tuo account Discord, quindi assicurati di contattarci se desideri che i tuoi dati vengano rimossi.',
     ],
     'logData' => [
