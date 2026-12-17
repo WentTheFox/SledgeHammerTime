@@ -103,6 +103,7 @@ English and Hungarian translations have been included, so no translators will be
   - [SixieP](https://crowdin.com/profile/SixieP)
   - [TheSatanicFlame](https://crowdin.com/profile/TheSatanicFlame)
   - [Thomanski](https://crowdin.com/profile/Thomanski)
+- 🇬🇧 English, United Kingdom: [Adam](https://crowdin.com/profile/Aeh0)
 - Esperanto
   - [Rémi Simonnin](https://crowdin.com/profile/remsoff)
   - [Stela Verd](https://crowdin.com/profile/Verdstela)
