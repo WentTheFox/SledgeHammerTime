@@ -13,7 +13,7 @@ const SESSION_KEY: &str = "account_link";
 #[derive(Serialize, Deserialize)]
 struct Intent {
     provider: String,
-    user_id: i64,
+    user_id: laravel::str::Uuid,
 }
 
 /// Starts linking another account. It is a POST, so that only the site's own pages can send it.

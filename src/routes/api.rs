@@ -2,7 +2,7 @@ use laravel::auth::Authenticate;
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
-use crate::http::guards::BotTokens;
+use crate::http::guards::{ApiTokens, BotTokens};
 use crate::http::handlers::{
     api, bot_commands, bot_login_links, bot_timezones, command_telemetry, credit_override_reviews,
     discord_user_settings, faq_entries, webhook_deliveries,
@@ -13,9 +13,12 @@ pub fn routes(route: &mut Router) {
         route.get("/version", api::version);
         route.get("/ntp", api::ntp);
 
-        route.middleware(Authenticate::via::<BotTokens>()).group(|route| {
+        route.middleware(Authenticate::via::<ApiTokens>()).group(|route| {
             route.get("/user", api::user);
             route.get("/crowdin-translator-credits", api::crowdin_translator_credits);
+        });
+
+        route.middleware(Authenticate::via::<BotTokens>()).group(|route| {
             route.put("/bot-commands", bot_commands::update);
             route.put("/bot-timezones", bot_timezones::update);
             route.post("/import-crowdin-translators", api::import_crowdin_translators);

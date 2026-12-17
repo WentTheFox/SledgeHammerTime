@@ -167,7 +167,7 @@ async fn a_rotated_key_replaces_the_old_one(app: Application) {
     let keys = ApiToken::query().get().await.unwrap();
     assert_eq!(keys.len(), 1);
     assert_ne!(keys[0].id, old.id);
-    assert_ne!(keys[0].token_hash, old.token_hash);
+    assert_ne!(keys[0].token, old.token);
     assert_eq!(keys[0].name, "CI");
     assert!(keys[0].expires_at.is_some());
     app.post("/api-keys/999999/rotate")

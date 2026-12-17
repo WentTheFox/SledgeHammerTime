@@ -1,5 +1,4 @@
 use laravel::auth::Auth;
-use laravel::auth::social::Token;
 use laravel::db;
 use laravel::inertia::{self, props};
 use laravel::model::update;
@@ -12,7 +11,7 @@ use laravel::time::Timestamp;
 
 use crate::config::services::Github;
 use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
-use crate::models::{DiscordUser, GithubUser, Setting, Translator, User};
+use crate::models::{ApiToken, DiscordUser, GithubUser, Setting, Translator, USER_TYPE, User};
 use crate::support::{crowdin, discord};
 
 /// Accounts are checked again when the profile is opened an hour after the last time
@@ -116,10 +115,7 @@ pub async fn destroy(auth: Auth<User>) -> laravel::Result<Redirect> {
 
     let discord_users = user.discord_users().get().await?;
     for discord_user in &discord_users {
-        discord::revoke_legacy_tokens(discord_user.id).await;
-        if let Some(token) = &discord_user.oauth_token {
-            discord::revoke_token(token).await;
-        }
+        discord::revoke_stored_tokens(discord_user.id).await;
     }
 
     // Translation credits are public and not tied to the website account, so a Crowdin account that has any is only unlinked
@@ -129,7 +125,7 @@ pub async fn destroy(auth: Auth<User>) -> laravel::Result<Redirect> {
             .await?
             .is_some()
         {
-            crowdin::clear_legacy_tokens(account.id).await;
+            crowdin::clear_stored_tokens(account.id).await;
             credited.push(account);
         }
     }
@@ -139,13 +135,18 @@ pub async fn destroy(auth: Auth<User>) -> laravel::Result<Redirect> {
     db::transaction(async |_| {
         for mut account in credited {
             update!(account {
-                user_id: None::<i64>,
-                oauth_token: None::<Token>
+                user_id: None::<laravel::str::Uuid>
             })
             .await?;
         }
 
-        // Api keys go with the account through their foreign key. The Discord accounts stay without an owner, the bot keeps using
+        // Api keys belong to the account polymorphically, so no foreign key removes them
+        ApiToken::query()
+            .filter(ApiToken::tokenable_type.eq(USER_TYPE) & ApiToken::tokenable_id.eq(user.id))
+            .delete()
+            .await?;
+
+        // The Discord accounts stay without an owner, the bot keeps using
         // them, but their settings and tokens do not outlive the account they were made for.
         for mut discord_user in discord_users {
             Setting::query()
@@ -153,8 +154,7 @@ pub async fn destroy(auth: Auth<User>) -> laravel::Result<Redirect> {
                 .delete()
                 .await?;
             update!(discord_user {
-                user_id: None::<i64>,
-                oauth_token: None::<Token>
+                user_id: None::<laravel::str::Uuid>
             })
             .await?;
         }

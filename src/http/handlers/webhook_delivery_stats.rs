@@ -48,9 +48,10 @@ async fn collect() -> laravel::Result<Value> {
         let bucket = buckets.entry(slot).or_default();
         bucket.requests += i64::from(delivery.request_count);
         bucket.errors += i64::from(delivery.error_count);
-        bucket.weighted_average += delivery.avg_duration_ms * f64::from(delivery.request_count);
-        bucket.averages.push(delivery.avg_duration_ms);
-        bucket.p95s.push(delivery.p95_duration_ms);
+        let average = delivery.avg_duration_ms.to_f64().unwrap_or_default();
+        bucket.weighted_average += average * f64::from(delivery.request_count);
+        bucket.averages.push(average);
+        bucket.p95s.push(delivery.p95_duration_ms.to_f64().unwrap_or_default());
     }
 
     let last_slot = now.div_euclid(BUCKET_SECONDS) * BUCKET_SECONDS;

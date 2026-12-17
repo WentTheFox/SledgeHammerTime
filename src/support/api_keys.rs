@@ -4,7 +4,7 @@ use laravel::str;
 use laravel::time::Timestamp;
 use serde_json::{Value, json};
 
-use crate::models::{ApiToken, DiscordUser, User};
+use crate::models::{ApiToken, DiscordUser, USER_TYPE, User};
 
 pub const SCOPES: [&str; 3] = ["timestamps:create", "settings:read", "settings:write"];
 pub const EXPIRY_DAYS: [i32; 3] = [30, 90, 365];
@@ -37,10 +37,11 @@ pub async fn create_key(
 ) -> laravel::Result<NewKey> {
     let secret = format!("{SECRET_PREFIX}{}", str::random(40));
     let token = create!(ApiToken {
-        user_id: user.id,
+        tokenable_type: USER_TYPE,
+        tokenable_id: user.id,
         name: name,
-        token_hash: ApiToken::hash(&secret),
-        abilities: json!(scopes),
+        token: ApiToken::hash(&secret),
+        abilities: Some(ApiToken::encode_abilities(scopes)),
         discord_user_id: Some(discord_user_id),
         expires_at: expires_at,
     })
@@ -55,7 +56,11 @@ pub async fn create_key(
 /// The keys a person created, newest first
 pub async fn list(user: &User) -> laravel::Result<Vec<ApiToken>> {
     ApiToken::query()
-        .filter(ApiToken::user_id.eq(user.id) & ApiToken::discord_user_id.is_not_null())
+        .filter(
+            ApiToken::tokenable_type.eq(USER_TYPE)
+                & ApiToken::tokenable_id.eq(user.id)
+                & ApiToken::discord_user_id.is_not_null(),
+        )
         .order_by(ApiToken::created_at.desc())
         .get()
         .await
@@ -63,7 +68,10 @@ pub async fn list(user: &User) -> laravel::Result<Vec<ApiToken>> {
 
 pub async fn find(user: &User, token_id: i64) -> laravel::Result<Option<ApiToken>> {
     ApiToken::first_where(
-        ApiToken::id.eq(token_id) & ApiToken::user_id.eq(user.id) & ApiToken::discord_user_id.is_not_null(),
+        ApiToken::id.eq(token_id)
+            & ApiToken::tokenable_type.eq(USER_TYPE)
+            & ApiToken::tokenable_id.eq(user.id)
+            & ApiToken::discord_user_id.is_not_null(),
     )
     .await
 }
@@ -86,13 +94,9 @@ pub async fn rotate(user: &User, token_id: i64) -> laravel::Result<Option<NewKey
     }
 
     let scopes: Vec<String> = old
-        .abilities
-        .as_array()
+        .ability_names()
         .into_iter()
-        .flatten()
-        .filter_map(|scope| scope.as_str())
-        .filter(|scope| SCOPES.contains(scope))
-        .map(str::to_owned)
+        .filter(|scope| SCOPES.contains(&scope.as_str()))
         .collect();
     let expires_at = old.expires_at.map(|expires_at| {
         laravel::now().timestamp() + (expires_at.as_second() - old.created_at.as_second()).max(0).seconds()
@@ -119,18 +123,17 @@ pub async fn validate(plain_text: &str) -> laravel::Result<Option<Value>> {
     let Some((id, secret)) = ApiToken::parse(plain_text) else {
         return Ok(None);
     };
-    let Some(mut token) =
-        ApiToken::first_where(ApiToken::id.eq(id) & ApiToken::token_hash.eq(ApiToken::hash(secret))).await?
+    let Some(mut token) = ApiToken::first_where(
+        ApiToken::id.eq(id) & ApiToken::token.eq(ApiToken::hash(secret)) & ApiToken::tokenable_type.eq(USER_TYPE),
+    )
+    .await?
     else {
         return Ok(None);
     };
-    if token
-        .expires_at
-        .is_some_and(|expires_at| expires_at <= laravel::now().timestamp())
-    {
+    if token.is_expired() {
         return Ok(None);
     }
-    let Some(owner) = User::first_where(User::id.eq(token.user_id)).await? else {
+    let Some(owner) = User::first_where(User::id.eq(token.tokenable_id)).await? else {
         return Ok(None);
     };
 

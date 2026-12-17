@@ -11,6 +11,7 @@ pub mod env_file;
 pub mod github;
 pub mod local_settings;
 pub mod locales;
+pub mod oauth_tokens;
 pub mod public_api_spec;
 pub mod read_only;
 pub mod social_preview;

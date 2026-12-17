@@ -1,6 +1,5 @@
-use laravel::auth::social::Token;
-use laravel::crypt::Encrypted;
 use laravel::model::{BelongsTo, model};
+use laravel::str::Uuid;
 use laravel::time::Timestamp;
 
 /// A translator's account on Crowdin
@@ -11,9 +10,14 @@ pub struct CrowdinUser {
     pub username: String,
     pub full_name: Option<String>,
     pub avatar_url: Option<String>,
-    pub user_id: Option<i64>,
+    pub user_id: Option<Uuid>,
+    /// Encrypted
     #[serde(skip)]
-    pub oauth_token: Option<Encrypted<Token>>,
+    pub access_token: Option<String>,
+    #[serde(skip)]
+    pub refresh_token: Option<String>,
+    pub scopes: Option<String>,
+    pub token_expires: Option<Timestamp>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 }
@@ -37,7 +41,8 @@ impl CrowdinUser {
 /// What one person contributed to one language of one Crowdin project
 #[model]
 pub struct Translator {
-    pub id: i64,
+    #[key]
+    pub id: Uuid,
     pub project_id: i64,
     pub crowdin_user_id: i64,
     pub language_code: String,
@@ -57,11 +62,12 @@ pub struct Translator {
 /// How much of the project one language has translated and approved, in percent
 #[model(table = "translation_progress")]
 pub struct TranslationProgress {
-    pub id: i64,
+    #[key]
+    pub id: Uuid,
     pub project_id: i64,
     pub language_code: String,
-    pub translation: i32,
-    pub approval: i32,
+    pub translation: i16,
+    pub approval: i16,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 }
@@ -69,11 +75,12 @@ pub struct TranslationProgress {
 /// What a translator wants shown in the credits of one language instead of their Crowdin profile
 #[model(table = "translation_credit_overrides")]
 pub struct TranslationCreditOverride {
-    pub id: i64,
+    #[key]
+    pub id: Uuid,
     pub crowdin_user_id: i64,
     pub language_code: String,
-    pub created_by: i64,
-    pub approved_by: Option<i64>,
+    pub created_by: Uuid,
+    pub approved_by: Option<Uuid>,
     pub approved_at: Option<Timestamp>,
     pub display_name: Option<String>,
     pub avatar_url: Option<String>,
@@ -98,11 +105,11 @@ impl TranslationCreditOverride {
 #[model(table = "translation_credit_override_proposals")]
 pub struct TranslationCreditOverrideProposal {
     #[key]
-    pub id: laravel::str::Uuid,
+    pub id: Uuid,
     pub crowdin_user_id: i64,
     pub language_code: String,
-    pub proposed_by: i64,
-    pub rejected_by: Option<i64>,
+    pub proposed_by: Uuid,
+    pub rejected_by: Option<Uuid>,
     pub rejected_at: Option<Timestamp>,
     pub display_name: Option<String>,
     pub avatar_url: Option<String>,

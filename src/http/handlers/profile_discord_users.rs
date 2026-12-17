@@ -1,7 +1,7 @@
 use laravel::auth::Auth;
-use laravel::auth::social::Token;
 use laravel::model::update;
 use laravel::prelude::*;
+use laravel::str::Uuid;
 
 use crate::models::{DiscordUser, User};
 use crate::support::discord;
@@ -25,15 +25,8 @@ pub async fn destroy(auth: Auth<User>, Params(discord_user_id): Params<i64>) -> 
         laravel::abort!(403);
     }
 
-    discord::revoke_legacy_tokens(discord_user.id).await;
-    if let Some(token) = &discord_user.oauth_token {
-        discord::revoke_token(token).await;
-    }
-    update!(discord_user {
-        user_id: None::<i64>,
-        oauth_token: None::<Token>
-    })
-    .await?;
+    discord::revoke_stored_tokens(discord_user.id).await;
+    update!(discord_user { user_id: None::<Uuid> }).await?;
 
     Ok(Redirect::to("/profile"))
 }

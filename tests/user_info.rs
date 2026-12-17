@@ -44,7 +44,7 @@ async fn a_crowdin_account_is_refreshed_from_crowdin(app: Application) {
         username: "old",
         full_name: None::<&str>,
         avatar_url: None::<&str>,
-        user_id: None::<i64>
+        user_id: None::<laravel::str::Uuid>
     })
     .await
     .unwrap();

@@ -7,6 +7,7 @@ use laravel::prelude::*;
 use super::account_links;
 use crate::models::{CrowdinUser, DiscordUser, GithubUser, User};
 use crate::support::discord::DISCORD_LINK;
+use crate::support::oauth_tokens::StoredToken;
 
 /// Flashed to the profile page when linking an account did not happen, the value says why
 const LINK_ERROR: &str = "accountLinkError";
@@ -62,7 +63,7 @@ pub async fn callback(
     let discord_user = save_discord_user(&profile).await?;
     let user = user_for(&discord_user).await?;
 
-    auth.login(&user).remember(true).await?;
+    auth.login(&user).await?;
 
     Ok(Redirect::to("/"))
 }
@@ -190,7 +191,7 @@ fn link_failed(reason: &str) -> laravel::Result<Redirect> {
 
 /// An account that belongs to another HammerTime account stays there, moving it would take it away from that person. An owner
 /// that no longer exists (accounts were deleted without a foreign key once) does not count: there is nobody left to take it from.
-async fn linked_elsewhere(owner_id: Option<i64>, user: &User) -> laravel::Result<bool> {
+async fn linked_elsewhere(owner_id: Option<laravel::str::Uuid>, user: &User) -> laravel::Result<bool> {
     match owner_id {
         Some(owner_id) if owner_id != user.id => Ok(User::first_where(User::id.eq(owner_id)).await?.is_some()),
         _ => Ok(false),
@@ -207,6 +208,7 @@ fn account_id(profile: &social::User, provider: &str) -> laravel::Result<i64> {
 async fn save_discord_user(profile: &social::User) -> laravel::Result<DiscordUser> {
     let id = account_id(profile, "Discord")?;
     let raw = &profile.raw;
+    let tokens = StoredToken::from(&profile.token)?;
 
     DiscordUser::update_or_create(
         DiscordUser::id.eq(id),
@@ -215,7 +217,10 @@ async fn save_discord_user(profile: &social::User) -> laravel::Result<DiscordUse
             discriminator: raw["discriminator"].as_str().unwrap_or("0"),
             display_name: raw["global_name"].as_str(),
             avatar: raw["avatar"].as_str(),
-            oauth_token: profile.token.clone(),
+            access_token: tokens.access,
+            refresh_token: tokens.refresh,
+            scopes: tokens.scopes,
+            token_expires: tokens.expires,
             ..
         }),
     )
@@ -245,6 +250,7 @@ async fn save_crowdin_user(profile: &social::User, user: &User) -> laravel::Resu
     let username = profile.name.as_deref().unwrap_or_default();
     // Crowdin repeats the username as the full name when the person has not set one
     let full_name = profile.nickname.as_deref().filter(|name| *name != username);
+    let tokens = StoredToken::from(&profile.token)?;
 
     CrowdinUser::update_or_create(
         CrowdinUser::id.eq(id),
@@ -252,7 +258,10 @@ async fn save_crowdin_user(profile: &social::User, user: &User) -> laravel::Resu
             username,
             full_name,
             avatar_url: profile.avatar.as_deref(),
-            oauth_token: profile.token.clone(),
+            access_token: tokens.access,
+            refresh_token: tokens.refresh,
+            scopes: tokens.scopes,
+            token_expires: tokens.expires,
             user_id: user.id,
             ..
         }),

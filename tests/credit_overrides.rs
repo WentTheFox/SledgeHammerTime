@@ -319,7 +319,7 @@ async fn a_translator_who_deletes_their_account_stays_credited(app: Application)
         .unwrap()
         .expect("the Crowdin account is kept");
     assert_eq!(account.user_id, None);
-    assert!(account.oauth_token.is_none());
+    assert!(account.access_token.is_none() && account.refresh_token.is_none());
     assert_eq!(credits_of_german().await, 1);
 }
 

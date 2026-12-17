@@ -107,14 +107,7 @@ async fn deleting_the_account_removes_its_api_keys_and_the_settings_of_its_disco
     })
     .await
     .unwrap();
-    create!(ApiToken {
-        user_id: user.id,
-        name: "CI",
-        token_hash: ApiToken::hash("secret"),
-        abilities: json!([])
-    })
-    .await
-    .unwrap();
+    app::testing::token_for(&user, "secret", &["settings:read"]).await;
 
     app.delete("/profile")
         .with_cookies_from(&login)
@@ -269,7 +262,7 @@ async fn the_token_an_account_was_linked_with_is_kept(app: Application) {
     app.get("/oauth/callback/discord").await;
 
     let account = DiscordUser::query().first().await.unwrap().unwrap();
-    assert!(account.oauth_token.is_some());
+    assert!(laravel::crypt::decrypt_string(account.access_token.as_deref().unwrap()).is_ok());
 }
 
 #[laravel::test(app = with_discord_credentials)]
@@ -289,18 +282,19 @@ async fn unlinking_a_discord_account_revokes_its_token_with_discord(app: Applica
         .await
         .unwrap()
         .unwrap();
-    let token = linked.oauth_token.as_ref().expect("the token was kept").clone();
+    let (value, hint) = match (&linked.refresh_token, &linked.access_token) {
+        (Some(refresh), _) => (refresh.clone(), "refresh_token"),
+        (None, Some(access)) => (access.clone(), "access_token"),
+        _ => panic!("the token was kept"),
+    };
     let http = client::fake().with("discord.com/api/oauth2/token/revoke", json!({}));
+    let value = laravel::crypt::decrypt_string(&value).unwrap();
 
     app.delete("/profile/discord-users/222")
         .with_cookies_from(&login)
         .await
         .assert_redirect_to("/profile");
 
-    let (value, hint) = match &token.refresh {
-        Some(refresh) => (refresh.clone(), "refresh_token"),
-        None => (token.access.clone(), "access_token"),
-    };
     http.assert_sent(|request| {
         let sent = request.data();
         sent["token"] == value.as_str()
@@ -313,7 +307,7 @@ async fn unlinking_a_discord_account_revokes_its_token_with_discord(app: Applica
         .unwrap()
         .unwrap();
     assert_eq!(unlinked.user_id, None);
-    assert!(unlinked.oauth_token.is_none());
+    assert!(unlinked.access_token.is_none() && unlinked.refresh_token.is_none());
 }
 
 #[laravel::test(app = with_discord_credentials)]
@@ -330,7 +324,7 @@ async fn deleting_the_account_revokes_the_tokens_of_its_discord_accounts(app: Ap
     http.assert_sent(|request| request.url().contains("oauth2/token/revoke"));
     let account = DiscordUser::query().first().await.unwrap().unwrap();
     assert_eq!(account.user_id, None);
-    assert!(account.oauth_token.is_none());
+    assert!(account.access_token.is_none() && account.refresh_token.is_none());
 }
 
 #[laravel::test(app = with_discord_credentials)]
@@ -358,7 +352,7 @@ async fn a_failed_revocation_does_not_block_unlinking(app: Application) {
         .unwrap()
         .unwrap();
     assert_eq!(unlinked.user_id, None);
-    assert!(unlinked.oauth_token.is_none());
+    assert!(unlinked.access_token.is_none() && unlinked.refresh_token.is_none());
 }
 
 #[laravel::test]
@@ -397,10 +391,6 @@ async fn tokens_the_php_app_stored_are_revoked_and_cleared_too(app: Application)
     app.get("/oauth/callback-auth/discord")
         .with_cookies_from(&started)
         .await;
-    db::query!("ALTER TABLE discord_users ADD COLUMN access_token text, ADD COLUMN refresh_token text")
-        .statement()
-        .await
-        .unwrap();
     let access = laravel::crypt::encrypt_string("legacy-access").unwrap();
     let refresh = laravel::crypt::encrypt_string("legacy-refresh").unwrap();
     db::query!("UPDATE discord_users SET access_token = {access}, refresh_token = {refresh} WHERE id = 222")
@@ -441,10 +431,6 @@ async fn unlinking_a_crowdin_account_clears_the_tokens_the_php_app_stored(app: A
     })
     .await
     .unwrap();
-    db::query!("ALTER TABLE crowdin_users ADD COLUMN access_token text, ADD COLUMN refresh_token text, ADD COLUMN scopes text, ADD COLUMN token_expires timestamptz")
-        .statement()
-        .await
-        .unwrap();
     db::query!("UPDATE crowdin_users SET access_token = 'a', refresh_token = 'b', scopes = 'c' WHERE id = 777")
         .statement()
         .await

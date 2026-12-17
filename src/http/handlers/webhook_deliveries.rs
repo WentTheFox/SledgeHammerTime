@@ -1,4 +1,5 @@
 use laravel::model::create;
+use laravel::numeric::Decimal;
 use laravel::prelude::*;
 use laravel::time::Timestamp;
 use serde_json::{Value, json};
@@ -17,12 +18,12 @@ pub struct Delivery {
 
 /// The bot reports how Discord's webhook call went, which the bot info page charts
 pub async fn store(Valid(delivery): Valid<Delivery>) -> laravel::Result<Json<Value>> {
-    let duration = f64::from(delivery.duration_ms);
+    let duration = Decimal::from(delivery.duration_ms);
 
     create!(WebhookDelivery {
         occurred_at: delivery.occurred_at,
         error_count: i32::from(delivery.status_code >= 400),
-        avg_duration_ms: duration,
+        avg_duration_ms: duration.clone(),
         p95_duration_ms: duration,
         ..
     })

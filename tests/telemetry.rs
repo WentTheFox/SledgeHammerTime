@@ -1,22 +1,13 @@
-use app::models::{
-    ApiToken, BOT_ENDPOINTS, BotCommand, BotCommandOption, TelemetryCommandExecution, TelemetryUsage, User,
-};
+use app::models::{BOT_ENDPOINTS, BotCommand, BotCommandOption, TelemetryCommandExecution, TelemetryUsage};
 use laravel::model::create;
 use laravel::testing::prelude::*;
 use serde_json::json;
 
 async fn bot_token() -> String {
-    let console = User::factory().create().await.unwrap();
-    let token = create!(ApiToken {
-        user_id: console.id,
-        name: "Bot token",
-        token_hash: ApiToken::hash("secret"),
-        abilities: json!([BOT_ENDPOINTS]),
-    })
-    .await
-    .unwrap();
+    let console = app::testing::console_user().await;
+    let token = app::testing::token_for(&console, "secret", &[BOT_ENDPOINTS]).await;
 
-    format!("Bearer {}|secret", token.id)
+    format!("Bearer {token}")
 }
 
 #[laravel::test]

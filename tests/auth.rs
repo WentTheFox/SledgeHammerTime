@@ -283,7 +283,11 @@ async fn an_account_whose_owner_no_longer_exists_can_be_linked(app: Application)
         id: 222_i64,
         name: "kit",
         discriminator: "0",
-        user_id: Some(user.id + 1000)
+        user_id: Some(
+            "9e107d9d-372b-4b4c-8b33-000000000001"
+                .parse::<laravel::str::Uuid>()
+                .unwrap()
+        )
     })
     .await
     .ok();

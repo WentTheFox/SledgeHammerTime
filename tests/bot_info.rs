@@ -1,6 +1,6 @@
 use app::models::{
-    ApiToken, BOT_ENDPOINTS, BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation,
-    TelemetryUsage, User, WebhookDelivery,
+    BOT_ENDPOINTS, BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation, TelemetryUsage,
+    WebhookDelivery,
 };
 use laravel::model::create;
 use laravel::testing::prelude::*;
@@ -128,17 +128,10 @@ async fn usage_is_read_per_command_or_option(app: Application) {
 }
 
 async fn bot_token() -> String {
-    let console = User::factory().create().await.unwrap();
-    let token = create!(ApiToken {
-        user_id: console.id,
-        name: "Bot token",
-        token_hash: ApiToken::hash("secret"),
-        abilities: json!([BOT_ENDPOINTS]),
-    })
-    .await
-    .unwrap();
+    let console = app::testing::console_user().await;
+    let token = app::testing::token_for(&console, "secret", &[BOT_ENDPOINTS]).await;
 
-    format!("Bearer {}|secret", token.id)
+    format!("Bearer {token}")
 }
 
 #[laravel::test]
@@ -175,7 +168,7 @@ async fn finished_buckets_of_deliveries_are_collapsed_into_one_row(app: Applicat
     for (minutes_ago, errors, duration) in [(60, 0, 100.0), (60, 1, 300.0), (60, 0, 200.0), (0, 0, 50.0)] {
         laravel::db::query!(
             "INSERT INTO webhook_deliveries (id, occurred_at, error_count, avg_duration_ms, p95_duration_ms)
-             VALUES (gen_random_uuid(), date_bin('5 minutes', now(), timestamptz '2000-01-01') - make_interval(mins => {minutes_ago}) + interval '1 minute', {errors}, {duration}, {duration})"
+             VALUES (gen_random_uuid(), date_bin('5 minutes', now(), timestamptz '2000-01-01') - make_interval(mins => {minutes_ago}) + interval '1 minute', {errors}, {duration}::float8, {duration}::float8)"
         )
         .insert()
         .await
@@ -187,9 +180,15 @@ async fn finished_buckets_of_deliveries_are_collapsed_into_one_row(app: Applicat
     let mut rows = WebhookDelivery::query().get().await.unwrap();
     rows.sort_by_key(|row| row.request_count);
     assert_eq!(rows.len(), 2);
-    assert_eq!((rows[0].request_count, rows[0].avg_duration_ms), (1, 50.0));
+    assert_eq!(
+        (rows[0].request_count, rows[0].avg_duration_ms.to_f64()),
+        (1, Some(50.0))
+    );
     assert_eq!((rows[1].request_count, rows[1].error_count), (3, 1));
-    assert_eq!((rows[1].avg_duration_ms, rows[1].p95_duration_ms), (200.0, 290.0));
+    assert_eq!(
+        (rows[1].avg_duration_ms.to_f64(), rows[1].p95_duration_ms.to_f64()),
+        (Some(200.0), Some(290.0))
+    );
 }
 
 #[laravel::test]

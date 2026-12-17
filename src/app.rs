@@ -1,5 +1,5 @@
 use laravel::foundation::ApplicationBuilder;
-use laravel::{Application, inertia, model};
+use laravel::{Application, inertia};
 use laravel_rust_i18n::laravel::I18nServiceProvider;
 use laravel_rust_ziggy::laravel::{Ziggy, ZiggyServiceProvider};
 
@@ -8,7 +8,7 @@ use crate::http::middleware::{
     HandleInertiaRequests, add_content_security_policy, add_trace_id_header, block_writes_in_read_only_mode,
     cache_page, clean_query_strings, example_middleware, respect_trace_opt_out, track_page_views, use_request_locale,
 };
-use crate::models::User;
+use crate::models::Users;
 use crate::routes;
 use crate::support::discord::{Crowdin, DISCORD_LINK, Discord};
 use crate::support::github::Github;
@@ -57,7 +57,7 @@ pub fn configure() -> ApplicationBuilder {
             }
         })
         .with_auth(|auth, _| {
-            auth.session::<model::Users<User>>();
+            auth.session::<Users>();
         })
         .with_routing(|routing, config| {
             let login_enabled = config.section::<Site>().login_enabled;

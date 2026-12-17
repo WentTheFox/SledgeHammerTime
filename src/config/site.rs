@@ -76,6 +76,10 @@ pub struct Site {
     #[env("PUBLIC_API_URL", default = "https://api.hammertime.cyou")]
     pub public_api_url: String,
 
+    /// The user the Discord bot's tokens belong to, the same one the PHP app uses. Nothing is a bot token while it is not set.
+    #[env("APP_CONSOLE_USER_UUID")]
+    pub console_user_uuid: Option<String>,
+
     /// Shared with the API server, which is the only caller of the `/internal` endpoints
     #[env("INTERNAL_API_SECRET")]
     pub internal_api_secret: Option<String>,

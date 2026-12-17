@@ -173,7 +173,7 @@ async fn credit_overrides_are_imported_from_the_language_config(app: Application
             username: "ada",
             full_name: None::<&str>,
             avatar_url: None::<&str>,
-            user_id: None::<i64>
+            user_id: None::<laravel::str::Uuid>
         })
         .await
         .unwrap();
@@ -217,10 +217,11 @@ async fn expired_api_keys_are_pruned_after_the_retention_period(app: Application
     let user = User::factory().create().await.unwrap();
     let key = async |name: &'static str, expires_in: Option<i64>| {
         create!(ApiToken {
-            user_id: user.id,
+            tokenable_type: app::models::USER_TYPE,
+            tokenable_id: user.id,
             name: name,
-            token_hash: ApiToken::hash(name),
-            abilities: json!(["settings:read"]),
+            token: ApiToken::hash(name),
+            abilities: Some(ApiToken::encode_abilities(&["settings:read"])),
             expires_at: expires_in.map(|hours| laravel::now().timestamp() + (hours * 3600).seconds()),
         })
         .await

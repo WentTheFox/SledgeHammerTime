@@ -1,6 +1,5 @@
 use app::models::{
-    ApiToken, BOT_ENDPOINTS, CrowdinUser, DiscordUser, TranslationCreditOverride, TranslationCreditOverrideProposal,
-    User,
+    BOT_ENDPOINTS, CrowdinUser, DiscordUser, TranslationCreditOverride, TranslationCreditOverrideProposal, User,
 };
 use laravel::model::{create, update};
 use laravel::testing::prelude::*;
@@ -53,19 +52,12 @@ async fn setup(reviewer_may_review: bool) -> Setup {
     .await
     .unwrap();
 
-    let console = User::factory().create().await.unwrap();
-    let created = create!(ApiToken {
-        user_id: console.id,
-        name: "Bot token",
-        token_hash: ApiToken::hash("secret"),
-        abilities: json!([BOT_ENDPOINTS]),
-    })
-    .await
-    .unwrap();
+    let console = app::testing::console_user().await;
+    let created = app::testing::token_for(&console, "secret", &[BOT_ENDPOINTS]).await;
 
     Setup {
         proposal,
-        token: format!("{}|secret", created.id),
+        token: created,
     }
 }
 

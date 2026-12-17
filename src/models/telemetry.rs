@@ -1,4 +1,5 @@
 use laravel::model::model;
+use laravel::numeric::Decimal;
 use laravel::str::Uuid;
 use laravel::time::Timestamp;
 use laravel::time::civil::Date;
@@ -32,8 +33,8 @@ pub struct WebhookDelivery {
     pub request_count: i32,
     #[default]
     pub error_count: i32,
-    pub avg_duration_ms: f64,
-    pub p95_duration_ms: f64,
+    pub avg_duration_ms: Decimal,
+    pub p95_duration_ms: Decimal,
 }
 
 #[model(table = "telemetry_command_executions")]

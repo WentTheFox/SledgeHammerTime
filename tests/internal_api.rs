@@ -30,8 +30,8 @@ async fn user_key(app: &Application, scopes: serde_json::Value) -> String {
     let key = ApiToken::query().first().await.unwrap().unwrap();
     // The page showed the secret once, so a test sets its own
     let mut key = key;
-    let token_hash = ApiToken::hash("htk_secret");
-    laravel::model::update!(key { token_hash }).await.unwrap();
+    let token = ApiToken::hash("htk_secret");
+    laravel::model::update!(key { token }).await.unwrap();
 
     format!("{}|htk_secret", key.id)
 }
@@ -100,7 +100,11 @@ async fn expired_keys_and_keys_of_unlinked_accounts_are_refused(app: Application
         .await
         .unwrap()
         .unwrap();
-    laravel::model::update!(account { user_id: None::<i64> }).await.unwrap();
+    laravel::model::update!(account {
+        user_id: None::<laravel::str::Uuid>
+    })
+    .await
+    .unwrap();
     validate().await.assert_status(401);
 
     let mut key = ApiToken::query().first().await.unwrap().unwrap();
@@ -111,24 +115,14 @@ async fn expired_keys_and_keys_of_unlinked_accounts_are_refused(app: Application
 
 #[laravel::test(app = configured)]
 async fn only_the_console_user_has_a_service_key(app: Application) {
-    let service = |owner: i64, secret: &'static str| async move {
-        create!(ApiToken {
-            user_id: owner,
-            name: "Bot service key",
-            token_hash: ApiToken::hash(secret),
-            abilities: json!(["act-as-discord-user"]),
-        })
-        .await
-        .unwrap()
-    };
-    let console = create!(User { name: "Console" }).await.unwrap();
+    let console = app::testing::console_user().await;
     let someone = User::factory().create().await.unwrap();
-    let console_key = service(console.id, "console").await;
-    let other_key = service(someone.id, "someone").await;
+    let console_key = app::testing::token_for(&console, "console", &["act-as-discord-user"]).await;
+    let other_key = app::testing::token_for(&someone, "someone", &["act-as-discord-user"]).await;
 
     app.post("/internal/keys/validate")
         .header("authorization", SERVICE)
-        .json(json!({ "token": format!("{}|console", console_key.id) }))
+        .json(json!({ "token": console_key.clone() }))
         .await
         .assert_ok()
         .assert_json_path("kind", "service")
@@ -136,7 +130,7 @@ async fn only_the_console_user_has_a_service_key(app: Application) {
         .assert_json_path("scopes.0", "timestamps:create");
     app.post("/internal/keys/validate")
         .header("authorization", SERVICE)
-        .json(json!({ "token": format!("{}|someone", other_key.id) }))
+        .json(json!({ "token": other_key.clone() }))
         .await
         .assert_status(401);
 }

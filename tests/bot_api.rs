@@ -1,23 +1,15 @@
 use app::models::{
-    ApiToken, BOT_ENDPOINTS, BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation, DiscordUser,
-    Setting, User,
+    BOT_ENDPOINTS, BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation, DiscordUser, Setting,
 };
 use laravel::model::create;
 use laravel::testing::prelude::*;
 use serde_json::json;
 
 async fn bot_token() -> String {
-    let console = create!(User { name: "Console" }).await.unwrap();
-    let token = create!(ApiToken {
-        user_id: console.id,
-        name: "Bot token",
-        token_hash: ApiToken::hash("secret"),
-        abilities: json!([BOT_ENDPOINTS]),
-    })
-    .await
-    .unwrap();
+    let console = app::testing::console_user().await;
+    let token = app::testing::token_for(&console, "secret", &[BOT_ENDPOINTS]).await;
 
-    format!("Bearer {}|secret", token.id)
+    format!("Bearer {token}")
 }
 
 fn profile() -> serde_json::Value {
@@ -225,14 +217,14 @@ async fn the_bot_reports_its_time_zones_once(app: Application) {
 async fn the_credits_of_every_language_are_indexed_for_the_bot(app: Application) {
     use app::models::{CrowdinUser, TranslationCreditOverride, TranslationProgress, Translator};
 
-    let console = create!(User { name: "Console" }).await.unwrap();
+    let console = app::testing::console_user().await;
     for (id, username, full_name) in [(7, "ada", Some("Ada L")), (8, "REMOVED_USER", None), (9, "bob", None)] {
         create!(CrowdinUser {
             id,
             username,
             full_name,
             avatar_url: None::<&str>,
-            user_id: None::<i64>
+            user_id: None::<laravel::str::Uuid>
         })
         .await
         .unwrap();
@@ -292,4 +284,52 @@ async fn the_credits_of_every_language_are_indexed_for_the_bot(app: Application)
 #[laravel::test]
 async fn the_credits_need_the_bots_token(app: Application) {
     app.get("/api/crowdin-translator-credits").await.assert_status(401);
+}
+
+#[laravel::test]
+async fn only_the_console_users_tokens_are_bot_tokens(app: Application) {
+    let someone = app::models::User::factory().create().await.unwrap();
+    let token = app::testing::token_for(&someone, "theirs", &["*"]).await;
+
+    app.get("/api/settings/777")
+        .header("authorization", format!("Bearer {token}"))
+        .await
+        .assert_status(401);
+}
+
+#[laravel::test]
+async fn the_api_servers_service_key_is_not_a_bot_token(app: Application) {
+    let console = app::testing::console_user().await;
+    let token = app::testing::token_for(&console, "service", &["act-as-discord-user"]).await;
+
+    app.get("/api/settings/777")
+        .header("authorization", format!("Bearer {token}"))
+        .await
+        .assert_status(401);
+}
+
+#[laravel::test]
+async fn any_valid_token_can_ask_who_it_belongs_to(app: Application) {
+    let someone = app::models::User::factory().create().await.unwrap();
+    let token = app::testing::token_for(&someone, "theirs", &["settings:read"]).await;
+
+    app.get("/api/user")
+        .header("authorization", format!("Bearer {token}"))
+        .await
+        .assert_ok()
+        .assert_json_path("id", someone.id.to_string());
+}
+
+#[laravel::test]
+async fn an_expired_token_is_no_token(app: Application) {
+    let someone = app::models::User::factory().create().await.unwrap();
+    let token = app::testing::token_for(&someone, "old", &["*"]).await;
+    let mut row = app::models::ApiToken::query().first().await.unwrap().unwrap();
+    let expires_at = Some(laravel::now().timestamp() - 60.seconds());
+    laravel::model::update!(row { expires_at }).await.unwrap();
+
+    app.get("/api/user")
+        .header("authorization", format!("Bearer {token}"))
+        .await
+        .assert_status(401);
 }

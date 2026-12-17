@@ -1,6 +1,5 @@
-use laravel::auth::social::Token;
-use laravel::crypt::Encrypted;
 use laravel::model::{BelongsTo, Faker, IntoCreate, create, factory, model};
+use laravel::str::Uuid;
 use laravel::time::Timestamp;
 
 use crate::models::User;
@@ -14,10 +13,14 @@ pub struct DiscordUser {
     pub discriminator: String,
     pub display_name: Option<String>,
     pub avatar: Option<String>,
-    pub user_id: Option<i64>,
-    /// What the account was linked with, which the provider is told to forget when it is unlinked
+    pub user_id: Option<Uuid>,
+    /// What the account was linked with, encrypted, which the provider is told to forget when it is unlinked
     #[serde(skip)]
-    pub oauth_token: Option<Encrypted<Token>>,
+    pub access_token: Option<String>,
+    #[serde(skip)]
+    pub refresh_token: Option<String>,
+    pub scopes: Option<String>,
+    pub token_expires: Option<Timestamp>,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
 

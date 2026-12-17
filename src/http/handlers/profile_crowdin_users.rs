@@ -1,7 +1,7 @@
 use laravel::auth::Auth;
-use laravel::auth::social::Token;
 use laravel::model::update;
 use laravel::prelude::*;
+use laravel::str::Uuid;
 
 use crate::models::{CrowdinUser, User};
 use crate::support::crowdin;
@@ -21,12 +21,8 @@ pub async fn destroy(auth: Auth<User>, Params(crowdin_user_id): Params<i64>) -> 
         laravel::abort!(404);
     };
 
-    crowdin::clear_legacy_tokens(crowdin_user.id).await;
-    update!(crowdin_user {
-        user_id: None::<i64>,
-        oauth_token: None::<Token>
-    })
-    .await?;
+    crowdin::clear_stored_tokens(crowdin_user.id).await;
+    update!(crowdin_user { user_id: None::<Uuid> }).await?;
 
     Ok(Redirect::to("/profile"))
 }

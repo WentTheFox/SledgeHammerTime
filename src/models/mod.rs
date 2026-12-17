@@ -9,7 +9,7 @@ mod setting;
 mod telemetry;
 mod user;
 
-pub use api_token::{ApiToken, BOT_ENDPOINTS};
+pub use api_token::{ApiToken, BOT_ENDPOINTS, USER_TYPE};
 pub use bot_command::{BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation, BotTimezone};
 pub use crowdin::{
     CrowdinUser, TranslationCreditOverride, TranslationCreditOverrideProposal, TranslationProgress, Translator,
@@ -20,4 +20,4 @@ pub use github_contributor::GithubContributor;
 pub use github_user::GithubUser;
 pub use setting::Setting;
 pub use telemetry::{PageView, TelemetryCommandExecution, TelemetryCommandOptionUse, TelemetryUsage, WebhookDelivery};
-pub use user::{User, UserFactory};
+pub use user::{User, Users};

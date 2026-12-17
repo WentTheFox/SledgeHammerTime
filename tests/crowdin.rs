@@ -10,7 +10,7 @@ async fn credits_list_the_translators_of_the_language(_app: Application) {
         username: "ada",
         full_name: "Ada L",
         avatar_url: None::<&str>,
-        user_id: None::<i64>
+        user_id: None::<laravel::str::Uuid>
     })
     .await
     .unwrap();
@@ -19,7 +19,7 @@ async fn credits_list_the_translators_of_the_language(_app: Application) {
         username: "REMOVED_USER",
         full_name: None::<&str>,
         avatar_url: None::<&str>,
-        user_id: None::<i64>
+        user_id: None::<laravel::str::Uuid>
     })
     .await
     .unwrap();
@@ -63,7 +63,7 @@ async fn regions_the_url_leaves_out_map_to_crowdins_codes(_app: Application) {
         username: "bo",
         full_name: None::<&str>,
         avatar_url: None::<&str>,
-        user_id: None::<i64>
+        user_id: None::<laravel::str::Uuid>
     })
     .await
     .unwrap();

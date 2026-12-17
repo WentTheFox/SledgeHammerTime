@@ -1,4 +1,4 @@
-use laravel::auth::social::{self, Driver, Email, Profile, Token, Tokens};
+use laravel::auth::social::{self, Driver, Email, Profile, Tokens};
 use laravel::crypt;
 use laravel::db;
 use laravel::http::client;
@@ -117,15 +117,6 @@ pub async fn refresh_user_info(id: i64) -> laravel::Result<crate::models::Discor
     Ok(account)
 }
 
-/// Tells Discord to forget a token of ours, so the grant goes away on its side too and not only in our database. Best effort: a failed
-/// or impossible revocation (no client credentials configured, Discord unreachable) must not block unlinking or deleting an account.
-pub async fn revoke_token(token: &Token) {
-    match &token.refresh {
-        Some(refresh) => revoke(refresh, "refresh_token").await,
-        None => revoke(&token.access, "access_token").await,
-    }
-}
-
 async fn revoke(value: &str, hint: &str) {
     use crate::config::site::Site;
     use laravel::prelude::*;
@@ -157,10 +148,10 @@ struct LegacyTokens {
     refresh_token: Option<String>,
 }
 
-/// Databases that came from the PHP app keep the tokens it stored in `access_token` and `refresh_token` columns (encrypted with the
-/// app key), which the Rust app never writes. Revokes and clears them for one account, so accounts linked before the Rust app are
-/// forgotten by Discord too. Does nothing when there are no such columns. Call outside a transaction: a missing column is an error.
-pub async fn revoke_legacy_tokens(discord_user_id: i64) {
+/// Tells Discord to forget the tokens stored for an account, whichever of the two apps stored them, and clears them. Best effort:
+/// a failed or impossible revocation (no client credentials configured, Discord unreachable) must not block unlinking or deleting
+/// an account.
+pub async fn revoke_stored_tokens(discord_user_id: i64) {
     let Ok(rows) = db::query!("SELECT access_token, refresh_token FROM discord_users WHERE id = {discord_user_id}")
         .select_as::<LegacyTokens>()
         .await
@@ -186,7 +177,9 @@ pub async fn revoke_legacy_tokens(discord_user_id: i64) {
     }
 
     let _ =
-        db::query!("UPDATE discord_users SET access_token = NULL, refresh_token = NULL WHERE id = {discord_user_id}")
+        db::query!(
+            "UPDATE discord_users SET access_token = NULL, refresh_token = NULL, scopes = NULL, token_expires = NULL WHERE id = {discord_user_id}"
+        )
             .statement()
             .await;
 }

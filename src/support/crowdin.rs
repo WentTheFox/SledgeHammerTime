@@ -453,7 +453,7 @@ pub async fn set_credit_hidden(crowdin_user_id: i64, language_code: &str, hide: 
 
 /// Credits hidden from an account that has since been deleted get their setting back when the Crowdin account is linked again, so
 /// they can be unhidden
-pub async fn restore_hide_overrides(crowdin_user_id: i64, user_id: i64) -> laravel::Result<()> {
+pub async fn restore_hide_overrides(crowdin_user_id: i64, user_id: laravel::str::Uuid) -> laravel::Result<()> {
     let hidden = Translator::query()
         .filter(Translator::crowdin_user_id.eq(crowdin_user_id) & Translator::hide.eq(true))
         .get()
@@ -504,8 +504,8 @@ async fn persist_progress(api: &PendingRequest, project_id: i64) -> laravel::Res
             TranslationProgress::update_or_create(
                 TranslationProgress::project_id.eq(project_id) & TranslationProgress::language_code.eq(code),
                 create!(TranslationProgress {
-                    translation: data["translationProgress"].as_i64().unwrap_or_default() as i32,
-                    approval: data["approvalProgress"].as_i64().unwrap_or_default() as i32,
+                    translation: data["translationProgress"].as_i64().unwrap_or_default() as i16,
+                    approval: data["approvalProgress"].as_i64().unwrap_or_default() as i16,
                     ..
                 }),
             )
@@ -551,9 +551,8 @@ pub async fn refresh_user_info(id: i64) -> laravel::Result<CrowdinUser> {
     Ok(account)
 }
 
-/// Databases that came from the PHP app keep the tokens it stored for a Crowdin account in columns the Rust app never writes. Clears
-/// them when the account is unlinked, as the PHP app does (nothing is revoked with Crowdin). Does nothing without those columns.
-pub async fn clear_legacy_tokens(crowdin_user_id: i64) {
+/// Forgets the tokens stored for a Crowdin account that is being unlinked (nothing is revoked with Crowdin)
+pub async fn clear_stored_tokens(crowdin_user_id: i64) {
     let _ = db::query!(
         "UPDATE crowdin_users SET access_token = NULL, refresh_token = NULL, scopes = NULL, token_expires = NULL WHERE id = {crowdin_user_id}"
     )
