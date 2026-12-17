@@ -62,7 +62,7 @@ return [
     'usageGraphNoData' => 'Не знайдено останніх даних про використання',
     'usageSources' => [
       'discord-bot' => 'Discord app',
-      'api' => 'API',
+      'api' => 'АПІ',
       'mcp' => 'MCP',
     ],
     'additionalDescription' => [

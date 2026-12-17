@@ -14,7 +14,19 @@ return [
       'heading' => 'Tietojen keruu ja käyttö',
       'pii' => 'Projektia käyttäessä, emme kysy emmekä kannusta sinua antamaan meille mitään henkilötietoja joita voi käyttää sinun tunnistamiseen yksilönä. Henkilötiedot voivat sisältää, mutta eivät rajoitu sinun: syntymäpäivän, henkilötunnuksen, sijainnin, puhelinnumeron.',
       'auth' => 'Sisään kirjautumisen tarjoaa Discordin OAuth 2 API (ohjelmointirajapinta) joka on myös turvattu käyttäen HTTPS-protokollaa. OAuth todennuksen aikana, sivumme ei saa käyttäjänimeäsi eikä salasanaasi, vain tokenin henkilöllisyytesi todistamiseen tätä ohjelmointirajapintaa käyttäen. Suorituskykysyistä, tallennamme ohjelmointirajapinnan antamat perustiedot (käyttäjätunnus, nykyinen käyttäjänimi, näyttönimi, avatarin linkki) paikallisesti.',
-      'removal' => 'Näitä tietoja ei poisteta tietokannastamme automaattisesti jos deaktivoit Discord käyttäjäsi, joten ota meihin yhteyttä jos haluat tietosi poistettua.',
+      'linkedAccounts' => [
+        'heading' => 'Linked accounts.',
+        'text' => 'You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information.',
+      ],
+      'publicCredits' => [
+        'heading' => 'Public credits.',
+        'text' => 'The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits.',
+      ],
+      'avatars' => [
+        'heading' => 'Avatars.',
+        'text' => 'Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies.',
+      ],
+      'removal' => 'Näitä tietoja ei poisteta tietokannastamme automaattisesti, jos deaktivoit Discord-tilisi, joten ota meihin yhteyttä, jos haluat tietosi poistettua.',
     ],
     'logData' => [
       'heading' => 'Lokitiedot',
@@ -26,7 +38,7 @@ return [
     'performance' => [
       'heading' => 'Suorituskyvyn seuranta',
       'intro' => 'Löytääksemme virheitä ja hitaita sivuja, tallennamme suorituskykyjälkiä: lyhyitä tallenteita siitä, miten sivustolle lähetetty pyyntö käsiteltiin.',
-      'serverTraces' => 'Sivustolle lähetetyn pyynnön jälki sisältää pyydetyn sivuston osoitteen (mukaan lukien sen kyselymerkkijonon), selaimen tyypin (käyttäjäagentti), aikatiedot, kyseessä olevien tietokantakyselyjen rakenteen (joka voi sisältää tietueiden tunnisteita), sekä jos pyynnön lähetti käyttäjä joka on kirjautunut sisään (mutta ei sitä, että kuka). Kyselyparametrien arvot, jotka näyttävät tunnistetiedoilta (kuten koodit, tokenit ja avaimet), korvataan ennen tallennusta, eikä IP-osoitteita sisällytetä jälkiin.',
+      'serverTraces' => 'Sivustolle lähetetyn pyynnön jälki sisältää pyydetyn sivuston osoitteen (mukaan lukien sen kyselymerkkijonon), selaimen tyypin (käyttäjäagentti), aikatiedot, kyseessä olevien tietokantakyselyjen rakenteen (joka voi sisältää tietueiden tunnisteita), sekä jos pyynnön lähetti käyttäjä, joka on kirjautunut sisään (mutta ei sitä, että kuka). Kyselyparametrien arvot, jotka näyttävät tunnistetiedoilta (kuten koodit, tokenit ja avaimet), korvataan ennen tallennusta, eikä IP-osoitteita sisällytetä jälkiin.',
       'legalBasis' => 'Teemme tätä perustuen oikeutettuun etuumme pitää sivusto toiminnassa ja nopeana (<1>GDPR 6 artikla(1)(f)</1>).',
       'reporting' => 'Kun pyyntö epäonnistuu, sen jäljitystiedon viite (jäljitystunnus) näkyy viestissä, jotta voit mainita sen ongelmaa ilmoittaessasi.',
       'retention' => 'Jäljet säilytetään 14 päivän ajan, jonka jälkeen ne poistetaan automaattisesti. Ne tallennetaan ainoastaan omalle palvelimellemme, vain kehittäjä voi lukea niitä, eikä niitä jaeta kolmansien osapuolien kanssa. Koska yksittäisiä jälkiä ei voida poistaa ennen kuin ne vanhenevat, pyyntö niiden poistamisesta toteutetaan niiden voimassaolon päättyessä.',

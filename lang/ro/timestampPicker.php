@@ -28,21 +28,21 @@ return [
       'nextDecade' => 'Următorul deceniu',
     ],
     'validation' => [
-      'naturalLanguageParseError' => 'Could not parse natural language input'
+      'naturalLanguageParseError' => 'Nu s-a putut analiza intrarea în limbaj natural'
     ]
   ],
   'table' => [
     'syntaxColumn' => 'Sintaxa chat-ului',
     'resultColumn' => 'Exemplu de rezultat',
-    'editFormats' => 'Customize formats',
-    'resetFormats' => 'Reset to defaults',
-    'hideFormat' => 'Hide this format',
-    'showFormat' => 'Show this format',
-    'unhideInProfile' => 'Unhide in profile settings',
+    'editFormats' => 'Personalizarea formatelor',
+    'resetFormats' => 'Resetare la valori implicite',
+    'hideFormat' => 'Ascunde acest format',
+    'showFormat' => 'Arată acest format',
+    'unhideInProfile' => 'Afișează în setările profilului',
   ],
   'faq' => [
-    'title' => 'Frequently Asked Questions',
-    'description' => 'This section is English-only for now, and it\'s heavily based on content from <1>our Discord server</1>. Some links might not work as expected unless you are a member.',
+    'title' => 'Întrebări frecvente',
+    'description' => 'Deocamdată, această secțiune este disponibilă doar în limba engleză și se bazează în mare măsură pe conținutul de pe <1>serverul nostru Discord</1>. Este posibil ca unele linkuri să nu funcționeze așa cum te-ai aștepta, dacă nu ești membru.',
   ],
   'usefulLinks' => [
     'lead' => 'S-ar putea să vă fie utile și acestea:',
@@ -56,7 +56,7 @@ return [
     ],
     'oldSite' => [
       'header' => 'Vechiul site web HammerTime',
-      'p' => 'The old website of the project, still available until further notice',
+      'p' => 'Vechiul site web al proiectului, disponibil în continuare până la noi instrucțiuni',
     ],
     'textColor' => [
       'header' => 'Generatorul de text <1>colorat</1> al lui Rebane',
@@ -67,8 +67,8 @@ return [
     ],
     'competitors' => [
       'lead' => [
-        'p1' => 'Did you know that HammerTime is not the only tool for generating timestamps?',
-        'p2' => 'You may want to check out these other Discord timestamp generators to find one that works best for you:',
+        'p1' => 'Știați că HammerTime nu este singurul instrument pentru generarea de timestamp-uri?',
+        'p2' => 'Poate doriți să aruncați o privire și la aceste alte generatoare de timestamp-uri pentru Discord, pentru a găsi unul care să vi se potrivească cel mai bine:',
       ],
     ],
   ],

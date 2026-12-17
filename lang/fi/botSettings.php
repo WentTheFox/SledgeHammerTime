@@ -2,7 +2,7 @@
 
 return [
   'title' => 'Asetukset',
-  'description' => 'Alla näet tämänhetkiset asetukset HammerTime apissa jokaiselle yhdistetylle käyttäjälle.',
+  'description' => 'Alla näet tämänhetkiset asetukset HammerTime apissa jokaiselle yhdistetylle tilille.',
   'learnMore' => 'Et ole varma mikä appi on tai kiinnostunut siitä mitä se voi tehdä? Vieraile <1>Discord apin</1> linkissä oppiaksesi lisää.',
   'advancedSettings' => [
     'toggleText' => 'Edistyneet asetukset',
