@@ -45,7 +45,7 @@ fn key_for_display(key: &crate::models::ApiToken) -> Value {
         "id": key.id.to_string(),
         "name": key.name,
         "discordUserId": key.discord_user_id.map(|id| id.to_string()),
-        "scopes": key.abilities,
+        "scopes": key.ability_names(),
         "createdAt": key.created_at,
         "lastUsedAt": key.last_used_at,
         "expiresAt": key.expires_at,

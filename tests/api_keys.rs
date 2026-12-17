@@ -50,6 +50,7 @@ async fn a_key_is_created_for_a_linked_account_and_shown_once(app: Application) 
         .assert_inertia()
         .equals("authenticated", true)
         .equals("apiKeys.0.name", "CI")
+        .equals("apiKeys.0.scopes", json!(["settings:read", "timestamps:create"]))
         .equals("discordUsers.0.id", "111");
 }
 
