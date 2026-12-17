@@ -24,7 +24,7 @@ void createInertiaApp({
     // Writes rejected while a deploy has the site read-only (503 + Retry-After) are sent again once it is over
     http: withPageLanguage(withRequestFailedToast(withReadOnlyRetry(xhrHttpClient)), () => usePage().props.languageTag),
     progress: {
-        color: '#F53003',
+        color: '#5865F2',
     },
     // The date library formats with the page's locale, which has to be loaded before anything renders
     resolve: async (name, page) => {
