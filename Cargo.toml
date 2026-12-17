@@ -12,6 +12,7 @@ name = "app"
 [dependencies]
 base64 = "0.22"
 hex = "0.4.3"
+hmac = "0.13.0"
 laravel-rust = { version = "0.3", features = ["database-postgres", "redis", "sqs", "opentelemetry"] }
 laravel-rust-i18n = { version = "0.7", features = ["laravel"] }
 laravel-rust-ziggy = { version = "0.3", features = ["laravel"] }

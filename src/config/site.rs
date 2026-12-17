@@ -44,6 +44,11 @@ pub struct Site {
     #[env("TRUSTED_PROXIES", default = "")]
     pub trusted_proxies: String,
 
+    /// Hostnames the app answers to besides the one in APP_URL and its subdomains, comma-separated: the service names the bot
+    /// reaches it by inside the cluster
+    #[env("TRUSTED_HOSTS", default = "")]
+    pub trusted_hosts: String,
+
     /// Reads are served and writes get a 503 for as long as it is set, e.g. while cutting over to a new server
     #[env("APP_READ_ONLY", default = false)]
     pub read_only: bool,

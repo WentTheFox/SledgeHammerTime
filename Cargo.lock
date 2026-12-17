@@ -3911,6 +3911,7 @@ version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
  "hex",
+ "hmac",
  "inertia-laravel-rust",
  "laravel-rust",
  "laravel-rust-i18n",

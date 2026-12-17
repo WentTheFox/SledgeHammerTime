@@ -86,6 +86,24 @@ test.describe('the bot', () => {
         }
     });
 
+    // In the cluster the bot reaches the website by its service name, and the link is for a person to open. Only the Rust app
+    // is asked: the PHP app puts the service name in the link.
+    test('gets a public login link when it asks over the cluster network', async ({ pair }) => {
+        const answer = await send(pair, 'b', 'POST', `/api/login-link/${reader}/hu`, `1|${BOT_SECRET}`, { name: 'multimorgan', discriminator: '0' }, { Host: 'web.sledgehammertime.svc' });
+        expect(answer.status, JSON.stringify(answer.body)).toBe(200);
+        const { loginUrl } = answer.body as { loginUrl: string };
+        expect(new URL(loginUrl).origin).toBe('http://hammertime.localhost');
+
+        // And the signature holds at that address
+        await pair.pages.b.goto(loginUrl);
+        await expect(pair.pages.b.locator('form[method="post" i] button[type="submit"]')).toBeVisible();
+    });
+
+    test('is not answered under a hostname nobody configured', async ({ pair }) => {
+        const answer = await send(pair, 'b', 'GET', `/api/settings/${reader}`, `1|${BOT_SECRET}`, undefined, { Host: 'evil.example' });
+        expect(answer.status).toBe(400);
+    });
+
     test('registers its commands', async ({ pair }) => {
         const commands = [
             {

@@ -24,6 +24,7 @@ services:
       # No main developer, so "Developed by" shows the same link and picture as in the PHP app
       GITHUB_DEVELOPER_ID: "0"
       INTERNAL_API_SECRET: parity-internal-secret
+      TRUSTED_HOSTS: web.sledgehammertime.svc,web-internal.sledgehammertime.svc
       DB_CONNECTION: postgres
       DATABASE_URL: postgres://postgres@parity-pg:5432/${PARITY_DB}
       CACHE_STORE: database

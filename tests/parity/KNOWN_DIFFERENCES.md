@@ -25,6 +25,8 @@ Findings from the parity suite that were not simply fixed in the Rust app. Delet
 
 ## Intended
 
+- **Login links requested over another hostname** point at `APP_URL` in the Rust app. The PHP app builds them from the request's `Host`,
+  which in the cluster is a service name.
 - **The privacy policy link in telemetry answers** uses the site's own locale path (`/en/legal`). PHP puts the Discord locale in it
   (`/en-US/legal`), which both apps redirect to the former.
 - **The privacy policy on contributor credits.** Code contributors can change or hide their credit themselves in the Rust app, and

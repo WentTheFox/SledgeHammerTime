@@ -75,6 +75,18 @@ pub fn configure() -> ApplicationBuilder {
                 .try_trust_proxies(proxies.split(',').map(str::trim).filter(|proxy| !proxy.is_empty()))
                 .expect("TRUSTED_PROXIES must list IP addresses, CIDR ranges or *");
 
+            let extra_hosts = &config.section::<Site>().trusted_hosts;
+            if !extra_hosts.trim().is_empty() {
+                let app_host = config.app.url.split("://").last().unwrap_or_default();
+                let app_host = app_host.split(['/', ':']).next().unwrap_or_default();
+                let extra = extra_hosts.split(',').map(str::trim).filter(|host| !host.is_empty());
+                middleware.trust_hosts(
+                    [app_host.to_owned(), format!("*.{app_host}")]
+                        .into_iter()
+                        .chain(extra.map(str::to_owned)),
+                );
+            }
+
             middleware
                 .append(respect_trace_opt_out)
                 .append(add_trace_id_header)
