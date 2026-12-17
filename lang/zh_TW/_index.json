@@ -404,6 +404,18 @@
         "heading": "資訊的蒐集與使用",
         "pii": "在使用本專案時，我們不會要求或鼓勵您向我們提供任何可用於識別您個人身分的個人可識別資訊（「PII」、「個人資訊」）。PII 可能包括但不限於：您的姓名、出生日期、國民身分證號碼、所在地及電話號碼。",
         "auth": "登入功能是透過 Discord 的 OAuth 2 API（以下簡稱「API」）提供，該 API 亦採用 HTTPS 進行加密傳輸。在 OAuth 驗證過程中，本網站不會接收使用者名稱或密碼，僅會取得一個可用於透過此 API 驗證使用者身分的憑證。 基於效能考量，我們會將 API 提供的基本資訊（使用者 ID、當前使用者名稱、顯示名稱、頭像連結）儲存於本地端。",
+        "linkedAccounts": {
+          "heading": "Linked accounts.",
+          "text": "You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information."
+        },
+        "publicCredits": {
+          "heading": "Public credits.",
+          "text": "The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits."
+        },
+        "avatars": {
+          "heading": "Avatars.",
+          "text": "Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies."
+        },
         "removal": "即使您停用 Discord 帳號，這些資料也不會自動從我們的資料庫中刪除，因此若您希望刪除您的資料，請務必與我們聯繫。"
       },
       "logData": {

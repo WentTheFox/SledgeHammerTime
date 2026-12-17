@@ -404,6 +404,18 @@
         "heading": "Információgyűjtés és -felhasználás",
         "pii": "A Projekt használata során nem kérjük és nem is ösztönözzük Önt arra, hogy olyan személyazonosításra alkalmas információkat (\"PII\", \"Személyes adatok\") adjon meg nekünk, amelyek alapján Önt, mint személyt, azonosítani lehetne. A személyes adatok közé tartozhatnak többek között: az Ön neve, születési dátuma, személyazonosító okmány száma, tartózkodási helye, telefonszáma.",
         "auth": "A bejelentkezés a Discord OAuth 2 API (\"API\") segítségével történik, amely szintén HTTPS használatával biztosított. Az OAuth-hitelesítési folyamat során a Webhely nem kapja meg a felhasználónevet vagy jelszót, csak egy tokent, amely az API segítségével a felhasználó személyazonosságának ellenőrzésére használható. Gyorsasági okokból az API által biztosított alapvető információkat (felhasználói azonosító, aktuális felhasználónév, megjelenített név, avatár link) helyben tároljuk.",
+        "linkedAccounts": {
+          "heading": "Összekapcsolt fiókok.",
+          "text": "Crowdin és GitHub fiókokat is összekapcsolhatsz a HammerTime fiókoddal. Crowdin fiók esetén tároljuk a felhasználói azonosítódat, a felhasználónevedet, a teljes nevedet, a profilképed linkjét, valamint a Crowdin által részünkre kiadott hozzáférési tokeneket titkosítva. GitHub fiók esetén csak a nyilvános profilodat olvassuk, és a felhasználói azonosítódat, a felhasználónevedet és a megjelenített nevedet tároljuk, amelyeket naponta frissítünk. GitHub hozzáférési tokent nem őrzünk meg, a GitHub fiók leválasztásakor pedig ezeket az adatokat töröljük."
+        },
+        "publicCredits": {
+          "heading": "Nyilvános elismerések.",
+          "text": "Az Oldal feltünteti azokat, akik fordítással vagy kóddal járultak hozzá a Projekthez, megjelenítve a nevüket, a profilképüket és a Crowdin vagy GitHub profiljukra mutató linket. A fordítók a profiloldalukon módosíthatják vagy elrejthetik, ahogyan szerepelnek. A kóddal közreműködők velünk kapcsolatba lépve kérhetik a megjelenésük módosítását vagy eltávolítását, mivel a GitHub fiók leválasztása nem távolítja el őket a listából."
+        },
+        "avatars": {
+          "heading": "Profilképek.",
+          "text": "Az Oldalon megjelenő profilképek közvetlenül az őket tároló szolgáltatásoktól töltődnek be: Discord, Crowdin, GitHub, Gravatar és Libravatar. A megjelenítésükhöz a böngésződ csatlakozik ezekhez a szolgáltatásokhoz, amelyek így megkapják az IP-címedet és a böngésződ adatait, és azokat a saját adatvédelmi szabályzatuk szerint kezelik."
+        },
         "removal": "Ezek az információk nem kerülnek automatikusan eltávolításra az adatbázisunkból amikor Ön deaktiválja a Discord fiókját, ezért mindenképpen vegye fel velünk a kapcsolatot, ha szeretné, hogy az adataidat eltávolítsuk."
       },
       "logData": {

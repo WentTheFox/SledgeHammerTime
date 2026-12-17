@@ -404,6 +404,18 @@
         "heading": "情報の収集および利用",
         "pii": "本プロジェクトの利用にあたり、当社は個人を特定できる情報（「PII」、「個人情報」）の提供を求めたり推奨したりすることはありません。PIIには、氏名、生年月日、国民識別番号、所在地、電話番号などが含まれますが、これらに限定されるものではありません。",
         "auth": "DiscordのOAuth 2 API（「API」）を使用したサインイン機能を提供しており、こちらもHTTPSで保護されています。OAuth認証プロセス中、当サイトはユーザー名やパスワードを受け取ることはなく、このAPIを使用してユーザーの身元を確認するために使用できるトークンのみが提供されます。パフォーマンス上の理由から、APIから提供される基本情報（ユーザーID、現在のユーザー名、表示名、アバターリンク）をローカルに保存します。",
+        "linkedAccounts": {
+          "heading": "Linked accounts.",
+          "text": "You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information."
+        },
+        "publicCredits": {
+          "heading": "Public credits.",
+          "text": "The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits."
+        },
+        "avatars": {
+          "heading": "Avatars.",
+          "text": "Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies."
+        },
         "removal": "Discordアカウントを無効化しても、この情報は自動的にデータベースから削除されません。データの削除をご希望の場合は、必ず当社までご連絡ください。"
       },
       "logData": {

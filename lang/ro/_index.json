@@ -23,73 +23,73 @@
     }
   },
   "analytics": {
-    "heading": "Page View Analytics",
+    "heading": "Analiza vizualizărilor paginilor",
     "description": "{count, plural, one {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.} other {This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last # days.}}",
-    "collectionMethod": "The data is collected on the server side, based on responses sent to a limited set of pages. The page views are recorded individually but aggregated daily by a background process.",
+    "collectionMethod": "Datele sunt colectate la nivelul serverului, pe baza răspunsurilor trimise către un set limitat de pagini. Vizualizările paginilor sunt înregistrate individual, dar agregate zilnic printr-un proces care rulează în fundal.",
     "lastUpdated": "The information on this page is cached for a short period to reduce server load. The data you see was last updated <t1></t1>.",
     "charts": {
-      "dailyTotal": "Daily Total Page Views",
-      "breakdown": "Page Views Breakdown",
-      "byPage": "By Pages",
-      "byLanguage": "By Language"
+      "dailyTotal": "Numărul total de vizualizări de pagini pe zi",
+      "breakdown": "Defalcarea vizualizărilor de pagină",
+      "byPage": "După pagini",
+      "byLanguage": "După limbă"
     },
     "values": {
-      "unknown": "Unknown"
+      "unknown": "Necunoscut"
     }
   },
   "api": {
-    "heading": "API Access",
-    "description": "Generate timestamps and change your app settings from your own programs. Every endpoint matches an app command, and requests follow the settings of the Discord account the key was created for.",
+    "heading": "Acces la API",
+    "description": "Generează timestamp-uri și modifică setările aplicației din propriile tale programe. Fiecare punct de acces corespunde unei comenzi a aplicației, iar solicitările respectă setările contului Discord pentru care a fost creată cheia.",
     "overview": {
-      "baseUrl": "Base URL",
-      "reference": "Interactive reference",
-      "spec": "OpenAPI specification"
+      "baseUrl": "URL de bază",
+      "reference": "Referință interactivă",
+      "spec": "Specificația OpenAPI"
     },
     "keys": {
-      "loginPrompt": "Log in to create API keys. The keys act as one of the Discord accounts linked to your profile."
+      "loginPrompt": "Autentifică-te pentru a crea chei API. Aceste chei funcționează ca unul dintre conturile Discord asociate profilului tău."
     },
     "usage": {
-      "heading": "Using the API",
-      "authentication": "Send your key as a bearer token in the Authorization header of every request.",
-      "example": "This returns the timestamp for 18:30 today in your saved time zone. The key in the examples is made up, use your own:",
-      "limits": "Requests are rate limited per key. The RateLimit headers of every response tell you where you stand, and a 429 response comes with a Retry-After header.",
-      "statistics": "Runs are counted like app commands, and the reply says which run it was, unless you turned telemetry off in your app settings."
+      "heading": "Utilizarea API-ului",
+      "authentication": "Trimiteți cheia dumneavoastră sub forma unui token la purtător în antetul „Authorization” al fiecărei solicitări.",
+      "example": "Aceasta returnează marca temporală corespunzătoare orei 18:30 de astăzi, în fusul orar pe care l-ai setat. Cheia din exemple este fictivă; folosește-o pe a ta:",
+      "limits": "Solicitările sunt limitate ca frecvență pentru fiecare cheie. Anteturile RateLimit din fiecare răspuns îți indică starea actuală, iar un răspuns 429 include un antet Retry-After.",
+      "statistics": "Execuțiile sunt numărate la fel ca comenzile aplicației, iar răspunsul precizează despre ce execuție este vorba, cu excepția cazului în care ai dezactivat telemetria din setările aplicației."
     },
     "permissions": {
-      "heading": "Permissions",
-      "description": "A key has the permissions it was created with, and the rest of this page refers to them by these codes.",
-      "me": "Every key can call <t1></t1>, whatever its permissions, to find out which ones it has.",
+      "heading": "Permisiuni",
+      "description": "O cheie dispune de permisiunile cu care a fost creată, iar restul acestei pagini se referă la acestea folosind aceste coduri.",
+      "me": "Fiecare cheie poate apela <t1></t1>, indiferent de permisiunile sale, pentru a afla care sunt acestea.",
       "columns": {
-        "permission": "Permission",
-        "allows": "Allows"
+        "permission": "Permisiune",
+        "allows": "Permite"
       },
       "scopes": {
-        "timestamps:create": "Generating timestamps with the timestamp endpoints and MCP tools, as the Discord account the key acts as.",
-        "settings:read": "Reading the app settings of that account.",
-        "settings:write": "Changing the app settings of that account, only the fields that are sent."
+        "timestamps:create": "Generarea de timestamp-uri cu ajutorul punctelor de acces pentru timestamp-uri și al instrumentelor MCP, având contul Discord ca sursă a cheii.",
+        "settings:read": "Citirea setărilor aplicației pentru contul respectiv.",
+        "settings:write": "Modificarea setărilor aplicației pentru contul respectiv afectează doar câmpurile care sunt transmise."
       }
     },
     "reference": {
-      "heading": "Endpoint reference",
-      "description": "Every endpoint with the fields it takes and the responses it gives. This is read from the OpenAPI specification of the API server, so it always matches the version that is running.",
-      "errors": "Errors",
-      "errorsDescription": "Every error response has this body. The status code tells what kind of error it is, and error.code the exact reason.",
-      "optional": "optional",
-      "unavailable": "The reference could not be loaded right now. The interactive reference has the same information.",
-      "permission": "Permission",
-      "anyKey": "Any valid key",
-      "noKey": "No key needed",
-      "requestBody": "Request body (JSON)",
-      "responses": "Responses",
+      "heading": "Referință pentru punctul final",
+      "description": "Fiecare punct final, cu câmpurile pe care le acceptă și răspunsurile pe care le oferă. Aceste informații sunt preluate din specificația OpenAPI a serverului API, astfel încât corespund întotdeauna versiunii care rulează.",
+      "errors": "Erori",
+      "errorsDescription": "Fiecare răspuns de eroare conține acest corp. Codul de stare indică tipul de eroare, iar „error.code” precizează motivul exact.",
+      "optional": "opțional",
+      "unavailable": "Referința nu a putut fi încărcată în acest moment. Referința interactivă conține aceleași informații.",
+      "permission": "Permisiune",
+      "anyKey": "Orice cheie validă",
+      "noKey": "Nu este nevoie de cheie",
+      "requestBody": "Corpul cererii (JSON)",
+      "responses": "Răspunsuri",
       "nullable": "Can be null"
     },
     "mcp": {
-      "heading": "Using the MCP server",
-      "description": "The MCP server uses the Streamable HTTP transport and the same keys. It offers one tool per command plus settings, and only the tools your key's permissions allow.",
-      "url": "Server URL",
-      "placeholderKey": "The key in the examples below is made up, it will not work. Replace it with one of your own keys.",
-      "claudeCode": "Add it to Claude Code with:",
-      "otherClients": "Other clients take a similar configuration, with the URL and an Authorization header:"
+      "heading": "Utilizarea serverului MCP",
+      "description": "Serverul MCP utilizează protocolul de transport HTTP Streamable și aceleași chei. Acesta oferă câte un instrument pentru fiecare comandă, precum și setări, și numai instrumentele permise de permisiunile cheii tale.",
+      "url": "URL-ul serverului",
+      "placeholderKey": "Cheia din exemplele de mai jos este fictivă și nu va funcționa. Înlocuiți-o cu una dintre cheile dvs.",
+      "claudeCode": "Adaugă-l în Claude Code folosind:",
+      "otherClients": "Alți clienți utilizează o configurație similară, cu adresa URL și un antet de autorizare:"
     }
   },
   "botInfo": {
@@ -102,16 +102,16 @@
     "appDiscoveryCta": "Vizualizare în App Discovery",
     "shareableLink": "De asemenea, puteți partaja linkul de mai jos cu alte persoane, care le va permite să adauge aplicația fără alte distrageri:",
     "webhookDeliveryStats": {
-      "title": "Webhook Delivery Times",
+      "title": "Timpii de livrare a webhook-urilor",
       "description": "{count, plural, one {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.} other {The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last # hours.}}",
-      "noData": "No delivery data has been recorded yet.",
-      "latencyChartTitle": "Response time",
-      "latencyAvgLabel": "Average",
-      "latencyP95Label": "95th percentile",
-      "latencyMedianLabel": "Median",
+      "noData": "Nu s-au înregistrat încă date privind livrarea.",
+      "latencyChartTitle": "Timp de răspuns",
+      "latencyAvgLabel": "Medie",
+      "latencyP95Label": "percentila 95",
+      "latencyMedianLabel": "Mediană",
       "latencyLimitLabel": "Discord response limit",
-      "healthChartTitle": "App health",
-      "successRateLabel": "Success rate"
+      "healthChartTitle": "Starea aplicației",
+      "successRateLabel": "Rata de succes"
     },
     "commandsReference": {
       "title": "Comenzi de referință",
@@ -153,7 +153,7 @@
       "choices": "Valori posibile:",
       "usageGraphNoData": "Nu s-au găsit date recente privind utilizarea",
       "usageSources": {
-        "discord-bot": "Discord app",
+        "discord-bot": "Aplicația Discord",
         "api": "API",
         "mcp": "MCP"
       },
@@ -235,12 +235,12 @@
       "heading": "Pagina nu a fost găsită",
       "content": "Nimic de văzut aici.",
       "suggestions": {
-        "heading": "Looking for something?",
-        "description": "Here are some pages that might help:",
-        "picker": "Timestamp Picker",
-        "botInfoDescription": "Information about the Discord app and available commands",
-        "discordCta": "Think something is missing? Join the Discord server and let us know.",
-        "discordButton": "Join the Discord Server"
+        "heading": "Cauți ceva?",
+        "description": "Iată câteva pagini care v-ar putea fi de ajutor:",
+        "picker": "Selector de dată și oră",
+        "botInfoDescription": "Informații despre aplicația Discord și comenzile disponibile",
+        "discordCta": "Ți se pare că lipsește ceva? Alătură-te serverului Discord și spune-ne.",
+        "discordButton": "Alătură-te serverului Discord"
       }
     },
     "maintenanceMode": {
@@ -250,11 +250,11 @@
         "joinSupportServer": "Dacă problema persistă mai mult de câteva minute, te rugăm să intri pe serverul de suport Discord și să ne anunți.",
         "contactDeveloper": "Dacă problema persistă mai mult de câteva minute, vă rugăm să contactați dezvoltatorul și să îl informați."
       },
-      "autoReload": "The page will reload automatically <t1></t1>",
-      "reloadButton": "Reload manually",
+      "autoReload": "Pagina se va reîncărca automat <t1></t1>",
+      "reloadButton": "Reîncarcă manual",
       "supportServerButton": "Server de suport",
-      "contactDeveloperButton": "Contact Developer",
-      "statusPageButton": "Status Page"
+      "contactDeveloperButton": "Contactează dezvoltatorul",
+      "statusPageButton": "Pagina de stare"
     },
     "incompleteTranslations": "Traducerile sunt incomplete",
     "contributeTranslations": "Contribuie",
@@ -270,31 +270,31 @@
       "body": "Browserul dvs. fie nu acceptă JavaScript, fie este dezactivat în prezent. Unele browsere dezactivează JavaScript în mod implicit din motive de securitate, dar este necesar pentru această aplicație. Vă rugăm să îl activați și să reîncărcați pagina sau să folosiți un alt browser."
     },
     "privacyUpdated": {
-      "title": "Privacy Policy updated.",
-      "body": "We now measure performance to find errors and slow pages. You can opt out in the <t1>Privacy Policy</t1>."
+      "title": "Politica de confidențialitate a fost actualizată.",
+      "body": "În prezent, măsurăm performanța pentru a identifica erorile și paginile care se încarcă lent. Puteți renunța la această opțiune în <t1>Politica de confidențialitate</t1>."
     },
     "requestFailed": {
-      "title": "Something went wrong.",
-      "body": "If it keeps happening, include this reference when you report the problem:"
+      "title": "A apărut o problemă.",
+      "body": "Dacă problema persistă, menționează această referință atunci când raportezi problema:"
     },
     "readOnly": {
-      "title": "Read-only mode.",
-      "body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now."
+      "title": "Modul numai pentru citire.",
+      "body": "Totul poate fi încă vizualizat, dar operațiunile precum salvarea setărilor sau autentificarea nu sunt posibile în acest moment."
     },
     "nav": {
-      "menu": "Menu",
+      "menu": "Meniu",
       "botSettings": "Setări aplicație",
       "profile": "Profil",
       "api": "API",
       "legal": "Informații legale",
-      "analytics": "Analytics"
+      "analytics": "Analize"
     },
     "sidebar": {
       "inputSettings": {
         "title": "Setări de intrare",
         "naturalLanguageInput": {
-          "label": "@time input field",
-          "description": "Allow manipulating the selected timestamp with natural language (e.g. “in 5 hours”) via an additional free-text input. Similar to the new Discord @time tag. Only a limited number of languages are supported."
+          "label": "Câmpul de introducere @time",
+          "description": "Permite modificarea marcajului temporal selectat folosind limbajul natural (de exemplu, „în 5 ore”) printr-un câmp suplimentar de introducere a textului liber. Similar cu noua etichetă @time de pe Discord. Sunt acceptate doar un număr limitat de limbi."
         },
         "customDateInput": {
           "label": "Introducere dată personalizată",
@@ -313,26 +313,26 @@
           "description": "Dezactivează efectele de umbră și înălțime pe intrări și butoane"
         },
         "timezoneStickyHeaders": {
-          "label": "Timezone group headers",
+          "label": "Antetele grupurilor de fusuri orare",
           "description": "Show sticky group headers (e.g. America, Europe) in the timezone selector dropdown."
         },
         "hourCycle": {
-          "label": "Time format",
-          "description": "Change how time is displayed across the app, including the custom time input and previews.",
+          "label": "Formatul orei",
+          "description": "Modificați modul de afișare a orei în întreaga aplicație, inclusiv în câmpurile de introducere personalizată a orei și în previzualizări.",
           "options": {
-            "default": "Language default",
-            "h12": "12-hour",
-            "h24": "24-hour"
+            "default": "Limba implicită",
+            "h12": "12 ore",
+            "h24": "24 de ore"
           }
         },
         "firstDayOfWeek": {
-          "label": "First day of the week",
-          "description": "Change which day should be considered the first day of the week in the calendar of the custom date input.",
+          "label": "Prima zi a săptămânii",
+          "description": "Modificați ziua care trebuie considerată prima zi a săptămânii în calendarul câmpului de introducere a datei personalizate.",
           "options": {
-            "default": "Language default"
+            "default": "Limba implicită"
           }
         },
-        "advancedSettings": "Advanced input settings"
+        "advancedSettings": "Setări avansate de introducere a datelor"
       },
       "timeSync": {
         "title": "Sincronizarea timpului",
@@ -371,7 +371,7 @@
         "openSourceSoftware": "Software cu sursă deschisă",
         "viewSourceCode": "Vezi codul sursă",
         "notAffiliated": "Acest proiect nu este afiliat cu Discord.",
-        "status": "Service status",
+        "status": "Starea serviciului",
         "contributionsBy": "With the help of <t1></t1>"
       },
       "themeButton": {
@@ -404,6 +404,18 @@
         "heading": "Colectarea și utilizarea informațiilor",
         "pii": "În timpul utilizării Proiectului, nu vă solicităm și nu vă încurajăm să ne furnizați informații de identificare personală („PII”, „Informații personale”) care pot fi utilizate pentru a vă identifica ca persoană fizică. PII pot include, fără a se limita la: numele, data nașterii, numerele de identificare naționale, locația, numărul de telefon.",
         "auth": "Autentificarea se realizează utilizând API-ul OAuth 2 („API”) al Discord, care este, de asemenea, securizat utilizând HTTPS. În timpul procesului de autentificare OAuth, site-ul nostru nu primește numele de utilizator sau parola, ci doar un token care poate fi utilizat pentru a verifica identitatea utilizatorului utilizând acest API. Din motive de performanță, stocăm local informațiile de bază furnizate de API (ID-ul utilizatorului, numele de utilizator curent, numele afișat, linkul avatarului).",
+        "linkedAccounts": {
+          "heading": "Linked accounts.",
+          "text": "You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information."
+        },
+        "publicCredits": {
+          "heading": "Public credits.",
+          "text": "The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits."
+        },
+        "avatars": {
+          "heading": "Avatars.",
+          "text": "Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies."
+        },
         "removal": "Aceste informații nu sunt șterse automat din baza noastră de date dacă îți dezactivezi contul Discord, așa că nu uita să ne contactezi dacă dorești ca datele tale să fie șterse."
       },
       "logData": {
@@ -414,23 +426,23 @@
         "noPii": "Când executați comenzi, ar trebui să evitați includerea oricăror informații personale. Anumite informații pot fi păstrate în jurnalul nostru de aplicații, așa că vă rugăm să ne contactați folosind metodele descrise la sfârșitul acestui document pentru a ne anunța dacă este necesară intervenția noastră."
       },
       "performance": {
-        "heading": "Performance Monitoring",
-        "intro": "To find errors and slow pages we record performance traces: short records of how a request to the Site was handled.",
-        "serverTraces": "A trace of a request to the Site contains the address of the page requested (including its query string), the browser type (user agent), timings, the structure of the database queries involved (which can include identifiers of records) and whether the request was made by a logged in user (but not which one). The values of query parameters that look like credentials (such as codes, tokens and keys) are replaced before storage, and IP addresses are not included in traces.",
-        "legalBasis": "We do this based on our legitimate interest in keeping the Site working and fast (<t1>GDPR Article 6(1)(f)</t1>).",
-        "reporting": "When a request fails, the reference (trace ID) of its trace is shown in a message, so that you can include it when reporting the problem.",
-        "retention": "Traces are kept for 14 days and then discarded automatically. They are stored only on our own server, can only be read by the Developer and are not shared with any third party. As individual traces cannot be deleted before they expire, a request to remove them is fulfilled by their expiry."
+        "heading": "Monitorizarea performanței",
+        "intro": "Pentru a identifica erorile și paginile care se încarcă lent, înregistrăm jurnale de performanță: înregistrări succinte ale modului în care a fost procesată o solicitare către site.",
+        "serverTraces": "O urmă a unei solicitări către Site conține adresa paginii solicitate (inclusiv șirul de interogare al acesteia), tipul de browser (agentul utilizatorului), intervalele de timp, structura interogărilor bazei de date implicate (care pot include identificatori ai înregistrărilor) și dacă solicitarea a fost efectuată de un utilizator autentificat (fără a preciza însă care anume). Valorile parametrilor de interogare care seamănă cu date de autentificare (cum ar fi coduri, token-uri și chei) sunt înlocuite înainte de stocare, iar adresele IP nu sunt incluse în urme.",
+        "legalBasis": "Facem acest lucru pe baza interesului nostru legitim de a asigura funcționarea și viteza Site-ului (<t1>Articolul 6 alineatul (1) litera (f) din RGPD</t1>).",
+        "reporting": "Atunci când o solicitare eșuează, referința (ID-ul de urmărire) a acesteia este afișată într-un mesaj, astfel încât să o puteți include atunci când raportați problema.",
+        "retention": "Datele de urmărire sunt păstrate timp de 14 zile, după care sunt șterse automat. Acestea sunt stocate exclusiv pe serverul nostru, pot fi citite numai de către dezvoltator și nu sunt partajate cu nicio terță parte. Deoarece datele de urmărire individuale nu pot fi șterse înainte de expirarea termenului de păstrare, solicitarea de ștergere a acestora este onorată la expirarea termenului respectiv."
       },
       "optOut": {
-        "heading": "Opt Out of Performance Monitoring",
-        "intro": "You can opt out of performance monitoring at any time using the form below. While you are opted out, no performance traces of your visits are recorded on our server.",
-        "cookie": "Your choice is remembered in a cookie on your device. Its expiry is renewed each time you open a page of the Site while you are opted out, and clearing your cookies removes your choice.",
-        "cookieLongest": "The cookie stays on this device for the longest time your browser allows.",
-        "cookieExpiry": "The cookie stays on this device for the longest time your browser allows, which currently means it expires <t1></t1>.",
-        "label": "Do not record performance traces of my visits",
-        "statusOptedOut": "You are currently opted out on this device.",
-        "statusNotOptedOut": "You are currently not opted out on this device.",
-        "saved": "Your choice was saved."
+        "heading": "Renunțare la monitorizarea performanței",
+        "intro": "Vă puteți dezabona de la monitorizarea performanței în orice moment, folosind formularul de mai jos. Pe durata dezabonării, pe serverul nostru nu se înregistrează nicio urmă de performanță referitoare la vizitele dumneavoastră.",
+        "cookie": "Alegerea dumneavoastră este stocată într-un fișier cookie pe dispozitivul dumneavoastră. Termenul de valabilitate al acestuia este reînnoit de fiecare dată când accesați o pagină a site-ului în timp ce opțiunea de renunțare este activată, iar ștergerea fișierelor cookie duce la anularea alegerii dumneavoastră.",
+        "cookieLongest": "Cookie-ul rămâne pe acest dispozitiv pe durata maximă permisă de browserul dumneavoastră.",
+        "cookieExpiry": "Cookie-ul rămâne pe acest dispozitiv pe durata maximă permisă de browserul dumneavoastră, ceea ce înseamnă, în prezent, că expiră <t1></t1>.",
+        "label": "Nu înregistrați datele de performanță referitoare la vizitele mele",
+        "statusOptedOut": "În prezent, opțiunea de renunțare este activată pe acest dispozitiv.",
+        "statusNotOptedOut": "În prezent nu v-ați dezabonat de pe acest dispozitiv.",
+        "saved": "Alegerea ta a fost salvată."
       },
       "telemetry": {
         "heading": "Telemetrie & Statistici",
@@ -441,17 +453,17 @@
         "heading": "Cookie-uri",
         "intro": "Cookie-urile sunt fișiere cu o cantitate mică de date. Cookie-urile sunt trimise către browserul dvs. de pe un site web și stocate pe hard diskul computerului dvs.",
         "disable": "Utilizăm „cookie-uri” pentru a stoca informații. Puteți seta browserul să refuze toate cookie-urile sau să vă avertizeze când un cookie este trimis. Cu toate acestea, dacă nu acceptați cookie-urile, este posibil să nu puteți utiliza anumite părți ale site-ului nostru.",
-        "optOut": "If you opt out of performance monitoring, a cookie remembering your choice is stored on your device for the longest time your browser allows, as its expiry is renewed each time you open a page of the Site.",
+        "optOut": "Dacă renunțați la monitorizarea performanței, pe dispozitivul dumneavoastră se stochează un cookie care reține alegerea dumneavoastră pentru cea mai lungă perioadă permisă de browserul dumneavoastră, întrucât termenul său de valabilitate este reînnoit de fiecare dată când deschideți o pagină a Site-ului.",
         "session": "Pentru utilizatorii conectați, se utilizează un cookie persistent pentru a memora starea de conectare pe durata sesiunilor de navigare timp de 30 de zile. Dacă doriți să nu mai fiți memorat, vă puteți deconecta sau șterge cookie-urile setate de site-ul nostru."
       },
       "rights": {
-        "heading": "Your Rights",
-        "intro": "You have the right to ask us for a copy of the personal data we hold about you, to have it corrected or erased, to restrict its processing and to receive it in a portable format. To use these rights, contact us using the methods described at the end of this document.",
-        "complaint": "You also have the right to lodge a complaint with a data protection supervisory authority, for example in the country where you live or work. The <t1>European Data Protection Board</t1> lists the authorities of the EU member states."
+        "heading": "Drepturile tale",
+        "intro": "Aveți dreptul să ne solicitați o copie a datelor cu caracter personal pe care le deținem despre dumneavoastră, să le corectați sau să le ștergeți, să limitați prelucrarea acestora și să le primiți într-un format portabil. Pentru a vă exercita aceste drepturi, contactați-ne folosind metodele descrise la sfârșitul acestui document.",
+        "complaint": "De asemenea, aveți dreptul de a depune o plângere la o autoritate de supraveghere în domeniul protecției datelor, de exemplu în țara în care locuiți sau lucrați. <t1>Consiliul European pentru Protecția Datelor</t1> prezintă o listă a autorităților din statele membre ale UE."
       },
       "objection": {
-        "heading": "Right to Object",
-        "text": "Where we process your personal data based on our legitimate interests, which includes performance monitoring, you have the right to object at any time on grounds relating to your particular situation. You can do so by opting out of performance monitoring (see above), or by contacting us."
+        "heading": "Dreptul la opoziție",
+        "text": "În cazul în care prelucrăm datele dumneavoastră cu caracter personal pe baza intereselor noastre legitime, care includ monitorizarea performanței, aveți dreptul de a vă opune în orice moment, invocând motive legate de situația dumneavoastră particulară. Puteți face acest lucru renunțând la monitorizarea performanței (a se vedea mai sus) sau contactându-ne."
       },
       "security": {
         "heading": "Securitate",
@@ -471,7 +483,7 @@
       "heading": "Modificări & Revizuiri",
       "effectiveFrom": "Termenii și condițiile și Politica de confidențialitate, denumite colectiv „Documente”, intră în vigoare la data ultimei actualizări și vor rămâne în vigoare, cu excepția oricăror modificări ale prevederilor sale în viitor, care vor intra în vigoare imediat după publicarea pe această pagină.",
       "rightToChange": "Ne rezervăm dreptul de a actualiza sau modifica aceste Documente în orice moment, iar dumneavoastră trebuie să verificați periodic această pagină. Utilizarea în continuare a Proiectului după publicarea oricăror modificări aduse Documentelor pe această pagină va constitui recunoașterea modificărilor și consimțământul dumneavoastră de a respecta și de a fi obligat să respectați Documentele modificate.",
-      "willNotify": "If we make any material changes to these Documents, we will notify you by placing a prominent notice on our website, which is shown for up to two weeks after the update (unless you dismiss it earlier), as well as posting an announcement in the Bot's Discord support server."
+      "willNotify": "În cazul în care vom aduce modificări semnificative acestor documente, vă vom informa prin afișarea unui anunț vizibil pe site-ul nostru web, care va rămâne afișat timp de până la două săptămâni după actualizare (cu excepția cazului în care îl închideți mai devreme), precum și prin publicarea unui anunț pe serverul de asistență Discord al botului."
     },
     "contact": {
       "heading": "Contactați-ne",
@@ -495,10 +507,10 @@
       "crowdin": "Conturi Crowdin",
       "noConnectedAccounts": "Nu aveți niciun cont conectat în acest moment",
       "unlink": {
-        "button": "Unlink",
+        "button": "Anulează legătura",
         "discord": {
           "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site's access to the account is revoked, so linking it again later will require authorizing it again.",
-          "onlyAccount": "This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead."
+          "onlyAccount": "Acesta este singurul cont Discord cu care te autentifici, așa că nu poate fi deconectat. Conectează mai întâi un alt cont Discord dacă vrei să îl elimini pe acesta sau folosește opțiunea „Șterge contul” din partea de jos a acestei pagini dacă dorești să îți ștergi contul HammerTime."
         },
         "crowdin": {
           "confirm": "Unlink {name}? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again."
@@ -515,13 +527,13 @@
           "authorize": "Autorizați contul Discord"
         },
         "crowdin": {
-          "description": "If you are a translator for the project, linking your Crowdin account lets you customize how your name appears in the translation credits, and also serves as an extra level of verification that these accounts belong to you in case you join the project's Discord server.",
+          "description": "Dacă ești traducător în cadrul proiectului, conectarea contului tău Crowdin îți permite să personalizezi modul în care numele tău apare în lista de credite pentru traduceri și servește, de asemenea, ca un nivel suplimentar de verificare a faptului că aceste conturi îți aparțin, în cazul în care te alături serverului Discord al proiectului.",
           "authorize": "Autorizați contul Crowdin"
         },
         "error": {
-          "heading": "The account was not linked",
-          "expired": "This authorization was not started from this browser, or it was already used. Use the buttons below to try again.",
-          "linkedElsewhere": "This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here."
+          "heading": "Contul nu a fost asociat",
+          "expired": "Această autorizare nu a fost inițiată din acest browser sau a fost deja utilizată. Folosiți butoanele de mai jos pentru a încerca din nou.",
+          "linkedElsewhere": "Acest cont este deja asociat cu un alt cont HammerTime. Conectează-te la acel cont HammerTime, dezactivează asocierea de acolo, apoi autorizează-l din nou aici."
         },
         "github": {
           "description": "If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.",
@@ -531,50 +543,50 @@
       "github": "GitHub Accounts"
     },
     "apiKeys": {
-      "heading": "API Keys",
-      "description": "API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account's settings, the same way the app commands do.",
-      "none": "You have not created any API keys yet.",
+      "heading": "Chei API",
+      "description": "Cheile API permit programelor să genereze marcaje temporale și să modifice setările aplicației pentru unul dintre conturile tale Discord conectate. Acestea respectă setările respectivului cont, la fel ca și comenzile aplicației.",
+      "none": "Încă nu ați creat nicio cheie API.",
       "newKey": {
-        "heading": "Your new API key \"{name}\"",
-        "warning": "Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it."
+        "heading": "Noua ta cheie API „{name}”",
+        "warning": "Copiaz-o acum, nu va mai fi afișată. Oricine deține această cheie poate acționa în numele contului Discord pentru care a fost creată, în limitele permisiunilor pe care i le-ai acordat."
       },
       "create": {
-        "heading": "Create an API key",
-        "name": "Name",
-        "namePlaceholder": "What will it be used for?",
-        "account": "Acts as Discord account",
-        "scopes": "Permissions",
-        "expiry": "Expires",
-        "neverExpires": "Never",
+        "heading": "Creează o cheie API",
+        "name": "Nume",
+        "namePlaceholder": "Pentru ce va fi folosit?",
+        "account": "Funcționează ca un cont Discord",
+        "scopes": "Permisiuni",
+        "expiry": "Expiră",
+        "neverExpires": "Niciodată",
         "expiresInDays": "{count, plural, one {# zi} few {# zile} other {# de zile}}",
-        "submit": "Create key"
+        "submit": "Creează cheie"
       },
       "scopes": {
-        "timestamps:create": "Generate timestamps",
-        "settings:read": "Read the app settings",
-        "settings:write": "Change the app settings"
+        "timestamps:create": "Generarea marcajelor temporale",
+        "settings:read": "Citește setările aplicației",
+        "settings:write": "Modifică setările aplicației"
       },
       "list": {
-        "actsAs": "Acts as: {accountName}",
-        "createdAt": "Created: {createdAt}",
-        "lastUsedAt": "Last used: {lastUsedAt}",
-        "neverUsed": "Never used",
-        "expiresAt": "Expires: {expiresAt}",
-        "expired": "Expired",
-        "rotate": "Rotate",
-        "rotateConfirm": "Rotate \"{name}\"? You get a new key with the same settings, and the current one stops working immediately.",
-        "revoke": "Revoke",
-        "revokeConfirm": "Revoke \"{name}\"? Programs using it will stop working immediately."
+        "actsAs": "Funcționează ca: {accountName}",
+        "createdAt": "Data creării: {createdAt}",
+        "lastUsedAt": "Ultima utilizare: {lastUsedAt}",
+        "neverUsed": "Niciodată folosit",
+        "expiresAt": "Expiră: {expiresAt}",
+        "expired": "Expirat",
+        "rotate": "Rotire",
+        "rotateConfirm": "Rotiți „{name}”? Veți primi o nouă cheie cu aceleași setări, iar cea actuală va înceta să funcționeze imediat.",
+        "revoke": "Revocare",
+        "revokeConfirm": "Doriți să revocați „{name}”? Programele care îl utilizează vor înceta să funcționeze imediat."
       }
     },
     "creditOverrides": {
-      "heading": "Translation Credits",
-      "description": "Customize how you appear in the translation credits for each language where you are a contributor.",
-      "updateMethodLabel": "Update method",
-      "updateMethodDescription": "Copying from another language does not require manual review",
-      "updateMethodCopyLabel": "Copy from another language",
-      "updateMethodEditLabel": "Specify individual values",
-      "creditSourceLanguage": "Language to copy from",
+      "heading": "Credite pentru traducere",
+      "description": "Personalizează modul în care apari în lista de mulțumiri pentru traducere pentru fiecare limbă la care ești colaborator.",
+      "updateMethodLabel": "Metoda de actualizare",
+      "updateMethodDescription": "Copierea dintr-o altă limbă nu necesită revizuire manuală",
+      "updateMethodCopyLabel": "Copiere dintr-o altă limbă",
+      "updateMethodEditLabel": "Specificați valorile individuale",
+      "creditSourceLanguage": "Limba din care se va copia",
       "displayName": "Numele afișat",
       "avatarProvider": "Avatar",
       "avatarProviders": {
@@ -583,34 +595,34 @@
         "libravatar": "Libravatar",
         "crowdin": "Crowdin"
       },
-      "gravatarEmail": "Email address",
-      "gravatarDescription": "<t1>Gravatar</t1> allows you to use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
-      "libravatarDescription": "<t1>Libravatar</t1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.",
-      "avatarAccount": "Account",
+      "gravatarEmail": "Adresa de e-mail",
+      "gravatarDescription": "<t1>Gravatar</t1> îți permite să folosești un singur avatar pe mai multe site-uri web care acceptă această funcție. Adresa ta de e-mail va fi salvată sub formă de hash MD5.",
+      "libravatarDescription": "<t1>Libravatar</t1> este o alternativă gratuită și open-source la Gravatar, care îți permite să folosești un singur avatar pe mai multe site-uri web care acceptă această funcție. Adresa ta de e-mail va fi salvată sub formă de hash MD5.",
+      "avatarAccount": "Cont",
       "url": "Link",
-      "visibility": "Visibility",
-      "submit": "Submit for approval",
-      "saveSuccess": "Submitted for approval",
-      "saveHideSuccess": "Visibility updated",
-      "copySuccess": "Credits copied",
-      "cancel": "Cancel changes",
-      "statusPrefix": "Status",
+      "visibility": "Vizibilitate",
+      "submit": "Trimite spre aprobare",
+      "saveSuccess": "Prezentat spre aprobare",
+      "saveHideSuccess": "Vizibilitate actualizată",
+      "copySuccess": "Credite copiate",
+      "cancel": "Anulează modificările",
+      "statusPrefix": "Stare",
       "status": {
-        "approved": "Approved",
-        "inReview": "In review",
-        "rejected": "Rejected"
+        "approved": "Aprobat",
+        "inReview": "În revizuire",
+        "rejected": "Respins"
       },
-      "currentlyApproved": "Currently approved values",
-      "reApprovalWarning": "Changing anything besides visibility will require a manual review. You can cancel the review request at any time from this page.",
-      "deleteOverride": "Remove override",
-      "deleteOverrideConfirm": "Are you sure you want to remove your translation credit override? Your entry will revert to the default information from Crowdin.",
+      "currentlyApproved": "Valorile aprobate în prezent",
+      "reApprovalWarning": "Modificarea oricărui parametru, cu excepția vizibilității, va necesita o verificare manuală. Puteți anula solicitarea de verificare în orice moment de pe această pagină.",
+      "deleteOverride": "Elimină suprascrierea",
+      "deleteOverrideConfirm": "Ești sigur că vrei să elimini setarea personalizată pentru creditul de traducere? Intrarea ta va reveni la informațiile implicite din Crowdin.",
       "approvedValues": {
-        "displayName": "Name",
-        "avatarProvider": "Avatar provider",
-        "avatarId": "Avatar ID",
-        "url": "Profile URL",
-        "visible": "Visible",
-        "hidden": "Hidden"
+        "displayName": "Nume",
+        "avatarProvider": "Furnizor de avatare",
+        "avatarId": "ID-ul avatarului",
+        "url": "URL-ul profilului",
+        "visible": "Vizibil",
+        "hidden": "Ascuns"
       }
     },
     "deletion": {
@@ -619,7 +631,7 @@
       "deleteButton": "Șterge contul",
       "confirmDialog": {
         "header": "Ești sigur că vrei să-ți ștergi contul?",
-        "body": "Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted."
+        "body": "Odată ce contul tău va fi șters, acesta, cheile tale API și datele tuturor conturilor asociate acestuia vor fi șterse definitiv."
       }
     }
   },
@@ -651,21 +663,21 @@
         "nextDecade": "Următorul deceniu"
       },
       "validation": {
-        "naturalLanguageParseError": "Could not parse natural language input"
+        "naturalLanguageParseError": "Nu s-a putut analiza intrarea în limbaj natural"
       }
     },
     "table": {
       "syntaxColumn": "Sintaxa chat-ului",
       "resultColumn": "Exemplu de rezultat",
-      "editFormats": "Customize formats",
-      "resetFormats": "Reset to defaults",
-      "hideFormat": "Hide this format",
-      "showFormat": "Show this format",
-      "unhideInProfile": "Unhide in profile settings"
+      "editFormats": "Personalizarea formatelor",
+      "resetFormats": "Resetare la valori implicite",
+      "hideFormat": "Ascunde acest format",
+      "showFormat": "Arată acest format",
+      "unhideInProfile": "Afișează în setările profilului"
     },
     "faq": {
-      "title": "Frequently Asked Questions",
-      "description": "This section is English-only for now, and it's heavily based on content from <t1>our Discord server</t1>. Some links might not work as expected unless you are a member."
+      "title": "Întrebări frecvente",
+      "description": "Deocamdată, această secțiune este disponibilă doar în limba engleză și se bazează în mare măsură pe conținutul de pe <t1>serverul nostru Discord</t1>. Este posibil ca unele linkuri să nu funcționeze așa cum ar trebui, dacă nu ești membru."
     },
     "usefulLinks": {
       "lead": "S-ar putea să vă fie utile și acestea:",
@@ -679,7 +691,7 @@
       },
       "oldSite": {
         "header": "Vechiul site web HammerTime",
-        "p": "The old website of the project, still available until further notice"
+        "p": "Vechiul site web al proiectului, disponibil în continuare până la noi instrucțiuni"
       },
       "textColor": {
         "header": "Generatorul de text <t1>colorat</t1> al lui Rebane",
@@ -690,8 +702,8 @@
       },
       "competitors": {
         "lead": {
-          "p1": "Did you know that HammerTime is not the only tool for generating timestamps?",
-          "p2": "You may want to check out these other Discord timestamp generators to find one that works best for you:"
+          "p1": "Știați că HammerTime nu este singurul instrument pentru generarea de timestamp-uri?",
+          "p2": "Poate doriți să aruncați o privire și la aceste alte generatoare de timestamp-uri pentru Discord, pentru a găsi unul care să vi se potrivească cel mai bine:"
         }
       }
     }

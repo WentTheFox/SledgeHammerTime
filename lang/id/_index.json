@@ -404,6 +404,18 @@
         "heading": "Pengumpulan dan Penggunaan Informasi",
         "pii": "Saat menggunakan Proyek ini, kami tidak meminta atau mendorong Anda untuk memberikan Informasi Identifikasi Pribadi (\"PII\", \"Informasi Pribadi\") apa pun yang dapat digunakan untuk mengidentifikasi Anda sebagai individu. PII dapat mencakup, tetapi tidak terbatas pada: nama Anda, tanggal lahir, nomor identifikasi nasional, lokasi, nomor telepon.",
         "auth": "Proses masuk disediakan menggunakan API OAuth 2 Discord (\"API\") yang juga diamankan menggunakan HTTPS. Selama proses autentikasi OAuth, Situs kami tidak menerima nama pengguna atau kata sandi, hanya token yang dapat digunakan untuk memverifikasi identitas pengguna menggunakan API ini. Untuk alasan kinerja, kami menyimpan informasi dasar yang diberikan oleh API (ID pengguna, nama pengguna saat ini, nama tampilan, tautan avatar) secara lokal.",
+        "linkedAccounts": {
+          "heading": "Linked accounts.",
+          "text": "You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information."
+        },
+        "publicCredits": {
+          "heading": "Public credits.",
+          "text": "The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits."
+        },
+        "avatars": {
+          "heading": "Avatars.",
+          "text": "Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies."
+        },
         "removal": "Informasi ini tidak dihapus dari basis data kami secara otomatis jika Anda menonaktifkan akun Discord Anda, jadi pastikan untuk menghubungi kami jika Anda ingin data Anda dihapus."
       },
       "logData": {
