@@ -26,6 +26,9 @@ pub struct Github {
     pub client_id: Option<String>,
     #[env("GITHUB_CLIENT_SECRET")]
     pub client_secret: Option<String>,
+    /// People who asked not to be in the contributor credits: GitHub logins or user IDs, separated by spaces or commas
+    #[env("GITHUB_CONTRIBUTORS_EXCLUDE", default = "")]
+    pub contributors_exclude: String,
 }
 
 impl Github {

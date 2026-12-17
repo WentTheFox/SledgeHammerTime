@@ -46,10 +46,3 @@ These render identically, so the suite passes. Fixing one means fixing it in bot
   starts from the first *format* option (`UserSettingsForm.vue`). The Rust port does not do this.
 
 - **`/frontend/local-settings` answers 500 to a GET without a session.** The Rust app answers 200.
-
-## Waiting for a deploy of `main`
-
-The suite compares against the published production image, so these differ until the matching changes on `main` are live.
-
-- The contributor credits in the sidebar and GitHub account linking on the profile. `support/screenshot.css` hides both; remove
-  those rules once production has them.
