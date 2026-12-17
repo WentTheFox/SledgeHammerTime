@@ -67,6 +67,18 @@ const gdprArticle6Url = computed(() => getGdprArticle6Url(page.props.languageTag
                     {{ $t('legal.privacy.infoCollection.auth') }}
                 </p>
                 <p>
+                    <strong>{{ $t('legal.privacy.infoCollection.linkedAccounts.heading') }}</strong>
+                    {{ $t('legal.privacy.infoCollection.linkedAccounts.text') }}
+                </p>
+                <p>
+                    <strong>{{ $t('legal.privacy.infoCollection.publicCredits.heading') }}</strong>
+                    {{ $t('legal.privacy.infoCollection.publicCredits.text') }}
+                </p>
+                <p>
+                    <strong>{{ $t('legal.privacy.infoCollection.avatars.heading') }}</strong>
+                    {{ $t('legal.privacy.infoCollection.avatars.text') }}
+                </p>
+                <p>
                     {{ $t('legal.privacy.infoCollection.removal') }}
                 </p>
             </section>
