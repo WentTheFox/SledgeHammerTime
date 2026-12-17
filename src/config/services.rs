@@ -29,6 +29,9 @@ pub struct Github {
     /// The main developer's GitHub user ID: the person behind the "Developed by" credit
     #[env("GITHUB_DEVELOPER_ID", default = "81610442")]
     pub developer_id: String,
+    /// The main developer's GitHub login, for linking to their profile until they link the account themselves
+    #[env("GITHUB_DEVELOPER_LOGIN", default = "WentTheFox")]
+    pub developer_login: String,
     /// People who asked not to be in the contributor credits: GitHub logins or user IDs, separated by spaces or commas
     #[env("GITHUB_CONTRIBUTORS_EXCLUDE", default = "")]
     pub contributors_exclude: String,

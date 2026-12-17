@@ -131,15 +131,26 @@ async fn apply(credit: &mut Value, approved: &ContributorCreditOverride) {
     }
 }
 
-/// The "Developed by" credit: the site's own values, with whatever was approved for the main developer on top
+/// The "Developed by" credit: the main developer's GitHub profile, with whatever was approved for them on top. Without a main
+/// developer it is the site's own link and picture.
 pub async fn developer() -> Value {
     let config = laravel::config();
-    let site = config.section::<Site>();
-    let mut credit = json!({ "name": null, "url": site.developer_url, "avatarUrl": site.developer_avatar_url });
+    let settings = config.section::<services::Github>();
+    let Some(id) = settings.developer_id.parse::<i64>().ok().filter(|id| *id > 0) else {
+        let site = config.section::<Site>();
 
-    if let Ok(id) = config.section::<services::Github>().developer_id.parse::<i64>()
-        && let Some(approved) = overrides_for(&[id]).await.first()
-    {
+        return json!({ "name": null, "url": site.developer_url, "avatarUrl": site.developer_avatar_url });
+    };
+
+    let linked = GithubUser::first_where(GithubUser::id.eq(id))
+        .await
+        .inspect_err(|error| tracing::warn!(%error, "could not load the main developer's GitHub account"))
+        .ok()
+        .flatten();
+    let login = linked.map_or_else(|| settings.developer_login.clone(), |account| account.login);
+    // The name stays the site's own until another one is approved
+    let mut credit = display(id, &login, None);
+    if let Some(approved) = overrides_for(&[id]).await.first() {
         apply(&mut credit, approved).await;
     }
 

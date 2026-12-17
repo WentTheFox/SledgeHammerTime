@@ -195,7 +195,7 @@ const deleteOverride = () => {
                         :id="`contributor-url-${credit.id}`"
                         v-model="form.url"
                         type="url"
-                        :placeholder="credit.isDeveloper ? undefined : credit.url"
+                        :placeholder="credit.url"
                         :disabled="pendingReview || form.processing"
                         :maxlength="255"
                         :full-width="true"

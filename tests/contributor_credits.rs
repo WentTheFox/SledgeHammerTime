@@ -191,6 +191,29 @@ async fn the_main_developer_cannot_hide_the_credit(app: Application) {
     assert_eq!(ContributorCreditOverride::query().count().await.unwrap(), 0);
 }
 
+#[laravel::test]
+async fn without_an_override_the_developer_is_credited_with_their_github_profile(_app: Application) {
+    let credit = github::developer().await;
+
+    assert_eq!(credit["url"], "https://github.com/WentTheFox");
+    assert_eq!(
+        credit["avatarUrl"],
+        format!("https://avatars.githubusercontent.com/u/{DEVELOPER}?s=64")
+    );
+}
+
+fn without_a_developer() -> Application {
+    app::testing::configure().with_env("GITHUB_DEVELOPER_ID", "0").create()
+}
+
+#[laravel::test(app = without_a_developer)]
+async fn without_a_main_developer_the_credit_is_the_sites_own(app: Application) {
+    assert_eq!(
+        github::developer().await["url"],
+        app.config().section::<app::config::site::Site>().developer_url
+    );
+}
+
 fn with_another_developer() -> Application {
     app::testing::configure()
         .with_env("GITHUB_DEVELOPER_ID", "65928584")
