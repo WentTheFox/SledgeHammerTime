@@ -60,6 +60,14 @@ return [
     'redirect' => 'https://example.com',
   ],
 
+  // An OAuth App, for linking GitHub accounts from the profile. Linking is not offered while these are unset.
+  'github' => [
+    'client_id' => env('GITHUB_CLIENT_ID'),
+    'client_secret' => env('GITHUB_CLIENT_SECRET'),
+    // Changed in controllers, but required in config
+    'redirect' => 'https://example.com',
+  ],
+
   'top-gg' => [
     'token' => env('TOP_GG_TOKEN'),
     'base_url' => 'https://top.gg/api',

@@ -27,7 +27,7 @@ class AddContentSecurityPolicy {
 
     $hashes = ContentSecurityPolicy::inlineScriptHashes((string)$response->getContent());
     $header = Config::get('app.csp.enforce') ? 'Content-Security-Policy' : 'Content-Security-Policy-Report-Only';
-    $response->headers->set($header, ContentSecurityPolicy::build($hashes, $reportUri));
+    $response->headers->set($header, ContentSecurityPolicy::build($hashes, $reportUri, (string)Config::get('app.csp.img_src_extra', '')));
     $response->headers->set('Reporting-Endpoints', ContentSecurityPolicy::reportingEndpoints($reportUri));
 
     return $response;

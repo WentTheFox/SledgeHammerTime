@@ -140,6 +140,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Fordítók: <1></1>',
+      'contributionsBy' => '<1></1> közreműködésével',
       'openSourceSoftware' => 'Nyílt forráskódú szoftver',
       'viewSourceCode' => 'Forráskód megtekintése',
       'notAffiliated' => 'A projektnek semmilyen kapcsolata nincs a Discord-al.',

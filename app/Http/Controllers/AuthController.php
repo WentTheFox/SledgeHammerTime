@@ -7,6 +7,7 @@ use App\Http\Requests\BotLoginRequest;
 use App\Http\Requests\OauthProviderRequest;
 use App\Models\CrowdinUser;
 use App\Models\DiscordUser;
+use App\Models\GithubUser;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Carbon\Carbon;
@@ -148,16 +149,17 @@ class AuthController extends Controller {
     }
 
     $driver = self::createSocialiteDriver($validated['provider']);
-    switch ($validated['provider']){
-      case SocialProvider::Discord->value:
-        // Overwrite scopes from socialite provider package, we do not need nor want user e-mails
-        $driver->setScopes(['identify']);
-      break;
-      case SocialProvider::Crowdin->value:
-        // Prevent not found page from showing, no changes needed otherwise
-      break;
-      default:
-        throw new NotFoundHttpException();
+    // Overwrites the scopes of the socialite provider, null keeps them
+    $scopes = match ($validated['provider']) {
+      // We do not need nor want user e-mails
+      SocialProvider::Discord->value => ['identify'],
+      // A token without any scopes can read the public profile, which is all that is shown
+      SocialProvider::Github->value => [],
+      SocialProvider::Crowdin->value => null,
+      default => throw new NotFoundHttpException(),
+    };
+    if ($scopes !== null){
+      $driver->setScopes($scopes);
     }
 
     return $driver->redirect();
@@ -165,6 +167,10 @@ class AuthController extends Controller {
 
   public function callbackGuest(OauthProviderRequest $request):RedirectResponse {
     $validated = $request->validated();
+    if ($validated['provider'] === SocialProvider::Github->value){
+      // Only ever linked to someone who is logged in already, never a way to log in
+      abort(404);
+    }
     $driver = self::createSocialiteDriver($validated['provider']);
     $data = self::getCallbackUser($driver);
     if ($data === null){
@@ -236,6 +242,16 @@ class AuthController extends Controller {
         }
         $this->updateOrCreateCrowdinUser($data, $user);
       break;
+      case SocialProvider::Github->value:
+        if (self::isLinkedToAnotherUser(GithubUser::find($data->getId()), $user)){
+          return $this->accountLinkFailed(self::ACCOUNT_LINK_ERROR_LINKED_ELSEWHERE, $login_locale);
+        }
+        GithubUser::updateOrCreate(['id' => $data->getId()], [
+          'login' => $data->getNickname(),
+          'name' => $data->getName(),
+          'user_id' => $user->id,
+        ]);
+      break;
       default:
         abort(500, "Validated provider {$validated['provider']} does not match expectations");
     }
@@ -243,7 +259,7 @@ class AuthController extends Controller {
     return redirect()->route('profile.edit', ['locale' => self::toUrlLocale($login_locale)]);
   }
 
-  private static function isLinkedToAnotherUser(DiscordUser|CrowdinUser|null $account, User $user):bool {
+  private static function isLinkedToAnotherUser(DiscordUser|CrowdinUser|GithubUser|null $account, User $user):bool {
     // A user_id pointing at a HammerTime account that no longer exists (its owner was deleted, which does not touch
     // discord_users rows) does not block linking either: there is nobody left to take the account away from
     return $account !== null && $account->user_id !== null && $account->user_id !== $user->id && $account->user()->exists();

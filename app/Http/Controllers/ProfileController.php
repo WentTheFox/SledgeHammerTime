@@ -7,6 +7,7 @@ use App\Jobs\RefreshCrowdinUserInfo;
 use App\Jobs\RefreshDiscordUserInfo;
 use App\Models\CrowdinUser;
 use App\Models\DiscordUser;
+use App\Models\GithubUser;
 use App\Models\Settings;
 use App\Models\Translator;
 use App\Models\User;
@@ -29,6 +30,7 @@ class ProfileController extends Controller {
   public function edit(Request $request):Response {
     $discordUsers = [];
     $crowdinUsers = [];
+    $githubUsers = [];
     $authUser = Auth::user();
     if ($authUser){
       $discordUsers = $authUser->discordUsers()->get()->map(function (DiscordUser $du) {
@@ -41,11 +43,14 @@ class ProfileController extends Controller {
         return $result;
       });
       $crowdinUsers = self::getCrowdinUsersForAuthUser($authUser);
+      $githubUsers = $authUser->githubUsers()->get()->map(fn(GithubUser $gu) => $gu->mapToUiInfo());
     }
 
     return Inertia::render('Profile/IndexComponent', [
       'discordUsers' => $discordUsers,
       'crowdinUsers' => $crowdinUsers,
+      'githubUsers' => $githubUsers,
+      'githubLinkingEnabled' => config('services.github.client_id') && config('services.github.client_secret'),
     ]);
   }
 
@@ -132,6 +137,16 @@ class ProfileController extends Controller {
       'scopes' => null,
       'token_expires' => null,
     ]);
+
+    return Redirect::route('profile.edit', ['locale' => App::getLocale()]);
+  }
+
+  /**
+   * Unlink one of the user's GitHub accounts. Nothing is kept: no token is stored, and the contributor credits fall back to
+   * the built-in list.
+   */
+  public function destroyGithubUser(Request $request, string $githubUserId):RedirectResponse {
+    $request->user()->githubUsers()->findOrFail($githubUserId)->delete();
 
     return Redirect::route('profile.edit', ['locale' => App::getLocale()]);
   }

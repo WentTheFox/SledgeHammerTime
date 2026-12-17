@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Services\Crowdin\CrowdinCreditsService;
+use App\Services\Github\GithubContributorsService;
 use App\Services\LocalSettingsService;
 use App\Support\ReadOnlyMode;
 use Illuminate\Http\Request;
@@ -90,6 +91,7 @@ class HandleInertiaRequests extends Middleware {
    *   },
    *   ziggy: callable(): array<mixed>,
    *   crowdinData: callable(): array<mixed>,
+   *   contributors: callable(): array<mixed>,
    *   developerUrl: string,
    *   developerContactUrl: string,
    *   developerAvatarUrl: string,
@@ -110,6 +112,7 @@ class HandleInertiaRequests extends Middleware {
       ],
       'ziggy' => fn() => new Ziggy(url: config('app.url'))->toArray(),
       'crowdinData' => fn() => self::isStaticCachedRoute($request) ? null : app(CrowdinCreditsService::class)->getLocaleData(App::getLocale()),
+      'contributors' => fn() => app(GithubContributorsService::class)->getContributors(),
       // Single source of truth is config('services.developer.*') - developerContactUrl is
       // also used directly (not via this shared-props path, which needs a built Inertia
       // page) by the plain-Blade maintenance view in Handler::render().

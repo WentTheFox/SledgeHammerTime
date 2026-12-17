@@ -56,6 +56,13 @@ class User extends Authenticatable {
   }
 
   /**
+   * @return HasMany<GithubUser, $this>
+   */
+  public function githubUsers():HasMany {
+    return $this->hasMany(GithubUser::class)->orderBy('login')->orderBy('id');
+  }
+
+  /**
    * @return HasManyThrough<Translator, CrowdinUser, $this>
    */
   public function translators():HasManyThrough {

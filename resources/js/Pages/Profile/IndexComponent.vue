@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { CrowdinUserInfoProps } from '@/Components/CrowdinUserInfo.vue';
 import { DiscordUserInfoProps } from '@/Components/DiscordUserInfo.vue';
+import type { GithubUserInfoProps } from '@/Components/GithubUserInfo.vue';
 import Layout from '@/Layouts/DefaultLayout.vue';
 import ConnectedAccounts from '@/Pages/Profile/Partials/ConnectedAccounts.vue';
 import LinkAdditionalAccounts from '@/Pages/Profile/Partials/LinkAdditionalAccounts.vue';
@@ -14,6 +15,8 @@ import UpdateProfileInformationForm from './Partials/UpdateProfileInformationFor
 const props = defineProps<{
   discordUsers: DiscordUserInfoProps[];
   crowdinUsers: CrowdinUserInfoProps[];
+  githubUsers: GithubUserInfoProps[];
+  githubLinkingEnabled: boolean;
 }>();
 
 const latestCrowdinUsers = ref<CrowdinUserInfoProps[] | null>(null);
@@ -38,9 +41,10 @@ const effectiveCrowdinUsers = computed(() => latestCrowdinUsers.value ?? props.c
     <ConnectedAccounts
       :discord-users="discordUsers"
       :crowdin-users="crowdinUsers"
+      :github-users="githubUsers"
     />
 
-    <LinkAdditionalAccounts />
+    <LinkAdditionalAccounts :github-linking-enabled="githubLinkingEnabled" />
 
     <DeleteUserForm />
   </Layout>

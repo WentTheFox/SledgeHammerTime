@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ContributorCredits from '@/Components/sidebar/ContributorCredits.vue';
 import DeveloperCredit from '@/Components/sidebar/DeveloperCredit.vue';
 import TranslationCredits from '@/Components/sidebar/TranslationCredits.vue';
 import { useCrowdinData } from '@/composables/useCrowdinData';
@@ -15,6 +16,7 @@ import { faGithub, faOsi } from '@fortawesome/free-brands-svg-icons';
 import {
   faBan,
   faCode,
+  faCodeBranch,
   faFileContract,
   faHeartPulse,
   faInfo,
@@ -61,6 +63,25 @@ const translationCredits = computed(() => {
         <HtTranslate i18n-key="global.sidebar.credits.developedBy">
           <template #1>
             <DeveloperCredit />
+          </template>
+        </HtTranslate>
+      </div>
+    </div>
+    <div
+      v-if="pageProps?.contributors?.length"
+      class="credits-block"
+      data-testid="contributor-credits"
+    >
+      <div class="credits-block-icon">
+        <FontAwesomeIcon
+          :icon="faCodeBranch"
+          :fixed-width="true"
+        />
+      </div>
+      <div class="credits-block-content">
+        <HtTranslate i18n-key="global.sidebar.credits.contributionsBy">
+          <template #1>
+            <ContributorCredits :contributors="pageProps.contributors" />
           </template>
         </HtTranslate>
       </div>

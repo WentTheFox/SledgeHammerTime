@@ -8,7 +8,7 @@ import { useForm } from '@inertiajs/vue3';
 import { ref } from 'vue';
 
 const props = withDefaults(defineProps<{
-  provider: 'discord' | 'crowdin';
+  provider: 'discord' | 'crowdin' | 'github';
   accountId: string | number;
   accountName: string;
   routeName: string;

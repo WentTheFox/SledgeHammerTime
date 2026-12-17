@@ -32,4 +32,5 @@ export type PageProps<T extends Record<string, unknown> = Record<string, unknown
   developerUrl: string;
   developerContactUrl: string;
   developerAvatarUrl: string;
+  contributors?: import('@/Components/GithubUserInfo.vue').GithubUserInfoProps[];
 };

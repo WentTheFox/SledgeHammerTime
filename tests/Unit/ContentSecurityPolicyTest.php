@@ -102,3 +102,10 @@ test('sends no policy without a report endpoint, or for responses that are not p
     'redirect' => [fn () => new Response('', 302, ['Content-Type' => 'text/html']), 'https://csp.example/r'],
     'not modified' => [fn () => new Response('', 304, ['Content-Type' => 'text/html']), 'https://csp.example/r'],
 ]);
+
+test('configured image hosts are added to the built-in ones', function () {
+  $policy = \App\Services\ContentSecurityPolicy::build([], 'https://csp.example/r', ' https://one.example  https://two.example ');
+
+  expect($policy)->toContain('https://cdn.discordapp.com')
+    ->and($policy)->toContain(' https://one.example https://two.example; font-src');
+});

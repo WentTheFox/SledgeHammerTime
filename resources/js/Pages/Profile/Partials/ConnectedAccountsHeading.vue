@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { faDiscord } from '@fortawesome/free-brands-svg-icons';
+import { faDiscord, faGithub } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome';
 import { computed } from 'vue';
 
 const props = defineProps<{
-  service: 'discord' | 'crowdin';
+  service: 'discord' | 'crowdin' | 'github';
 }>();
 
-const serviceIcon = computed(() => props.service === 'discord' ? faDiscord : null);
+const serviceIcon = computed(() => ({ discord: faDiscord, crowdin: null, github: faGithub })[props.service]);
 </script>
 
 <template>

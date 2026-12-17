@@ -50,6 +50,7 @@ Route::middleware('auth')->group(function () use ($loginEnabled) {
   Route::delete('/profile', [ProfileController::class, 'destroy'])->name(RouteName::PROFILE_DESTROY->value);
   Route::delete('/profile/discord-users/{discordUserId}', [ProfileController::class, 'destroyDiscordUser'])->name(RouteName::PROFILE_DISCORD_USER_DESTROY->value);
   Route::delete('/profile/crowdin-users/{crowdinUserId}', [ProfileController::class, 'destroyCrowdinUser'])->name(RouteName::PROFILE_CROWDIN_USER_DESTROY->value);
+  Route::delete('/profile/github-users/{githubUserId}', [ProfileController::class, 'destroyGithubUser'])->name(RouteName::PROFILE_GITHUB_USER_DESTROY->value)->whereNumber('githubUserId');
   Route::put('/settings/{discordUserId}', [BotSettingsController::class, 'set'])->name(RouteName::SETTINGS_SET->value);
   Route::post('/api-keys', [ApiKeyController::class, 'store'])->name(RouteName::API_KEYS_STORE->value);
   Route::post('/api-keys/{tokenId}/rotate', [ApiKeyController::class, 'rotate'])->name(RouteName::API_KEYS_ROTATE->value)->whereNumber('tokenId');

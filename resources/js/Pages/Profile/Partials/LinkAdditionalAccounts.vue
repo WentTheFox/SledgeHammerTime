@@ -7,9 +7,13 @@ import HtAlert from '@/Reusable/HtAlert.vue';
 import HtCard from '@/Reusable/HtCard.vue';
 import HtLinkButton from '@/Reusable/HtLinkButton.vue';
 import { safeRoute } from '@/utils/safe-route';
-import { faDiscord } from '@fortawesome/free-brands-svg-icons';
+import { faDiscord, faGithub } from '@fortawesome/free-brands-svg-icons';
 import { usePage } from '@inertiajs/vue3';
 import { computed, inject } from 'vue';
+
+defineProps<{
+  githubLinkingEnabled: boolean;
+}>();
 
 const route = useRoute();
 
@@ -73,7 +77,7 @@ const accountLinkError = computed<AccountLinkError | null>(() => {
       </HtLinkButton>
     </section>
 
-    <section>
+    <section :class="{ 'mb-3': githubLinkingEnabled }">
       <ConnectedAccountsHeading service="crowdin" />
       <p class="mb-3">
         {{ $t('profile.accounts.linkAdditional.crowdin.description') }}
@@ -86,6 +90,25 @@ const accountLinkError = computed<AccountLinkError | null>(() => {
         as="button"
       >
         {{ $t('profile.accounts.linkAdditional.crowdin.authorize') }}
+      </HtLinkButton>
+    </section>
+
+    <section
+      v-if="githubLinkingEnabled"
+      data-testid="github-account-linking"
+    >
+      <ConnectedAccountsHeading service="github" />
+      <p class="mb-3">
+        {{ $t('profile.accounts.linkAdditional.github.description') }}
+      </p>
+
+      <HtLinkButton
+        :icon-start="faGithub"
+        :href="safeRoute('account-links.store', route, {routeParams, additionalParameters: { provider: 'github' }})"
+        method="post"
+        as="button"
+      >
+        {{ $t('profile.accounts.linkAdditional.github.authorize') }}
       </HtLinkButton>
     </section>
   </HtCard>

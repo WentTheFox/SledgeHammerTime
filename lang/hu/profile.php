@@ -15,6 +15,7 @@ return [
     'description' => 'Több fiókot is összekapcsolhatsz a HammerTime fiókoddal, hogy egy helyen tudd kezelni őket. Az itt megejelenített alapvető felhasználói adatok automatikusan frissülnek legfeljebb óránként amikor betöltöd ezt az oldalt.',
     'discord' => 'Discord Fiókok',
     'crowdin' => 'Crowdin Fiókok',
+    'github' => 'GitHub Fiókok',
     'noConnectedAccounts' => 'Jelenleg nincs összekapcsolt fiókod',
     'unlink' => [
       'button' => 'Unlink',
@@ -24,6 +25,9 @@ return [
       ],
       'crowdin' => [
         'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+      ],
+      'github' => [
+        'confirm' => 'Leválasztod ezt a fiókot: :name? Többé nem lesz összekapcsolva a HammerTime fiókoddal, és ha szerepelsz a közreműködők között, a neved ott többé nem frissül automatikusan.',
       ],
     ],
     'linkAdditional' => [
@@ -36,6 +40,10 @@ return [
       'crowdin' => [
         'description' => 'Ha fordíttója vagy a projektnek, a Crowdin-fiókod összekapcsolásával testreszabhatod, hogy a neved hogyan jelenjen meg a projekt névjegyében, és egy másodlagos igazolásként is szolgál, hogy ezek a fiókok hozzád tartoznak, ha csatlakozol a projekt Discord-szerveréhez.',
         'authorize' => 'Crowdin fiók összekapcsolása',
+      ],
+      'github' => [
+        'description' => 'Ha kóddal járultál hozzá a projekthez, a GitHub-fiókod összekapcsolásával naprakészen marad a neved a közreműködők listájában. Csak a nyilvános profilodat olvassuk.',
+        'authorize' => 'GitHub fiók összekapcsolása',
       ],
       'error' => [
         'heading' => 'The account was not linked',

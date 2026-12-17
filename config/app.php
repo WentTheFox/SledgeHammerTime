@@ -225,6 +225,8 @@ return [
   'csp' => [
     'report_uri' => env('CSP_REPORT_URI', ''),
     'enforce' => (bool)env('CSP_ENFORCE', false),
+    // Image hosts the policy allows on top of the built-in ones, separated by spaces
+    'img_src_extra' => (string)env('CSP_IMG_SRC_EXTRA', ''),
   ],
 
   'settings_cookie_name' => env(

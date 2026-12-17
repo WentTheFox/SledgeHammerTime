@@ -14,6 +14,7 @@
 use App\Console\Commands\CalculateTelemetryUsage;
 use App\Console\Commands\CompressPageViews;
 use App\Console\Commands\CompressWebhookDeliveries;
+use App\Console\Commands\RefreshGithubUsers;
 use App\Console\Commands\UpdateBotCommandOptionTotalUses;
 use App\Console\Commands\UpdateBotCommandTotalExecutions;
 use App\Console\Commands\UpdateDiscordBotListCommands;
@@ -38,6 +39,9 @@ Schedule::command(UpdateBotCommandTotalExecutions::class)->hourly();
 Schedule::command(UpdateBotCommandOptionTotalUses::class)->hourly();
 Schedule::command(CalculateTelemetryUsage::class)->hourly();
 Schedule::command(CompressPageViews::class)->daily();
+Schedule::command(RefreshGithubUsers::class)
+  ->daily()
+  ->skip(fn() => ReadOnlyMode::isActive());
 Schedule::command(CompressWebhookDeliveries::class)->daily();
 // Expired API keys are deleted a while after they expired; until then they are listed as expired and can be rotated.
 // A delete, so not while the deploy window rejects writes.

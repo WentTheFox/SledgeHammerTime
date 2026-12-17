@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import CrowdinUserInfo, { CrowdinUserInfoProps } from '@/Components/CrowdinUserInfo.vue';
 import DiscordUserInfo, { DiscordUserInfoProps } from '@/Components/DiscordUserInfo.vue';
+import GithubUserInfo, { type GithubUserInfoProps } from '@/Components/GithubUserInfo.vue';
 import ConnectedAccountsHeading from '@/Pages/Profile/Partials/ConnectedAccountsHeading.vue';
 import UnlinkConnectedAccount from '@/Pages/Profile/Partials/UnlinkConnectedAccount.vue';
 import HtAlert from '@/Reusable/HtAlert.vue';
@@ -10,9 +11,10 @@ import { computed } from 'vue';
 const props = defineProps<{
   discordUsers: DiscordUserInfoProps[];
   crowdinUsers: CrowdinUserInfoProps[];
+  githubUsers: GithubUserInfoProps[];
 }>();
 
-const connectedAccountCount = computed(() => props.crowdinUsers.length + props.discordUsers.length);
+const connectedAccountCount = computed(() => props.crowdinUsers.length + props.discordUsers.length + props.githubUsers.length);
 </script>
 
 <template>
@@ -66,6 +68,28 @@ const connectedAccountCount = computed(() => props.crowdinUsers.length + props.d
             :account-name="info.fullName || info.username"
             route-name="profile.crowdin-users.destroy"
             :route-params="{ crowdinUserId: info.id }"
+          />
+        </div>
+      </div>
+    </section>
+    <section
+      v-if="githubUsers.length > 0"
+      class="connected-accounts-section"
+    >
+      <ConnectedAccountsHeading service="github" />
+      <div class="account-list">
+        <div
+          v-for="info of githubUsers"
+          :key="info.id"
+          class="account-list-item"
+        >
+          <GithubUserInfo v-bind="info" />
+          <UnlinkConnectedAccount
+            provider="github"
+            :account-id="info.id"
+            :account-name="info.name || info.login"
+            route-name="profile.github-users.destroy"
+            :route-params="{ githubUserId: info.id }"
           />
         </div>
       </div>

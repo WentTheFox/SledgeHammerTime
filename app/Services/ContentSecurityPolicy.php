@@ -56,8 +56,11 @@ final class ContentSecurityPolicy {
 
   /**
    * @param list<string> $scriptHashes Source expressions from inlineScriptHashes()
+   * @param string       $extraImageHosts Hosts allowed for images on top of IMAGE_HOSTS, separated by spaces
    */
-  public static function build(array $scriptHashes, string $reportUri): string {
+  public static function build(array $scriptHashes, string $reportUri, string $extraImageHosts = ''): string {
+    $imageHosts = [...self::IMAGE_HOSTS, ...preg_split('/\s+/', $extraImageHosts, -1, PREG_SPLIT_NO_EMPTY) ?: []];
+
     return implode('; ', [
       "default-src 'self'",
       implode(' ', ["script-src 'self'", ...$scriptHashes]),
@@ -66,7 +69,7 @@ final class ContentSecurityPolicy {
       // fonts.googleapis.com / fonts.gstatic.com: the fonts are cached locally (google-fonts:fetch), but spatie/laravel-google-fonts
       // falls back to Google's own stylesheet and font files in production when the local copy is missing
       "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-      implode(' ', ["img-src 'self' data:", ...self::IMAGE_HOSTS]),
+      implode(' ', ["img-src 'self' data:", ...$imageHosts]),
       "font-src 'self' data: https://fonts.gstatic.com",
       "connect-src 'self'",
       "object-src 'none'",
