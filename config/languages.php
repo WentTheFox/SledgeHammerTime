@@ -82,6 +82,7 @@ return [
     'bg' => 'bg',
     'ca' => 'ca',
     'cs' => 'cs',
+    'cy' => 'cy',
     'da' => 'da',
     'de' => 'de',
     'el' => 'el',

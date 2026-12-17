@@ -55,6 +55,12 @@
       "countryCode": "CZ",
       "emoji": "🇨🇿"
     },
+    "cy": {
+      "name": "Welsh",
+      "nativeName": "Cymraeg",
+      "countryCode": "GB-WLS",
+      "emoji": "🏴󠁧󠁢󠁷󠁬󠁳󠁿"
+    },
     "nl": {
       "name": "Dutch",
       "nativeName": "Nederlands",
