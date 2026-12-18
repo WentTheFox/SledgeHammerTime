@@ -8,7 +8,7 @@
   ],
   "license": "MIT",
   "require": {
-    "php": "^8.5",
+    "php": "^8.5.14",
     "ext-pdo": "*",
     "ext-redis": "*",
     "google/protobuf": "^5.36",
