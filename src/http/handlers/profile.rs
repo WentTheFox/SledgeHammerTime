@@ -22,9 +22,9 @@ fn stale(updated_at: &Timestamp) -> bool {
     laravel::now().timestamp().as_second() - updated_at.as_second() > 3600
 }
 
-pub async fn edit(auth: Auth<User>) -> laravel::Result<Response> {
+pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Response> {
     let Some(user) = auth.user().await? else {
-        return Ok(Redirect::to("/auth/discord/redirect").into_response());
+        return Ok(super::auth::guest_redirect(&request).into_response());
     };
 
     let mut discord_users = Vec::new();

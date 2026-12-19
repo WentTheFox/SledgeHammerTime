@@ -3,10 +3,12 @@ use laravel::axum::http::header;
 use laravel::cache;
 use laravel::model::create;
 use laravel::prelude::*;
+use laravel::validation::Validate;
 use laravel_rust_i18n::laravel::translator;
 use serde::Deserialize;
 
 use super::auth::user_for;
+use super::bot_login_links::LoginLink;
 use crate::models::{DiscordUser, User};
 use crate::support::locales;
 
@@ -16,21 +18,44 @@ pub struct LoginParams {
     locale: String,
 }
 
-/// What the bot knows about the person, signed into the link so it cannot be changed
+/// The raw query values of a link. They are lenient here so the same validation rules as the bot's creation request
+/// can reject a link with a validation redirect instead of a bare query decoding error.
 #[laravel::query]
-pub struct LoginProfile {
+struct LoginProfileQuery {
+    name: Option<String>,
+    display_name: Option<String>,
+    discriminator: Option<String>,
+    avatar: Option<String>,
+}
+
+struct LoginProfile {
     name: String,
     display_name: Option<String>,
     discriminator: i64,
     avatar: Option<String>,
 }
 
+async fn login_profile(request: &Request) -> laravel::Result<LoginProfile> {
+    let query = request.query::<LoginProfileQuery>().await?;
+    let input = LoginLink {
+        name: query.name,
+        display_name: query.display_name,
+        discriminator: query.discriminator.and_then(|value| value.parse().ok()),
+        avatar: query.avatar,
+    };
+    input.validate().await?;
+
+    Ok(LoginProfile {
+        name: input.name.unwrap_or_default(),
+        display_name: input.display_name,
+        discriminator: input.discriminator.unwrap_or_default(),
+        avatar: input.avatar,
+    })
+}
+
 /// Asks before a bot link logs anyone in: the link works for whoever opens it, and it may have come from someone else
-pub async fn show(
-    Params(params): Params<LoginParams>,
-    Query(profile): Query<LoginProfile>,
-    request: Request,
-) -> laravel::Result<Response> {
+pub async fn show(Params(params): Params<LoginParams>, request: Request) -> laravel::Result<Response> {
+    let profile = login_profile(&request).await?;
     laravel::abort_unless(request.has_valid_signature(), 401)?;
 
     let locale = locales::current_route(&params.locale)
@@ -97,10 +122,10 @@ fn escape(text: &str) -> String {
 /// Logs in the Discord user a bot link was made for, then sends them to their settings. A link does this once.
 pub async fn store(
     Params(params): Params<LoginParams>,
-    Query(profile): Query<LoginProfile>,
     auth: Auth<User>,
     request: Request,
 ) -> laravel::Result<Redirect> {
+    let profile = login_profile(&request).await?;
     laravel::abort_unless(request.has_valid_signature(), 401)?;
     // Kept for longer than a link is valid
     let unused = cache::add(

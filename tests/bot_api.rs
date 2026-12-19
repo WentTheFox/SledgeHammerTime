@@ -107,6 +107,19 @@ async fn a_bot_link_works_once(app: Application) {
 }
 
 #[laravel::test]
+async fn an_incomplete_bot_link_fails_validation(app: Application) {
+    let browser = app.get("/bot-login/777/en").await;
+    browser.assert_redirect();
+
+    app.get("/bot-login/777/en")
+        .header("accept", "application/json")
+        .await
+        .assert_status(422);
+    app.post("/bot-login/777/en").await.assert_redirect();
+    assert_eq!(DiscordUser::query().count().await.unwrap(), 0);
+}
+
+#[laravel::test]
 async fn a_changed_bot_link_is_refused(app: Application) {
     let authorization = bot_token().await;
 

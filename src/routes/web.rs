@@ -6,12 +6,10 @@ use crate::http::handlers::{
     not_found, picker, profile, profile_crowdin_users, profile_discord_users, profile_github_users, public_files,
     settings, sitemap, static_pages, status, translation_progress, webhook_delivery_stats, welcome,
 };
-use crate::http::middleware::{redirect_to_detected_language, require_language_in_url};
+use crate::http::middleware::require_language_in_url;
 
 pub fn routes(route: &mut Router, login_enabled: bool) {
-    route.middleware(redirect_to_detected_language).group(|route| {
-        route.get("/", picker::show);
-    });
+    route.get("/", picker::show);
 
     route.get("/robots.txt", public_files::robots);
     route.get("/favicon.ico", public_files::favicon);
@@ -91,8 +89,8 @@ pub fn routes(route: &mut Router, login_enabled: bool) {
     route.get("/welcome", welcome::show);
     route.get("/localization", localization::show);
 
-    // A fixed path such as /status wins over the {language} placeholder, and the middleware answers 404 for anything that
-    // is not a language
+    // A fixed path such as /status wins over the {language} placeholder; the locale middleware
+    // validates the language before a request reaches these routes
     route.middleware(require_language_in_url).group(|route| {
         route.get("/{language}", picker::show);
         route.get("/{language}/discord", discord::show);

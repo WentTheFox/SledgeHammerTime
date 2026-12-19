@@ -12,7 +12,6 @@ use serde_json::Value;
 use crate::config::analytics::Analytics;
 use crate::config::page_cache::PageCache;
 use crate::config::site::Site;
-use crate::http::middleware::remember_language;
 use crate::support::{local_settings, locales, page_cache};
 
 const HTTP_DATE: &str = "%a, %d %b %Y %H:%M:%S GMT";
@@ -50,7 +49,6 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
         return next.run(request).await;
     }
 
-    let segment = locales::first_segment(request.path());
     let has_query = request.uri().query().is_some_and(|query| !query.is_empty());
     // A language's page in the visitor's theme, kept under the app's build so a new deploy starts with fresh HTML
     let key = page_cache::key(
@@ -63,9 +61,6 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
     // A broken cache must never break the page
     match cache::get::<CachedPage>(&key).await {
         Ok(Some(cached)) if is_complete_page(&cached.html) => {
-            // The route middleware that remembers the visitor's language does not run for a cached page
-            remember_language(&request, segment);
-
             return serve(cached, if_modified_since);
         }
         Ok(Some(_)) => {

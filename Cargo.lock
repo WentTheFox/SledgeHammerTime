@@ -2874,9 +2874,9 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-i18n"
-version = "0.8.0"
+version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7eaf5ea86b278a79c485f44a92b34812779f4783f084de170f2a6debc08bce9f"
+checksum = "90c341036ef4e6f9a5f75db26c8724a06a3a4e73a8f47a09e34f9f47e9e7c69e"
 dependencies = [
  "formatjs_icu_messageformat",
  "icu_locale",

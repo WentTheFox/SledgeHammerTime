@@ -2,28 +2,12 @@
 
 Findings from the parity suite that were not simply fixed in the Rust app. Delete an entry once it is resolved.
 
-## Needs a decision
+## Intended
 
 - **The p95 line of the webhook delivery chart is computed differently.** The PHP app takes `percentile_cont(0.95)` of
   `avg_duration_ms` (`BotInfoController::collectWebhookDeliveryStats`), so for a bucket with one row the "95th percentile" equals the
-  average. The Rust app takes the percentile of the stored `p95_duration_ms` column (`webhook_delivery_stats.rs`), which draws visibly
-  higher spikes. Rust's looks like the intended one. The fixture keeps p95 equal to the average so the suite does not depend on it.
-
-- **Paths without a language** (`/app`, `/legal`, `/settings`, …) redirect to the visitor's language in PHP (`/hu/app`). The Rust app
-  serves them in place, which gives every page a second URL.
-- **Where signed-out visitors are sent.** `/en/settings` and `/en/profile` redirect to `/en/login` in PHP. In Rust they go straight to
-  the OAuth redirect, and not even to the same one: `/oauth/redirect/discord` from settings, `/auth/discord/redirect` from profile.
-- **Invalid bot login links** (missing or forged signature) redirect in PHP and answer a bare 400 in Rust. An expired link from the bot
-  is the common way to see this.
-- **Status codes of invalid requests to `/frontend/*`**: `app-usage` without a query is 422 in PHP and 400 in Rust;
-  `translation-progress/<not a language>` is 200 in PHP and 404 in Rust.
-
-- **The sitemap lists the Chinese locales differently** (`/zh` in PHP).
-
-- **A format the bot has registered no name for** is a blank row in the PHP app's format dropdown and the raw letter (`d`, `t`, …) in
-  the Rust app's. The bot registers all of them, and so does the fixture.
-
-## Intended
+  average. The Rust app takes the percentile of the stored `p95_duration_ms` column (`webhook_delivery_stats.rs`), which is the
+  intended percentile; the fixture keeps p95 equal to the average so the suite does not depend on it.
 
 - **Login links requested over another hostname** point at `APP_URL` in the Rust app. The PHP app builds them from the request's `Host`,
   which in the cluster is a service name.

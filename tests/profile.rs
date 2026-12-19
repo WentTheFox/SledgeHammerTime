@@ -15,7 +15,13 @@ fn discord_login() -> social::SocialFake {
 
 #[laravel::test]
 async fn guests_are_sent_to_log_in(app: Application) {
-    app.get("/profile").await.assert_redirect_to("/auth/discord/redirect");
+    app.get("/profile").await.assert_redirect_to("/en/login");
+    app.get("/profile")
+        .header("accept-language", "hu")
+        .await
+        .assert_redirect_to("/en/login");
+    app.get("/en/profile").await.assert_redirect_to("/en/login");
+    app.get("/hu/profile").await.assert_redirect_to("/hu/login");
 }
 
 #[laravel::test]
@@ -24,7 +30,7 @@ async fn the_page_lists_the_connected_discord_accounts(app: Application) {
     let login = app.get("/oauth/callback/discord").await;
 
     let page = app
-        .get("/profile")
+        .get("/en/profile")
         .with_cookies_from(&login)
         .await
         .assert_ok()

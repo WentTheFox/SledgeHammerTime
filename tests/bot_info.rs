@@ -88,7 +88,7 @@ async fn removed_commands_are_not_listed(app: Application) {
     .await
     .unwrap();
 
-    app.get("/app")
+    app.get("/en/app")
         .await
         .assert_ok()
         .assert_inertia()
@@ -124,7 +124,14 @@ async fn usage_is_read_per_command_or_option(app: Application) {
         .assert_json_path("0.value", 7)
         .assert_json_path("0.source", "api")
         .assert_json_path("0.date", "2026-11-30");
-    app.get("/frontend/app-usage?id=5&type=other").await.assert_status(400);
+    app.get("/frontend/app-usage?id=5&type=other")
+        .header("accept", "application/json")
+        .await
+        .assert_status(422);
+    app.get("/frontend/app-usage")
+        .header("accept", "application/json")
+        .await
+        .assert_status(422);
 }
 
 async fn bot_token() -> String {
@@ -218,6 +225,9 @@ async fn the_sitemap_lists_every_language(app: Application) {
 
     assert!(xml.starts_with("<?xml"));
     assert!(xml.contains("/zh-TW/app</loc>"));
+    assert!(xml.contains("/mn/legal</loc>"));
+    assert!(!xml.contains("/cy/legal</loc>"));
+    assert!(!xml.contains("/fi/legal</loc>"));
     assert!(xml.contains("/en/legal</loc>"));
     assert!(xml.contains("/en/api</loc>"));
     assert!(xml.contains("/en/analytics</loc>"));

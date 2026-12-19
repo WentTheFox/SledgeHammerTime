@@ -32,7 +32,7 @@ fn render(base_url: &str) -> String {
     let mut xml = String::from(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
     );
-    for (language, _) in locales::routes() {
+    for language in locales::supported_routes() {
         for (path, changefreq, priority) in PAGES {
             xml.push_str(&format!(
                 "  <url>\n    <loc>{base_url}/{language}{path}</loc>\n    <changefreq>{changefreq}</changefreq>\n    <priority>{priority}</priority>\n  </url>\n"

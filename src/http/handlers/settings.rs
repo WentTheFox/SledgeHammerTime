@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use laravel::auth::Auth;
 use laravel::inertia::{self, props};
 use laravel::prelude::*;
-use laravel::validation::{Field, RuleError, ValidationRule};
+use laravel::validation::{Field, RuleError, ValidRequest, ValidationRule};
 use laravel_rust_i18n::laravel::namespaces;
 use serde_json::{Value, json};
 
@@ -14,7 +14,7 @@ use crate::support::{bot_settings, locales};
 
 pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Response> {
     let Some(user) = auth.user().await? else {
-        return Ok(Redirect::to("/oauth/redirect/discord").into_response());
+        return Ok(super::auth::guest_redirect(&request).into_response());
     };
 
     let mut user_settings = Vec::new();
@@ -214,11 +214,12 @@ pub struct BotSettings {
 pub async fn update(
     Params(discord_user_id): Params<i64>,
     auth: Auth<User>,
-    Valid(form): Valid<BotSettings>,
+    input: ValidRequest<BotSettings>,
 ) -> laravel::Result<Redirect> {
     let Some(user) = auth.user().await? else {
         laravel::abort!(401);
     };
+    let (form, request) = input.into_parts();
     let Some(discord_user) =
         DiscordUser::first_where(DiscordUser::id.eq(discord_user_id) & DiscordUser::user_id.eq(user.id)).await?
     else {
@@ -243,5 +244,6 @@ pub async fn update(
 
     bot_settings::replace(&discord_user, desired).await?;
 
-    Ok(Redirect::to("/settings"))
+    let route = locales::url_segment_for_request(&request);
+    Ok(Redirect::to(format!("/{route}/settings")))
 }

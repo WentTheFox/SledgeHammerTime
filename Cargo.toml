@@ -14,7 +14,7 @@ base64 = "0.22"
 hex = "0.4.3"
 hmac = "0.13.0"
 laravel-rust = { version = "0.3", features = ["database-postgres", "redis", "sqs", "opentelemetry"] }
-laravel-rust-i18n = { version = "0.8.0", features = ["laravel"] }
+laravel-rust-i18n = { version = "0.9.0", features = ["laravel"] }
 laravel-rust-ziggy = { version = "0.3", features = ["laravel"] }
 mimalloc = "0.1"
 inertia-laravel-rust = { version = "0.1.2", default-features = false, features = ["ssr"] }

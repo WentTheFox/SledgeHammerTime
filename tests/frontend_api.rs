@@ -41,8 +41,9 @@ async fn a_language_reports_its_progress_and_credits(app: Application) {
 }
 
 #[laravel::test]
-async fn only_languages_of_the_site_have_progress(app: Application) {
-    app.get("/frontend/translation-progress/xx").await.assert_status(404);
+async fn an_unknown_language_has_no_progress_or_credits(app: Application) {
+    let body = app.get("/frontend/translation-progress/xx").await.assert_ok().json();
+    assert_eq!(body, json!({ "credits": [], "progress": null }));
 }
 
 #[laravel::test]

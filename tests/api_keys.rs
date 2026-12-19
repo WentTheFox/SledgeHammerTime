@@ -136,7 +136,7 @@ async fn expired_keys_can_still_be_rotated_until_they_are_pruned(app: Applicatio
     let expires_at = Some(laravel::now().timestamp() - 1.hours());
     laravel::model::update!(key { expires_at }).await.unwrap();
 
-    app.get("/api")
+    app.get("/en/api")
         .with_cookies_from(&login)
         .await
         .assert_inertia()

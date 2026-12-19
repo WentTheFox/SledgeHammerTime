@@ -44,6 +44,7 @@ async fn opening_a_page_counts_one_visit_in_its_language(app: Application) {
 #[laravel::test]
 async fn pages_that_are_not_pages_are_not_counted(app: Application) {
     visit(&app, "/robots.txt").await;
+    visit(&app, "/add-bot").await;
     visit(&app, "/nope").await;
     visit(&app, "/xx/legal").await;
     visit(&app, "/en/nope").await;
@@ -53,17 +54,21 @@ async fn pages_that_are_not_pages_are_not_counted(app: Application) {
 }
 
 #[laravel::test]
-async fn the_add_bot_page_and_the_status_page_have_no_language(app: Application) {
-    visit(&app, "/add-bot").await;
+async fn the_add_bot_page_has_its_language_and_the_status_page_has_none(app: Application) {
+    visit(&app, "/en/add-bot").await;
     app.get("/status").await;
 
     let views = views().await;
-    assert!(views.iter().all(|view| view.locale.is_none()));
-    let names: Vec<_> = views.iter().filter_map(|view| view.route_name.as_deref()).collect();
-    assert!(
-        names.contains(&"addBotNoLocale") && names.contains(&"status"),
-        "{names:?}"
-    );
+    let add_bot = views
+        .iter()
+        .find(|view| view.route_name.as_deref() == Some("addBot"))
+        .expect("the add bot page is counted");
+    assert_eq!(add_bot.locale.as_deref(), Some("en"));
+    let status = views
+        .iter()
+        .find(|view| view.route_name.as_deref() == Some("status"))
+        .expect("the status page is counted");
+    assert_eq!(status.locale, None);
     assert!(views.iter().all(|view| !view.is_crawler));
 }
 

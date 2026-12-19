@@ -1,19 +1,19 @@
 use laravel::foundation::ApplicationBuilder;
 use laravel::{Application, inertia};
-use laravel_rust_i18n::laravel::I18nServiceProvider;
+use laravel_rust_i18n::laravel::{I18nServiceProvider, LocalizedRoutes};
 use laravel_rust_ziggy::laravel::{Ziggy, ZiggyServiceProvider};
 
 use crate::config::site::Site;
 use crate::http::middleware::{
     HandleInertiaRequests, add_content_security_policy, add_trace_id_header, adopt_php_session,
-    block_writes_in_read_only_mode, cache_page, clean_query_strings, example_middleware, respect_trace_opt_out,
-    track_page_views, use_request_locale,
+    block_writes_in_read_only_mode, cache_page, clean_query_strings, example_middleware,
+    redirect_guests_before_language, respect_trace_opt_out, track_page_views,
 };
 use crate::models::Users;
 use crate::routes;
 use crate::support::discord::{Crowdin, DISCORD_LINK, Discord};
 use crate::support::github::Github;
-use crate::support::{social_preview, trace_opt_out};
+use crate::support::{locales, social_preview, trace_opt_out};
 use laravel::view::minijinja::Value;
 
 laravel::db::migrations!(fn migrations = "database/migrations");
@@ -28,7 +28,7 @@ pub fn configure() -> ApplicationBuilder {
         .with_schema(laravel::db::schema!("database/schema"))
         .with_providers(|providers| {
             providers
-                .add(I18nServiceProvider::new())
+                .add(I18nServiceProvider::new().with_locale_routing(locales::routing()))
                 .add(ZiggyServiceProvider::new());
         })
         .with_config(|config, _| {
@@ -95,7 +95,8 @@ pub fn configure() -> ApplicationBuilder {
             middleware.web(|web| {
                 // The page cache wraps Inertia: the page only turns into HTML (and is server-rendered) at the end of this chain
                 web.append(adopt_php_session)
-                    .append(use_request_locale)
+                    .append(redirect_guests_before_language)
+                    .append(LocalizedRoutes)
                     .append(clean_query_strings)
                     .append(track_page_views)
                     .append(cache_page)

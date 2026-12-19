@@ -144,7 +144,7 @@ async fn a_logged_in_user_links_a_crowdin_account(app: Application) {
         .assert_redirect_to("/en/profile");
 
     let page = app
-        .get("/profile")
+        .get("/en/profile")
         .with_cookies_from(&login)
         .await
         .assert_ok()
@@ -213,7 +213,7 @@ async fn a_linking_callback_this_visitor_did_not_start_flashes_why_on_the_profil
         .await;
     response.assert_redirect_to("/en/profile");
 
-    app.get("/profile")
+    app.get("/en/profile")
         .with_cookies_from(&response)
         .await
         .assert_inertia()
@@ -253,7 +253,7 @@ async fn an_account_of_another_person_is_not_moved_to_the_one_linking_it(app: Ap
     );
     let discord = app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
     discord.assert_redirect_to("/en/profile");
-    app.get("/profile")
+    app.get("/en/profile")
         .with_cookies_from(&discord)
         .await
         .assert_inertia()
@@ -268,7 +268,7 @@ async fn an_account_of_another_person_is_not_moved_to_the_one_linking_it(app: Ap
         social::User::fake("55").name("ada").raw(json!({})),
     );
     let crowdin = app.get("/auth/crowdin/callback").with_cookies_from(&login).await;
-    app.get("/profile")
+    app.get("/en/profile")
         .with_cookies_from(&crowdin)
         .await
         .assert_inertia()
@@ -466,7 +466,7 @@ async fn a_linked_github_account_updates_the_contributor_credits(app: Applicatio
     drop(first);
 
     let home = app
-        .get("/profile")
+        .get("/en/profile")
         .with_cookies_from(&login)
         .await
         .assert_ok()
@@ -485,7 +485,7 @@ async fn a_linked_github_account_updates_the_contributor_credits(app: Applicatio
         .assert_redirect_to("/en/profile");
 
     let page = app
-        .get("/profile")
+        .get("/en/profile")
         .with_cookies_from(&login)
         .await
         .assert_ok()
@@ -540,7 +540,7 @@ async fn a_github_account_of_another_person_cannot_be_taken_or_unlinked(app: App
     let _github = github_account();
     let github = app.get("/oauth/callback-auth/github").with_cookies_from(&login).await;
     github.assert_redirect_to("/en/profile");
-    app.get("/profile")
+    app.get("/en/profile")
         .with_cookies_from(&github)
         .await
         .assert_inertia()
@@ -568,7 +568,7 @@ fn with_github_credentials() -> Application {
 async fn assert_github_linking_offered(app: &Application, offered: bool) {
     let _social = discord_login();
     let login = app.get("/oauth/callback/discord").await;
-    app.get("/profile")
+    app.get("/en/profile")
         .with_cookies_from(&login)
         .await
         .assert_ok()

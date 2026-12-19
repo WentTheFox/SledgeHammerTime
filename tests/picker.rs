@@ -116,7 +116,8 @@ async fn files_in_public_are_not_taken_for_languages(app: Application) {
 
 #[laravel::test]
 async fn an_unknown_language_is_not_found(app: Application) {
-    app.get("/klingon").await.assert_not_found();
+    app.get("/klingon").await.assert_redirect_to("/en/klingon");
+    app.get("/en/klingon").await.assert_not_found();
 }
 
 #[laravel::test]

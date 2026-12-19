@@ -14,7 +14,7 @@ fn discord_login(id: &str) -> social::SocialFake {
 
 async fn settings_of(app: &Application, cookies: &TestResponse) -> Value {
     let page = app
-        .get("/settings")
+        .get("/en/settings")
         .with_cookies_from(cookies)
         .await
         .assert_ok()
@@ -28,7 +28,25 @@ async fn settings_of(app: &Application, cookies: &TestResponse) -> Value {
 
 #[laravel::test]
 async fn guests_are_sent_to_log_in(app: Application) {
-    app.get("/settings").await.assert_redirect_to("/oauth/redirect/discord");
+    app.get("/settings").await.assert_redirect_to("/en/login");
+    app.get("/settings")
+        .header("accept-language", "hu")
+        .await
+        .assert_redirect_to("/en/login");
+    app.get("/en/settings").await.assert_redirect_to("/en/login");
+    app.get("/hu/settings").await.assert_redirect_to("/hu/login");
+}
+
+#[laravel::test]
+async fn an_unlocalized_settings_page_of_a_signed_in_user_follows_the_browser(app: Application) {
+    let _social = discord_login("111");
+    let login = app.get("/oauth/callback/discord").await;
+
+    app.get("/settings")
+        .with_cookies_from(&login)
+        .header("accept-language", "hu")
+        .await
+        .assert_redirect_to("/hu/settings");
 }
 
 #[laravel::test]
@@ -53,7 +71,7 @@ async fn saved_settings_come_back_and_defaults_are_not_stored(app: Application) 
         .json(json!({ "timezone": "Europe/Budapest", "format": "default", "ephemeral": false, "defaultAtHour": 9 }))
         .with_cookies_from(&login)
         .await;
-    saved.assert_redirect_to("/settings");
+    saved.assert_redirect_to("/en/settings");
 
     let props = settings_of(&app, &login).await;
     let stored = &props["userSettings"][0]["settings"];

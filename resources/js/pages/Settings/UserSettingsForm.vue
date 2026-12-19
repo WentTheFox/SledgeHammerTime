@@ -73,7 +73,7 @@ const formatComboboxOptions = computed(
             label:
                 option === 'default'
                     ? defaultOptionLabel.value
-                    : (props.botTranslations.formatOptionChoices[option] ?? option),
+                    : (props.botTranslations.formatOptionChoices[option] ?? ''),
             value: option,
         })) ?? [],
 );
@@ -140,7 +140,7 @@ const formatComboboxOptions = computed(
                             {{
                                 columnsOption === 'default'
                                     ? defaultOptionLabel
-                                    : (botTranslations.columnsOptionChoices[columnsOption] ?? columnsOption)
+                                    : (botTranslations.columnsOptionChoices[columnsOption] ?? '')
                             }}
                         </option>
                     </HtFormSelect>

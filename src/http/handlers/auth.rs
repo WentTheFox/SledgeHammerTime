@@ -5,6 +5,7 @@ use laravel::model::{create, update};
 use laravel::prelude::*;
 
 use super::account_links::{self, LOGIN_LOCALE_KEY};
+use crate::config::site::Site;
 use crate::models::{CrowdinUser, DiscordUser, GithubUser, User};
 use crate::support::discord::DISCORD_LINK;
 use crate::support::locales;
@@ -21,6 +22,22 @@ pub struct AuthRouteParams {
 const LINK_ERROR: &str = "accountLinkError";
 const LINK_EXPIRED: &str = "expired";
 const LINK_LINKED_ELSEWHERE: &str = "linkedElsewhere";
+
+/// Where a guest who opened an authenticated page goes: the login page in the language of that page, or the home page
+/// when login is disabled and no login route exists.
+pub(crate) fn guest_redirect(request: &Request) -> Redirect {
+    guest_redirect_for_route(locales::url_segment_for_request(request))
+}
+
+pub(crate) fn guest_redirect_for_route(route: &str) -> Redirect {
+    let path = if laravel::config().section::<Site>().login_enabled {
+        format!("/{route}/login")
+    } else {
+        format!("/{route}")
+    };
+
+    Redirect::to(path)
+}
 
 /// The old login address, which sends people on to Discord in the language they were reading
 pub async fn login(request: Request) -> laravel::Result<Redirect> {

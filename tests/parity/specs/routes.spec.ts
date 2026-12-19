@@ -32,14 +32,12 @@ test.describe('redirects', () => {
 
     for (const urlPath of ['/app', '/api', '/legal', '/design', '/analytics', '/add-bot', '/settings', '/profile', '/login']) {
         test(`without a language: ${urlPath}`, async ({ pair }) => {
-            test.fail(true, 'KNOWN_DIFFERENCES.md: paths without a language');
             await sameAnswer(pair, urlPath, { 'Accept-Language': 'hu' });
         });
     }
 
     for (const urlPath of ['/en/settings', '/en/profile']) {
         test(`signed out: ${urlPath}`, async ({ pair }) => {
-            test.fail(true, 'KNOWN_DIFFERENCES.md: where signed-out visitors are sent');
             await sameAnswer(pair, urlPath);
         });
     }
@@ -157,7 +155,6 @@ test.describe('sign in and out', () => {
         ['with a forged signature', `/bot-login/${people.plain.discord[0].id}/en?expires=9999999999&signature=forged`],
     ]) {
         test(`a bot login link ${name}`, async ({ pair }) => {
-            test.fail(name.includes('signature'), 'KNOWN_DIFFERENCES.md: invalid bot login links');
             const [a, b] = await Promise.all(SIDES.map((side) => pair.get(side, urlPath)));
             expect(b.status, urlPath).toBe(a.status);
         });
@@ -255,10 +252,7 @@ test.describe('unlinking accounts', () => {
 test.describe('data endpoints', () => {
     const known: Record<string, string> = {
         '/frontend/user-info': 'signed out is null instead of 401, on purpose',
-        '/frontend/app-usage': 'status of an invalid query',
-        '/frontend/translation-progress/nonsense': 'status of an unknown language',
         '/frontend/local-settings': 'PHP answers 500 without a session',
-        '/sitemap.xml': 'the Chinese locales are listed differently',
     };
     for (const urlPath of [
         '/sitemap.xml',

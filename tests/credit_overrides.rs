@@ -222,7 +222,7 @@ async fn the_profile_lists_the_translators_with_their_credit(app: Application) {
     .unwrap();
 
     let page = app
-        .get("/profile")
+        .get("/en/profile")
         .with_cookies_from(&login)
         .await
         .assert_ok()

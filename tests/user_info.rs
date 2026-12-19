@@ -82,7 +82,7 @@ async fn an_old_account_is_refreshed_when_the_profile_opens(app: Application) {
     let before = "2020-01-01T00:00:00Z";
 
     let page = app
-        .get("/profile")
+        .get("/en/profile")
         .with_cookies_from(&login)
         .await
         .assert_ok()
