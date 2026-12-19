@@ -192,6 +192,57 @@ test.describe('the bot', () => {
         expect([a.status, b.status]).toEqual([404, 404]);
     });
 
+    test('refreshes the cached app page when it registers commands', async ({ pair }) => {
+        const before = await Promise.all(SIDES.map((side) => pair.get(side, '/en/app')));
+        for (const [i, response] of before.entries()) {
+            expect(response.status, pair.kind(SIDES[i])).toBe(200);
+            expect(response.headers['last-modified'], pair.kind(SIDES[i])).toBeTruthy();
+        }
+        const cached = await Promise.all(
+            SIDES.map((side) => pair.get(side, '/en/app', { 'If-Modified-Since': String(before[SIDES.indexOf(side)].headers['last-modified']) })),
+        );
+        expect(cached.map((response) => response.status)).toEqual([304, 304]);
+
+        // Last-Modified has one-second resolution
+        await new Promise((resolve) => setTimeout(resolve, 1100));
+        const updated = await bot(pair, 'PUT', '/bot-commands', [{ id: botCommands[0].id, name: 'at', description: 'Changed', type: 1 }]);
+        expect([updated.a.status, updated.b.status]).toEqual([200, 200]);
+        const names = (body: unknown) => (body as { id: string; name: string }[]).map(({ id, name }) => ({ id, name }));
+        expect(names(updated.b.body)).toEqual(names(updated.a.body));
+
+        const after = await Promise.all(
+            SIDES.map((side) => pair.get(side, '/en/app', { 'If-Modified-Since': String(before[SIDES.indexOf(side)].headers['last-modified']) })),
+        );
+        expect(after.map((response) => response.status)).toEqual([200, 200]);
+    });
+
+    test('does not open its endpoints to a key made on the website', async ({ pair }) => {
+        const key = apiKeys[0];
+        const token = `${key.id}|parity-key-${key.id}`;
+        const { a, b } = await both(pair, (side) =>
+            send(pair, side, 'GET', `/api/settings/${reader}`, token, undefined, { Accept: 'application/json' }),
+        );
+        expect([a.status, b.status]).toEqual([401, 401]);
+        expect(b.body).toEqual(a.body);
+    });
+
+    test('does not let the API server service key do what the bot does', async ({ pair }) => {
+        await pair.execute(`UPDATE personal_access_tokens SET abilities = '["act-as-discord-user"]' WHERE id = 1`);
+        const { a, b } = await both(pair, (side) =>
+            send(pair, side, 'GET', `/api/settings/${reader}`, `1|${BOT_SECRET}`, undefined, { Accept: 'application/json' }),
+        );
+        expect([a.status, b.status]).toEqual([403, 403]);
+        expect(b.body).toEqual(a.body);
+    });
+
+    test('asks for the bot token before importing translators', async ({ pair }) => {
+        const { a, b } = await both(pair, (side) =>
+            send(pair, side, 'POST', '/api/import-crowdin-translators', '', {}, { Accept: 'application/json' }),
+        );
+        expect([a.status, b.status]).toEqual([401, 401]);
+        expect(b.body).toEqual(a.body);
+    });
+
     test('is asked to come back later during a deploy', async ({ pair }) => {
         try {
             await pair.readOnly(true);
@@ -229,13 +280,38 @@ test.describe('the API server', () => {
         same(await apiServer(pair, 'POST', '/keys/validate', { token: `${userKey.id}|parity-key-${userKey.id}` }), 401);
     });
 
+    test('stops accepting a key whose account was unlinked', async ({ pair }) => {
+        await pair.execute(`UPDATE discord_users SET user_id = NULL WHERE id = ${userKey.discordId}`);
+        same(await apiServer(pair, 'POST', '/keys/validate', { token: `${userKey.id}|parity-key-${userKey.id}` }), 401);
+    });
+
+    test('needs the token to check', async ({ pair }) => {
+        const { a, b } = await apiServer(pair, 'POST', '/keys/validate', {});
+        expect([a.status, b.status]).toEqual([422, 422]);
+        const fields = (answer: Answer) => Object.keys((answer.body as { errors: Record<string, string[]> }).errors);
+        expect(fields(b)).toEqual(fields(a));
+    });
+
     test('is refused with the wrong secret', async ({ pair }) => {
         const { a, b } = await both(pair, (side) => send(pair, side, 'GET', `/internal/settings/${reader}`, 'not-the-secret-at-all', undefined, { Accept: 'application/json' }));
         expect([a.status, b.status]).toEqual([403, 403]);
     });
 
+    test('is not opened by a key, even a valid one', async ({ pair }) => {
+        const token = `${userKey.id}|parity-key-${userKey.id}`;
+        const { a, b } = await both(pair, (side) =>
+            send(pair, side, 'POST', '/internal/keys/validate', token, { token }, { Accept: 'application/json' }),
+        );
+        expect([a.status, b.status]).toEqual([403, 403]);
+        expect(b.body).toEqual(a.body);
+    });
+
     test('reads settings', async ({ pair }) => {
         same(await apiServer(pair, 'GET', `/settings/${reader}`), 200);
+    });
+
+    test('returns defaults for an account that never stored any setting', async ({ pair }) => {
+        same(await apiServer(pair, 'GET', '/settings/999999999999999999'), 200);
     });
 
     test('changes and resets settings', async ({ pair }) => {
@@ -247,6 +323,17 @@ test.describe('the API server', () => {
         const { a, b } = await apiServer(pair, 'PATCH', `/settings/${reader}`, { format: 'not-a-format' });
         expect([a.status, b.status]).toEqual([422, 422]);
         const fields = (answer: Answer) => Object.keys((answer.body as { errors: Record<string, string[]> }).errors);
+        expect(fields(b)).toEqual(fields(a));
+    });
+
+    test('checks every setting value it is given', async ({ pair }) => {
+        const { a, b } = await apiServer(pair, 'PATCH', `/settings/${reader}`, {
+            timezone: 'Nowhere/Land',
+            defaultAtHour: 24,
+            columns: 'sideways',
+        });
+        expect([a.status, b.status]).toEqual([422, 422]);
+        const fields = (answer: Answer) => Object.keys((answer.body as { errors: Record<string, string[]> }).errors).sort();
         expect(fields(b)).toEqual(fields(a));
     });
 
@@ -263,6 +350,24 @@ test.describe('the API server', () => {
 
     test('is told that a command is unknown', async ({ pair }) => {
         same(await apiServer(pair, 'POST', '/command-telemetry', { commandName: 'nope', locale: 'en-US', source: 'api', options: [] }), 404);
+    });
+
+    test('keeps validating keys but rejects writes during a deploy', async ({ pair }) => {
+        const token = `${userKey.id}|parity-key-${userKey.id}`;
+        try {
+            await pair.readOnly(true);
+            same(await apiServer(pair, 'POST', '/keys/validate', { token }), 200);
+            await pair.stored(`SELECT count(*)::int AS count FROM personal_access_tokens WHERE id = ${userKey.id} AND last_used_at IS NULL`, [
+                { count: 1 },
+            ]);
+            const settings = await apiServer(pair, 'PATCH', `/settings/${reader}`, { header: false });
+            expect([settings.a.status, settings.b.status]).toEqual([503, 503]);
+            expect(settings.b.retryAfter).toBe(settings.a.retryAfter);
+            const telemetry = await apiServer(pair, 'POST', '/command-telemetry', { commandName: 'at', locale: 'en', source: 'api' });
+            expect([telemetry.a.status, telemetry.b.status]).toEqual([503, 503]);
+        } finally {
+            await pair.readOnly(false);
+        }
     });
 });
 

@@ -36,7 +36,7 @@ async fn a_server_rendered_page_is_stored_and_served_again(app: Application) {
         .assert_header_present("last-modified")
         .assert_header("cache-control", "public, max-age=0, must-revalidate");
 
-    let key = format!("page-html-{}-en-system-v0", commit());
+    let key = format!("page-html-{}-home-en-system-v0", commit());
     assert!(cache::get::<Value>(&key).await.unwrap().is_some());
 
     app.get("/en")

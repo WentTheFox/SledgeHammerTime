@@ -44,7 +44,7 @@ async fn the_name_and_hidden_formats_are_saved(app: Application) {
         .json(json!({ "name": "Renamed", "hidden_formats": ["R", "t"] }))
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     let user = User::query().first().await.unwrap().unwrap();
     assert_eq!(user.name, "Renamed");
@@ -143,7 +143,7 @@ async fn a_discord_account_can_be_unlinked_while_another_stays(app: Application)
     app.delete("/profile/discord-users/222")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     let unlinked = DiscordUser::first_where(DiscordUser::id.eq(222))
         .await
@@ -238,7 +238,7 @@ async fn a_crowdin_account_can_be_unlinked(app: Application) {
     app.delete("/profile/crowdin-users/444")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     let account = CrowdinUser::first_where(CrowdinUser::id.eq(444))
         .await
@@ -293,7 +293,7 @@ async fn unlinking_a_discord_account_revokes_its_token_with_discord(app: Applica
     app.delete("/profile/discord-users/222")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     http.assert_sent(|request| {
         let sent = request.data();
@@ -345,7 +345,7 @@ async fn a_failed_revocation_does_not_block_unlinking(app: Application) {
     app.delete("/profile/discord-users/222")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     let unlinked = DiscordUser::first_where(DiscordUser::id.eq(222))
         .await
@@ -373,7 +373,7 @@ async fn without_client_credentials_nothing_is_sent_to_discord(app: Application)
     app.delete("/profile/discord-users/222")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     http.assert_nothing_sent();
 }
@@ -402,7 +402,7 @@ async fn tokens_the_php_app_stored_are_revoked_and_cleared_too(app: Application)
     app.delete("/profile/discord-users/222")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     http.assert_sent(|request| {
         request.data()["token"] == "legacy-refresh" && request.data()["token_type_hint"] == "refresh_token"
@@ -439,7 +439,7 @@ async fn unlinking_a_crowdin_account_clears_the_tokens_the_php_app_stored(app: A
     app.delete("/profile/crowdin-users/777")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     #[derive(db::FromRow)]
     struct Left {

@@ -8,8 +8,10 @@ fn login_disabled() -> Application {
 
 #[laravel::test]
 async fn the_old_login_addresses_go_on_to_discord(app: Application) {
-    app.get("/login").await.assert_redirect_to("/auth/discord/redirect");
-    app.get("/en/login").await.assert_redirect_to("/auth/discord/redirect");
+    app.get("/login").await.assert_redirect_to("/en/oauth/redirect/discord");
+    app.get("/en/login")
+        .await
+        .assert_redirect_to("/en/oauth/redirect/discord");
     app.get("/klingon/login").await.assert_not_found();
 }
 

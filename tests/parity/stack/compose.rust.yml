@@ -19,7 +19,7 @@ services:
       APP_DEBUG: 'false'
       APP_KEY: base64:cGFyaXR5cGFyaXR5cGFyaXR5cGFyaXR5cGFyaXR5cGE=
       APP_URL: http://hammertime.localhost
-      APP_PAGE_CACHE_ENABLED: 'false'
+      APP_PAGE_CACHE_ENABLED: 'true'
       APP_CONSOLE_USER_UUID: 00000000-0000-4000-8000-000000000999
       # No main developer, so "Developed by" shows the same link and picture as in the PHP app
       GITHUB_DEVELOPER_ID: "0"
@@ -48,6 +48,9 @@ services:
       CROWDIN_API_KEY: parity
       CROWDIN_PROJECT_ID: '1'
       CROWDIN_PROJECT_IDENTIFIER: sledgehammertime
+      GITHUB_CLIENT_ID: parity
+      GITHUB_CLIENT_SECRET: parity
+      GITHUB_REDIRECT_URI: /oauth/callback-auth/github
       PUBLIC_API_URL: http://parity-api-stub
       DEVELOPER_URL: https://went.tf
       DEVELOPER_CONTACT_URL: https://went.tf/#contact

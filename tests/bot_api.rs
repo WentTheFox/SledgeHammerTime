@@ -305,7 +305,8 @@ async fn the_api_servers_service_key_is_not_a_bot_token(app: Application) {
     app.get("/api/settings/777")
         .header("authorization", format!("Bearer {token}"))
         .await
-        .assert_status(401);
+        .assert_status(403)
+        .assert_json_path("message", "Invalid ability provided.");
 }
 
 #[laravel::test]

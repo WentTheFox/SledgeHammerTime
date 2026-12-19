@@ -49,7 +49,7 @@ function render(): Tables {
         ['faq_entries', f.faqEntries.map((e) => ({ identifier: e.identifier, topic: e.topic, source_text: e.text, converted_html: `<p>${e.text}</p>`, ...stamps }))],
         [
             'translators',
-            f.translators.map((t, i) => ({ ...rowId('8100', i), project_id, crowdin_user_id: t.crowdinId, language_code: t.language, translated: t.translated, approved: t.approved, voted: t.voted, ...stamps })),
+            f.translators.map((t, i) => ({ ...rowId('8100', i), project_id, crowdin_user_id: t.crowdinId, language_code: t.language, translated: t.translated, approved: t.approved, voted: t.voted, hide: t.hide ?? false, ...stamps })),
         ],
         [
             'translation_progress',
@@ -71,7 +71,9 @@ function render(): Tables {
         ['bot_command_option_choices', f.botChoices.map((c) => ({ id: c.id, bot_command_option_id: c.optionId, value: json(c.value), name: c.name }))],
         ['bot_command_translations', f.botTranslations.map((t) => ({ id: t.id, command_id: t.commandId, locale: t.locale, field: t.field, value: t.value }))],
         ['bot_timezones', f.botTimezones.map((name, i) => ({ id: `00000000-0000-4000-8400-${String(i).padStart(12, '0')}`, name }))],
-        ['telemetry_usage', f.telemetryUsage.map((u) => ({ id: u.id, source_type: u.sourceType, source_id: u.sourceId, date: u.date, value: u.value }))],
+        ['telemetry_usage', f.telemetryUsage.map((u) => ({ id: u.id, source_type: u.sourceType, source_id: u.sourceId, source: u.source, date: u.date, value: u.value }))],
+        ['github_users', f.githubUsers.map((u) => ({ id: u.id, login: u.login, name: u.name, user_id: userId(u.user), ...stamps }))],
+        ['github_contributors', f.githubContributors.map((u) => ({ id: u.id, login: u.login, contributions: u.contributions, ...stamps }))],
         ['webhook_deliveries', f.webhookDeliveries.map((w) => ({ id: w.id, occurred_at: w.occurredAt, request_count: w.requests, error_count: w.errors, avg_duration_ms: w.avg, p95_duration_ms: w.p95 }))],
         ['page_views', f.pageViews.map((v) => ({ id: v.id, route_name: v.route, locale: v.locale, amount: v.amount, date: v.date, is_crawler: v.crawler }))],
     ];

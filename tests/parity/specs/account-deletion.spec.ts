@@ -27,7 +27,7 @@ test.describe('account deletion', () => {
 
             await pair.stored(usersNamed(people[person].name), [{ count: 0 }]);
             if (leftovers === 'personal_access_tokens') {
-                await pair.stored(`SELECT count(*)::int AS count FROM personal_access_tokens WHERE id IN (2, 3)`, [
+                await pair.stored(`SELECT count(*)::int AS count FROM personal_access_tokens WHERE id IN (2, 3, 4)`, [
                     { count: 0 },
                 ]);
             } else if (leftovers) {

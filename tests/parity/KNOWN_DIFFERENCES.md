@@ -51,4 +51,7 @@ These render identically, so the suite passes. Fixing one means fixing it in bot
 - **The advanced settings form reads the wrong defaults**: `defaultAt12Hour` starts from the stored `defaultAtHour`, and `columns`
   starts from the first *format* option (`UserSettingsForm.vue`). The Rust port does not do this.
 
+- **The Horizon dashboard** exists only in the PHP app. A user with `horizon_access` gets a "Horizon Dashboard" link in the user menu
+  there, while the Rust app exposes `horizonAccess` (so the frontend knows about it) but has no dashboard page or route to open.
+
 - **`/frontend/local-settings` answers 500 to a GET without a session.** The Rust app answers 200.

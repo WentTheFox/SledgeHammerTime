@@ -99,7 +99,7 @@ const page = usePage();
         <HtLinkButton
             v-if="!user"
             color="primary"
-            :href="route('auth.redirect', { provider: 'discord' })"
+            :href="route('auth.login', languageParams())"
             :external="true"
             :target-blank="false"
             :loading="loading"

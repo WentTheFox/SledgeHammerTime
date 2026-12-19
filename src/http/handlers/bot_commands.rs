@@ -151,6 +151,7 @@ pub async fn update(request: Request) -> laravel::Result<Json<Value>> {
     for payload in commands {
         saved.push(save_command(payload).await?);
     }
+    crate::support::page_cache::forget("botInfo").await?;
 
     Ok(Json(Value::Array(saved)))
 }

@@ -1,10 +1,11 @@
 use app::http::middleware::{is_complete_page, is_rendered_by, is_shared_page};
+use app::models::User;
 use laravel::cache;
 use laravel::prelude::*;
 use laravel::testing::prelude::*;
 use serde_json::{Value, json};
 
-const EN_KEY: &str = "page-html-test-en-system-v0";
+const EN_KEY: &str = "page-html-test-home-en-system-v0";
 const PAGE: &str = r#"<!DOCTYPE html><html><body><script data-page="app" type="application/json">{"component":"Picker","props":{"status":null,"errors":{}}}</script><div data-server-rendered="true" id="app">rendered earlier</div></body></html>"#;
 
 fn app_with_page_cache() -> Application {
@@ -69,14 +70,71 @@ async fn inertia_visits_are_never_served_from_the_cache(app: Application) {
 }
 
 #[laravel::test(app = app_with_page_cache)]
-async fn a_visit_with_a_query_is_not_served_the_plain_page(app: Application) {
+async fn a_visit_with_a_query_is_served_the_cached_plain_page(app: Application) {
     store(EN_KEY, PAGE, 1_796_000_000).await;
 
     app.get("/en?t=1700000000")
         .await
         .assert_ok()
-        .assert_dont_see("rendered earlier")
+        .assert_see("rendered earlier")
+        .assert_header("cache-control", "public, max-age=0, must-revalidate")
+        .assert_header("last-modified", "Mon, 30 Nov 2026 00:53:20 GMT");
+    app.get("/en?tz=Asia%2FShanghai").await.assert_see("rendered earlier");
+    app.get("/en?t=1700000000&tz=GMT%2000:00")
+        .await
+        .assert_see("rendered earlier");
+}
+
+#[laravel::test(app = app_with_page_cache)]
+async fn a_visit_with_a_query_is_never_stored(app: Application) {
+    app.get("/en?t=1700000000")
+        .await
+        .assert_ok()
         .assert_header_missing("last-modified");
+    app.get("/en/legal?amp=1")
+        .await
+        .assert_status(302)
+        .assert_header_missing("last-modified");
+
+    assert!(cache::get::<Value>(EN_KEY).await.unwrap().is_none());
+    assert!(
+        cache::get::<Value>("page-html-test-legal-en-system-v0")
+            .await
+            .unwrap()
+            .is_none()
+    );
+}
+
+#[laravel::test(app = app_with_page_cache)]
+async fn every_static_public_page_has_its_own_cache_entry(app: Application) {
+    for (page, path) in [
+        ("botInfo", "/en/app"),
+        ("legal", "/en/legal"),
+        ("analytics", "/en/analytics"),
+    ] {
+        let key = format!("page-html-test-{page}-en-system-v0");
+        store(&key, PAGE, 1_796_000_000).await;
+        app.get(path)
+            .await
+            .assert_ok()
+            .assert_see("rendered earlier")
+            .assert_header("last-modified", "Mon, 30 Nov 2026 00:53:20 GMT");
+    }
+}
+
+#[laravel::test(app = app_with_page_cache)]
+async fn a_static_page_leaves_out_the_visitor_and_language_credits(app: Application) {
+    let user = User::factory().create().await.unwrap();
+
+    for path in ["/en", "/en/app", "/en/legal", "/en/analytics"] {
+        app.get(path)
+            .acting_as(&user)
+            .await
+            .assert_ok()
+            .assert_inertia()
+            .equals("auth.user", Value::Null)
+            .equals("crowdinData", Value::Null);
+    }
 }
 
 #[laravel::test(app = app_with_page_cache)]
@@ -162,7 +220,7 @@ fn the_page_data_is_not_confused_with_the_discord_embed() {
 
 #[laravel::test(app = app_with_page_cache)]
 async fn a_cached_page_still_remembers_the_visitors_language(app: Application) {
-    store("page-html-test-pt_BR-system-v0", PAGE, 1_796_000_000).await;
+    store("page-html-test-home-pt_BR-system-v0", PAGE, 1_796_000_000).await;
 
     let visit = app.get("/pt-BR").await;
     visit.assert_ok().assert_see("rendered earlier");

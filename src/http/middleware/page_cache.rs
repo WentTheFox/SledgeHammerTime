@@ -1,3 +1,5 @@
+use std::time::Duration;
+
 use laravel::axum::body::{Body, to_bytes};
 use laravel::axum::http::{HeaderValue, StatusCode, header};
 use laravel::cache;
@@ -7,10 +9,11 @@ use laravel::time::{Timestamp, fmt::strtime};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::config::analytics::Analytics;
 use crate::config::page_cache::PageCache;
 use crate::config::site::Site;
 use crate::http::middleware::remember_language;
-use crate::support::{local_settings, locales};
+use crate::support::{local_settings, locales, page_cache};
 
 const HTTP_DATE: &str = "%a, %d %b %Y %H:%M:%S GMT";
 const MAX_PAGE_BYTES: usize = 8 * 1024 * 1024;
@@ -21,40 +24,39 @@ struct CachedPage {
     last_modified: i64,
 }
 
-/// Serves a language's page from the cache and stores it after the first full server-side render.
+/// Serves the public pages from the cache and stores them after the first full server-side render.
 ///
 /// It has to wrap the Inertia middleware: the page only becomes HTML, and goes through the SSR server, at the end of that
 /// chain, so a route middleware would only ever see the unrendered page. That also means it sees every web request, and
-/// only answers for the home page of a language (`/en`).
+/// only answers for the cached public pages (`/en`, `/en/app`, `/en/legal`, `/en/analytics`).
 ///
-/// The cache holds one page per language and theme: the page does not depend on the visitor, except for the theme they chose.
+/// The cache holds one page per page, language and theme: the page does not depend on the visitor, except for the theme
+/// they chose, and the shared pages leave the visitor's own data out of their props.
 #[middleware]
 pub async fn cache_page(request: Request, next: Next) -> Response {
     let config = laravel::config();
     let settings = config.section::<PageCache>();
 
     // Inertia visits get fresh props, and a request for another host (a raw server address) is not the public site.
-    // A cached page's data holds the plain URL, which would make the browser drop the query a visit came with.
-    let segment = locales::first_segment(request.path());
-    let is_language_page = locales::is_language_home(request.path());
+    let Some(page) = page_cache::page_route(request.path()) else {
+        return next.run(request).await;
+    };
 
     if !settings.enabled
-        || !is_language_page
         || request.method() != Method::GET
         || request.header("x-inertia").is_some()
-        || request.full_url().contains('?')
         || !is_app_host(&request, &config.app.url)
     {
         return next.run(request).await;
     }
 
-    // Cached HTML names the hashed assets of the build that rendered it, so every build keeps its own pages
-    let key = format!(
-        "page-html-{}-{}-{}-v{}",
-        config.section::<Site>().build,
+    let segment = locales::first_segment(request.path());
+    let has_query = request.uri().query().is_some_and(|query| !query.is_empty());
+    // A language's page in the visitor's theme, kept under the app's build so a new deploy starts with fresh HTML
+    let key = page_cache::key(
+        page,
         locales::for_request(&request),
         local_settings::theme(&request).unwrap_or("system"),
-        settings.version
     );
     let if_modified_since = request.header("if-modified-since").and_then(parse_http_date);
 
@@ -88,6 +90,12 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
         Body::from(bytes.clone()),
     ));
 
+    // A request with a query may be answered the cached generic page above, but its own render must never be stored: the
+    // values reach the output through Ziggy's `location`, so the next visitor of the plain URL would get them baked in.
+    if has_query {
+        return response;
+    }
+
     let Ok(html) = String::from_utf8(bytes.to_vec()) else {
         return response;
     };
@@ -98,7 +106,12 @@ pub async fn cache_page(request: Request, next: Next) -> Response {
     let last_modified = laravel::now().timestamp().as_second();
     set_cache_headers(&mut response, last_modified);
 
-    if let Err(error) = cache::put(&key, CachedPage { html, last_modified }, 1.day()).await {
+    let ttl = if page == "analytics" {
+        Duration::from_secs(laravel::config().section::<Analytics>().cache_ttl_minutes * 60)
+    } else {
+        Duration::from_secs(86_400)
+    };
+    if let Err(error) = cache::put(&key, CachedPage { html, last_modified }, ttl).await {
         tracing::warn!(%error, "writing the page cache failed");
     }
 

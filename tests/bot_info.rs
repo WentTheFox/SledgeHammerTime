@@ -1,6 +1,6 @@
 use app::models::{
-    BOT_ENDPOINTS, BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation, TelemetryUsage,
-    WebhookDelivery,
+    BOT_ENDPOINTS, BotCommand, BotCommandOption, BotCommandOptionChoice, BotCommandTranslation, COMMAND_SOURCE_TYPE,
+    OPTION_SOURCE_TYPE, TelemetryUsage, WebhookDelivery,
 };
 use laravel::model::create;
 use laravel::testing::prelude::*;
@@ -99,7 +99,7 @@ async fn removed_commands_are_not_listed(app: Application) {
 #[laravel::test]
 async fn usage_is_read_per_command_or_option(app: Application) {
     create!(TelemetryUsage {
-        source_type: "command",
+        source_type: COMMAND_SOURCE_TYPE,
         source_id: "5",
         source: "api",
         date: laravel::time::civil::date(2026, 11, 30),
@@ -109,7 +109,7 @@ async fn usage_is_read_per_command_or_option(app: Application) {
     .await
     .unwrap();
     create!(TelemetryUsage {
-        source_type: "option",
+        source_type: OPTION_SOURCE_TYPE,
         source_id: "5",
         date: laravel::time::civil::date(2026, 11, 30),
         value: 1,

@@ -1,4 +1,7 @@
-use app::models::{BOT_ENDPOINTS, BotCommand, BotCommandOption, TelemetryCommandExecution, TelemetryUsage};
+use app::models::{
+    BOT_ENDPOINTS, BotCommand, BotCommandOption, COMMAND_SOURCE_TYPE, OPTION_SOURCE_TYPE, TelemetryCommandExecution,
+    TelemetryUsage,
+};
 use laravel::model::create;
 use laravel::testing::prelude::*;
 use serde_json::json;
@@ -123,7 +126,7 @@ async fn the_usage_is_rebuilt_from_the_raw_rows(app: Application) {
             .assert_ok();
     }
     create!(TelemetryUsage {
-        source_type: "command",
+        source_type: COMMAND_SOURCE_TYPE,
         source_id: "42",
         date: laravel::time::civil::date(2020, 1, 1),
         value: 99,
@@ -136,9 +139,15 @@ async fn the_usage_is_rebuilt_from_the_raw_rows(app: Application) {
 
     let usage = TelemetryUsage::query().get().await.unwrap();
     assert_eq!(usage.len(), 2, "the stale row goes");
-    let for_command = usage.iter().find(|usage| usage.source_type == "command").unwrap();
+    let for_command = usage
+        .iter()
+        .find(|usage| usage.source_type == COMMAND_SOURCE_TYPE)
+        .unwrap();
     assert_eq!((for_command.source_id.as_str(), for_command.value), ("42", 2));
-    let for_option = usage.iter().find(|usage| usage.source_type == "option").unwrap();
+    let for_option = usage
+        .iter()
+        .find(|usage| usage.source_type == OPTION_SOURCE_TYPE)
+        .unwrap();
     assert_eq!(for_option.source_id, option.id.to_string());
     assert_eq!(for_option.source, "discord-bot");
 

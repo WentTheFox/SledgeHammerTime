@@ -4,6 +4,10 @@ use laravel::str::Uuid;
 use laravel::time::Timestamp;
 use laravel::time::civil::Date;
 
+/// The morph types the PHP app stores on usage rows
+pub const COMMAND_SOURCE_TYPE: &str = "App\\Models\\BotCommand";
+pub const OPTION_SOURCE_TYPE: &str = "App\\Models\\BotCommandOption";
+
 /// How often a command was run, or an option used, on a day. What was recorded before there were sources belongs to the bot.
 #[model(table = "telemetry_usage")]
 pub struct TelemetryUsage {

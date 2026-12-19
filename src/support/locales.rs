@@ -76,6 +76,24 @@ pub fn route_for_locale(locale: &str) -> Option<&'static str> {
         .map(|(route, _)| *route)
 }
 
+/// The language segment of a URL for any spelling of a locale: `en_GB` and `en-GB` both give `en-GB`, and the outdated
+/// aliases resolve to the current segment.
+pub fn url_segment(locale: &str) -> Option<&'static str> {
+    if let Some(route) = current_route(locale) {
+        return Some(route);
+    }
+    if let Some((route, _)) = ROUTES.iter().find(|(route, _)| *route == locale) {
+        return Some(*route);
+    }
+
+    route_for_locale(locale)
+}
+
+/// The language segment the current request's URL or browser asks for
+pub fn url_segment_for_request(request: &Request) -> &'static str {
+    url_segment(for_request(request)).unwrap_or(FALLBACK_ROUTE)
+}
+
 /// The language's code on Crowdin, where a few languages carry a region the URL leaves out
 pub fn crowdin_code(route: &str) -> &str {
     match route {

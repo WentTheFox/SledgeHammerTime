@@ -41,7 +41,7 @@ test.describe('API keys', () => {
 
         await pair.submit((page) => page.locator('#create-api-key'));
         const tokens = await takeTokens(pair);
-        await pair.stored(keyNames, [{ name: 'Calendar sync' }, { name: 'Home server' }, { name: 'Parity runner' }]);
+        await pair.stored(keyNames, [{ name: 'Calendar sync' }, { name: 'Home server' }, { name: 'Old key' }, { name: 'Parity runner' }]);
 
         await pair.reload();
         await pair.both((page, side) => expect(page.getByText(tokens[side])).toBeHidden());
@@ -72,7 +72,7 @@ test.describe('API keys', () => {
         await pair.checkpoint('confirming-revoke', { fullPage: true });
 
         await pair.submit((page) => item(page, 'Calendar sync').getByRole('button', { name: 'Confirm' }));
-        await pair.stored(keyNames, [{ name: 'Home server' }]);
+        await pair.stored(keyNames, [{ name: 'Home server' }, { name: 'Old key' }]);
 
         await pair.reload();
         await pair.checkpoint('revoked', { fullPage: true });

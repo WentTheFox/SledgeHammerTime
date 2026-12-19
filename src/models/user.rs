@@ -81,7 +81,12 @@ impl User {
 
     /// What the frontend knows about the person who is logged in
     pub fn for_display(&self) -> serde_json::Value {
-        serde_json::json!({ "id": self.id, "name": self.name, "hiddenFormats": self.hidden_formats })
+        serde_json::json!({
+            "id": self.id,
+            "name": self.name,
+            "hiddenFormats": self.hidden_formats,
+            "horizonAccess": self.horizon_access,
+        })
     }
 }
 

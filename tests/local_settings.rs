@@ -92,7 +92,7 @@ async fn each_theme_has_its_own_cached_page(app: Application) {
     };
     for (theme, text) in [("system", "for the system"), ("dark", "for dark")] {
         cache::put(
-            &format!("page-html-test-en-{theme}-v0"),
+            &format!("page-html-test-home-en-{theme}-v0"),
             json!({ "html": page(text), "last_modified": 1_796_000_000 }),
             1.hour(),
         )

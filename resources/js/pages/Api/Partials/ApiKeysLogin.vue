@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import HtCard from '@/Reusable/HtCard.vue';
 import HtLinkButton from '@/Reusable/HtLinkButton.vue';
+import { useLanguageParams } from '@/composables/useLanguageParams';
 import { route } from '@/utils/route';
+
+const languageParams = useLanguageParams();
 </script>
 
 <template>
@@ -15,7 +18,7 @@ import { route } from '@/utils/route';
         </p>
         <HtLinkButton
             color="primary"
-            :href="route('auth.redirect', { provider: 'discord' })"
+            :href="route('auth.login', languageParams())"
             :external="true"
             :target-blank="false"
         >

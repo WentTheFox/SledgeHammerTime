@@ -19,5 +19,8 @@ pub use faq_entry::{FaqEntry, FaqEntryFactory};
 pub use github_contributor::{ContributorCreditOverride, ContributorCreditOverrideProposal, GithubContributor};
 pub use github_user::GithubUser;
 pub use setting::Setting;
-pub use telemetry::{PageView, TelemetryCommandExecution, TelemetryCommandOptionUse, TelemetryUsage, WebhookDelivery};
+pub use telemetry::{
+    COMMAND_SOURCE_TYPE, OPTION_SOURCE_TYPE, PageView, TelemetryCommandExecution, TelemetryCommandOptionUse,
+    TelemetryUsage, WebhookDelivery,
+};
 pub use user::{User, Users};

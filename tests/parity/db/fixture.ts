@@ -78,6 +78,24 @@ export const apiKeys = [
         created: daysAgo(10),
         expires: null as Date | null,
     },
+    {
+        id: 4,
+        user: people.keys.user,
+        discordId: people.keys.discord[0].id,
+        name: 'Old key',
+        scopes: ['settings:read'],
+        created: daysAgo(100),
+        expires: daysAgo(3) as Date | null,
+    },
+];
+
+export const githubUsers = [
+    { id: 42424242, login: 'paritykev', name: 'Kevin', user: people.translator.user as number | null },
+];
+
+export const githubContributors = [
+    { id: 210107275, login: 'Jackappleteam', contributions: 8 },
+    { id: 65928584, login: 'thatkev', contributions: 1 },
 ];
 
 export const crowdinUsers = [
@@ -93,6 +111,8 @@ export const translators = [
     { crowdinId: 5001, language: 'ja', translated: 15, approved: 0, voted: 1 },
     { crowdinId: 5002, language: 'hu', translated: 37, approved: 20, voted: 0 },
     { crowdinId: 5003, language: 'ja', translated: 512, approved: 500, voted: 44 },
+    // A hidden credit: still listed on the profile, left out of the sidebar credits
+    { crowdinId: 5001, language: 'ar', translated: 12, approved: 4, voted: 0, hide: true },
 ];
 
 export const translationProgress = [
@@ -152,17 +172,27 @@ export const botTranslations = [
 
 export const botTimezones = ['UTC', 'Europe/Budapest', 'America/New_York', 'Asia/Tokyo'];
 
+// The PHP app's morph types; both apps read these rows
+const COMMAND_SOURCE_TYPE = 'App\\Models\\BotCommand';
+const OPTION_SOURCE_TYPE = 'App\\Models\\BotCommandOption';
 const usageSources = [
-    ...botCommands.map((c) => ({ sourceType: 'command', sourceId: c.id })),
-    ...botOptions.map((o) => ({ sourceType: 'option', sourceId: o.id })),
+    ...botCommands.map((c) => ({ sourceType: COMMAND_SOURCE_TYPE, sourceId: c.id })),
+    ...botOptions.map((o) => ({ sourceType: OPTION_SOURCE_TYPE, sourceId: o.id })),
 ];
 export const telemetryUsage = usageSources.flatMap((source, s) =>
-    Array.from({ length: 120 }, (_, i) => ({
-        ...source,
-        id: uuid(`d00${s}`, i),
-        date: day(i + 1),
-        value: 40 + ((i * 37 + s * 11) % 90),
-    })),
+    Array.from({ length: 120 }, (_, i) => {
+        const sources = ['discord-bot'];
+        if (i < 60) sources.push('api');
+        if (i < 30) sources.push('mcp');
+
+        return sources.map((name, k) => ({
+            ...source,
+            id: uuid(`d00${s}`, i * 3 + k),
+            date: day(i + 1),
+            value: 40 + ((i * 37 + s * 11) % 90),
+            source: name,
+        }));
+    }).flat(),
 );
 
 export const webhookDeliveries = Array.from({ length: 24 }, (_, i) => ({

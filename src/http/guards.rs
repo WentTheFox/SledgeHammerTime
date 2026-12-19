@@ -1,6 +1,5 @@
 use laravel::auth::RequestGuard;
 use laravel::container::singleton;
-use laravel::model::update;
 use laravel::prelude::*;
 
 use crate::models::{ApiToken, BOT_ENDPOINTS, USER_TYPE, User};
@@ -26,10 +25,20 @@ impl RequestGuard for BotTokens {
     type User = User;
 
     async fn user(&self, request: &Request) -> laravel::Result<Option<User>> {
-        Ok(authenticate(request)
-            .await?
-            .filter(|(token, user)| user.is_console() && token.can(BOT_ENDPOINTS))
-            .map(|(_, user)| user))
+        let Some((token, user)) = authenticate(request).await? else {
+            return Ok(None);
+        };
+        if !user.is_console() {
+            return Err(laravel::abort_with(
+                StatusCode::UNAUTHORIZED,
+                "This token is not allowed to do that.",
+            ));
+        }
+        if !token.can(BOT_ENDPOINTS) {
+            return Err(laravel::abort_with(StatusCode::FORBIDDEN, "Invalid ability provided."));
+        }
+
+        Ok(Some(user))
     }
 }
 
@@ -42,7 +51,7 @@ async fn authenticate(request: &Request) -> laravel::Result<Option<(ApiToken, Us
         return Ok(None);
     };
 
-    let Some(mut token) = ApiToken::first_where(
+    let Some(token) = ApiToken::first_where(
         ApiToken::id.eq(id) & ApiToken::token.eq(ApiToken::hash(&secret)) & ApiToken::tokenable_type.eq(USER_TYPE),
     )
     .await?
@@ -55,9 +64,6 @@ async fn authenticate(request: &Request) -> laravel::Result<Option<(ApiToken, Us
     let Some(user) = User::first_where(User::id.eq(token.tokenable_id)).await? else {
         return Ok(None);
     };
-
-    let last_used_at = laravel::now();
-    update!(token { last_used_at }).await?;
 
     Ok(Some((token, user)))
 }

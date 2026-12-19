@@ -108,6 +108,14 @@ pub fn routes(route: &mut Router, login_enabled: bool) {
         route.get("/{language}/add-bot/{install_type}", add_bot::show);
         route.get("/{language}/settings", settings::edit);
         route.get("/{language}/profile", profile::edit);
+        if login_enabled {
+            route.get("/{language}/oauth/redirect/{provider}", auth::redirect);
+            route.get("/{language}/oauth/callback/{provider}", auth::callback);
+            route.get(
+                "/{language}/oauth/callback-auth/{provider}",
+                auth::callback_authenticated,
+            );
+        }
     });
 
     route.fallback(not_found::show);

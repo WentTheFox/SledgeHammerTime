@@ -4,6 +4,7 @@ export interface User {
     id: string;
     name: string;
     hiddenFormats?: string[] | null;
+    horizonAccess?: boolean;
 }
 
 export type PageProps<T extends Record<string, unknown> = Record<string, unknown>> = T & {

@@ -113,8 +113,8 @@ async fn without_tokens_nothing_is_reported(app: Application) {
 
 #[laravel::test]
 async fn clearing_the_page_cache_forgets_every_language_and_theme(app: Application) {
-    let key = "page-html-dev-en-system-v0";
-    let other = "page-html-dev-de-dark-v0";
+    let key = "page-html-dev-home-en-system-v0";
+    let other = "page-html-dev-legal-de-dark-v0";
     for key in [key, other, "unrelated"] {
         cache::put(key, json!("page"), 1.hour()).await.unwrap();
     }

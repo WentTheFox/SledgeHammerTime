@@ -17,11 +17,11 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'api_keys.destroy': { 'token_id': string | number };
             'api_keys.rotate': { 'token_id': string | number };
             'api_keys.store': Record<never, never>;
-            'auth.callback': { 'provider': string | number };
-            'auth.callback_authenticated': { 'provider': string | number };
+            'auth.callback': { 'provider': string | number } | { 'language': string | number; 'provider': string | number };
+            'auth.callback_authenticated': { 'provider': string | number } | { 'language': string | number; 'provider': string | number };
             'auth.login': Record<never, never> | { 'language': string | number };
             'auth.logout': Record<never, never>;
-            'auth.redirect': { 'provider': string | number };
+            'auth.redirect': { 'provider': string | number } | { 'language': string | number; 'provider': string | number };
             'bot_commands.update': Record<never, never>;
             'bot_info.show': Record<never, never> | { 'language': string | number };
             'bot_info_usage.show': Record<never, never>;

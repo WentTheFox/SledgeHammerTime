@@ -46,7 +46,7 @@ defineProps<{ discordAppId: string | null }>();
             </Trans>
             <Trans v-else i18n-key="botInfo.customizeSettingsGuest">
                 <template #t1="slotProps">
-                    <a :href="route('auth.redirect', { provider: 'discord' })">
+                    <a :href="route('auth.login', languageParams())">
                         {{ slotProps.text }}
                     </a>
                 </template>

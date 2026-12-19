@@ -106,7 +106,7 @@ async fn a_logged_in_user_adds_another_discord_account(app: Application) {
     app.get("/oauth/callback-auth/discord")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     assert_eq!(User::query().count().await.unwrap(), 1);
     let accounts = DiscordUser::query().get().await.unwrap();
@@ -141,7 +141,7 @@ async fn a_logged_in_user_links_a_crowdin_account(app: Application) {
     app.get("/oauth/callback-auth/crowdin")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     let page = app
         .get("/profile")
@@ -170,7 +170,7 @@ async fn crowdin_can_return_to_the_default_callback_path(app: Application) {
     app.get("/auth/crowdin/callback")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
     app.get("/auth/gitlab/callback")
         .with_cookies_from(&login)
         .await
@@ -211,7 +211,7 @@ async fn a_linking_callback_this_visitor_did_not_start_flashes_why_on_the_profil
         .get("/oauth/callback-auth/discord?code=someone-elses&state=forged")
         .with_cookies_from(&login)
         .await;
-    response.assert_redirect_to("/profile");
+    response.assert_redirect_to("/en/profile");
 
     app.get("/profile")
         .with_cookies_from(&response)
@@ -252,7 +252,7 @@ async fn an_account_of_another_person_is_not_moved_to_the_one_linking_it(app: Ap
         social::User::fake("222").raw(json!({ "username": "kit", "discriminator": "0" })),
     );
     let discord = app.get("/oauth/callback-auth/discord").with_cookies_from(&login).await;
-    discord.assert_redirect_to("/profile");
+    discord.assert_redirect_to("/en/profile");
     app.get("/profile")
         .with_cookies_from(&discord)
         .await
@@ -313,7 +313,7 @@ async fn an_account_whose_owner_no_longer_exists_can_be_linked(app: Application)
     app.get("/oauth/callback-auth/discord")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     let linked = DiscordUser::first_where(DiscordUser::id.eq(222))
         .await
@@ -337,11 +337,14 @@ async fn the_login_callback_never_links_to_whoever_is_logged_in(app: Application
     let owner = User::query().first().await.unwrap().unwrap();
 
     let _second = discord_account("discord", "222");
-    app.get("/oauth/callback/discord").with_cookies_from(&login).await;
+    app.get("/oauth/callback/discord")
+        .with_cookies_from(&login)
+        .await
+        .assert_redirect_to("/");
 
-    let account = DiscordUser::find(222).await.unwrap().unwrap();
-    assert!(account.user_id.is_some());
-    assert_ne!(account.user_id, Some(owner.id));
+    assert!(DiscordUser::find(222).await.unwrap().is_none());
+    assert_eq!(User::query().count().await.unwrap(), 1);
+    assert_eq!(User::query().first().await.unwrap().unwrap().id, owner.id);
 }
 
 #[laravel::test]
@@ -354,7 +357,7 @@ async fn a_discord_account_is_not_linked_unless_linking_was_started_from_the_pro
     app.get("/oauth/callback-auth/discord")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     assert!(DiscordUser::find(222).await.unwrap().is_none());
 }
@@ -381,11 +384,11 @@ async fn a_plain_link_cannot_start_linking(app: Application) {
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
 
-    for provider in ["discord-auth", "crowdin"] {
-        app.get(format!("/auth/{provider}/redirect"))
+    for provider in ["discord", "crowdin"] {
+        app.get(format!("/en/oauth/redirect/{provider}"))
             .with_cookies_from(&login)
             .await
-            .assert_redirect_to("/profile");
+            .assert_redirect_to("/en/profile");
     }
 }
 
@@ -394,13 +397,14 @@ async fn linking_started_by_one_person_does_not_finish_for_another(app: Applicat
     let first = discord_login();
     let login = app.get("/oauth/callback/discord").await;
     drop(first);
-    let started = app
+    let start = app
         .post("/profile/account-links/discord")
         .with_cookies_from(&login)
         .await;
+    let logged_out = app.post("/logout").with_cookies_from(&start).await;
 
     let other = discord_account("discord", "333");
-    let switched = app.get("/oauth/callback/discord").with_cookies_from(&started).await;
+    let switched = app.get("/oauth/callback/discord").with_cookies_from(&logged_out).await;
     drop(other);
 
     let _second = discord_account("discord-auth", "222");
@@ -445,7 +449,7 @@ async fn the_profile_button_is_sent_on_to_the_provider_with_a_full_page_visit(ap
         .with_cookies_from(&login)
         .await
         .assert_status(409)
-        .assert_header("x-inertia-location", "/auth/discord-auth/redirect");
+        .assert_header("x-inertia-location", "/en/oauth/redirect/discord");
 }
 
 fn github_account() -> social::SocialFake {
@@ -478,7 +482,7 @@ async fn a_linked_github_account_updates_the_contributor_credits(app: Applicatio
     app.get("/oauth/callback-auth/github")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     let page = app
         .get("/profile")
@@ -494,7 +498,7 @@ async fn a_linked_github_account_updates_the_contributor_credits(app: Applicatio
     app.delete("/profile/github-users/65928584")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
     assert_eq!(GithubUser::query().count().await.unwrap(), 0);
 }
 
@@ -508,7 +512,7 @@ async fn a_github_account_is_not_linked_unless_linking_was_started_from_the_prof
     app.get("/oauth/callback-auth/github")
         .with_cookies_from(&login)
         .await
-        .assert_redirect_to("/profile");
+        .assert_redirect_to("/en/profile");
 
     assert_eq!(GithubUser::query().count().await.unwrap(), 0);
 }
@@ -535,7 +539,7 @@ async fn a_github_account_of_another_person_cannot_be_taken_or_unlinked(app: App
 
     let _github = github_account();
     let github = app.get("/oauth/callback-auth/github").with_cookies_from(&login).await;
-    github.assert_redirect_to("/profile");
+    github.assert_redirect_to("/en/profile");
     app.get("/profile")
         .with_cookies_from(&github)
         .await

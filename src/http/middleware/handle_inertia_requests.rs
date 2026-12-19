@@ -10,7 +10,7 @@ use laravel_rust_i18n::laravel::translator;
 use crate::config::site::Site;
 use crate::http::middleware::current_trace_id;
 use crate::models::User;
-use crate::support::{crowdin, github, local_settings, locales, read_only, trace_opt_out};
+use crate::support::{crowdin, github, local_settings, locales, page_cache, read_only, trace_opt_out};
 
 pub struct HandleInertiaRequests;
 
@@ -26,18 +26,18 @@ impl inertia::Middleware for HandleInertiaRequests {
             .map(|(route, locale)| (Translator::language_tag(locale), route))
             .collect();
 
-        // The credits and progress are extras: a failing lookup must not take the page down with it
-        let crowdin_data = crowdin::locale_data(home_route)
-            .await
-            .inspect_err(|error| tracing::warn!(%error, "could not load the Crowdin credits"))
-            .ok();
-
-        // The cached language pages are the same for everyone, so they leave the user to `/frontend/user-info`
-        let user: Option<User> = if locales::is_language_home(request.path()) {
+        // The cached public pages are the same for everyone, so they leave the user and language credits to `/frontend/*`
+        let static_cached = page_cache::is_static_cached_path(request.path());
+        let crowdin_data = if static_cached {
             None
         } else {
-            request.user().await?
+            // The credits and progress are extras: a failing lookup must not take the page down with it
+            crowdin::locale_data(home_route)
+                .await
+                .inspect_err(|error| tracing::warn!(%error, "could not load the Crowdin credits"))
+                .ok()
         };
+        let user: Option<User> = if static_cached { None } else { request.user().await? };
 
         Ok(props! {
             auth => json!({ "user": user.map(|user| user.for_display()) }),
@@ -53,7 +53,7 @@ impl inertia::Middleware for HandleInertiaRequests {
             developerUrl => site.developer_url.clone(),
             discordInviteUrl => site.discord_invite_url.clone(),
             // Not on the pages that are cached and served to everyone
-            traceId => (!locales::is_language_home(request.path()) && !trace_opt_out::opted_out(request))
+            traceId => (!static_cached && !trace_opt_out::opted_out(request))
                 .then(current_trace_id)
                 .flatten(),
             developerAvatarUrl => site.developer_avatar_url.clone(),

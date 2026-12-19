@@ -145,6 +145,13 @@ export class Pair {
         return { host: '127.0.0.1', port: this.backends[side].instance.port, headers: { Host: HOST } };
     }
 
+    /** The cookies of one app's browser context, for a non-browser request with the same session */
+    async cookieHeader(side: Side) {
+        const cookies = await this.contexts[side].cookies(ORIGIN);
+
+        return cookies.map((cookie) => `${cookie.name}=${cookie.value}`).join('; ');
+    }
+
     /** Runs the same statement on both databases, to set a test up */
     async execute(sql: string) {
         await Promise.all(SIDES.map((side) => this.backends[side].db.query(sql)));
@@ -156,7 +163,7 @@ export class Pair {
 
     /** A GET against one app, without a browser and without following redirects */
     get(side: Side, urlPath: string, headers: Record<string, string> = {}) {
-        return new Promise<{ status: number; location: string | undefined; body: string }>((resolve, reject) => {
+        return new Promise<{ status: number; location: string | undefined; body: string; headers: http.IncomingHttpHeaders }>((resolve, reject) => {
             http.get(
                 { host: '127.0.0.1', port: this.backends[side].instance.port, path: urlPath, headers: { Host: HOST, ...headers } },
                 (response) => {
@@ -164,11 +171,35 @@ export class Pair {
                     response.setEncoding('utf8');
                     response.on('data', (chunk) => (body += chunk));
                     response.on('end', () =>
-                        resolve({ status: response.statusCode ?? 0, location: response.headers.location, body }),
+                        resolve({
+                            status: response.statusCode ?? 0,
+                            location: response.headers.location,
+                            body,
+                            headers: response.headers,
+                        }),
                     );
                 },
             ).on('error', reject);
         });
+    }
+
+    /** Makes a request from one of the app's browser pages, with that page's cookies */
+    async getInBrowser(side: Side, urlPath: string, headers: Record<string, string> = {}) {
+        return this.pages[side].evaluate(
+            async ({ urlPath, headers }) => {
+                const response = await fetch(urlPath, { headers: { Accept: 'application/json', ...headers } });
+                const text = await response.text();
+                let body: unknown = text;
+                try {
+                    body = JSON.parse(text);
+                } catch {
+                    // not JSON
+                }
+
+                return { status: response.status, body };
+            },
+            { urlPath, headers },
+        );
     }
 
     /** Clicks a form's submit button and waits until the write and the page it redirects to are done */

@@ -3,7 +3,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { people } from '../db/fixture';
+import { botCommands, botOptions, people } from '../db/fixture';
 import { ORIGIN, SIDES } from '../stack/env';
 import { expect, type Pair, test } from '../support/pair';
 
@@ -45,10 +45,9 @@ test.describe('redirects', () => {
     }
 
     test('log in with Discord sends the visitor to the same consent screen', async ({ pair }) => {
-        const paths = { php: '/en/oauth/redirect/discord', rust: '/oauth/redirect/discord' };
         const targets = await Promise.all(
             SIDES.map(async (side) => {
-                const response = await pair.get(side, paths[pair.kind(side)]);
+                const response = await pair.get(side, '/en/oauth/redirect/discord');
                 expect(response.status, pair.kind(side)).toBe(302);
                 const url = new URL(response.location!);
 
@@ -58,19 +57,97 @@ test.describe('redirects', () => {
         );
         expect(targets[1]).toEqual(targets[0]);
     });
+
+    test('a plain link for a provider that only links accounts sends a guest to their profile', async ({ pair }) => {
+        for (const provider of ['crowdin', 'github']) {
+            const [a, b] = await sameAnswer(pair, `/en/oauth/redirect/${provider}`);
+            expect(a.status).toBe(302);
+            expect(new URL(a.location, ORIGIN).pathname).toBe('/en/profile');
+            expect(new URL(b.location, ORIGIN).pathname).toBe('/en/profile');
+        }
+    });
+});
+
+test.describe('account linking', () => {
+    test('a logged in person opening a plain OAuth link is sent back to their profile', async ({ pair }) => {
+        await pair.loginAs('plain');
+        for (const provider of ['discord', 'crowdin', 'github']) {
+            await pair.both(async (page) => {
+                await page.goto(`${ORIGIN}/en/oauth/redirect/${provider}`);
+                await expect(page).toHaveURL(`${ORIGIN}/en/profile`);
+            });
+        }
+    });
+
+    test('starting to link an account asks for a full page visit in the chosen language', async ({ pair }) => {
+        await pair.loginAs('plain');
+        const answers = await Promise.all(
+            SIDES.map((side) =>
+                pair.pages[side].evaluate(async () => {
+                    const response = await fetch('/profile/account-links/crowdin?locale=de', {
+                        method: 'POST',
+                        headers: { 'X-Inertia': 'true' },
+                    });
+
+                    return { status: response.status, location: response.headers.get('x-inertia-location') };
+                }),
+            ),
+        );
+        const normalized = answers.map(({ status, location }) => ({
+            status,
+            location: location === null ? null : new URL(location, ORIGIN).href,
+        }));
+        expect(normalized[1]).toEqual(normalized[0]);
+        expect(normalized[0]).toEqual({ status: 409, location: `${ORIGIN}/de/oauth/redirect/crowdin` });
+    });
+
+    test('starting to link sends the visitor on to the provider in that language', async ({ pair }) => {
+        await pair.loginAs('plain');
+        await Promise.all(
+            SIDES.map((side) =>
+                pair.pages[side].evaluate(async () => {
+                    await fetch('/profile/account-links/crowdin?locale=de', {
+                        method: 'POST',
+                        headers: { 'X-Inertia': 'true' },
+                    });
+                }),
+            ),
+        );
+        const targets = await Promise.all(
+            SIDES.map(async (side) => {
+                const response = await pair.get(side, '/de/oauth/redirect/crowdin', { cookie: await pair.cookieHeader(side) });
+                expect(response.status, pair.kind(side)).toBe(302);
+                const url = new URL(response.location!);
+
+                return {
+                    host: url.host,
+                    path: url.pathname,
+                    clientId: url.searchParams.get('client_id'),
+                    redirectUri: url.searchParams.get('redirect_uri'),
+                };
+            }),
+        );
+        expect(targets[1]).toEqual(targets[0]);
+        expect(targets[0].host).toBe('accounts.crowdin.com');
+        expect(targets[0].redirectUri).toBe(`${ORIGIN}/oauth/callback-auth/crowdin`);
+    });
 });
 
 test.describe('sign in and out', () => {
-    test('/en/login sends the visitor to sign in', async ({ pair }) => {
-        const responses = await Promise.all(SIDES.map((side) => pair.get(side, '/en/login')));
-        for (const response of responses) {
-            expect(response.status).toBe(302);
-            expect(response.location).toMatch(/discord/);
-        }
+    test('/en/login sends the visitor to the localized OAuth start', async ({ pair }) => {
+        const [a, b] = await sameAnswer(pair, '/en/login');
+        expect(b.status).toBe(a.status);
+        expect(a.status).toBe(302);
+        expect(new URL(a.location, ORIGIN).pathname).toBe('/en/oauth/redirect/discord');
     });
 
     test('a denied OAuth callback', async ({ pair }) => {
         await sameAnswer(pair, '/oauth/callback/discord?error=access_denied');
+    });
+
+    test('GitHub cannot be used to log in', async ({ pair }) => {
+        const [a, b] = await sameAnswer(pair, '/oauth/callback/github?code=someone-elses&state=forged');
+        expect([a.status, b.status]).toEqual([404, 404]);
     });
 
     for (const [name, urlPath] of [
@@ -156,6 +233,23 @@ test.describe('unlinking accounts', () => {
         await pair.reload();
         await pair.checkpoint('unlinked', { fullPage: true });
     });
+
+    test('a GitHub account', async ({ pair }) => {
+        const id = 42424242;
+        await pair.loginAs('translator');
+        await pair.visit('/en/profile');
+        const unlink = `[data-testid="unlink-github-account-${id}"]`;
+        await pair.both((page) => page.locator(`${unlink} button`).click());
+        await pair.checkpoint('confirming', { fullPage: true });
+
+        await pair.submit((page) =>
+            page.locator(`${unlink} + .collapsible, ${unlink} ~ .account-list-item-details`).first().getByRole('button', { name: /Unlink/ }),
+        );
+        await pair.stored(`SELECT count(*)::int AS count FROM github_users WHERE id = ${id}`, [{ count: 0 }]);
+
+        await pair.reload();
+        await pair.checkpoint('unlinked', { fullPage: true });
+    });
 });
 
 test.describe('data endpoints', () => {
@@ -175,6 +269,7 @@ test.describe('data endpoints', () => {
         '/frontend/webhook-delivery-stats',
         '/frontend/analytics',
         '/frontend/translation-progress/hu',
+        '/frontend/translation-progress/ar',
         '/frontend/translation-progress/nonsense',
         '/frontend/local-settings',
         '/frontend/local-user-info/nonsense/1',
@@ -200,6 +295,113 @@ test.describe('data endpoints', () => {
             if (a.status < 400) expect(comparable(b.body)).toEqual(comparable(a.body));
         });
     }
+
+    for (const [name, type, id] of [
+        ['command', 'command', botCommands[0].id],
+        ['option', 'option', botOptions[0].id],
+    ] as const) {
+        test(`/frontend/app-usage for a ${name} tells which source each value is from`, async ({ pair }) => {
+            const [a, b] = await Promise.all(SIDES.map((side) => pair.get(side, `/frontend/app-usage?type=${type}&id=${id}`, { Accept: 'application/json' })));
+            expect(a.status).toBe(200);
+            expect(b.status).toBe(a.status);
+            const sorted = (body: string) =>
+                (JSON.parse(body) as { date: string; value: number; source: string }[]).sort((x, y) =>
+                    x.date.localeCompare(y.date) || x.source.localeCompare(y.source),
+                );
+            expect(sorted(b.body)).toEqual(sorted(a.body));
+            expect(new Set(sorted(a.body).map((row) => row.source))).toEqual(new Set(['discord-bot', 'api', 'mcp']));
+        });
+    }
+
+    test('/frontend/user-info describes a signed-in person', async ({ pair }) => {
+        await pair.loginAs('plain');
+        const [a, b] = await Promise.all(SIDES.map((side) => pair.getInBrowser(side, '/frontend/user-info')));
+        expect(b.status).toBe(a.status);
+        expect(b.body).toEqual(a.body);
+        expect(a.body).toMatchObject({ name: people.plain.name, horizonAccess: false });
+    });
+
+    test('/frontend/user-info tells whether the person may open the dashboard', async ({ pair }) => {
+        await pair.loginAs('plain');
+        await pair.execute(`UPDATE users SET horizon_access = true WHERE name = '${people.plain.name}'`);
+        const [a, b] = await Promise.all(SIDES.map((side) => pair.getInBrowser(side, '/frontend/user-info')));
+        expect(b.body).toEqual(a.body);
+        expect(a.body).toMatchObject({ horizonAccess: true });
+    });
+
+    test('a signed-in person can read and change local settings', async ({ pair }) => {
+        await pair.loginAs('plain');
+        // Drop whatever the picker on the home page already saved, so both start from the same clean state
+        await pair.both((page) => page.context().clearCookies({ name: 'hammertime_settings' }));
+        const results = await Promise.all(
+            SIDES.map((side) =>
+                pair.pages[side].evaluate(async () => {
+                    const post = await fetch('/frontend/local-settings', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                        body: JSON.stringify({
+                            'privacy-notice-dismissed-at': '2026-11-13T08:00:00.000Z',
+                            'hour-cycle': 'h24',
+                        }),
+                    });
+                    const saved = await post.json();
+                    const get = await fetch('/frontend/local-settings', { headers: { Accept: 'application/json' } });
+                    const read = await get.json();
+                    const invalid = await fetch('/frontend/local-settings', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                        body: JSON.stringify({ 'privacy-notice-dismissed-at': 'tomorrow-ish-garbage' }),
+                    });
+                    const bad = await invalid.json();
+
+                    return {
+                        postStatus: post.status,
+                        saved,
+                        getStatus: get.status,
+                        read,
+                        invalidStatus: invalid.status,
+                        invalidFields: Object.keys(bad.errors ?? {}),
+                    };
+                }),
+            ),
+        );
+        expect(results[1]).toEqual(results[0]);
+        expect(results[0].postStatus).toBe(200);
+        expect(results[0].saved).toEqual({
+            'hour-cycle': 'h24',
+            'privacy-notice-dismissed-at': '2026-11-13T08:00:00.000Z',
+        });
+        expect(results[0].read).toEqual(results[0].saved);
+        expect(results[0].invalidStatus).toBe(422);
+        expect(results[0].invalidFields).toEqual(['privacy-notice-dismissed-at']);
+    });
+
+    test('a signed-in person can poll their own linked accounts', async ({ pair }) => {
+        await pair.loginAs('translator');
+        const discordId = people.translator.discord[0].id;
+        const crowdinId = people.translator.crowdin!.id;
+        for (const [urlPath, status] of [
+            [`/frontend/local-user-info/discord/${discordId}?stale_at=2020-01-01T00:00:00Z`, 200],
+            [`/frontend/local-user-info/crowdin/${crowdinId}?stale_at=2020-01-01T00:00:00Z`, 200],
+            [`/frontend/local-user-info/discord/${discordId}?stale_at=2999-01-01T00:00:00Z`, 404],
+            [`/frontend/local-user-info/discord/${discordId}`, 422],
+            [`/frontend/local-user-info/github/1?stale_at=2020-01-01T00:00:00Z`, 404],
+        ] as const) {
+            const [a, b] = await Promise.all(SIDES.map((side) => pair.getInBrowser(side, urlPath)));
+            expect(a.status, urlPath).toBe(status);
+            expect(b.status, urlPath).toBe(a.status);
+            expect(b.body, urlPath).toEqual(a.body);
+        }
+    });
+
+    test('linked accounts of another person stay private', async ({ pair }) => {
+        await pair.loginAs('plain');
+        const urlPath = `/frontend/local-user-info/discord/${people.translator.discord[0].id}?stale_at=2020-01-01T00:00:00Z`;
+        const [a, b] = await Promise.all(SIDES.map((side) => pair.getInBrowser(side, urlPath)));
+        expect(a.status).toBe(403);
+        expect(b.status).toBe(a.status);
+        expect(b.body).toEqual(a.body);
+    });
 
     test('/frontend/ntp', async ({ pair }) => {
         const [a, b] = await Promise.all(SIDES.map((side) => pair.get(side, '/frontend/ntp', { Accept: 'application/json' })));
@@ -232,23 +434,21 @@ test('every user-facing route is covered', () => {
         '/add-bot', '/add-bot/{install_type}',
         '/frontend/user-info', '/frontend/translation-progress/{language}', '/frontend/local-user-info/{provider}/{id}',
         '/frontend/analytics', '/frontend/app-usage', '/frontend/webhook-delivery-stats', '/frontend/ntp', '/frontend/local-settings',
-        '/login', '/oauth/redirect/{provider}', '/oauth/callback/{provider}', '/bot-login/{discord_user_id}/{locale}', '/logout',
-        '/settings', '/settings/{discord_user_id}', '/profile',
-        '/profile/discord-users/{discord_user_id}', '/profile/crowdin-users/{crowdin_user_id}',
+        '/login', '/oauth/redirect/{provider}', '/oauth/callback/{provider}', '/oauth/callback-auth/{provider}', '/bot-login/{discord_user_id}/{locale}', '/logout',
+        '/settings', '/settings/{discord_user_id}', '/profile', '/profile/account-links/{provider}',
+        '/profile/discord-users/{discord_user_id}', '/profile/crowdin-users/{crowdin_user_id}', '/profile/github-users/{github_user_id}',
         '/credit-overrides/{crowdin_user}/{language_code}', '/credit-overrides/{crowdin_user}/{language_code}/copy',
         '/credit-overrides/{crowdin_user}/{language_code}/proposal',
         '/api-keys', '/api-keys/{token_id}/rotate', '/api-keys/{token_id}',
         '/{language}', '/{language}/discord', '/{language}/login', '/{language}/legal', '/{language}/design', '/{language}/app',
         '/{language}/api', '/{language}/analytics', '/{language}/add-bot', '/{language}/add-bot/{install_type}',
         '/{language}/settings', '/{language}/profile',
+        '/{language}/oauth/redirect/{provider}', '/{language}/oauth/callback/{provider}', '/{language}/oauth/callback-auth/{provider}',
     ]);
     const exempt: Record<string, string> = {
         '/favicon.ico': 'a static file',
         '/auth/{provider}/redirect': 'Rust only: the framework spelling of /oauth/redirect/{provider}',
         '/auth/{provider}/callback': 'Rust only: the framework spelling of /oauth/callback/{provider}',
-        '/oauth/callback-auth/{provider}': 'needs a completed Discord consent',
-        '/profile/account-links/{provider}': 'starts a consent at the provider',
-        '/profile/github-users/{github_user_id}': 'needs an account linked through a completed GitHub consent',
         '/contributor-credits/{github_id}': 'Rust only: tests/contributor_credits.rs',
         '/contributor-credits/{github_id}/proposal': 'Rust only: tests/contributor_credits.rs',
         '/welcome': 'Rust only',

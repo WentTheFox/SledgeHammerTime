@@ -2,8 +2,13 @@ use laravel::auth::Auth;
 use laravel::prelude::*;
 
 use crate::models::{GithubUser, User};
+use crate::support::locales;
 
-pub async fn destroy(auth: Auth<User>, Params(github_user_id): Params<i64>) -> laravel::Result<Redirect> {
+pub async fn destroy(
+    auth: Auth<User>,
+    Params(github_user_id): Params<i64>,
+    request: Request,
+) -> laravel::Result<Redirect> {
     let Some(user) = auth.user().await? else {
         laravel::abort!(401);
     };
@@ -14,5 +19,6 @@ pub async fn destroy(auth: Auth<User>, Params(github_user_id): Params<i64>) -> l
     }
     GithubUser::query().filter(owned).delete().await?;
 
-    Ok(Redirect::to("/profile"))
+    let route = locales::url_segment_for_request(&request);
+    Ok(Redirect::to(format!("/{route}/profile")))
 }

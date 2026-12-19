@@ -168,6 +168,10 @@ pub async fn validate(plain_text: &str) -> laravel::Result<Option<Value>> {
         })
     };
 
+    // A write, so not while a deploy window or long read-only period rejects them
+    if crate::support::read_only::is_active() {
+        return Ok(Some(key));
+    }
     let stale = token
         .last_used_at
         .is_none_or(|used| used <= laravel::now().timestamp() - 60.seconds());

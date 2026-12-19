@@ -3,6 +3,7 @@ use laravel::db;
 use laravel::inertia::{self, props};
 use laravel::model::update;
 use laravel::prelude::*;
+use laravel::validation::ValidRequest;
 use laravel_rust_i18n::laravel::namespaces;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -14,7 +15,7 @@ use crate::jobs::refresh_user_info::RefreshDiscordUserInfo;
 use crate::models::{
     ApiToken, ContributorCreditOverride, DiscordUser, GithubUser, Setting, Translator, USER_TYPE, User,
 };
-use crate::support::{crowdin, discord, github};
+use crate::support::{crowdin, discord, github, locales};
 
 /// Accounts are checked again when the profile is opened an hour after the last time
 fn stale(updated_at: &Timestamp) -> bool {
@@ -99,16 +100,18 @@ pub struct ProfileInformation {
     pub hidden_formats: Option<Vec<HideableFormat>>,
 }
 
-pub async fn update(auth: Auth<User>, Valid(form): Valid<ProfileInformation>) -> laravel::Result<Redirect> {
+pub async fn update(auth: Auth<User>, input: ValidRequest<ProfileInformation>) -> laravel::Result<Redirect> {
     let Some(mut user) = auth.user().await? else {
         laravel::abort!(401);
     };
 
+    let (form, request) = input.into_parts();
     let hidden_formats = form.hidden_formats.map(|formats| json!(formats));
     let name = form.name;
     update!(user { name, hidden_formats }).await?;
 
-    Ok(Redirect::to("/profile"))
+    let route = locales::url_segment_for_request(&request);
+    Ok(Redirect::to(format!("/{route}/profile")))
 }
 
 pub async fn destroy(auth: Auth<User>) -> laravel::Result<Redirect> {
