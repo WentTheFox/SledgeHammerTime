@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import TimeZoneMap from '@/Components/home/pickers/TimeZoneMap.vue';
 import TimeZoneSelect from '@/Components/TimeZoneSelect.vue';
 import { dateTimeLibraryInject } from '@/injection-keys';
 import { TimezoneSelection, TimeZoneSelectionType } from '@/model/timezone-selection';
@@ -11,7 +12,11 @@ import HtInput, { InputApi } from '@/Reusable/HtInput.vue';
 import HtInputGropupText from '@/Reusable/HtInputGropupText.vue';
 import HtPopup, { CustomPopupApi, Focusable } from '@/Reusable/HtPopup.vue';
 import { inputRangeLimitBlurHandlerFactory } from '@/utils/app';
+import { faEarthAmericas } from '@fortawesome/free-solid-svg-icons';
 import { inject, ref, useTemplateRef } from 'vue';
+
+// Remembered for the rest of the visit, so the map stays open for people who prefer it
+const showMap = ref(false);
 
 withDefaults(defineProps<{
   saveOnClose?: boolean;
@@ -107,6 +112,7 @@ defineExpose<TimeZonePickerApi>({
   <HtPopup
     ref="popup-el"
     :allow-overflow="true"
+    :wide="showMap"
     data-testid="timezone-picker-popup"
   >
     <form
@@ -159,6 +165,20 @@ defineExpose<TimeZonePickerApi>({
           ref="timezone-select"
           v-model="zoneName"
           @change.passive="mode = TimeZoneSelectionType.ZONE_NAME"
+        />
+        <HtButton
+          :icon-start="faEarthAmericas"
+          :pressed="showMap"
+          :aria-expanded="showMap"
+          data-testid="timezone-map-toggle"
+          @click="showMap = !showMap"
+        >
+          {{ showMap ? $t('timestampPicker.picker.map.hide') : $t('timestampPicker.picker.map.show') }}
+        </HtButton>
+        <TimeZoneMap
+          v-if="showMap"
+          v-model="zoneName"
+          @select="mode = TimeZoneSelectionType.ZONE_NAME"
         />
       </HtFormControlGroup>
       <HtButtonGroup>
