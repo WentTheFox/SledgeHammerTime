@@ -1,11 +1,6 @@
 {
   "(and :count more error)": "（還有 :count 個錯誤）",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
-    "one": "（還有 :count 個錯誤）",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "（還有 :count 個錯誤）"
   },
   "A decryption key is required.": "需要解密金鑰。",
@@ -290,11 +285,6 @@
   "addApp.guild.description": "新增此應用程式，來自訂您的伺服器",
   "analytics.heading": "頁面瀏覽分析",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "本頁面包含過去 :count 天內應用程式中總頁面瀏覽量的基本分析數據（無論是儲存或顯示的數據，均不含任何可識別個人身分的詳細資訊）。"
   },
   "analytics.collectionMethod": "資料是在伺服器端收集的，依據傳送至特定頁面集的回應進行。頁面瀏覽次數會逐一記錄，但會由背景程序每日進行彙總。",
@@ -636,11 +626,6 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
-    "one": ":count day",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count 天"
   },
   "profile.apiKeys.create.submit": "Create key",

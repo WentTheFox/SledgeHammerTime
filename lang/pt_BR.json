@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(e mais :count erros)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(e mais :count erros)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(e mais :count erros)"
   },
   "A decryption key is required.": "É necessária uma chave de descriptografia.",
@@ -290,11 +286,7 @@
   "addApp.guild.description": "Personalize seu servidor adicionando esse aplicativo",
   "analytics.heading": "Visualizar Estatísticas",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Essa página contém estatísticas (armazenadas e exibidas sem quaisquer dados pessoais identificáveis), que contabilizam o número de visualizações da página no aplicativo durante o último dia.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Essa página contém estatísticas (armazenadas e exibidas sem quaisquer dados pessoais identificáveis), que contabilizam o número de visualizações da página no aplicativo durante os últimos :count dias."
   },
   "analytics.collectionMethod": "Os dados são coletados no servidor, baseando-se em respostas enviadas para uma quantia limitada de páginas. O número de visualizações é gravado individualmente, mas reunido diariamente por processos em segundo plano.",
@@ -351,11 +343,7 @@
   "botInfo.shareableLink": "Você também pode compartilhar o link abaixo com outros usuários, possibilitando adicionar o aplicativo sem restrições adicionais:",
   "botInfo.webhookDeliveryStats.title": "Tempos de Entrega de Webhooks",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "O aplicativo opera por meio do Endpoint de Interações HTTP do Discord, o que significa que cada resposta precisa ser enviada dentro de um limite de tempo. Abaixo está o quão rápido está sendo respondido e a frequência que essas respostas falharam na última hora.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "O aplicativo opera por meio do Endpoint de Interações HTTP do Discord, o que significa que cada resposta precisa ser enviada dentro de um limite de tempo. Abaixo está o quão rápido está sendo respondido e a frequência que essas respostas falharam nas últimas :count horas."
   },
   "botInfo.webhookDeliveryStats.noData": "Nenhum dado de entrega foi registrado ainda.",
@@ -644,11 +632,7 @@
   "profile.apiKeys.create.expiry": "Expira em",
   "profile.apiKeys.create.neverExpires": "Nunca",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count dia",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count dias"
   },
   "profile.apiKeys.create.submit": "Criar chave",

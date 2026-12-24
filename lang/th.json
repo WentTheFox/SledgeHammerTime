@@ -1,11 +1,6 @@
 {
   "(and :count more error)": "(และข้อผิดพลาดอีกมากกว่า :count รายการ)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
-    "one": "(และข้อผิดพลาดอีกมากกว่า :count รายการ)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(และข้อผิดพลาดอีกมากกว่า :count รายการ)"
   },
   "A decryption key is required.": "จำเป็นต้องมีกุญแจถอดรหัส",
@@ -290,11 +285,6 @@
   "addApp.guild.description": "ปรับแต่งเซิร์ฟเวอร์ของคุณโดยเพิ่มแอปนี้",
   "analytics.heading": "สถิติการดูหน้าเว็บไซต์",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "หน้านี้ประกอบด้วยข้อมูลการวิเคราะห์พื้นฐาน (ทั้งที่เก็บไว้และแสดงโดยไม่มีการระบุข้อมูลส่วนบุคคล) สำหรับจำนวนการเข้าชมหน้าทั้งหมดในแอปในช่วง :count วันที่ผ่านมา"
   },
   "analytics.collectionMethod": "ข้อมูลถูกเก็บรวบรวมไว้ที่เซิร์ฟเวอร์ โดยอาศัยการตอบกลับจากชุดหน้าเว็บที่ถูกจำกัดไว้ จำนวนครั้งที่หน้าเว็บถูกดูจะถูกบันทึกไว้เป็นรายบุคคล แต่จะถูกรวบรวมเป็นรายวันทั้งหมดโดยระบบเบื้องหลังในเซิร์ฟเวอร์",
@@ -351,11 +341,6 @@
   "botInfo.shareableLink": "คุณยังสามารถแชร์ลิงก์ด้านล่างกับผู้อื่นได้ ซึ่งจะทำให้พวกเขาเพิ่มแอปได้โดยไม่มีสิ่งรบกวนเพิ่มเติม:",
   "botInfo.webhookDeliveryStats.title": "ระยะเวลาของการส่ง Webhook",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "แอปนี้ทำงานผ่าน HTTP Interactions Endpoint ของ Discord ซึ่งหมายความว่าทุกคำตอบต้องถูกส่งกลับภายในกรอบเวลาที่กำหนดอย่างเคร่งครัด ด้านล่างนี้คือความเร็วในการตอบสนองของแอป และความถี่ที่การตอบสนองเหล่านั้นล้มเหลว ในช่วง :count ชั่วโมงที่ผ่านมา"
   },
   "botInfo.webhookDeliveryStats.noData": "ยังไม่มีข้อมูลการส่งที่บันทึกไว้",
@@ -644,11 +629,6 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
-    "one": ":count day",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count วัน"
   },
   "profile.apiKeys.create.submit": "Create key",

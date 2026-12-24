@@ -3,9 +3,6 @@
   "(and :count more errors)": {
     "zero": "(un vēl :count kļūdas)",
     "one": "(un vēl :count kļūdas)",
-    "two": "(un vēl :count kļūdas)",
-    "few": "(un vēl :count kļūdas)",
-    "many": "(un vēl :count kļūdas)",
     "other": "(un vēl :count kļūdas)"
   },
   "A decryption key is required.": "Nepieciešama atšifrēšanas atslēga.",
@@ -292,9 +289,6 @@
   "analytics.description": {
     "zero": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējo :count dienu laikā.",
     "one": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējās :count dienas laikā.",
-    "two": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējo :count dienu laikā.",
-    "few": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējo :count dienu laikā.",
-    "many": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējo :count dienu laikā.",
     "other": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējo :count dienu laikā."
   },
   "analytics.collectionMethod": "The data is collected on the server side, based on responses sent to a limited set of pages. The page views are recorded individually but aggregated daily by a background process.",
@@ -353,9 +347,6 @@
   "botInfo.webhookDeliveryStats.description": {
     "zero": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējo :count stundu laikā.",
     "one": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējās :count stundas laikā.",
-    "two": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējo :count stundu laikā.",
-    "few": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējo :count stundu laikā.",
-    "many": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējo :count stundu laikā.",
     "other": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējo :count stundu laikā."
   },
   "botInfo.webhookDeliveryStats.noData": "No delivery data has been recorded yet.",
@@ -646,9 +637,6 @@
   "profile.apiKeys.create.expiresInDays": {
     "zero": ":count dienu",
     "one": ":count diena",
-    "two": ":count dienu",
-    "few": ":count dienu",
-    "many": ":count dienu",
     "other": ":count dienas"
   },
   "profile.apiKeys.create.submit": "Create key",

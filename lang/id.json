@@ -1,11 +1,6 @@
 {
   "(and :count more error)": "(dan :count kesalahan lainnya)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
-    "one": "(dan :count kesalahan lainnya)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(dan :count kesalahan lainnya)"
   },
   "A decryption key is required.": "Kunci dekripsi diperlukan.",
@@ -628,11 +623,6 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
-    "one": ":count day",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count hari"
   },
   "profile.apiKeys.create.submit": "Create key",

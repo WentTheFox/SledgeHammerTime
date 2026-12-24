@@ -1,11 +1,8 @@
 {
   "(and :count more error)": "(i još :count greška)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(i još :count greška)",
-    "two": "(and :count more errors)",
     "few": "(i još :count grešaka)",
-    "many": "(and :count more errors)",
     "other": "(i još :count grešaka)"
   },
   "A decryption key is required.": "Potreban je ključ za dešifriranje.",
@@ -628,11 +625,8 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count dan",
-    "two": ":count days",
     "few": ":count dana",
-    "many": ":count days",
     "other": ":count dana"
   },
   "profile.apiKeys.create.submit": "Create key",

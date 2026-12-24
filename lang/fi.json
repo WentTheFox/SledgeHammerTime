@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(ja :count muuta virhettä)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(ja :count muuta virhettä)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(ja :count muuta virhettä)"
   },
   "A decryption key is required.": "Salauksen purkuavain vaaditaan.",
@@ -290,11 +286,7 @@
   "addApp.guild.description": "Muokkaa palvelintasi lisäämällä tämä sovellus",
   "analytics.heading": "Sivun näyttökertojen analytiikka",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Tämä sivu kokoaa perusanalytiikkaa (sekä tallennettu että näytetty ilman henkilökohtaisesti tunnistettavia tietoja) eli sivun katselukertojen kokonaismäärän viimeisen päivän aikana.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Tämä sivu kokoaa perusanalytiikkaa (sekä tallennettu että näytetty ilman henkilökohtaisesti tunnistettavia tietoja) eli sivun katselukertojen kokonaismäärän viimeisen :count päivän aikana."
   },
   "analytics.collectionMethod": "Data kerätään palvelimen puolella, perustuen rajoitettuun määrään sivuja lähetettyjä vastauksia. Sivun näyttökerrat tallennetaan erikseen, mutta kootaan päivittäin taustaprosessin toimesta.",
@@ -351,11 +343,7 @@
   "botInfo.shareableLink": "Voit myös jakaa alhaalta löytyvän linkin joka antaa heidän lisätä apin ilman mitään häiriötekijöitä:",
   "botInfo.webhookDeliveryStats.title": "Webhook-toimitusajat",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "Appi toimii Discordin HTTP-interaktiopäätepisteen kautta, joka tarkoittaa että jokainen vastaus on lähetettävä takaisin tiukassa aikarajassa. Alla näkyy kuinka nopeasti appi on vastannut, ja kuinka usein vastaukset ovat epäonnistuneet, viimeisen tunnin sisään.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "Appi toimii Discordin HTTP-interaktiopäätepisteen kautta, joka tarkoittaa että jokainen vastaus on lähetettävä takaisin tiukassa aikarajassa. Alla näkyy kuinka nopeasti appi on vastannut, ja kuinka usein vastaukset ovat epäonnistuneet, viimeisen :count tunnin sisään."
   },
   "botInfo.webhookDeliveryStats.noData": "Toimitustietoja ei ole vielä tallennettu.",
@@ -644,11 +632,7 @@
   "profile.apiKeys.create.expiry": "Vanhenee",
   "profile.apiKeys.create.neverExpires": "Ei koskaan",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count päivä",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count päivää"
   },
   "profile.apiKeys.create.submit": "Luo avain",

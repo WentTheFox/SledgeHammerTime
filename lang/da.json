@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(og :count fejl mere)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(og :count fejl mere)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(og :count fejl mere)"
   },
   "A decryption key is required.": "En dekrypteringsnøgle er påkrævet.",
@@ -628,11 +624,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count dag",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count dage"
   },
   "profile.apiKeys.create.submit": "Create key",

@@ -1,11 +1,6 @@
 {
   "(and :count more error)": "(dan :count lagi ralat)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
-    "one": "(dan :count lagi ralat)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(dan :count lagi ralat)"
   },
   "A decryption key is required.": "Kunci penyahsulitan diperlukan.",
@@ -290,11 +285,6 @@
   "addApp.guild.description": "Sesuaikan pelayan anda dengan menambah apl ini",
   "analytics.heading": "Analitik Halaman Dilihat",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Halaman ini mengandungi analitik asas (yang disimpan dan dipaparkan tanpa sebarang perincian kenal pasti peribadi) untuk agregat jumlah halaman dilihat keseluruhannya di apl merentasi :count hari yang lepas."
   },
   "analytics.collectionMethod": "Data ini dikumpul di sisi pelayan, berdasarkan tindak balas yang dihantar ke set halaman yang terhad. Halaman dilihat direkod secara individu tetapi teragregat secara harian oleh proses latar belakang.",
@@ -351,11 +341,6 @@
   "botInfo.shareableLink": "Anda juga boleh kongsikan pautan di bawah dengan orang lain yang membolehkan mereka menambah aplikasi tersebut tanpa gangguan tambahan:",
   "botInfo.webhookDeliveryStats.title": "Masa Serahan Cangkuk Sesawang",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "Aplikasi dijalankan di belakang Titik Akhir Interaksi HTTP milik Discord, maknanya setiap balasan mestilah dihantar semula dalam peruntukan masa yang ketat. Berikut data berapa laju aplikasi memberi tindak balas, dan berapa kerap sambutan tersebut gagal, dalam masa :count jam yang lepas."
   },
   "botInfo.webhookDeliveryStats.noData": "Tiada data serahan yang dirakamkan lagi.",
@@ -644,11 +629,6 @@
   "profile.apiKeys.create.expiry": "Tamat tempoh",
   "profile.apiKeys.create.neverExpires": "Takkan tamat",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
-    "one": ":count day",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count hari"
   },
   "profile.apiKeys.create.submit": "Cipta kunci",

@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(e :count altro errore)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(e :count altro errore)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(e :count altri errori)"
   },
   "A decryption key is required.": "Una chiave di decrittazione è richiesta.",
@@ -290,11 +286,7 @@
   "addApp.guild.description": "Personalizza il tuo server aggiungendo questa app",
   "analytics.heading": "Analisi Visualizzazioni Pagina",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Questa pagina contiene analisi di base (sia archiviate che mostrate senza nessun dettaglio d'identificazione personale) per le pagine aggregate di visualizzazione totale nell'applicazione dell'ultimo giorno.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Questa pagina contiene analisi di base (sia archiviate che mostrate senza nessun dettaglio d'identificazione personale) per le pagine aggregate di visualizzazione totale nell'applicazione degli ultimi :count giorni."
   },
   "analytics.collectionMethod": "I dati vengono raccolti lato server, in base alle risposte inviate a un insieme limitato di pagine. Le visualizzazioni delle pagine vengono registrate individualmente, ma aggregate quotidianamente da un processo in background.",
@@ -636,11 +628,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count giorno",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count giorni"
   },
   "profile.apiKeys.create.submit": "Create key",

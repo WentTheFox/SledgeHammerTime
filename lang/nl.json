@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(en :count andere foutmelding)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(en :count andere foutmelding)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(en :count andere foutmeldingen)"
   },
   "A decryption key is required.": "Een decryptiesleutel is verplicht.",
@@ -290,11 +286,7 @@
   "addApp.guild.description": "Pas je server aan door deze app toe te voegen",
   "analytics.heading": "Paginaweergave statistieken",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Deze pagina bevat basisstatistieken (zowel opgeslagen als weergegeven zonder persoonlijk identificeerbare details) voor totale paginaweergaven in de app van de laatste dag.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Deze pagina bevat basisstatistieken (zowel opgeslagen en weergegeven zonder persoonlijk identificeerbare details) voor totale paginaweergaven in de app in de laatste :count dagen."
   },
   "analytics.collectionMethod": "De gegevens worden aan de serverkant verzameld, op basis van reacties die naar een beperkte set pagina's worden gestuurd. De bekeken pagina's worden individueel geregistreerd, maar dagelijks verzameld door een achtergrondproces.",
@@ -351,11 +343,7 @@
   "botInfo.shareableLink": "Je kan ook onderstaande link met anderen delen om de app zonder omwegen toe te voegen:",
   "botInfo.webhookDeliveryStats.title": "Webhook levertijden",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "De app draait achter de HTTP-interacties Endpoint van Discord, wat betekent dat elk antwoord binnen een strikt tijdsbestek moet worden teruggestuurd. Hieronder staat hoe snel het heeft gereageerd en hoe vaak deze reacties het laatste uur hebben gefaald.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "De app draait achter de HTTP-interacties Endpoint van Discord, wat betekent dat elk antwoord binnen een strikt tijdsbestek moet worden teruggestuurd. Hieronder staat hoe snel het heeft gereageerd en hoe vaak deze reacties hebben gefaald gedurende de laatste :count uren."
   },
   "botInfo.webhookDeliveryStats.noData": "Er zijn nog geen leveringsgegevens geregistreerd.",
@@ -644,11 +632,7 @@
   "profile.apiKeys.create.expiry": "Verloopt",
   "profile.apiKeys.create.neverExpires": "Nooit",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count dag",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count dagen"
   },
   "profile.apiKeys.create.submit": "Maak sleutel",

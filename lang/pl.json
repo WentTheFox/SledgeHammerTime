@@ -1,9 +1,7 @@
 {
   "(and :count more error)": "(i jeszcze :count błąd)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(i jeszcze :count błąd)",
-    "two": "(and :count more errors)",
     "few": "(i jeszcze :count błędy)",
     "many": "(i jeszcze :count błędów)",
     "other": "(i jeszcze :count błędów)"
@@ -290,9 +288,7 @@
   "addApp.guild.description": "Dostosuj swój serwer dodając tę aplikację",
   "analytics.heading": "Analiza wejść na stronę",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Ta strona zawiera podstawowe dane analityczne (zarówno przechowywane, jak i wyświetlane bez żadnych danych pozwalających na identyfikację użytkownika) dotyczące łącznej liczby odsłon aplikacji w ciągu ostatniego dnia.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "few": "Ta strona zawiera podstawowe dane analityczne (zarówno przechowywane, jak i wyświetlane bez żadnych danych pozwalających na identyfikację użytkownika) dotyczące łącznej liczby odsłon aplikacji w ciągu ostatnich :count dni.",
     "many": "Ta strona zawiera podstawowe dane analityczne (zarówno przechowywane, jak i wyświetlane bez żadnych danych pozwalających na identyfikację użytkownika) dotyczące łącznej liczby odsłon aplikacji w ciągu ostatnich :count dni.",
     "other": "Ta strona zawiera podstawowe dane analityczne (zarówno przechowywane, jak i wyświetlane bez żadnych danych pozwalających na identyfikację użytkownika) dotyczące łącznej liczby odsłon aplikacji w ciągu ostatnich :count dni."
@@ -351,9 +347,7 @@
   "botInfo.shareableLink": "Możesz również podzielić się poniższym linkiem z innymi osobami, co pozwoli im dodać aplikację bez żadnych dodatkowych przeszkód:",
   "botInfo.webhookDeliveryStats.title": "Czas dostawy Webhooków",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "Aplikacja działa na podstawie punktu końcowego interakcji HTTP Discorda, co oznacza, że każda odpowiedź musi zostać wysłana w ściśle określonym limicie czasowym. Poniżej przedstawiono, jak szybko aplikacja odpowiadała i jak często odpowiedzi te kończyły się niepowodzeniem w ciągu ostatniej godziny.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "few": "Aplikacja działa na podstawie punktu końcowego interakcji HTTP Discorda, co oznacza, że każda odpowiedź musi zostać wysłana w ściśle określonym limicie czasowym. Poniżej przedstawiono, jak szybko aplikacja odpowiadała i jak często odpowiedzi te kończyły się niepowodzeniem w ciągu ostatnich :count godzin.",
     "many": "Aplikacja działa na podstawie punktu końcowego interakcji HTTP Discorda, co oznacza, że każda odpowiedź musi zostać wysłana w ściśle określonym limicie czasowym. Poniżej przedstawiono, jak szybko aplikacja odpowiadała i jak często odpowiedzi te kończyły się niepowodzeniem w ciągu ostatnich :count godzin.",
     "other": "Aplikacja działa na podstawie punktu końcowego interakcji HTTP Discorda, co oznacza, że każda odpowiedź musi zostać wysłana w ściśle określonym limicie czasowym. Poniżej przedstawiono, jak szybko aplikacja odpowiadała i jak często odpowiedzi te kończyły się niepowodzeniem w ciągu ostatnich :count godzin."
@@ -644,9 +638,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count dzień",
-    "two": ":count days",
     "few": ":count dni",
     "many": ":count dni",
     "other": ":count dni"

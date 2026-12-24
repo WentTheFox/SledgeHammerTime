@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(y :count error más)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(y :count error más)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(y :count errores más)"
   },
   "A decryption key is required.": "Se requiere una clave de descifrado.",
@@ -290,11 +286,7 @@
   "addApp.guild.description": "Personaliza tu servidor añadiendo esta aplicación",
   "analytics.heading": "Análisis de Vista de Página",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Esta página muestra métricas básicas (almacenadas y presentadas de forma anónima) sobre el total de visitas a la aplicación en el último día.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Esta página muestra métricas básicas (almacenadas y presentadas de forma anónima) sobre el total de visitas a la aplicación en los últimos :count días."
   },
   "analytics.collectionMethod": "Los datos se recopilan en el lado del servidor, basándose en las respuestas enviadas a un conjunto limitado de páginas. Las vistas de las páginas se registran individualmente, pero se agregan diariamente por un proceso en segundo plano.",
@@ -351,11 +343,7 @@
   "botInfo.shareableLink": "También puedes compartir el enlace de abajo con otros, lo que les permitirá agregar la aplicación sin distracciones adicionales:",
   "botInfo.webhookDeliveryStats.title": "Tiempos de entrega de webhooks",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "La aplicación opera detrás del punto de conexión de interacciones HTTP de Discord, lo que significa que cada respuesta debe enviarse dentro de un plazo estricto. A continuación se muestra la velocidad de respuesta y la frecuencia de los fallos durante la última hora.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "La aplicación opera detrás del punto de conexión de interacciones HTTP de Discord, lo que significa que cada respuesta debe enviarse dentro de un plazo estricto. A continuación se muestra la velocidad de respuesta y la frecuencia de los fallos durante las últimas :count horas."
   },
   "botInfo.webhookDeliveryStats.noData": "Aún no se han registrado datos de entrega.",
@@ -644,11 +632,7 @@
   "profile.apiKeys.create.expiry": "Expira",
   "profile.apiKeys.create.neverExpires": "Nunca",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count día",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count días"
   },
   "profile.apiKeys.create.submit": "Crear clave",

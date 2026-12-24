@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(i :count error més)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(i :count error més)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(i :count errors més)"
   },
   "A decryption key is required.": "Cal una clau de desxifrat.",
@@ -628,11 +624,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count dia",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count dies"
   },
   "profile.apiKeys.create.submit": "Create key",
