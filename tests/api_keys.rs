@@ -22,7 +22,9 @@ async fn the_api_page_is_public_and_lists_no_keys_to_guests(app: Application) {
         .assert_inertia()
         .component("Api/IndexComponent")
         .equals("authenticated", false)
-        .has("translations.api.heading")
+        .satisfies("translations", |shared: serde_json::Value| {
+            shared["api.heading"].is_string()
+        })
         .has_count("apiKeys", 0);
 }
 

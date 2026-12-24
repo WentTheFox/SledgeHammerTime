@@ -30,42 +30,34 @@ everyone at once.
 
 English and Hungarian translations have been included, so no translators will be needed for these two languages.
 
+### Placeholders and tags
+
+Words that start with a colon, such as `:name` or `:count`, are replaced by the app with a value. Keep them as they are,
+and move them wherever your language needs them. `<t0></t0>`, `<t1></t1>` and so on mark links and other formatting: keep
+each pair, and translate the text between them.
+
 ### Plurals
 
-Crowdin doesn't give you a separate input box for each plural form. Text that changes with a number is one string, with
-all of its forms written inside it using the [ICU message format]. An English string looks like this:
+Text that changes with a number has one input box per plural form, named `zero`, `one`, `two`, `few`, `many` and `other`
+(the last part of the string's key):
 
-```
-{count, plural, one {# day} other {# days}}
-```
-
-- `count` is the name of the number, and `plural` says that the text depends on it. Don't translate or rename either.
-- `one` and `other` are plural categories. Don't translate these words, only the text inside the `{}` after each.
-- `#` is replaced with the number itself. You can move it within a form to wherever it reads naturally.
-
-**Your translation needs the categories your language uses, which may not be the ones English uses.** Look up your
-language in the [CLDR plural rules] (the "cardinal" rows) to see which of `zero`, `one`, `two`, `few`, `many` and
-`other` it has and which numbers fall into each, then add or remove forms to match. `other` is always required.
-The same string in a few languages:
-
-```
-Japanese:  {count, plural, other {#日}}
-Hungarian: {count, plural, one {# nap} other {# nap}}
-Russian:   {count, plural, one {# день} few {# дня} many {# дней} other {# дней}}
+```json
+"profile.apiKeys.create.expiresInDays": {
+    "one": ":count day",
+    "other": ":count days"
+}
 ```
 
-A few things that are easy to miss:
+All six are listed for English so that every language has the boxes it needs. **You only need the ones your language
+uses**: look it up in the [CLDR plural rules] (the "cardinal" rows) to see which it has and which numbers fall into each.
+The others are never shown, so whatever they hold does not matter. `other` is always required.
 
-- `one` doesn't always mean exactly 1. In Russian it also covers 21, 31, 101 and so on, so keep the `#` in it instead
-  of writing out "1", even if the English text leaves the number out.
-- In longer strings the whole sentence is often repeated in each form. Translate every copy, including any words
-  outside of the number that have to agree with it.
-- Every `{` needs a matching `}`. If you copy the source into the editor and change only the text inside the forms,
-  the structure will stay intact.
+- `one` doesn't always mean exactly 1. In Russian it also covers 21, 31, 101 and so on, so keep `:count` in it instead of
+  writing out "1", even if the English text leaves the number out.
+- Each form is a whole sentence. Translate every one your language uses, including any words outside of the number that
+  have to agree with it.
 
 If you're not sure about a string, leave a comment on it in Crowdin or ask in your language's Discord channel.
-
-[icu message format]: https://unicode-org.github.io/icu/userguide/format_parse/messages/
 
 [cldr plural rules]: https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
 

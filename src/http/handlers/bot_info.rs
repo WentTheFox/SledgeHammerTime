@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use laravel::config::Section;
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
-use laravel_rust_i18n::laravel::namespaces;
+use laravel_rust_i18n::laravel::translations;
 use serde_json::{Value, json};
 
 use crate::config::site::Site;
@@ -18,7 +18,7 @@ pub async fn show(site: Section<Site>, request: Request) -> laravel::Result<Page
     Ok(inertia::render(
         "BotInfo/IndexComponent",
         props! {
-            translations => namespaces(&["global", "actions", "botInfo", "timestampPicker", "addApp"]),
+            translations => translations(&["global", "actions", "botInfo", "timestampPicker", "addApp"]),
             discordAppId => site.discord_client_id.clone(),
             commands => commands().await?,
             commandTranslations => command_translations(locale).await?,

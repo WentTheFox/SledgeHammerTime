@@ -10,12 +10,12 @@ use crate::models::{CrowdinUser, TranslationCreditOverride};
 use crate::support::crowdin;
 use crate::support::env_file::write_value;
 
-/// Import the credit overrides of the languages from lang/config.json, as approved by the console user
+/// Import the credit overrides of the languages from lang/config/languages.json, as approved by the console user
 #[command("crowdin:import-overrides")]
 async fn import_overrides(
     console: &mut Console,
     /// The file to read, relative to the application
-    #[arg(long, default_value = "lang/config.json")]
+    #[arg(long, default_value = "lang/config/languages.json")]
     path: String,
 ) -> laravel::Result<u8> {
     let file = laravel::config().app.base_path.join(&path);

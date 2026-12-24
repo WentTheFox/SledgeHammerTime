@@ -1,7 +1,7 @@
 use laravel::axum::http::{HeaderValue, StatusCode, header};
 use laravel::http::{Next, middleware};
 use laravel::prelude::*;
-use laravel_rust_i18n::laravel::translator;
+use laravel_rust_i18n::laravel::get_in;
 use serde_json::json;
 
 use crate::config::site::Site;
@@ -73,8 +73,7 @@ fn is_write(request: &Request) -> bool {
 /// A page that stands on its own: it has to render while the build is being swapped during a deploy
 fn maintenance_page(request: &Request) -> String {
     let locale = locales::for_request(request);
-    let i18n = translator();
-    let t = |key: &str| escape(&i18n.trans(locale, &format!("global.maintenanceMode.{key}"), &[]));
+    let t = |key: &str| escape(&get_in(locale, &format!("global.maintenanceMode.{key}")));
     let config = laravel::config();
     let site = config.section::<Site>();
 

@@ -90,7 +90,7 @@ jobs:
       - name: Formatting
         run: pnpm exec vp fmt --check resources/js
 
-      # Includes lang.test.ts, which parses every translation string as ICU MessageFormat
+      # Includes lang.test.ts, which checks the tags and plural forms of every translation
       - name: Tests
         run: pnpm run test
         env:

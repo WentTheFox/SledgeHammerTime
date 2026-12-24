@@ -1,5 +1,5 @@
 import { LanguageConfigV3 } from '@/model/language-config';
-import localeConfig from '../../../lang/config.json' with { type: 'json' };
+import localeConfig from '../../../lang/config/languages.json' with { type: 'json' };
 
 export type AvailableLanguage = keyof typeof localeConfig.languages;
 

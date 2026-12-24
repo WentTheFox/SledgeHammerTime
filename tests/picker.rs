@@ -3,7 +3,7 @@ use app::support::locales;
 use laravel::model::create;
 use laravel::testing::prelude::*;
 use laravel::time::Timestamp;
-use laravel_rust_i18n::Translator;
+use laravel_rust_i18n::language_tag;
 
 #[laravel::test]
 async fn the_picker_starts_at_the_current_minute_in_utc(app: Application) {
@@ -11,8 +11,12 @@ async fn the_picker_starts_at_the_current_minute_in_utc(app: Application) {
 
     page.component("Picker")
         .equals("locale", "en")
-        .equals("translations.timestampPicker.picker.label.date", "Date")
-        .equals("translations.actions.save_and_close", "Save & Close");
+        .satisfies("translations", |shared: serde_json::Value| {
+            shared["timestampPicker.picker.label.date"] == "Date"
+        })
+        .satisfies("translations", |shared: serde_json::Value| {
+            shared["actions.save_and_close"] == "Save & Close"
+        });
 }
 
 #[laravel::test]
@@ -122,10 +126,10 @@ async fn an_unknown_language_is_not_found(app: Application) {
 
 #[laravel::test]
 async fn every_language_url_shows_a_translated_catalog_with_language_settings(app: Application) {
-    let config: serde_json::Value = serde_json::from_str(include_str!("../lang/config.json")).unwrap();
+    let config: serde_json::Value = serde_json::from_str(include_str!("../lang/config/languages.json")).unwrap();
 
     for (route, locale) in locales::routes() {
-        let tag = Translator::language_tag(locale);
+        let tag = language_tag(locale);
 
         assert!(
             config["languages"].get(&tag).is_some(),
@@ -136,7 +140,9 @@ async fn every_language_url_shows_a_translated_catalog_with_language_settings(ap
             .assert_ok()
             .assert_inertia()
             .equals("locale", locale)
-            .has("translations.global.changeLanguage");
+            .satisfies("translations", |shared: serde_json::Value| {
+                shared["global.changeLanguage"].is_string()
+            });
     }
 }
 

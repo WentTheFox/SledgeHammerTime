@@ -1,18 +1,18 @@
 use laravel::inertia::{self, Page, props};
 
-use laravel_rust_i18n::laravel::namespaces;
+use laravel_rust_i18n::laravel::translations;
 
 pub async fn legal() -> Page {
     inertia::render(
         "Legal/IndexComponent",
-        props! { translations => namespaces(&["global", "actions", "botInfo", "legal"]) },
+        props! { translations => translations(&["global", "actions", "botInfo", "legal"]) },
     )
 }
 
 pub async fn add_bot() -> Page {
     inertia::render(
         "AddApp/IndexComponent",
-        props! { translations => namespaces(&["global", "actions", "botInfo", "addApp", "timestampPicker"]) },
+        props! { translations => translations(&["global", "actions", "botInfo", "addApp", "timestampPicker"]) },
     )
 }
 
@@ -20,6 +20,6 @@ pub async fn add_bot() -> Page {
 pub async fn design() -> Page {
     inertia::render(
         "Design/IndexComponent",
-        props! { translations => namespaces(&["global", "actions", "design", "botInfo", "timestampPicker"]) },
+        props! { translations => translations(&["global", "actions", "design", "botInfo", "timestampPicker"]) },
     )
 }

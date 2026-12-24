@@ -1,4 +1,4 @@
-use laravel_rust_i18n::laravel::translator;
+use laravel_rust_i18n::laravel::get_in;
 use serde_json::Value;
 
 use crate::support::discord_component_embed::{self, Button, Embed};
@@ -36,10 +36,9 @@ pub fn component_embed(page: &Value) -> Option<String> {
     let props = &page["props"];
     let app_url = props["appUrl"].as_str().unwrap_or_default();
     let locale = props["locale"].as_str().unwrap_or_default();
-    let i18n = translator();
-    let picker = i18n.trans(locale, "global.notFound.suggestions.picker", &[]);
-    let api = i18n.trans(locale, "global.nav.api", &[]);
-    let bot = i18n.trans(locale, "botInfo.heading", &[]);
+    let picker = get_in(locale, "global.notFound.suggestions.picker");
+    let api = get_in(locale, "global.nav.api");
+    let bot = get_in(locale, "botInfo.heading");
     let (picker_url, api_url, bot_url) = (
         app_url.to_owned(),
         format!("{app_url}/api"),
@@ -71,7 +70,7 @@ pub fn component_embed(page: &Value) -> Option<String> {
             host
         },
         title: props["name"].as_str().unwrap_or_default(),
-        description: props["translations"]["global"]["seoDescription"]
+        description: props["translations"]["global.seoDescription"]
             .as_str()
             .unwrap_or_default(),
         url: props["canonicalUrl"].as_str().unwrap_or_default(),

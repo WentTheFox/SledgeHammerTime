@@ -4,7 +4,7 @@ use laravel::inertia::{self, props};
 use laravel::model::update;
 use laravel::prelude::*;
 use laravel::validation::ValidRequest;
-use laravel_rust_i18n::laravel::namespaces;
+use laravel_rust_i18n::laravel::translations;
 use serde::{Deserialize, Serialize};
 use serde_json::json;
 
@@ -58,7 +58,7 @@ pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Respons
     Ok(inertia::render(
         "Profile/IndexComponent",
         props! {
-            translations => namespaces(&["global", "actions", "botInfo", "profile", "timestampPicker"]),
+            translations => translations(&["global", "actions", "botInfo", "profile", "timestampPicker"]),
             discordUsers => discord_users,
             crowdinUsers => crowdin_users,
             githubUsers => github_users,

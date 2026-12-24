@@ -58,7 +58,7 @@ pub struct Execution {
     command_name: String,
     #[validate(required, min_length(1), max_length(10))]
     locale: String,
-    #[validate(one_of("discord-bot", "api", "mcp"))]
+    #[validate(one_of(["discord-bot", "api", "mcp"]))]
     source: String,
     #[validate(max_items(25))]
     options: Option<Vec<UsedOption>>,

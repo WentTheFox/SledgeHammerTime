@@ -58,8 +58,8 @@ importers:
         specifier: ^15.0.0
         version: 15.0.0(vue@3.5.45(typescript@5.9.3))
       '@went.tf/laravel-rust-i18n':
-        specifier: ^0.8.0
-        version: 0.8.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))(vue@3.5.45(typescript@5.9.3))
+        specifier: ^0.10.0
+        version: 0.10.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))(vue@3.5.45(typescript@5.9.3))
       '@went.tf/laravel-rust-ziggy':
         specifier: ^0.3.0
         version: 0.3.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))
@@ -385,15 +385,6 @@ packages:
 
   '@fontsource-variable/montserrat@5.3.0':
     resolution: {integrity: sha512-7PaZoxaxrWLAyrhO46v65An9LhUhfkTExWLhfbywYZCnZEgg/W1rEHnlNmZKjNZ3nJTVYyicqxlJt10z/26yTA==}
-
-  '@formatjs/fast-memoize@3.1.7':
-    resolution: {integrity: sha512-zXfhLpvA6T7+efdt9JLbBwZ00tT7NsBMDVnDu8rpHeNNv8KfRZAMo2gkG0k9lK/Nzc//3kJ9pImsfuJxk3KhUA==}
-
-  '@formatjs/icu-messageformat-parser@3.5.23':
-    resolution: {integrity: sha512-iB1fYfhtSGd8uH9A8b1m01Ujcv6QtQnJasefP3jPApmz72L/zNipzf3BdoinTMd1xuviVChjUJWL60iTwjUQ+w==}
-
-  '@formatjs/icu-skeleton-parser@2.1.13':
-    resolution: {integrity: sha512-IdAJ9NrHn7AF0zqncD9UpxQozTYyJtbwwrZnJMEKVxTcOOXtVkUb2XYTpNOGTAv58NCsk0rjRB9G+i2SvBmGAQ==}
 
   '@fortawesome/fontawesome-common-types@7.3.1':
     resolution: {integrity: sha512-k0C0sdHmZtAo6dRDtd1Z/qcpyHbL0CKsjV8seMY/21xGhY5Wsv0XRmiI/xEEH4y2c9b1+jvgNs/3EqhV27yUEA==}
@@ -1671,8 +1662,8 @@ packages:
     resolution: {integrity: sha512-bOQadNx+ymZ1rmTSj5YfmeNF9yHjSiz8GzQvPp5l8fNdTeXJNSOdfLcLwBLOVHEWZkU6tyOD5ADS6uPMUsgvCA==}
     engines: {node: '>=24'}
 
-  '@went.tf/laravel-rust-i18n@0.8.0':
-    resolution: {integrity: sha512-fzMYvyXDx6ZcnQWTfswrGgtjhpzZ7+ARgIeeor/OEbYoLWOy2GOsSPsIxXRxvHg1JR75gyBDfhyD3i8/u+V7LQ==}
+  '@went.tf/laravel-rust-i18n@0.10.0':
+    resolution: {integrity: sha512-9oPvazFrias0QaU0hGjCu1e69HU/+QN3lA8krdohJWiIkg+/ZeX8HENEQUy4e2MGxhZkUGhZ5nY2Pj5Do94uMQ==}
     engines: {node: '>=24'}
     peerDependencies:
       '@inertiajs/react': '>=2'
@@ -2121,9 +2112,6 @@ packages:
 
   ini@1.3.8:
     resolution: {integrity: sha512-JV/yugV2uzW5iMRSiZAyDtQd+nxtUnjeLt0acNdw98kKLrvuRVyB80tsREOE7yvGVgalhZ6RNXCmEHkUKBKxew==}
-
-  intl-messageformat@12.2.0:
-    resolution: {integrity: sha512-zFzW80iYSSJm4V185g3ItJQ96lBZ2RDO8O8qmRiPAAVKYXJeHfDQN2ITdtLlV+CjSi9Lo7zVW9xGt9CPCx7J6A==}
 
   is-apng@1.2.0:
     resolution: {integrity: sha512-xgnGhMmFhHUYnVbNJsWRy0JaYSbHpESWqQAwKXlac9jIl4xRFTvqwNdurltD7AlX+NeXpRVs379UeqjM9C36ow==}
@@ -3056,14 +3044,6 @@ snapshots:
     optional: true
 
   '@fontsource-variable/montserrat@5.3.0': {}
-
-  '@formatjs/fast-memoize@3.1.7': {}
-
-  '@formatjs/icu-messageformat-parser@3.5.23':
-    dependencies:
-      '@formatjs/icu-skeleton-parser': 2.1.13
-
-  '@formatjs/icu-skeleton-parser@2.1.13': {}
 
   '@fortawesome/fontawesome-common-types@7.3.1': {}
 
@@ -4104,9 +4084,7 @@ snapshots:
     dependencies:
       the-new-css-reset: 1.11.3
 
-  '@went.tf/laravel-rust-i18n@0.8.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))(vue@3.5.45(typescript@5.9.3))':
-    dependencies:
-      intl-messageformat: 12.2.0
+  '@went.tf/laravel-rust-i18n@0.10.0(@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@5.9.3)))(vue@3.5.45(typescript@5.9.3))':
     optionalDependencies:
       '@inertiajs/vue3': 3.11.0(vue@3.5.45(typescript@5.9.3))
       vue: 3.5.45(typescript@5.9.3)
@@ -4502,11 +4480,6 @@ snapshots:
       module-details-from-path: 1.0.4
 
   ini@1.3.8: {}
-
-  intl-messageformat@12.2.0:
-    dependencies:
-      '@formatjs/fast-memoize': 3.1.7
-      '@formatjs/icu-messageformat-parser': 3.5.23
 
   is-apng@1.2.0: {}
 

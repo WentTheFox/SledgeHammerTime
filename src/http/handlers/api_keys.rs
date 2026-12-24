@@ -1,6 +1,6 @@
 use laravel::auth::Auth;
+use laravel::lang;
 use laravel::prelude::*;
-use laravel_rust_i18n::laravel::__;
 use serde::{Deserialize, Serialize};
 
 use crate::models::{DiscordUser, User};
@@ -22,7 +22,7 @@ pub struct NewApiKey {
     #[validate(required, min_length(1), max_length(64))]
     name: String,
     discord_user_id: i64,
-    #[validate(min_items(1))]
+    #[validate(required, min_items(1))]
     scopes: Vec<Scope>,
     expires_in_days: Option<i32>,
 }
@@ -39,11 +39,11 @@ pub async fn store(auth: Auth<User>, Valid(form): Valid<NewApiKey>) -> laravel::
     if !owns_account {
         errors.add(
             "discord_user_id",
-            __("validation.custom.discord_account_not_linked", &[]),
+            lang::get!("validation.custom.discord_account_not_linked"),
         );
     }
     if form.expires_in_days.is_some_and(|days| !EXPIRY_DAYS.contains(&days)) {
-        errors.add("expires_in_days", __("validation.custom.invalid_lifespan", &[]));
+        errors.add("expires_in_days", lang::get!("validation.custom.invalid_lifespan"));
     }
     if !errors.is_empty() {
         return Err(errors.into());

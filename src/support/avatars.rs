@@ -1,5 +1,5 @@
 use crate::models::{CrowdinUser, DiscordUser, User};
-use laravel_rust_i18n::laravel::__;
+use laravel::lang;
 
 /// An avatar a translator picks is stored as `provider://<provider>/<id>`, so the picture follows the account behind it
 pub fn parse_uri(uri: &str) -> Option<(&str, &str)> {
@@ -16,15 +16,15 @@ pub fn build_uri(provider: &str, id: &str) -> String {
 /// The address of the picture, or why the picker's choice is not acceptable for this person
 pub async fn validate(user: &User, uri: &str) -> laravel::Result<Result<String, String>> {
     let Some((provider, id)) = parse_uri(uri) else {
-        return Ok(Err(__("validation.custom.avatar_invalid_uri", &[])));
+        return Ok(Err(lang::get!("validation.custom.avatar_invalid_uri")));
     };
 
     Ok(match provider {
         "discord" | "crowdin" => {
             let Ok(numeric_id) = id.parse::<i64>() else {
-                return Ok(Err(__(
+                return Ok(Err(lang::get!(
                     "validation.custom.avatar_id_not_numeric",
-                    &[("provider", provider)],
+                    provider = provider
                 )));
             };
 
@@ -38,7 +38,7 @@ pub async fn validate(user: &User, uri: &str) -> laravel::Result<Result<String, 
                     .and_then(|crowdin_user| crowdin_user.avatar_url)
             };
 
-            url.ok_or_else(|| __("validation.custom.avatar_not_connected", &[("provider", provider)]))
+            url.ok_or_else(|| lang::get!("validation.custom.avatar_not_connected", provider = provider))
         }
         _ => hash_url(provider, id),
     })
@@ -69,7 +69,7 @@ pub async fn resolve_uri(uri: &str) -> laravel::Result<Option<String>> {
 
 fn hash_url(provider: &str, hash: &str) -> Result<String, String> {
     if hash.len() != 32 || !hash.chars().all(|c| c.is_ascii_hexdigit()) {
-        return Err(__("validation.custom.avatar_invalid_hash", &[("provider", provider)]));
+        return Err(lang::get!("validation.custom.avatar_invalid_hash", provider = provider));
     }
 
     Ok(match provider {

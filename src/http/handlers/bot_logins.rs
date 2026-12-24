@@ -4,7 +4,7 @@ use laravel::cache;
 use laravel::model::create;
 use laravel::prelude::*;
 use laravel::validation::Validate;
-use laravel_rust_i18n::laravel::translator;
+use laravel_rust_i18n::laravel::get_in;
 use serde::Deserialize;
 
 use super::auth::user_for;
@@ -62,7 +62,7 @@ pub async fn show(Params(params): Params<LoginParams>, request: Request) -> lara
         .or_else(|| locales::is_route(&params.locale).then_some(params.locale.as_str()))
         .and_then(|route| locales::routes().find(|(candidate, _)| *candidate == route))
         .map_or("en", |(_, locale)| locale);
-    let t = |key: &str| escape(&translator().trans(locale, &format!("global.botLogin.{key}"), &[]));
+    let t = |key: &str| escape(&get_in(locale, &format!("global.botLogin.{key}")));
     let name = escape(profile.display_name.as_deref().unwrap_or(&profile.name));
 
     let html = format!(

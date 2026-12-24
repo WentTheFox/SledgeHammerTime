@@ -1,7 +1,7 @@
 use laravel::auth::Auth;
 use laravel::config::Section;
 use laravel::inertia::{self, Page, props};
-use laravel_rust_i18n::laravel::namespaces;
+use laravel_rust_i18n::laravel::translations;
 use serde_json::{Value, json};
 
 use crate::config::site::Site;
@@ -29,7 +29,7 @@ pub async fn show(auth: Auth<User>, site: Section<Site>) -> laravel::Result<Page
     Ok(inertia::render(
         "Api/IndexComponent",
         props! {
-            translations => namespaces(&["global", "actions", "botInfo", "api", "profile", "timestampPicker"]),
+            translations => translations(&["global", "actions", "botInfo", "api", "profile", "timestampPicker"]),
             openApi => public_api_spec::get().await,
             authenticated => user.is_some(),
             apiUrl => site.public_api_url.trim_end_matches('/').to_owned(),

@@ -3,7 +3,7 @@ use laravel::config::Section;
 use laravel::db;
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
-use laravel_rust_i18n::laravel::namespaces;
+use laravel_rust_i18n::laravel::translations;
 use serde_json::{Value, json};
 use std::time::Duration;
 
@@ -38,7 +38,7 @@ pub async fn show(config: Section<Analytics>) -> laravel::Result<Page> {
 
     Ok(inertia::render(
         "Analytics/IndexComponent",
-        props! { translations => namespaces(&["global", "actions", "botInfo", "analytics", "timestampPicker"]) },
+        props! { translations => translations(&["global", "actions", "botInfo", "analytics", "timestampPicker"]) },
     ))
 }
 

@@ -16,7 +16,7 @@ struct UsageQuery {
 struct UsageInput {
     #[validate(required)]
     id: Option<String>,
-    #[validate(one_of("command", "option"))]
+    #[validate(one_of(["command", "option"]))]
     kind: Option<String>,
 }
 

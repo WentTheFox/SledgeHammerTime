@@ -35,7 +35,9 @@ async fn the_add_bot_page_carries_its_translations(app: Application) {
         .assert_ok()
         .assert_inertia()
         .component("AddApp/IndexComponent")
-        .has("translations.addApp.title");
+        .satisfies("translations", |shared: serde_json::Value| {
+            shared["addApp.title"].is_string()
+        });
 }
 
 #[laravel::test(app = app_with_a_discord_client)]
@@ -120,9 +122,15 @@ async fn every_page_carries_the_labels_its_navigation_needs(app: Application) {
             .await
             .assert_ok()
             .assert_inertia()
-            .equals("translations.actions.home", "Home")
-            .equals("translations.actions.log_in", "Log In")
-            .equals("translations.botInfo.heading", "Discord App");
+            .satisfies("translations", |shared: serde_json::Value| {
+                shared["actions.home"] == "Home"
+            })
+            .satisfies("translations", |shared: serde_json::Value| {
+                shared["actions.log_in"] == "Log In"
+            })
+            .satisfies("translations", |shared: serde_json::Value| {
+                shared["botInfo.heading"] == "Discord App"
+            });
     }
 }
 
@@ -146,6 +154,8 @@ async fn a_missing_page_gets_the_sites_not_found_page(app: Application) {
             .component("Error")
             .equals("error.status", 404)
             .equals("discordInviteUrl", "https://discord.gg/example")
-            .has("translations.global.notFound.suggestions.heading");
+            .satisfies("translations", |shared: serde_json::Value| {
+                shared["global.notFound.suggestions.heading"].is_string()
+            });
     }
 }

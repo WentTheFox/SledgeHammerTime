@@ -23,7 +23,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY vite.config.ts tsconfig.json ./
 COPY resources ./resources
-COPY lang/config.json ./lang/config.json
+COPY lang/config ./lang/config
 COPY public ./public
 ARG GIT_COMMIT_HASH
 ARG GIT_COMMIT_DATE

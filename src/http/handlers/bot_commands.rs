@@ -11,10 +11,16 @@ use crate::models::{BotCommand, BotCommandOption, BotCommandOptionChoice, BotCom
 
 type Localizations = BTreeMap<String, String>;
 
+/// The framework turns empty input into `null`, which `validate` should see as the empty text it was
+fn text<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
+    Option::<String>::deserialize(deserializer).map(Option::unwrap_or_default)
+}
+
 /// A command as Discord reports it back after the bot registered it
 #[derive(Debug, Deserialize)]
 pub struct CommandPayload {
     id: Value,
+    #[serde(default, deserialize_with = "text")]
     name: String,
     #[serde(rename = "type")]
     kind: i32,
@@ -26,6 +32,7 @@ pub struct CommandPayload {
 
 #[derive(Debug, Deserialize)]
 pub struct OptionPayload {
+    #[serde(default, deserialize_with = "text")]
     name: String,
     #[serde(rename = "type")]
     kind: i32,
@@ -42,6 +49,7 @@ pub struct OptionPayload {
 
 #[derive(Debug, Deserialize)]
 pub struct ChoicePayload {
+    #[serde(default, deserialize_with = "text")]
     name: String,
     value: Value,
     name_localizations: Option<Localizations>,

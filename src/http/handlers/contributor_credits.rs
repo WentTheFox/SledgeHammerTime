@@ -3,11 +3,11 @@
 
 use laravel::auth::Auth;
 use laravel::db;
+use laravel::lang;
 use laravel::model::{create, update};
 use laravel::prelude::*;
 use laravel::str::Uuid;
 use laravel::validation::InvalidInput;
-use laravel_rust_i18n::laravel::__;
 
 use crate::http::handlers::credit_overrides::{self, OverrideInput};
 use crate::models::{ContributorCreditOverride, ContributorCreditOverrideProposal, GithubUser, User};
@@ -160,7 +160,7 @@ pub async fn upsert(
     let pending = find_proposal(github_id).await?;
     if pending.as_ref().is_some_and(|proposal| proposal.rejected_at.is_none()) {
         let mut errors = InvalidInput::new();
-        errors.add("proposal", __("validation.custom.proposal_pending", &[]));
+        errors.add("proposal", lang::get!("validation.custom.proposal_pending"));
 
         return Err(errors.into());
     }

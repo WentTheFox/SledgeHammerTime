@@ -8,7 +8,7 @@
         <meta name="theme-color" content="#5865F2">
         <meta name="color-scheme" content="light dark">
         <meta name="keywords" content="discord,chat,formatting,timestamps,date,markdown">
-        <meta name="description" content="{{ page.props.translations.global.seoDescription }}">
+        <meta name="description" content="{{ page.props.translations["global.seoDescription"] }}">
 
         <link rel="icon" href="/logos/logo.png">
         <link rel="canonical" href="{{ page.props.canonicalUrl }}">
@@ -17,7 +17,7 @@
         {% endfor %}
 
         <meta property="og:title" content="{{ page.props.name }}">
-        <meta property="og:description" content="{{ page.props.translations.global.seoDescription }}">
+        <meta property="og:description" content="{{ page.props.translations["global.seoDescription"] }}">
         <meta property="og:image" content="{{ social_image_url(page) }}">
         <meta property="og:type" content="website">
         <meta property="og:url" content="{{ page.props.canonicalUrl }}">

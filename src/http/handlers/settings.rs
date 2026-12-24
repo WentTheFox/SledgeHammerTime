@@ -4,7 +4,7 @@ use laravel::auth::Auth;
 use laravel::inertia::{self, props};
 use laravel::prelude::*;
 use laravel::validation::{Field, RuleError, ValidRequest, ValidationRule};
-use laravel_rust_i18n::laravel::namespaces;
+use laravel_rust_i18n::laravel::translations;
 use serde_json::{Value, json};
 
 use crate::models::{
@@ -34,7 +34,7 @@ pub async fn edit(auth: Auth<User>, request: Request) -> laravel::Result<Respons
     Ok(inertia::render(
         "Settings/IndexComponent",
         props! {
-            translations => namespaces(&["global", "actions", "botInfo", "botSettings", "timestampPicker"]),
+            translations => translations(&["global", "actions", "botInfo", "botSettings", "timestampPicker"]),
             userSettings => user_settings,
             defaultSettings => bot_settings::defaults(),
             formatOptions => bot_settings::TIMESTAMP_FORMATS,
@@ -192,14 +192,14 @@ fn is_utc_offset(value: &str) -> bool {
 pub struct BotSettings {
     #[validate(Timezone)]
     pub timezone: Option<String>,
-    #[validate(one_of("default", "d", "f", "t", "D", "F", "s", "S", "R", "T"))]
+    #[validate(one_of(["default", "d", "f", "t", "D", "F", "s", "S", "R", "T"]))]
     pub format: Option<String>,
     pub format_minimal_reply: Option<bool>,
     pub ephemeral: Option<bool>,
     pub header: Option<bool>,
     pub bold_preview: Option<bool>,
     pub telemetry: Option<bool>,
-    #[validate(one_of("default", "both", "preview", "syntax"))]
+    #[validate(one_of(["default", "both", "preview", "syntax"]))]
     pub columns: Option<String>,
     #[validate(min_value(0), max_value(23))]
     pub default_at_hour: Option<i64>,

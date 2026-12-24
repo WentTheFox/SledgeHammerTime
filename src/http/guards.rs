@@ -11,7 +11,7 @@ pub struct ApiTokens;
 impl RequestGuard for ApiTokens {
     type User = User;
 
-    async fn user(&self, request: &Request) -> laravel::Result<Option<User>> {
+    async fn user(&self, request: &mut Request) -> laravel::Result<Option<User>> {
         Ok(authenticate(request).await?.map(|(_, user)| user))
     }
 }
@@ -24,7 +24,7 @@ pub struct BotTokens;
 impl RequestGuard for BotTokens {
     type User = User;
 
-    async fn user(&self, request: &Request) -> laravel::Result<Option<User>> {
+    async fn user(&self, request: &mut Request) -> laravel::Result<Option<User>> {
         let Some((token, user)) = authenticate(request).await? else {
             return Ok(None);
         };

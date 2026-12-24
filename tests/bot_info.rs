@@ -68,7 +68,9 @@ async fn the_page_lists_commands_with_their_options_choices_and_translations(app
         .assert_ok()
         .assert_inertia()
         .component("BotInfo/IndexComponent")
-        .has("translations.botInfo.heading")
+        .satisfies("translations", |shared: serde_json::Value| {
+            shared["botInfo.heading"].is_string()
+        })
         .equals("commands.0.id", "111111111111111111")
         .equals("commands.0.options.0.choices.0.name", "Short date")
         .equals("commands.1.name", "idle")

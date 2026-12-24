@@ -1,7 +1,7 @@
 use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 
-use laravel_rust_i18n::laravel::namespaces;
+use laravel_rust_i18n::laravel::translations;
 
 use crate::models::FaqEntry;
 pub async fn show() -> laravel::Result<Page> {
@@ -21,7 +21,7 @@ pub async fn show() -> laravel::Result<Page> {
             initialUtcTime => now.format("%H:%M:%S"),
             initialTimestamp => now.timestamp().as_second(),
             faqEntries => faq_entries.iter().map(FaqEntry::for_display).collect::<Vec<_>>(),
-            translations => namespaces(&["actions", "botInfo", "global", "timestampPicker"]),
+            translations => translations(&["actions", "botInfo", "global", "timestampPicker"]),
         },
     ))
 }

@@ -138,7 +138,9 @@ async fn the_analytics_numbers_add_up_per_page_language_and_kind_of_visitor(app:
         .assert_ok()
         .assert_inertia()
         .component("Analytics/IndexComponent")
-        .has("translations.analytics.heading");
+        .satisfies("translations", |shared: serde_json::Value| {
+            shared["analytics.heading"].is_string()
+        });
 }
 
 #[laravel::test]

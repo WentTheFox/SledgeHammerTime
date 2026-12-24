@@ -1,5 +1,6 @@
+use laravel::lang;
 use laravel::prelude::*;
-use laravel_rust_i18n::laravel::{LocaleRouting, locale, locale_routing, translator, url_locale};
+use laravel_rust_i18n::laravel::{LocaleRouting, locale_routing, url_locale};
 
 /// The language segment of a URL and the catalog locale it shows, e.g. `/zh` shows `zh_CN`
 pub static ROUTES: [(&str, &str); 42] = [
@@ -167,19 +168,17 @@ pub fn first_segment(path: &str) -> &str {
 
 /// The catalog locale the current request is shown in, as set by the locale routing middleware.
 pub fn for_request(request: &Request) -> &'static str {
-    let current = locale();
+    let current = lang::locale();
     configured()
         .languages()
         .iter()
         .find(|(_, candidate)| *candidate == current.as_str())
         .map(|(_, locale)| *locale)
         .unwrap_or_else(|| {
-            let resolved = translator().resolve_locale(request.header("accept-language"));
-            configured()
-                .languages()
-                .iter()
-                .find(|(_, locale)| *locale == resolved)
-                .map(|(_, locale)| *locale)
+            request
+                .header("accept-language")
+                .and_then(|header| configured().preferred_key(header))
+                .and_then(|route| configured().locale_for_key(route))
                 .unwrap_or(FALLBACK_ROUTE)
         })
 }

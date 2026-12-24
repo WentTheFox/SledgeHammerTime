@@ -74,7 +74,7 @@ async fn the_apps_own_messages_are_translated(app: Application) {
 }
 
 #[laravel::test]
-async fn a_plural_is_counted(app: Application) {
+async fn a_key_needs_a_scope(app: Application) {
     let _social = discord_login();
     let login = log_in(&app).await;
 
@@ -84,7 +84,7 @@ async fn a_plural_is_counted(app: Application) {
         .with_cookies_from(&login)
         .await
         .assert_status(422)
-        .assert_see("The scopes field must have at least 1 item.");
+        .assert_see("The scopes field is required.");
 }
 
 #[laravel::test]
