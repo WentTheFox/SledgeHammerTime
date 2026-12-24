@@ -3,6 +3,9 @@
   "(and :count more errors)": {
     "zero": "(un vēl :count kļūdas)",
     "one": "(un vēl :count kļūdas)",
+    "two": "(un vēl :count kļūdas)",
+    "few": "(un vēl :count kļūdas)",
+    "many": "(un vēl :count kļūdas)",
     "other": "(un vēl :count kļūdas)"
   },
   "A decryption key is required.": "Nepieciešama atšifrēšanas atslēga.",
@@ -121,8 +124,8 @@
   "Localize": "Lokalizēt",
   "Location": "Atrašanās vieta",
   "Locked": "Bloķēts",
-  "Log In": "Pieslēgties",
   "Log in": "Pieslēgties",
+  "Log In": "Pieslēgties",
   "Log Out": "Izrakstīties",
   "Login": "Pieteikšanās",
   "Logout": "Izrakstīties",
@@ -180,6 +183,7 @@
   "Railgun Error": "Railgun kļūda",
   "Range Not Satisfiable": "Diapazons nav apmierināms",
   "Record": "Ieraksts",
+  "Regards": "Regards",
   "Regards,": "Saistībā,",
   "Register": "Reģistrēties",
   "Remember me": "Atcerēties mani",
@@ -288,6 +292,9 @@
   "analytics.description": {
     "zero": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējo :count dienu laikā.",
     "one": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējās :count dienas laikā.",
+    "two": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējo :count dienu laikā.",
+    "few": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējo :count dienu laikā.",
+    "many": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējo :count dienu laikā.",
     "other": "Šī lapa satur pamata analītiku (gan saglabātu, gan attēlotu bez jebkādiem personu identificējošiem datiem) par lietotnes lapu skatījumu kopējo skaitu pēdējo :count dienu laikā."
   },
   "analytics.collectionMethod": "The data is collected on the server side, based on responses sent to a limited set of pages. The page views are recorded individually but aggregated daily by a background process.",
@@ -346,6 +353,9 @@
   "botInfo.webhookDeliveryStats.description": {
     "zero": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējo :count stundu laikā.",
     "one": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējās :count stundas laikā.",
+    "two": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējo :count stundu laikā.",
+    "few": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējo :count stundu laikā.",
+    "many": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējo :count stundu laikā.",
     "other": "Lietotne darbojas aiz Discord HTTP mijiedarbības galapunkta, kas nozīmē, ka katra atbilde ir jānosūta atpakaļ stingri ierobežotā laikā. Tālāk redzams, cik ātri lietotne ir atbildējusi un cik bieži šīs atbildes ir cietušas neveiksmi pēdējo :count stundu laikā."
   },
   "botInfo.webhookDeliveryStats.noData": "No delivery data has been recorded yet.",
@@ -636,6 +646,9 @@
   "profile.apiKeys.create.expiresInDays": {
     "zero": ":count dienu",
     "one": ":count diena",
+    "two": ":count dienu",
+    "few": ":count dienu",
+    "many": ":count dienu",
     "other": ":count dienas"
   },
   "profile.apiKeys.create.submit": "Create key",
@@ -652,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "Rotate \":name\"? You get a new key with the same settings, and the current one stops working immediately.",
   "profile.apiKeys.list.revoke": "Revoke",
   "profile.apiKeys.list.revokeConfirm": "Revoke \":name\"? Programs using it will stop working immediately.",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "Default",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "Translation Credits",
   "profile.creditOverrides.description": "Customize how you appear in the translation credits for each language where you are a contributor.",
   "profile.creditOverrides.updateMethodLabel": "Update method",

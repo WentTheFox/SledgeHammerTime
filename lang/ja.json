@@ -1,6 +1,13 @@
 {
   "(and :count more error)": "(その他、:countエラーあり)",
-  "(and :count more errors)": "(その他、:countエラーあり)",
+  "(and :count more errors)": {
+    "zero": "(and :count more errors)",
+    "one": "(その他、:countエラーあり)",
+    "two": "(and :count more errors)",
+    "few": "(and :count more errors)",
+    "many": "(and :count more errors)",
+    "other": "(その他、:countエラーあり)"
+  },
   "A decryption key is required.": "復号キーは必須です。",
   "A new verification link has been sent to the email address you provided during registration.": "入力いただいたメールアドレスに確認メールを送信しました。",
   "A new verification link has been sent to your email address.": "確認メールを送信しました。",
@@ -117,8 +124,8 @@
   "Localize": "ローカライズ",
   "Location": "位置",
   "Locked": "ロック済",
-  "Log In": "ログイン",
   "Log in": "ログイン",
+  "Log In": "ログイン",
   "Log Out": "ログアウト",
   "Login": "ログイン",
   "Logout": "ログアウト",
@@ -176,6 +183,7 @@
   "Railgun Error": "レールガンエラー",
   "Range Not Satisfiable": "範囲外のレンジ",
   "Record": "記録",
+  "Regards": "Regards",
   "Regards,": "よろしくお願いします,",
   "Register": "アカウント作成",
   "Remember me": "ログイン状態を保持する",
@@ -282,6 +290,11 @@
   "addApp.guild.description": "このアプリを追加してサーバーをカスタマイズしよう",
   "analytics.heading": "ページ閲覧数のアナリティクス",
   "analytics.description": {
+    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
+    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "このページには過去:count日間の総ページ閲覧数に関する基本的なアナリティクス（保存・表示ともに個人を特定可能な詳細情報は含んでいません）が表示されます。"
   },
   "analytics.collectionMethod": "データは特定のページに対して送られたレスポンスに基づいてサーバー側で集計されています。ページの閲覧数は個別に記録されていますが、バックグラウンドプロセスにおいて日単位で総計されています。",
@@ -338,6 +351,11 @@
   "botInfo.shareableLink": "以下のリンクを他の人と共有することもできます。これにより、追加の手間なくアプリを追加できます：",
   "botInfo.webhookDeliveryStats.title": "Webhookの配信時間",
   "botInfo.webhookDeliveryStats.description": {
+    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
+    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "このアプリはDiscordのHTTP Interactionsエンドポイントの背後で動作しているため、すべての返信は厳格な時間制限内に返送されなければなりません。以下は、過去 :count 時間の間に、このアプリがどれほどの速さで応答していたか、また応答が失敗した頻度を示したものです。"
   },
   "botInfo.webhookDeliveryStats.noData": "配信データはまだ記録されていません。",
@@ -626,6 +644,11 @@
   "profile.apiKeys.create.expiry": "有効期限",
   "profile.apiKeys.create.neverExpires": "無期限",
   "profile.apiKeys.create.expiresInDays": {
+    "zero": ":count days",
+    "one": ":count day",
+    "two": ":count days",
+    "few": ":count days",
+    "many": ":count days",
     "other": ":count日"
   },
   "profile.apiKeys.create.submit": "キーを作成",
@@ -642,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "「:name」を再発行しますか？同じ設定のキーが新たに発行され、現在のキーはただちに動作を停止します。",
   "profile.apiKeys.list.revoke": "削除",
   "profile.apiKeys.list.revokeConfirm": "「:name」を削除しますか？これを使用しているプログラムはただちに動作を停止します。",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "初期説明",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "翻訳クレジット",
   "profile.creditOverrides.description": "ご寄稿いただいた各言語それぞれについて、翻訳クレジット上の名前の表示形式を変更できます。",
   "profile.creditOverrides.updateMethodLabel": "更新方法",

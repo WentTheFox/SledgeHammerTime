@@ -1,8 +1,11 @@
 {
   "(and :count more error)": "(și :count mai multe erori)",
   "(and :count more errors)": {
+    "zero": "(and :count more errors)",
     "one": "(și :count mai multe erori)",
+    "two": "(and :count more errors)",
     "few": "(și cu :count mai multe erori)",
+    "many": "(and :count more errors)",
     "other": "(și cu :count mai multe erori)"
   },
   "A decryption key is required.": "Este necesară o cheie de decriptare.",
@@ -121,8 +124,8 @@
   "Localize": "Localizează",
   "Location": "Locație",
   "Locked": "Blocat",
-  "Log In": "Autentificare",
   "Log in": "Autentificare",
+  "Log In": "Autentificare",
   "Log Out": "Deconectează",
   "Login": "Autentificare",
   "Logout": "Deautentificare",
@@ -150,7 +153,7 @@
   "Not Implemented": "Neimplementat",
   "Not Modified": "Nemodificat",
   "of": "din",
-  "OK": "OK",
+  "OK": "Bine",
   "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.": "Odată ce contul dvs. este șters, toate resursele și datele sale vor fi șterse definitiv. Înainte de a șterge contul, vă rugăm să descărcați orice date sau informații pe care doriți să le păstrați.",
   "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.": "Odată ce contul dvs. este șters, toate resursele și datele acestuia vor fi șterse definitiv. Introduceți parola pentru a confirma că doriți să vă ștergeți definitiv contul.",
   "Open": "Deschide",
@@ -180,6 +183,7 @@
   "Railgun Error": "Eroare gun rail",
   "Range Not Satisfiable": "Interval nu este satisfăcător",
   "Record": "Înregistrează",
+  "Regards": "Regards",
   "Regards,": "Toate cele bune,",
   "Register": "Înregistrare",
   "Remember me": "Amintește-ți de mine",
@@ -286,7 +290,11 @@
   "addApp.guild.description": "Personalizați-vă serverul adăugând această aplicație",
   "analytics.heading": "Analiza vizualizărilor paginilor",
   "analytics.description": {
+    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
+    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days."
   },
   "analytics.collectionMethod": "Datele sunt colectate la nivelul serverului, pe baza răspunsurilor trimise către un set limitat de pagini. Vizualizările paginilor sunt înregistrate individual, dar agregate zilnic printr-un proces care rulează în fundal.",
@@ -343,7 +351,11 @@
   "botInfo.shareableLink": "De asemenea, puteți partaja linkul de mai jos cu alte persoane, care le va permite să adauge aplicația fără alte distrageri:",
   "botInfo.webhookDeliveryStats.title": "Timpii de livrare a webhook-urilor",
   "botInfo.webhookDeliveryStats.description": {
+    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
+    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours."
   },
   "botInfo.webhookDeliveryStats.noData": "Nu s-au înregistrat încă date privind livrarea.",
@@ -632,8 +644,11 @@
   "profile.apiKeys.create.expiry": "Expiră",
   "profile.apiKeys.create.neverExpires": "Niciodată",
   "profile.apiKeys.create.expiresInDays": {
+    "zero": ":count days",
     "one": ":count zi",
+    "two": ":count days",
     "few": ":count zile",
+    "many": ":count days",
     "other": ":count de zile"
   },
   "profile.apiKeys.create.submit": "Creează cheie",
@@ -650,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "Rotiți „:name”? Veți primi o nouă cheie cu aceleași setări, iar cea actuală va înceta să funcționeze imediat.",
   "profile.apiKeys.list.revoke": "Revocare",
   "profile.apiKeys.list.revokeConfirm": "Doriți să revocați „:name”? Programele care îl utilizează vor înceta să funcționeze imediat.",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "Implicit",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "Credite pentru traducere",
   "profile.creditOverrides.description": "Personalizează modul în care apari în lista de mulțumiri pentru traducere pentru fiecare limbă la care ești colaborator.",
   "profile.creditOverrides.updateMethodLabel": "Metoda de actualizare",

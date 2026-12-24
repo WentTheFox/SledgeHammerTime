@@ -1,7 +1,11 @@
 {
   "(and :count more error)": "(en :count andere foutmelding)",
   "(and :count more errors)": {
+    "zero": "(and :count more errors)",
     "one": "(en :count andere foutmelding)",
+    "two": "(and :count more errors)",
+    "few": "(and :count more errors)",
+    "many": "(and :count more errors)",
     "other": "(en :count andere foutmeldingen)"
   },
   "A decryption key is required.": "Een decryptiesleutel is verplicht.",
@@ -120,8 +124,8 @@
   "Localize": "Lokaliseren",
   "Location": "Locatie",
   "Locked": "Afgesloten",
-  "Log In": "Inloggen",
   "Log in": "Inloggen",
+  "Log In": "Inloggen",
   "Log Out": "Uitloggen",
   "Login": "Inloggen",
   "Logout": "Uitloggen",
@@ -149,7 +153,7 @@
   "Not Implemented": "Niet geïmplementeerd",
   "Not Modified": "Niet gewijzigd",
   "of": "van",
-  "OK": "OK",
+  "OK": "Oké",
   "Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.": "Als je account wordt verwijderd, worden alle gekoppelde bestanden en gegevens ook permanent verwijderd. Sla alsjeblieft alle data op die je wilt behouden, voordat je je account verwijderd.",
   "Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.": "Zodra je account is verwijderd, worden alle bronnen en gegevens permanent verwijderd. Voer je wachtwoord in om te bevestigen dat je je account permanent wilt verwijderen.",
   "Open": "Openen",
@@ -179,6 +183,7 @@
   "Railgun Error": "Railgun foutmelding",
   "Range Not Satisfiable": "Bereik niet bevredigend",
   "Record": "Opnemen",
+  "Regards": "Regards",
   "Regards,": "Met vriendelijke groet,",
   "Register": "Registreren",
   "Remember me": "Onthouden",
@@ -285,7 +290,11 @@
   "addApp.guild.description": "Pas je server aan door deze app toe te voegen",
   "analytics.heading": "Paginaweergave statistieken",
   "analytics.description": {
+    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Deze pagina bevat basisstatistieken (zowel opgeslagen als weergegeven zonder persoonlijk identificeerbare details) voor totale paginaweergaven in de app van de laatste dag.",
+    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Deze pagina bevat basisstatistieken (zowel opgeslagen en weergegeven zonder persoonlijk identificeerbare details) voor totale paginaweergaven in de app in de laatste :count dagen."
   },
   "analytics.collectionMethod": "De gegevens worden aan de serverkant verzameld, op basis van reacties die naar een beperkte set pagina's worden gestuurd. De bekeken pagina's worden individueel geregistreerd, maar dagelijks verzameld door een achtergrondproces.",
@@ -342,7 +351,11 @@
   "botInfo.shareableLink": "Je kan ook onderstaande link met anderen delen om de app zonder omwegen toe te voegen:",
   "botInfo.webhookDeliveryStats.title": "Webhook levertijden",
   "botInfo.webhookDeliveryStats.description": {
+    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "De app draait achter de HTTP-interacties Endpoint van Discord, wat betekent dat elk antwoord binnen een strikt tijdsbestek moet worden teruggestuurd. Hieronder staat hoe snel het heeft gereageerd en hoe vaak deze reacties het laatste uur hebben gefaald.",
+    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "De app draait achter de HTTP-interacties Endpoint van Discord, wat betekent dat elk antwoord binnen een strikt tijdsbestek moet worden teruggestuurd. Hieronder staat hoe snel het heeft gereageerd en hoe vaak deze reacties hebben gefaald gedurende de laatste :count uren."
   },
   "botInfo.webhookDeliveryStats.noData": "Er zijn nog geen leveringsgegevens geregistreerd.",
@@ -631,7 +644,11 @@
   "profile.apiKeys.create.expiry": "Verloopt",
   "profile.apiKeys.create.neverExpires": "Nooit",
   "profile.apiKeys.create.expiresInDays": {
+    "zero": ":count days",
     "one": ":count dag",
+    "two": ":count days",
+    "few": ":count days",
+    "many": ":count days",
     "other": ":count dagen"
   },
   "profile.apiKeys.create.submit": "Maak sleutel",
@@ -648,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "Vernieuw \":name\"? Je krijgt een nieuwe sleutel met dezelfde instellingen. De huidige sleutel stopt onmiddellijk met werken.",
   "profile.apiKeys.list.revoke": "Intrekken",
   "profile.apiKeys.list.revokeConfirm": "\":name\" intrekken? Programma’s die hiervan gebruikmaken, zullen onmiddellijk stoppen met werken.",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "Standaard",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "Vertaling credits",
   "profile.creditOverrides.description": "Stel zelf in hoe u wordt vermeld in de vertaalvermeldingen voor elke taal waaraan u hebt bijgedragen.",
   "profile.creditOverrides.updateMethodLabel": "Update-methode",
