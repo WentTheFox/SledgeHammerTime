@@ -289,14 +289,6 @@
   "addApp.guild.title": "Sunucuya ekle",
   "addApp.guild.description": "Bu uygulamayı ekleyerek sunucunu özelleştir.",
   "analytics.heading": "Sayfa Görüntüleme Analitiği",
-  "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "other": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days."
-  },
   "analytics.collectionMethod": "Veriler, sınırlı sayıdaki sayfaya gönderilen yanıtlara dayanarak sunucu tarafında toplanır. Sayfa görüntülemeleri bireysel olarak kaydedilir, ancak bir arka plan işlemi tarafından günlük olarak birleştirilir.",
   "analytics.lastUpdated": "Sunucu yükünü azaltmak amacıyla, bu sayfadaki bilgiler kısa süreliğine önbelleğe alınmaktadır. Gördüğünüz veriler en son <t1></t1> güncellendi.",
   "analytics.charts.dailyTotal": "Günlük Toplam Sayfa Görüntüleme",
@@ -350,14 +342,6 @@
   "botInfo.appDiscoveryCta": "Uygulama Dizininde Görüntüle",
   "botInfo.shareableLink": "Ayrıca, başkalarının uygulamayı herhangi bir ek dikkat dağıtıcı unsur olmadan eklemesini sağlayan aşağıdaki bağlantıyı paylaşabilirsiniz:",
   "botInfo.webhookDeliveryStats.title": "Webhook İletim Süreleri",
-  "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "other": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours."
-  },
   "botInfo.webhookDeliveryStats.noData": "Henüz herhangi bir iletim verisi kaydedilmedi.",
   "botInfo.webhookDeliveryStats.latencyChartTitle": "Yanıt süresi",
   "botInfo.webhookDeliveryStats.latencyAvgLabel": "Ortalama",

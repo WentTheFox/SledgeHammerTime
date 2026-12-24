@@ -289,14 +289,6 @@
   "addApp.guild.title": "Adicionar ao Servidor",
   "addApp.guild.description": "Personalize o seu servidor ao adicionar esta aplicação",
   "analytics.heading": "Análise de visualizações de páginas",
-  "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "other": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days."
-  },
   "analytics.collectionMethod": "Os dados são recolhidos do lado do servidor, com base nas respostas enviadas a um conjunto limitado de páginas. As visualizações de páginas são registadas individualmente, mas agregadas diariamente por um processo em segundo plano.",
   "analytics.lastUpdated": "A informação nesta página é armazenada em cache durante um curto período de tempo, a fim de reduzir a carga do servidor. Os dados que vê foram atualizados pela última vez em <t1></t1>.",
   "analytics.charts.dailyTotal": "Total diário de visualizações de páginas",

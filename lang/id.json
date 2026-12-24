@@ -289,14 +289,6 @@
   "addApp.guild.title": "Tambahkan ke Server",
   "addApp.guild.description": "Sesuaikan server Anda dengan menambahkan aplikasi ini",
   "analytics.heading": "Analisis Tayangan Halaman",
-  "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "other": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days."
-  },
   "analytics.collectionMethod": "Data dikumpulkan di sisi server, berdasarkan respons yang dikirim ke sejumlah halaman terbatas. Tampilan halaman dicatat secara individual tetapi diagregasikan setiap hari oleh proses latar belakang.",
   "analytics.lastUpdated": "Informasi di halaman ini disimpan sementara untuk mengurangi beban server. Data yang Anda lihat terakhir diperbarui <t1></t1>.",
   "analytics.charts.dailyTotal": "Jumlah Tayangan Halaman Harian",
@@ -350,14 +342,6 @@
   "botInfo.appDiscoveryCta": "Lihat di Penemuan Aplikasi",
   "botInfo.shareableLink": "Anda juga dapat membagikan tautan di bawah ini kepada orang lain sehingga mereka dapat menambahkan aplikasi tanpa gangguan tambahan:",
   "botInfo.webhookDeliveryStats.title": "Webhook Delivery Times",
-  "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "other": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours."
-  },
   "botInfo.webhookDeliveryStats.noData": "No delivery data has been recorded yet.",
   "botInfo.webhookDeliveryStats.latencyChartTitle": "Response time",
   "botInfo.webhookDeliveryStats.latencyAvgLabel": "Average",

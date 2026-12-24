@@ -40,6 +40,7 @@ _ide_helper*.php
 # generated files
 lang/php_*.json
 crowdin_report*.json5
+/crowdin/
 /coverage/
 /smoke-artifacts/
 /tests/parity/.output/

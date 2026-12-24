@@ -38,19 +38,9 @@ each pair, and translate the text between them.
 
 ### Plurals
 
-Text that changes with a number has one input box per plural form, named `zero`, `one`, `two`, `few`, `many` and `other`
-(the last part of the string's key):
-
-```json
-"profile.apiKeys.create.expiresInDays": {
-    "one": ":count day",
-    "other": ":count days"
-}
-```
-
-All six are listed for English so that every language has the boxes it needs. **You only need the ones your language
-uses**: look it up in the [CLDR plural rules] (the "cardinal" rows) to see which it has and which numbers fall into each.
-The others are never shown, so whatever they hold does not matter. `other` is always required.
+Text that changes with a number is one string with a box for each plural form your language uses, such as `one` and
+`other` in English, or `one`, `few`, `many` and `other` in Russian. The [CLDR plural rules] (the "cardinal" rows) show which
+numbers fall into each.
 
 - `one` doesn't always mean exactly 1. In Russian it also covers 21, 31, 101 and so on, so keep `:count` in it instead of
   writing out "1", even if the English text leaves the number out.

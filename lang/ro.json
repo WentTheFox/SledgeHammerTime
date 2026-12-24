@@ -289,14 +289,6 @@
   "addApp.guild.title": "Adaugă pe server",
   "addApp.guild.description": "Personalizați-vă serverul adăugând această aplicație",
   "analytics.heading": "Analiza vizualizărilor paginilor",
-  "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "other": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days."
-  },
   "analytics.collectionMethod": "Datele sunt colectate la nivelul serverului, pe baza răspunsurilor trimise către un set limitat de pagini. Vizualizările paginilor sunt înregistrate individual, dar agregate zilnic printr-un proces care rulează în fundal.",
   "analytics.lastUpdated": "The information on this page is cached for a short period to reduce server load. The data you see was last updated <t1></t1>.",
   "analytics.charts.dailyTotal": "Numărul total de vizualizări de pagini pe zi",
@@ -350,14 +342,6 @@
   "botInfo.appDiscoveryCta": "Vizualizare în App Discovery",
   "botInfo.shareableLink": "De asemenea, puteți partaja linkul de mai jos cu alte persoane, care le va permite să adauge aplicația fără alte distrageri:",
   "botInfo.webhookDeliveryStats.title": "Timpii de livrare a webhook-urilor",
-  "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "other": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours."
-  },
   "botInfo.webhookDeliveryStats.noData": "Nu s-au înregistrat încă date privind livrarea.",
   "botInfo.webhookDeliveryStats.latencyChartTitle": "Timp de răspuns",
   "botInfo.webhookDeliveryStats.latencyAvgLabel": "Medie",

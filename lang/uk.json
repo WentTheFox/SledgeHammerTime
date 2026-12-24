@@ -350,14 +350,6 @@
   "botInfo.appDiscoveryCta": "View on App Discovery",
   "botInfo.shareableLink": "Ви також можете поділитися з іншими наведеним нижче посиланням, що дозволить їм встановити додаток без зайвих відволікань:",
   "botInfo.webhookDeliveryStats.title": "Webhook Delivery Times",
-  "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "other": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours."
-  },
   "botInfo.webhookDeliveryStats.noData": "No delivery data has been recorded yet.",
   "botInfo.webhookDeliveryStats.latencyChartTitle": "Response time",
   "botInfo.webhookDeliveryStats.latencyAvgLabel": "Average",
