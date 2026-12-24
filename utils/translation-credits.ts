@@ -1,9 +1,9 @@
-import axios from 'axios';
 import { config as dotenvConfig } from 'dotenv';
 import { promises as fs } from 'fs';
-import https from 'https';
 import path from 'path';
+import tls from 'tls';
 import localeConfig from '../lang/config.json' with { type: 'json' };
+import { HttpResult, requestJson } from '../resources/js/utils/http';
 import { IndexedReportData, NormalizedCredits } from '../resources/js/utils/crowdin';
 import {
   AvailableLanguage,
@@ -42,14 +42,14 @@ void (async () => {
   const bypassCache = process.argv.includes('--force');
 
   const caCertPath = process.env.APP_CA_CERT_PATH;
-  const httpsAgent = caCertPath
-    ? new https.Agent({ ca: await fs.readFile(caCertPath) })
-    : undefined;
-  const apiClient = axios.create({
-    baseURL: appUrl,
-    headers: { Authorization: `Bearer ${appConsoleUserToken}` },
-    httpsAgent,
-  });
+  if (caCertPath) {
+    tls.setDefaultCACertificates([...tls.getCACertificates('default'), await fs.readFile(caCertPath, 'utf8')]);
+  }
+  const apiRequest = <T>(method: 'GET' | 'POST', uri: string): Promise<HttpResult<T>> =>
+    requestJson<T>(appUrl.replace(/\/+$/, '') + uri, {
+      method,
+      headers: { Authorization: `Bearer ${appConsoleUserToken}` },
+    });
 
   console.info('Reading README file…');
   const readmeText = await fs.readFile(readmePath, 'utf8');
@@ -64,11 +64,11 @@ void (async () => {
   if (bypassCache) {
     console.info('Triggering translator import with cache bypass…');
     const importResult = await withExponentialBackoff(
-      () => apiClient.post<{
+      () => apiRequest<{
         created: number;
         updated: number;
         skipped: number
-      }>('/api/import-crowdin-translators?force=true'),
+      }>('POST', '/api/import-crowdin-translators?force=true'),
       'Import Crowdin Translators',
     );
     console.info(`Import completed: ${importResult.data.created} created, ${importResult.data.updated} updated, ${importResult.data.skipped} skipped`);
@@ -76,7 +76,7 @@ void (async () => {
 
   console.info('Fetching translator data from API…');
   const translatorCreditsResponse = await withExponentialBackoff(
-    () => apiClient.get<IndexedReportData>('/api/crowdin-translator-credits'),
+    () => apiRequest<IndexedReportData>('GET', '/api/crowdin-translator-credits'),
     'Get Translator Credits',
   );
   const rawReportData = translatorCreditsResponse.data;

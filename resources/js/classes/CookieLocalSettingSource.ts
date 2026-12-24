@@ -1,6 +1,6 @@
 import { LocalSettingSource } from '@/model/local-setting-source';
 import { PageProps } from '@/types';
-import axios from 'axios';
+import { requestJson } from '@/utils/http';
 import { Ref } from 'vue';
 
 export class CookieLocalSettingSource implements LocalSettingSource {
@@ -84,8 +84,9 @@ export class CookieLocalSettingSource implements LocalSettingSource {
     }
     this.stagedSettings = {};
     const sentSettingsSet = Object.keys(stagedSettingsCopy).filter(k => stagedSettingsCopy[k] !== null);
-    const request = axios.post<Record<string, string | null>>('/frontend/local-settings', stagedSettingsCopy, {
-      responseType: 'json',
+    const request = requestJson<Record<string, string | null>>('/frontend/local-settings', {
+      method: 'POST',
+      body: stagedSettingsCopy,
     });
     const receivedSettings = (await request).data;
     this.settingsCookie = receivedSettings;

@@ -6,7 +6,7 @@ import CommandsReference from '@/Pages/BotInfo/CommandsReference.vue';
 import WebhookDeliveryStats, { WebhookDeliveryStatsPoint } from '@/Pages/BotInfo/WebhookDeliveryStats.vue';
 import { BotCommandTranslation, getBotCommandTranslationKey } from '@/utils/translation';
 import { Head } from '@inertiajs/vue3';
-import axios from 'axios';
+import { requestJson } from '@/utils/http';
 import { useIntervalFn } from '@vueuse/core';
 import { computed, onMounted, ref } from 'vue';
 
@@ -22,7 +22,7 @@ const webhookDeliveryStatsRefreshIntervalMs = 30_000;
 
 const fetchWebhookDeliveryStats = async () => {
   try {
-    const { data } = await axios.get<WebhookDeliveryStatsPoint[]>('/frontend/webhook-delivery-stats');
+    const { data } = await requestJson<WebhookDeliveryStatsPoint[]>('/frontend/webhook-delivery-stats');
     webhookDeliveryStats.value = data;
   } catch {
     webhookDeliveryStats.value ??= [];

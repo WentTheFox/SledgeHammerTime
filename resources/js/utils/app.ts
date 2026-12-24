@@ -7,7 +7,7 @@ import {
   LatestLanguageConfigType,
 } from '@/utils/language-settings';
 import { rangeLimitInput } from '@/utils/time';
-import axios from 'axios';
+import { requestJson } from '@/utils/http';
 import { format, subDays } from 'date-fns';
 import { ModelRef, Ref } from 'vue';
 
@@ -46,8 +46,8 @@ export const usageDataFetcherFactory = (apiEndpoint: string) => async (options: 
   const params = new URLSearchParams();
   params.set('id', options.id);
   params.set('type', options.type);
-  const result = await axios.get(apiEndpoint + '?' + params);
-  return result.data as BotInfoUsageData[];
+  const result = await requestJson<BotInfoUsageData[]>(apiEndpoint + '?' + params);
+  return result.data;
 };
 
 /**

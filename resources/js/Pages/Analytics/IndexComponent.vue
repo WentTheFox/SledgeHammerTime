@@ -3,7 +3,7 @@ import Layout from '@/Layouts/DefaultLayout.vue';
 import AnalyticsCards, { AnalyticsCardsProps } from '@/Pages/Analytics/AnalyticsCards.vue';
 import HtLoadingIndicator from '@/Reusable/HtLoadingIndicator.vue';
 import { Head } from '@inertiajs/vue3';
-import axios from 'axios';
+import { requestJson } from '@/utils/http';
 import { onMounted, ref } from 'vue';
 
 // The page HTML is cached, so the data comes from its own request instead of Inertia props
@@ -12,7 +12,7 @@ const failed = ref(false);
 
 onMounted(async () => {
   try {
-    data.value = (await axios.get<AnalyticsCardsProps>('/frontend/analytics')).data;
+    data.value = (await requestJson<AnalyticsCardsProps>('/frontend/analytics')).data;
   } catch {
     failed.value = true;
   }
