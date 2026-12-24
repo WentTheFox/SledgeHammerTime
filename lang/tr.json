@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(ve :count hata daha var)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(ve :count hata daha var)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(ve :count hata daha var)"
   },
   "A decryption key is required.": "Bir şifre çözme anahtarı gerekiyor.",
@@ -628,11 +624,7 @@
   "profile.apiKeys.create.expiry": "Geçerlilik Süresi",
   "profile.apiKeys.create.neverExpires": "Süresiz",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count gün",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count gün"
   },
   "profile.apiKeys.create.submit": "Anahtar oluştur",

@@ -1,11 +1,6 @@
 {
   "(and :count more error)": "(还有 :count 个错误)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
-    "one": "(还有 :count 个错误)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(还有 :count 个错误)"
   },
   "A decryption key is required.": "需要解密密钥。",
@@ -290,11 +285,6 @@
   "addApp.guild.description": "添加此 APP，自定义您的服务器",
   "analytics.heading": "页面浏览分析",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "本页面包含过去 :count 天内应用中页面浏览总量的基本分析数据（这些数据在存储和显示中均不包含任何个人身份信息）。"
   },
   "analytics.collectionMethod": "数据在服务器端收集，基于发送给特定一组页面的响应。页面浏览量会被逐条记录，随后由后台进程按日进行汇总。",
@@ -636,11 +626,6 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
-    "one": ":count day",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count 天"
   },
   "profile.apiKeys.create.submit": "Create key",

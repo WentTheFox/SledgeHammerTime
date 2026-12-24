@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(और :count और त्रुटि)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(और :count और त्रुटि)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(और :count और त्रुटियां)"
   },
   "A decryption key is required.": "एक डिक्रिप्शन कुंजी आवश्यक है.",
@@ -628,11 +624,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count दिन",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count दिन"
   },
   "profile.apiKeys.create.submit": "Create key",

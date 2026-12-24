@@ -1,11 +1,8 @@
 {
   "(and :count more error)": "(și :count mai multe erori)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(și :count mai multe erori)",
-    "two": "(and :count more errors)",
     "few": "(și cu :count mai multe erori)",
-    "many": "(and :count more errors)",
     "other": "(și cu :count mai multe erori)"
   },
   "A decryption key is required.": "Este necesară o cheie de decriptare.",
@@ -628,11 +625,8 @@
   "profile.apiKeys.create.expiry": "Expiră",
   "profile.apiKeys.create.neverExpires": "Niciodată",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count zi",
-    "two": ":count days",
     "few": ":count zile",
-    "many": ":count days",
     "other": ":count de zile"
   },
   "profile.apiKeys.create.submit": "Creează cheie",

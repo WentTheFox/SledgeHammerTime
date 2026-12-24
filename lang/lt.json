@@ -1,11 +1,9 @@
 {
   "(and :count more error)": "(ir dar :count klaidų)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(ir dar :count klaidų)",
-    "two": "(and :count more errors)",
     "few": "(ir dar :count klaidų)",
-    "many": "(and :count more errors)",
+    "many": "(ir dar :count klaidų)",
     "other": "(ir dar :count klaidų)"
   },
   "A decryption key is required.": "Reikalingas iššifravimo raktas.",
@@ -628,11 +626,9 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count diena",
-    "two": ":count days",
     "few": ":count dienos",
-    "many": ":count days",
+    "many": ":count dienų",
     "other": ":count dienų"
   },
   "profile.apiKeys.create.submit": "Create key",

@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(et :count erreur en plus)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(et :count erreur en plus)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(et :count erreurs en plus)"
   },
   "A decryption key is required.": "Une clé de déchiffrement est requise.",
@@ -290,11 +286,7 @@
   "addApp.guild.description": "Personnalise ton serveur en ajoutant cette application",
   "analytics.heading": "Statistiques des pages vues",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Cette page contient des statistiques basiques (stockées et affichées sans aucun détail personnel identifiable) pour regrouper le nombre total de pages vues dans l'application au cours du dernier jour.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Cette page contient des statistiques basiques (stockées et affichées sans aucun détail personnel identifiable) pour regrouper le nombre total de pages vues dans l'application ces :count derniers jours."
   },
   "analytics.collectionMethod": "Les données sont collectées côté serveur, basé sur des réponses envoyées vers un nombre limité de pages. Les pages consultées sont enregistrées individuellement mais regroupées quotidiennement par un processus en arrière-plan.",
@@ -636,11 +628,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count jour",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count jours"
   },
   "profile.apiKeys.create.submit": "Create key",

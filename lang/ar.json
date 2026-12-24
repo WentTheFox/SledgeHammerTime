@@ -1,11 +1,11 @@
 {
   "(and :count more error)": "(و :count خطأ إضافي)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
+    "zero": "(و :count أخطاء إضافية)",
     "one": "(و :count خطأ إضافي)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
+    "two": "(و :count أخطاء إضافية)",
+    "few": "(و :count أخطاء إضافية)",
+    "many": "(و :count أخطاء إضافية)",
     "other": "(و :count أخطاء إضافية)"
   },
   "A decryption key is required.": "مطلوب مفتاح فك التشفير.",

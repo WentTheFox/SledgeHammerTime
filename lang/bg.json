@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(и още :count грешки)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(и още :count грешки)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(и още :count грешки)"
   },
   "A decryption key is required.": "Изисква се ключ за дешифриране.",
@@ -628,11 +624,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count ден",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count дни"
   },
   "profile.apiKeys.create.submit": "Create key",

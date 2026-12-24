@@ -1,11 +1,6 @@
 {
   "(and :count more error)": "(その他、:countエラーあり)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
-    "one": "(その他、:countエラーあり)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(その他、:countエラーあり)"
   },
   "A decryption key is required.": "復号キーは必須です。",
@@ -290,11 +285,6 @@
   "addApp.guild.description": "このアプリを追加してサーバーをカスタマイズしよう",
   "analytics.heading": "ページ閲覧数のアナリティクス",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "このページには過去:count日間の総ページ閲覧数に関する基本的なアナリティクス（保存・表示ともに個人を特定可能な詳細情報は含んでいません）が表示されます。"
   },
   "analytics.collectionMethod": "データは特定のページに対して送られたレスポンスに基づいてサーバー側で集計されています。ページの閲覧数は個別に記録されていますが、バックグラウンドプロセスにおいて日単位で総計されています。",
@@ -351,11 +341,6 @@
   "botInfo.shareableLink": "以下のリンクを他の人と共有することもできます。これにより、追加の手間なくアプリを追加できます：",
   "botInfo.webhookDeliveryStats.title": "Webhookの配信時間",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "このアプリはDiscordのHTTP Interactionsエンドポイントの背後で動作しているため、すべての返信は厳格な時間制限内に返送されなければなりません。以下は、過去 :count 時間の間に、このアプリがどれほどの速さで応答していたか、また応答が失敗した頻度を示したものです。"
   },
   "botInfo.webhookDeliveryStats.noData": "配信データはまだ記録されていません。",
@@ -644,11 +629,6 @@
   "profile.apiKeys.create.expiry": "有効期限",
   "profile.apiKeys.create.neverExpires": "無期限",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
-    "one": ":count day",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count日"
   },
   "profile.apiKeys.create.submit": "キーを作成",

@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(болон өөр :count алдаа)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(болон өөр :count алдаа)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(болон өөр :count алдаа)"
   },
   "A decryption key is required.": "Шифр тайлах түлхүүр шаардлагатай.",
@@ -628,11 +624,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count өдөр",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count өдөр"
   },
   "profile.apiKeys.create.submit": "Create key",

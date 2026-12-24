@@ -620,11 +620,8 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count dan",
-    "two": ":count days",
     "few": ":count dana",
-    "many": ":count days",
     "other": ":count dana"
   },
   "profile.apiKeys.create.submit": "Create key",

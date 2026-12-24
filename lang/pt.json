@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(e mais :count erros)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(e mais :count erros)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(e mais :count erros)"
   },
   "A decryption key is required.": "É necessária uma chave de descriptografia.",
@@ -343,11 +339,7 @@
   "botInfo.shareableLink": "Também pode partilhar o link abaixo com outras pessoas, o que lhes permitirá adicionar a aplicação sem quaisquer distrações adicionais:",
   "botInfo.webhookDeliveryStats.title": "Prazos de entrega dos webhooks",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "A aplicação funciona através do ponto de extremidade de interações HTTP do Discord, o que significa que cada resposta tem de ser enviada dentro de um limite de tempo rigoroso. Abaixo pode ver a rapidez com que tem vindo a responder e a frequência com que essas respostas falharam, na última hora.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "A aplicação funciona através do ponto de extremidade de interações HTTP do Discord, o que significa que cada resposta tem de ser enviada dentro de um limite de tempo rigoroso. Abaixo pode ver a rapidez com que tem vindo a responder e a frequência com que essas respostas falharam, nas últimas :count horas."
   },
   "botInfo.webhookDeliveryStats.noData": "Nenhum dado de entrega foi registrado ainda.",
@@ -636,11 +628,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count dia",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count dias"
   },
   "profile.apiKeys.create.submit": "Create key",

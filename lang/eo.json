@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(kaj :count pliaj eraroj)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(kaj :count pliaj eraroj)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(kaj :count pliaj eraroj)"
   },
   "A decryption key is required.": "Malĉifra ŝlosilo estas postulata.",
@@ -628,11 +624,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count tago",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count tagoj"
   },
   "profile.apiKeys.create.submit": "Create key",

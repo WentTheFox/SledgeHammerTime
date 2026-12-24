@@ -1,9 +1,7 @@
 {
   "(and :count more error)": "(и ещё :count ошибка)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(и ещё :count ошибка)",
-    "two": "(and :count more errors)",
     "few": "(и ещё :count ошибки)",
     "many": "(и ещё :count ошибок)",
     "other": "(и ещё :count ошибок)"
@@ -290,9 +288,7 @@
   "addApp.guild.description": "Добавьте это приложение, чтобы персонализировать свой сервер",
   "analytics.heading": "Аналитика просмотров страниц",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Эта страница содержит базовую аналитику (сохраняемую, и отображаемую без каких-либо личных данных) по общему количеству просмотров страниц в приложении за последние :count день.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "few": "Эта страница содержит базовую аналитику (сохраняемую, и отображаемую без каких-либо личных данных) по общему количеству просмотров страниц в приложении за последние :count дня.",
     "many": "Эта страница содержит базовую аналитику (сохраняемую, и отображаемую без каких-либо личных данных) по общему количеству просмотров страниц в приложении за последние :count дней.",
     "other": "Эта страница содержит базовую аналитику (сохраняемую, и отображаемую без каких-либо личных данных) по общему количеству просмотров страниц в приложении за последние :count дней."
@@ -351,9 +347,7 @@
   "botInfo.shareableLink": "Вы также можете поделиться ссылкой ниже с другими пользователями, что позволит им добавить приложение без каких-либо дополнительных проблем:",
   "botInfo.webhookDeliveryStats.title": "Время доставки Webhook",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "Приложение работает на основе конечной точки HTTP-взаимодействий Discord, что означает, что каждый ответ должен отправляться в строго ограниченный промежуток времени. Ниже приведены данные о скорости отклика приложения и частоте сбоев при отправке ответов за последние :count час.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "few": "Приложение работает на основе конечной точки HTTP-взаимодействий Discord, что означает, что каждый ответ должен отправляться в строго ограниченный промежуток времени. Ниже приведены данные о скорости отклика приложения и частоте сбоев при отправке ответов за последние :count часа.",
     "many": "Приложение работает на основе конечной точки HTTP-взаимодействий Discord, что означает, что каждый ответ должен отправляться в строго ограниченный промежуток времени. Ниже приведены данные о скорости отклика приложения и частоте сбоев при отправке ответов за последние :count часов.",
     "other": "Приложение работает на основе конечной точки HTTP-взаимодействий Discord, что означает, что каждый ответ должен отправляться в строго ограниченный промежуток времени. Ниже приведены данные о скорости отклика приложения и частоте сбоев при отправке ответов за последние :count часов."
@@ -644,9 +638,7 @@
   "profile.apiKeys.create.expiry": "Истекает",
   "profile.apiKeys.create.neverExpires": "Никогда",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count день",
-    "two": ":count days",
     "few": ":count дня",
     "many": ":count дней",
     "other": ":count дней"

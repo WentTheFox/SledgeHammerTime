@@ -1,9 +1,7 @@
 {
   "(and :count more error)": "(та ще :count помилка)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(та ще :count помилка)",
-    "two": "(and :count more errors)",
     "few": "(та ще :count помилки)",
     "many": "(та ще :count помилок)",
     "other": "(та ще :count помилок)"
@@ -290,9 +288,7 @@
   "addApp.guild.description": "Налаштуйте свій сервер, додавши цю програму",
   "analytics.heading": "Аналітика переглядів сторінок",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні :count день.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "few": "Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні :count дні.",
     "many": "Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні :count днів.",
     "other": "Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні :count днів."
@@ -636,9 +632,7 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count день",
-    "two": ":count days",
     "few": ":count дні",
     "many": ":count днів",
     "other": ":count днів"

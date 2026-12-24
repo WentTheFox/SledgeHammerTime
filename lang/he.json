@@ -1,11 +1,8 @@
 {
   "(and :count more error)": "(ועוד :count שגיאות)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(ועוד :count שגיאות)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
+    "two": "(ועוד :count שגיאות)",
     "other": "(ועוד :count שגיאות)"
   },
   "A decryption key is required.": "נדרש מפתח פענוח.",
@@ -628,11 +625,8 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count יום",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
+    "two": ":count ימים",
     "other": ":count ימים"
   },
   "profile.apiKeys.create.submit": "Create key",

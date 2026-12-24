@@ -1,11 +1,7 @@
 {
   "(and :count more error)": "(und :count weiterer Fehler)",
   "(and :count more errors)": {
-    "zero": "(and :count more errors)",
     "one": "(und :count weiterer Fehler)",
-    "two": "(and :count more errors)",
-    "few": "(and :count more errors)",
-    "many": "(and :count more errors)",
     "other": "(und :count weitere Fehler)"
   },
   "A decryption key is required.": "Ein Entschlüsselungsschlüssel ist nötig.",
@@ -290,11 +286,7 @@
   "addApp.guild.description": "Passe deinen Server an, indem du diese App hinzufügst",
   "analytics.heading": "Seitenaufruf-Analysen",
   "analytics.description": {
-    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Diese Seite enthält grundlegende Analysen (sowohl gespeichert als auch angezeigt ohne persönlich identifizierbare Details) für die aggregierten gesamten Seitenaufrufe in der App am letzten Tag.",
-    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
-    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Diese Seite enthält grundlegende Analysen (sowohl gespeichert als auch angezeigt ohne persönlich identifizierbare Details) für die aggregierten gesamten Seitenaufrufe in der App in den letzten :count Tagen."
   },
   "analytics.collectionMethod": "Die Erhebung der Daten findet serverseitig statt, basierend auf Rückmeldungen, die an eine begrenzte Anzahl von Webseiten gesendet werden. Die Seitenbesuche werden einzeln registriert, aber täglich von einem Hintergrundprogramm aggregiert.",
@@ -351,11 +343,7 @@
   "botInfo.shareableLink": "Du kannst den unten stehenden Link auch mit anderen teilen, damit diese die App ohne zusätzliche Ablenkung hinzufügen können:",
   "botInfo.webhookDeliveryStats.title": "Webhook Zustellzeiten",
   "botInfo.webhookDeliveryStats.description": {
-    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "Die App läuft über den HTTP-Interactions-Endpunkt von Discord, was bedeutet, dass jede Antwort innerhalb eines streng begrenzten Zeitrahmens zurückgesendet werden muss. Nachstehend sehen Sie, wie schnell die App in der letzten Stunde reagiert hat und wie oft diese Antworten fehlgeschlagen sind.",
-    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
-    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "Die App läuft über den HTTP-Interactions-Endpunkt von Discord, was bedeutet, dass jede Antwort innerhalb eines streng begrenzten Zeitrahmens zurückgesendet werden muss. Nachstehend sehen Sie, wie schnell die App in den letzten :count Stunden reagiert hat und wie oft diese Antworten fehlgeschlagen sind."
   },
   "botInfo.webhookDeliveryStats.noData": "Es wurden noch keine Lieferdaten erfasst.",
@@ -644,11 +632,7 @@
   "profile.apiKeys.create.expiry": "Endet am",
   "profile.apiKeys.create.neverExpires": "Nie",
   "profile.apiKeys.create.expiresInDays": {
-    "zero": ":count days",
     "one": ":count Tag",
-    "two": ":count days",
-    "few": ":count days",
-    "many": ":count days",
     "other": ":count Tage"
   },
   "profile.apiKeys.create.submit": "Schlüssel erstellen",
