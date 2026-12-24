@@ -1,8 +1,11 @@
 {
   "(and :count more error)": "(a :count dalších chyb)",
   "(and :count more errors)": {
+    "zero": "(and :count more errors)",
     "one": "(a :count dalších chyb)",
+    "two": "(and :count more errors)",
     "few": "(a :count dalších chyb)",
+    "many": "(and :count more errors)",
     "other": "(a :count dalších chyb)"
   },
   "A decryption key is required.": "Je vyžadován dešifrovací klíč.",
@@ -121,8 +124,8 @@
   "Localize": "Lokalizovat",
   "Location": "Umístění",
   "Locked": "Zamčeno",
-  "Log In": "Přihlásit se",
   "Log in": "Přihlásit",
+  "Log In": "Přihlásit se",
   "Log Out": "Odhlásit",
   "Login": "Přihlášení",
   "Logout": "Odhlášení",
@@ -180,6 +183,7 @@
   "Railgun Error": "Chyba Railgun",
   "Range Not Satisfiable": "Rozsah není uspokojivý",
   "Record": "Záznam",
+  "Regards": "Regards",
   "Regards,": "S pozdravem,",
   "Register": "Registrace",
   "Remember me": "Pamatuj si mě",
@@ -286,8 +290,11 @@
   "addApp.guild.description": "Přizpůsob svůj server přidáním této aplikace",
   "analytics.heading": "Analytika zobrazení stránek",
   "analytics.description": {
+    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Tato stránka obsahuje základní analytika (uložené i zobrazené bez jakýchkoli údajů umožňující zjištění totožnosti) o celkovém počtu zobrazení stránek v aplikaci za poslední den.",
+    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "few": "Tato stránka obsahuje základní analytika (uložené i zobrazené bez jakýchkoli údajů umožňující zjištění totožnosti) o celkovém počtu zobrazení stránek v aplikaci za poslední :count dny.",
+    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Tato stránka obsahuje základní analytika (uložené i zobrazené bez jakýchkoli údajů umožňující zjištění totožnosti) o celkovém počtu zobrazení stránek v aplikaci za posledních :count dní."
   },
   "analytics.collectionMethod": "Tyto údaje jsou shromažďovány na straně serveru na základě odpovědí odeslaných na omezenou sadu stránek. Zobrazení stránek jsou zaznamenávána jednotlivě, ale zpracovávány jsou denně pomocí procesu na pozadí.",
@@ -344,8 +351,11 @@
   "botInfo.shareableLink": "Sdílejte s ostatními odkaz níže, díky němuž budou moci aplikaci přidat bez zbytečných rozptýlení:",
   "botInfo.webhookDeliveryStats.title": "Čas dodání webhooku",
   "botInfo.webhookDeliveryStats.description": {
+    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "Aplikace běží na základě koncového bodu HTTP Interactions služby Discord, což znamená, že každá odpověď musí být odeslána v rámci přísného časového limitu. Níže je uvedeno, jak rychle aplikace reaguje a jak často dochází k selhání těchto odpovědí za poslední hodinu.",
+    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "few": "Aplikace běží na základě koncového bodu HTTP Interactions služby Discord, což znamená, že každá odpověď musí být odeslána v rámci přísného časového limitu. Níže je uvedeno, jak rychle aplikace reaguje a jak často dochází k selhání těchto odpovědí za poslední :count hodiny.",
+    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "Aplikace běží na základě koncového bodu HTTP Interactions služby Discord, což znamená, že každá odpověď musí být odeslána v rámci přísného časového limitu. Níže je uvedeno, jak rychle aplikace reaguje a jak často dochází k selhání těchto odpovědí za posledních :count hodin."
   },
   "botInfo.webhookDeliveryStats.noData": "Zatím nebyly zaznamenány žádné údaje o dodání.",
@@ -634,8 +644,11 @@
   "profile.apiKeys.create.expiry": "Vyprší",
   "profile.apiKeys.create.neverExpires": "Nikdy",
   "profile.apiKeys.create.expiresInDays": {
+    "zero": ":count days",
     "one": ":count den",
+    "two": ":count days",
     "few": ":count dny",
+    "many": ":count days",
     "other": ":count dní"
   },
   "profile.apiKeys.create.submit": "Vytvořit klíč",
@@ -652,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "Rotate \":name\"? You get a new key with the same settings, and the current one stops working immediately.",
   "profile.apiKeys.list.revoke": "Zrušit",
   "profile.apiKeys.list.revokeConfirm": "Zrušit \":name\"? Programy, které jej používají, přestanou okamžitě fungovat.",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "Výchozí",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "Poděkování překladatelům",
   "profile.creditOverrides.description": "Upravte si svůj profil v seznamu poděkování překladatelům pro každý jazyk, ke kterému přispíváte.",
   "profile.creditOverrides.updateMethodLabel": "Způsob aktualizace",

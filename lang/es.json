@@ -1,7 +1,11 @@
 {
   "(and :count more error)": "(y :count error más)",
   "(and :count more errors)": {
+    "zero": "(and :count more errors)",
     "one": "(y :count error más)",
+    "two": "(and :count more errors)",
+    "few": "(and :count more errors)",
+    "many": "(and :count more errors)",
     "other": "(y :count errores más)"
   },
   "A decryption key is required.": "Se requiere una clave de descifrado.",
@@ -120,8 +124,8 @@
   "Localize": "Localizar",
   "Location": "Ubicación",
   "Locked": "Bloqueado",
-  "Log In": "Iniciar sesión",
   "Log in": "Iniciar sesión",
+  "Log In": "Iniciar sesión",
   "Log Out": "Finalizar sesión",
   "Login": "Iniciar sesión",
   "Logout": "Finalizar sesión",
@@ -179,6 +183,7 @@
   "Railgun Error": "Error de cañón de riel",
   "Range Not Satisfiable": "Rango no satisfactorio",
   "Record": "Registro",
+  "Regards": "Regards",
   "Regards,": "Saludos,",
   "Register": "Registrarse",
   "Remember me": "Mantener sesión activa",
@@ -285,7 +290,11 @@
   "addApp.guild.description": "Personaliza tu servidor añadiendo esta aplicación",
   "analytics.heading": "Análisis de Vista de Página",
   "analytics.description": {
+    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Esta página muestra métricas básicas (almacenadas y presentadas de forma anónima) sobre el total de visitas a la aplicación en el último día.",
+    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Esta página muestra métricas básicas (almacenadas y presentadas de forma anónima) sobre el total de visitas a la aplicación en los últimos :count días."
   },
   "analytics.collectionMethod": "Los datos se recopilan en el lado del servidor, basándose en las respuestas enviadas a un conjunto limitado de páginas. Las vistas de las páginas se registran individualmente, pero se agregan diariamente por un proceso en segundo plano.",
@@ -342,7 +351,11 @@
   "botInfo.shareableLink": "También puedes compartir el enlace de abajo con otros, lo que les permitirá agregar la aplicación sin distracciones adicionales:",
   "botInfo.webhookDeliveryStats.title": "Tiempos de entrega de webhooks",
   "botInfo.webhookDeliveryStats.description": {
+    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "La aplicación opera detrás del punto de conexión de interacciones HTTP de Discord, lo que significa que cada respuesta debe enviarse dentro de un plazo estricto. A continuación se muestra la velocidad de respuesta y la frecuencia de los fallos durante la última hora.",
+    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "La aplicación opera detrás del punto de conexión de interacciones HTTP de Discord, lo que significa que cada respuesta debe enviarse dentro de un plazo estricto. A continuación se muestra la velocidad de respuesta y la frecuencia de los fallos durante las últimas :count horas."
   },
   "botInfo.webhookDeliveryStats.noData": "Aún no se han registrado datos de entrega.",
@@ -631,7 +644,11 @@
   "profile.apiKeys.create.expiry": "Expira",
   "profile.apiKeys.create.neverExpires": "Nunca",
   "profile.apiKeys.create.expiresInDays": {
+    "zero": ":count days",
     "one": ":count día",
+    "two": ":count days",
+    "few": ":count days",
+    "many": ":count days",
     "other": ":count días"
   },
   "profile.apiKeys.create.submit": "Crear clave",
@@ -648,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "¿Rotar \":name\"? Obtienes una nueva clave con las mismas configuraciones, y la actual deja de funcionar inmediatamente.",
   "profile.apiKeys.list.revoke": "Revocar",
   "profile.apiKeys.list.revokeConfirm": "¿Revocar \":name\"? Los programas que la utilicen dejaran de funcionar inmediatamente.",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "Predeterminado",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "Créditos de traducción",
   "profile.creditOverrides.description": "Preséntate como quieras en los créditos de cada lenguaje donde eres contribuyente.",
   "profile.creditOverrides.updateMethodLabel": "Actualizar método",

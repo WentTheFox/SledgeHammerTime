@@ -1,7 +1,11 @@
 {
   "(and :count more error)": "(et :count erreur en plus)",
   "(and :count more errors)": {
+    "zero": "(and :count more errors)",
     "one": "(et :count erreur en plus)",
+    "two": "(and :count more errors)",
+    "few": "(and :count more errors)",
+    "many": "(and :count more errors)",
     "other": "(et :count erreurs en plus)"
   },
   "A decryption key is required.": "Une clé de déchiffrement est requise.",
@@ -19,7 +23,7 @@
   "All rights reserved.": "Tous droits réservés.",
   "Already registered?": "Déjà inscrit ?",
   "Already Reported": "Déjà rapporté",
-  "Archive": "Archive",
+  "Archive": "Archiver",
   "Are you sure you want to delete your account?": "Êtes-vous sûr de vouloir supprimer votre compte ?",
   "Assign": "Attribuer",
   "Associate": "Associé",
@@ -120,8 +124,8 @@
   "Localize": "Localiser",
   "Location": "Emplacement",
   "Locked": "Verrouillé",
-  "Log In": "Se connecter",
   "Log in": "Se connecter",
+  "Log In": "Se connecter",
   "Log Out": "Se déconnecter",
   "Login": "Connexion",
   "Logout": "Déconnexion",
@@ -179,6 +183,7 @@
   "Railgun Error": "Erreur de Railgun",
   "Range Not Satisfiable": "Plage non satisfaisante",
   "Record": "Enregistrer",
+  "Regards": "Regards",
   "Regards,": "Cordialement,",
   "Register": "Inscription",
   "Remember me": "Se souvenir de moi",
@@ -285,7 +290,11 @@
   "addApp.guild.description": "Personnalise ton serveur en ajoutant cette application",
   "analytics.heading": "Statistiques des pages vues",
   "analytics.description": {
+    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Cette page contient des statistiques basiques (stockées et affichées sans aucun détail personnel identifiable) pour regrouper le nombre total de pages vues dans l'application au cours du dernier jour.",
+    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Cette page contient des statistiques basiques (stockées et affichées sans aucun détail personnel identifiable) pour regrouper le nombre total de pages vues dans l'application ces :count derniers jours."
   },
   "analytics.collectionMethod": "Les données sont collectées côté serveur, basé sur des réponses envoyées vers un nombre limité de pages. Les pages consultées sont enregistrées individuellement mais regroupées quotidiennement par un processus en arrière-plan.",
@@ -342,7 +351,11 @@
   "botInfo.shareableLink": "Vous pouvez aussi partager le lien ci-dessous avec d'autres personnes pour qu'ils puissent ajouter l'appli sans aucune autre distraction :",
   "botInfo.webhookDeliveryStats.title": "Délai de livraison du Webhook",
   "botInfo.webhookDeliveryStats.description": {
+    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
+    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours."
   },
   "botInfo.webhookDeliveryStats.noData": "Aucune donnée de livraison n'a encore été enregistrée.",
@@ -631,7 +644,11 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
+    "zero": ":count days",
     "one": ":count jour",
+    "two": ":count days",
+    "few": ":count days",
+    "many": ":count days",
     "other": ":count jours"
   },
   "profile.apiKeys.create.submit": "Create key",
@@ -648,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "Rotate \":name\"? You get a new key with the same settings, and the current one stops working immediately.",
   "profile.apiKeys.list.revoke": "Revoke",
   "profile.apiKeys.list.revokeConfirm": "Revoke \":name\"? Programs using it will stop working immediately.",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "Défaut",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "Crédits des traducteurs",
   "profile.creditOverrides.description": "Personnalisez votre apparence dans les crédits de traduction pour chaque langue où vous êtes un contributeur.",
   "profile.creditOverrides.updateMethodLabel": "Méthode de mise à jour",

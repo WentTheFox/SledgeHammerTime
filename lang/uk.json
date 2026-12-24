@@ -1,7 +1,9 @@
 {
   "(and :count more error)": "(та ще :count помилка)",
   "(and :count more errors)": {
+    "zero": "(and :count more errors)",
     "one": "(та ще :count помилка)",
+    "two": "(and :count more errors)",
     "few": "(та ще :count помилки)",
     "many": "(та ще :count помилок)",
     "other": "(та ще :count помилок)"
@@ -122,8 +124,8 @@
   "Localize": "Локалізуйте",
   "Location": "Місцезнаходження",
   "Locked": "Заблоковано",
-  "Log In": "Увійти",
   "Log in": "Увійти",
+  "Log In": "Увійти",
   "Log Out": "Вийти з системи",
   "Login": "Увійти",
   "Logout": "Вийти",
@@ -181,6 +183,7 @@
   "Railgun Error": "Помилка Railgun",
   "Range Not Satisfiable": "Діапазон недосяжний",
   "Record": "запис",
+  "Regards": "Regards",
   "Regards,": "З повагою,",
   "Register": "Реєстрація",
   "Remember me": "Запам'ятати мене",
@@ -287,7 +290,9 @@
   "addApp.guild.description": "Налаштуйте свій сервер, додавши цю програму",
   "analytics.heading": "Аналітика переглядів сторінок",
   "analytics.description": {
+    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні :count день.",
+    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "few": "Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні :count дні.",
     "many": "Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні :count днів.",
     "other": "Ця сторінка містить основні аналітичні дані (які зберігаються та показуються без будь-яких даних, що дозволяють ідентифікувати особу) щодо загальної кількості переглядів сторінок у додатку за останні :count днів."
@@ -346,7 +351,11 @@
   "botInfo.shareableLink": "Ви також можете поділитися з іншими наведеним нижче посиланням, що дозволить їм встановити додаток без зайвих відволікань:",
   "botInfo.webhookDeliveryStats.title": "Webhook Delivery Times",
   "botInfo.webhookDeliveryStats.description": {
+    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
+    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours."
   },
   "botInfo.webhookDeliveryStats.noData": "No delivery data has been recorded yet.",
@@ -635,7 +644,9 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
+    "zero": ":count days",
     "one": ":count день",
+    "two": ":count days",
     "few": ":count дні",
     "many": ":count днів",
     "other": ":count днів"
@@ -654,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "Rotate \":name\"? You get a new key with the same settings, and the current one stops working immediately.",
   "profile.apiKeys.list.revoke": "Revoke",
   "profile.apiKeys.list.revokeConfirm": "Revoke \":name\"? Programs using it will stop working immediately.",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "За замовчуванням",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "Translation Credits",
   "profile.creditOverrides.description": "Customize how you appear in the translation credits for each language where you are a contributor.",
   "profile.creditOverrides.updateMethodLabel": "Update method",

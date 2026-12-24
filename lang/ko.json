@@ -1,7 +1,11 @@
 {
   "(and :count more error)": "(그리고 :count개 이상의 오류)",
   "(and :count more errors)": {
+    "zero": "(and :count more errors)",
     "one": "(그리고 :count개 이상의 오류)",
+    "two": "(and :count more errors)",
+    "few": "(and :count more errors)",
+    "many": "(and :count more errors)",
     "other": "(그리고 :count개 이상의 오류)"
   },
   "A decryption key is required.": "복호화 키가 필요합니다.",
@@ -120,8 +124,8 @@
   "Localize": "현지화하기",
   "Location": "위치",
   "Locked": "잠금됨",
-  "Log In": "로그인",
   "Log in": "로그인",
+  "Log In": "로그인",
   "Log Out": "로그아웃",
   "Login": "로그인",
   "Logout": "로그아웃",
@@ -137,7 +141,7 @@
   "Network Authentication Required": "네트워크 인증 필요",
   "Network Connect Timeout Error": "네트워크 연결 시간 초과 오류",
   "Network Read Timeout Error": "네트워크 읽기 시간 초과 오류",
-  "New": "New",
+  "New": "새로운",
   "New :name": ":name 새로 만들기",
   "New Password": "새 비밀번호",
   "No": "아니요",
@@ -179,6 +183,7 @@
   "Railgun Error": "레일건 오류",
   "Range Not Satisfiable": "범위가 만족되지 않음",
   "Record": "기록하기",
+  "Regards": "Regards",
   "Regards,": "감사합니다.",
   "Register": "회원가입",
   "Remember me": "로그인 상태 유지",
@@ -285,6 +290,11 @@
   "addApp.guild.description": "이 앱을 추가하여 서버를 커스터마이즈",
   "analytics.heading": "페이지 조회 통계",
   "analytics.description": {
+    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
+    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "이 페이지에는 지난 :count 일 동안 앱을 통한 총 페이지 조회수에 대한 기본 분석 정보(개인 식별 정보가 포함되지 않은 상태로 저장 및 표시됨)가 포함되어 있습니다."
   },
   "analytics.collectionMethod": "데이터는 제한된 일부 페이지에 대한 응답을 기반으로 서버 측에서 수집됩니다. 페이지 조회수는 개별적으로 기록되지만, 백그라운드 프로세스에 의해 일 단위로 집계됩니다.",
@@ -341,7 +351,11 @@
   "botInfo.shareableLink": "You can also share the link below with others which will let them add the app without any additional distractions:",
   "botInfo.webhookDeliveryStats.title": "Webhook Delivery Times",
   "botInfo.webhookDeliveryStats.description": {
+    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
+    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours."
   },
   "botInfo.webhookDeliveryStats.noData": "No delivery data has been recorded yet.",
@@ -630,6 +644,11 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
+    "zero": ":count days",
+    "one": ":count day",
+    "two": ":count days",
+    "few": ":count days",
+    "many": ":count days",
     "other": ":count일"
   },
   "profile.apiKeys.create.submit": "Create key",
@@ -646,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "Rotate \":name\"? You get a new key with the same settings, and the current one stops working immediately.",
   "profile.apiKeys.list.revoke": "Revoke",
   "profile.apiKeys.list.revokeConfirm": "Revoke \":name\"? Programs using it will stop working immediately.",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "기본값",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "번역 크레딧",
   "profile.creditOverrides.description": "기여자로 등록된 각 언어의 번역 크레딧에 표시되는 내용을 사용자 지정할 수 있습니다.",
   "profile.creditOverrides.updateMethodLabel": "업데이트 방법",

@@ -1,6 +1,13 @@
 {
   "(and :count more error)": "（還有 :count 個錯誤）",
-  "(and :count more errors)": "（還有 :count 個錯誤）",
+  "(and :count more errors)": {
+    "zero": "(and :count more errors)",
+    "one": "（還有 :count 個錯誤）",
+    "two": "(and :count more errors)",
+    "few": "(and :count more errors)",
+    "many": "(and :count more errors)",
+    "other": "（還有 :count 個錯誤）"
+  },
   "A decryption key is required.": "需要解密金鑰。",
   "A new verification link has been sent to the email address you provided during registration.": "新的驗證連結已傳送到您註冊時提供的電子郵件地址。",
   "A new verification link has been sent to your email address.": "新的驗證連結已傳送到您的電子郵件地址。",
@@ -77,7 +84,7 @@
   "Expectation Failed": "期望失敗",
   "Explanation": "解釋",
   "Export": "匯出",
-  "Export :name": "Export :name",
+  "Export :name": "匯出:name",
   "Failed Dependency": "失敗的依賴",
   "File": "檔案",
   "Files": "檔案",
@@ -117,8 +124,8 @@
   "Localize": "在地化",
   "Location": "地點",
   "Locked": "鎖定",
-  "Log In": "登入",
   "Log in": "登入",
+  "Log In": "登入",
   "Log Out": "登出",
   "Login": "登入",
   "Logout": "登出",
@@ -176,6 +183,7 @@
   "Railgun Error": "軌道炮錯誤",
   "Range Not Satisfiable": "範圍不可滿足",
   "Record": "記錄",
+  "Regards": "Regards",
   "Regards,": "敬上，",
   "Register": "註冊",
   "Remember me": "記住我",
@@ -282,6 +290,11 @@
   "addApp.guild.description": "新增此應用程式，來自訂您的伺服器",
   "analytics.heading": "頁面瀏覽分析",
   "analytics.description": {
+    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "one": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last day.",
+    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "本頁面包含過去 :count 天內應用程式中總頁面瀏覽量的基本分析數據（無論是儲存或顯示的數據，均不含任何可識別個人身分的詳細資訊）。"
   },
   "analytics.collectionMethod": "資料是在伺服器端收集的，依據傳送至特定頁面集的回應進行。頁面瀏覽次數會逐一記錄，但會由背景程序每日進行彙總。",
@@ -338,7 +351,11 @@
   "botInfo.shareableLink": "您也可以將以下連結分享給其他人，讓他們能在不受任何干擾的情況下安裝這款應用程式：",
   "botInfo.webhookDeliveryStats.title": "Webhook Delivery Times",
   "botInfo.webhookDeliveryStats.description": {
+    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last hour.",
+    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours."
   },
   "botInfo.webhookDeliveryStats.noData": "No delivery data has been recorded yet.",
@@ -627,6 +644,11 @@
   "profile.apiKeys.create.expiry": "Expires",
   "profile.apiKeys.create.neverExpires": "Never",
   "profile.apiKeys.create.expiresInDays": {
+    "zero": ":count days",
+    "one": ":count day",
+    "two": ":count days",
+    "few": ":count days",
+    "many": ":count days",
     "other": ":count 天"
   },
   "profile.apiKeys.create.submit": "Create key",
@@ -643,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "Rotate \":name\"? You get a new key with the same settings, and the current one stops working immediately.",
   "profile.apiKeys.list.revoke": "Revoke",
   "profile.apiKeys.list.revokeConfirm": "Revoke \":name\"? Programs using it will stop working immediately.",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "預設",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "翻譯致謝",
   "profile.creditOverrides.description": "自訂您在每個您擔任貢獻者的語言版本中，於翻譯致謝名單中的顯示方式。",
   "profile.creditOverrides.updateMethodLabel": "更新方法",

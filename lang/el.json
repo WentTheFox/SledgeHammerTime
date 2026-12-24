@@ -1,7 +1,11 @@
 {
   "(and :count more error)": "(και άλλα :count σφάλματα)",
   "(and :count more errors)": {
+    "zero": "(and :count more errors)",
     "one": "(και άλλα :count σφάλματα)",
+    "two": "(and :count more errors)",
+    "few": "(and :count more errors)",
+    "many": "(and :count more errors)",
     "other": "(και άλλα :count λάθη)"
   },
   "A decryption key is required.": "Απαιτείται κλειδί αποκρυπτογράφησης.",
@@ -120,8 +124,8 @@
   "Localize": "Τοπικοποίηση",
   "Location": "Τοποθεσία",
   "Locked": "Κλειδωμένο",
-  "Log In": "Σύνδεση",
   "Log in": "Σύνδεση",
+  "Log In": "Σύνδεση",
   "Log Out": "Αποσύνδεση",
   "Login": "Είσοδος",
   "Logout": "Έξοδος",
@@ -179,6 +183,7 @@
   "Railgun Error": "Σφάλμα Railgun",
   "Range Not Satisfiable": "Το εύρος δεν είναι ικανοποιητικό",
   "Record": "Εγγραφή",
+  "Regards": "Regards",
   "Regards,": "Φιλικά,",
   "Register": "Εγγραφή",
   "Remember me": "Μείνετε συνδεμένοι",
@@ -285,7 +290,11 @@
   "addApp.guild.description": "Προσαρμόστε το διακομιστή σας προσθέτοντας αυτή την εφαρμογή",
   "analytics.heading": "Ανάλυση προβολών σελίδας",
   "analytics.description": {
+    "zero": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "one": "Αυτή η σελίδα περιέχει βασικά στατιστικά στοιχεία (τα οποία αποθηκεύονται και εμφανίζονται χωρίς προσωπικά αναγνωρίσιμα στοιχεία) σχετικά με το συνολικό αριθμό προβολών σελίδων στην εφαρμογή κατά την τελευταία ημέρα.",
+    "two": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "few": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
+    "many": "This page contains basic analytics (both stored and displayed without any personally identifiable details) for aggregate total page views in the app over the last :count days.",
     "other": "Αυτή η σελίδα περιέχει βασικά στατιστικά στοιχεία (τα οποία αποθηκεύονται και εμφανίζονται χωρίς προσωπικά αναγνωρίσιμα στοιχεία) σχετικά με το συνολικό αριθμό προβολών σελίδων στην εφαρμογή κατά τη διάρκεια των τελευταίων :count ημερών."
   },
   "analytics.collectionMethod": "Τα δεδομένα συλλέγονται από την πλευρά του διακομιστή, με βάση τις απαντήσεις που αποστέλλονται σε ένα περιορισμένο σύνολο σελίδων. Οι προβολές σελίδων καταγράφονται μεμονωμένα, αλλά συγκεντρώνονται καθημερινά από μια διεργασία στο παρασκήνιο.",
@@ -342,7 +351,11 @@
   "botInfo.shareableLink": "Μπορείτε επίσης να μοιραστείτε τον παρακάτω σύνδεσμο με άλλους που θα τους επιτρέψει να προσθέσουν την εφαρμογή χωρίς επιπλέον περισπασμούς:",
   "botInfo.webhookDeliveryStats.title": "Χρόνοι Παράδοσης Webhook",
   "botInfo.webhookDeliveryStats.description": {
+    "zero": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "one": "Η εφαρμογή λειτουργεί μέσω του HTTP Interactions Endpoint του Discord, πράγμα που σημαίνει ότι κάθε απάντηση πρέπει να αποστέλλεται εντός ενός αυστηρού χρονικού ορίου. Παρακάτω παρουσιάζεται η ταχύτητα ανταπόκρισης της εφαρμογής, καθώς και η συχνότητα αποτυχίας των απαντήσεων, κατά την τελευταία ώρα.",
+    "two": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "few": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
+    "many": "The app runs behind Discord's HTTP Interactions Endpoint, which means every reply has to be sent back within a strict time budget. Below is how quickly it has been responding, and how often those responses have failed, over the last :count hours.",
     "other": "Η εφαρμογή λειτουργεί μέσω του HTTP Interactions Endpoint του Discord, πράγμα που σημαίνει ότι κάθε απάντηση πρέπει να αποστέλλεται εντός ενός αυστηρού χρονικού ορίου. Παρακάτω παρουσιάζεται η ταχύτητα ανταπόκρισης της εφαρμογής, καθώς και η συχνότητα αποτυχίας των απαντήσεων, κατά τις τελευταίες :count ώρες."
   },
   "botInfo.webhookDeliveryStats.noData": "Δεν έχουν καταγραφεί ακόμη στοιχεία παράδοσης.",
@@ -631,7 +644,11 @@
   "profile.apiKeys.create.expiry": "Λήγει",
   "profile.apiKeys.create.neverExpires": "Ποτέ",
   "profile.apiKeys.create.expiresInDays": {
+    "zero": ":count days",
     "one": ":count ημέρα",
+    "two": ":count days",
+    "few": ":count days",
+    "many": ":count days",
     "other": ":count ημέρες"
   },
   "profile.apiKeys.create.submit": "Δημιουργία κλειδιού",
@@ -648,6 +665,10 @@
   "profile.apiKeys.list.rotateConfirm": "«Εναλλαγή του \":name\";» Θα λάβετε ένα νέο κλειδί με τις ίδιες ρυθμίσεις, ενώ το τρέχον θα σταματήσει να λειτουργεί αμέσως.",
   "profile.apiKeys.list.revoke": "Ανάκληση",
   "profile.apiKeys.list.revokeConfirm": "«Ανάκληση του \":name\";» Τα προγράμματα που το χρησιμοποιούν θα σταματήσουν να λειτουργούν αμέσως.",
+  "profile.contributorCredits.heading": "Contributor Credits",
+  "profile.contributorCredits.description": "Customize how you appear in the credits for your contributions to the source code of HammerTime.",
+  "profile.contributorCredits.defaultAvatar": "Προεπιλογή",
+  "profile.contributorCredits.deleteOverrideConfirm": "Are you sure you want to remove your contributor credit override? Your entry will revert to the default information.",
   "profile.creditOverrides.heading": "Συντελεστές Μετάφρασης",
   "profile.creditOverrides.description": "Προσαρμόστε τον τρόπο με τον οποίο εμφανίζεστε στους Συντελεστές Μετάφρασης για κάθε γλώσσα όπου είστε συνεισφέρων.",
   "profile.creditOverrides.updateMethodLabel": "Μέθοδος Ενημέρωσης",
