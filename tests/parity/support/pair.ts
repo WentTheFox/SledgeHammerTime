@@ -152,6 +152,23 @@ export class Pair {
         return cookies.map((cookie) => `${cookie.name}=${cookie.value}`).join('; ');
     }
 
+    /**
+     * Replaces one app's cookies with the other's, which is what a browser sends once the domain moves from one to the other.
+     * Returns the names of what was carried over.
+     */
+    async carryCookies(from: Side, to: Side) {
+        const cookies = await this.contexts[from].cookies(ORIGIN);
+        await this.contexts[to].clearCookies();
+        await this.contexts[to].addCookies(cookies);
+
+        return cookies.map((cookie) => cookie.name);
+    }
+
+    /** The names of the cookies one app's browser holds */
+    async cookieNames(side: Side) {
+        return (await this.contexts[side].cookies(ORIGIN)).map((cookie) => cookie.name);
+    }
+
     /** Runs the same statement on both databases, to set a test up */
     async execute(sql: string) {
         await Promise.all(SIDES.map((side) => this.backends[side].db.query(sql)));
