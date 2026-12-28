@@ -4,7 +4,7 @@ name: Build
 # when it succeeds, so a failing lint, PHPStan or test run never produces images.
 on:
   pull_request:
-    branches: [ main ]
+    branches: [ main, beta ]
   workflow_call:
 
 # A newer run on the same ref cancels the older one. From images.yml that only ever cancels the tests of an older commit, so that commit gets
