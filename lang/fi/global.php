@@ -16,9 +16,9 @@ return [
     ],
   ],
   "botLogin" => [
-    "heading" => "Log in to HammerTime",
-    "account" => "You are about to log in as:",
-    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "heading" => "Kirjaudu sisään HammerTimeen",
+    "account" => "Olet kirjautumassa sisään käyttäjänä:",
+    "warning" => "Jatka vain jos pyysit linkkiä HammerTime-botilta itse. Jos joku muu lähetti sen sinulle, sulje tämä sivu.",
     "continue" => "Continue",
   ],
   "maintenanceMode" => [
@@ -146,7 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Käännökset <1></1>',
-      'contributionsBy' => 'With the help of <1></1>',
+      'contributionsBy' => 'Avustanut <1></1>',
       'openSourceSoftware' => 'avoimen lähdekoodin ohjelmisto',
       'viewSourceCode' => 'Vilkaise lähdekoodia',
       'notAffiliated' => 'Tämä projekti ei ole sidoksissa Discordin kanssa.',
@@ -155,7 +155,7 @@ return [
     'themeButton' => [
       'dark' => 'Tumma teema',
       'light' => 'Vaalea teema',
-      'system' => 'Käytä järjestelmänteemaa',
+      'system' => 'Käytä järjestelmän teemaa',
     ],
   ],
   'designEditor' => [
