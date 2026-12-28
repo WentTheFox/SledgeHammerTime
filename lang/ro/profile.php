@@ -15,7 +15,7 @@ return [
     'description' => 'Puteți conecta mai multe conturi la contul dvs. HammerTime pentru a le putea gestiona dintr-un singur loc. Informațiile de bază despre utilizator afișate aici sunt actualizate automat cel mult o dată pe oră, atunci când încărcați această pagină.',
     'discord' => 'Conturi Discord',
     'crowdin' => 'Conturi Crowdin',
-    'github' => 'GitHub Accounts',
+    'github' => 'Conturi GitHub',
     'noConnectedAccounts' => 'Nu aveți niciun cont conectat în acest moment',
     'unlink' => [
       'button' => 'Anulează legătura',
@@ -24,7 +24,7 @@ return [
         'onlyAccount' => 'Acesta este singurul cont Discord cu care te autentifici, așa că nu poate fi deconectat. Conectează mai întâi un alt cont Discord dacă vrei să îl elimini pe acesta sau folosește opțiunea „Șterge contul” din partea de jos a acestei pagini dacă dorești să îți ștergi contul HammerTime.',
       ],
       'crowdin' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
+        'confirm' => 'Deconectezi :name? Acesta nu va mai fi asociat contului tău HammerTime, însă setările personalizate privind creditele pentru traduceri vor fi păstrate, iar elementul va putea fi conectat la un alt cont HammerTime. Reconectarea acestuia va necesita o nouă autorizare.',
       ],
       'github' => [
         'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
@@ -42,8 +42,8 @@ return [
         'authorize' => 'Autorizați contul Crowdin',
       ],
       'github' => [
-        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
-        'authorize' => 'Authorize GitHub account',
+        'description' => 'Dacă ai contribuit cu cod la proiect, conectarea contului tău GitHub asigură actualizarea numelui tău în lista contribuitorilor. Se accesează doar profilul tău public.',
+        'authorize' => 'Autorizează contul GitHub',
       ],
       'error' => [
         'heading' => 'Contul nu a fost asociat',
@@ -137,7 +137,7 @@ return [
   ],
   'deletion' => [
     'heading' => 'Ștergerea contului',
-    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
+    'description' => 'Odată ce contul tău va fi șters, acesta, cheile tale API și datele tuturor conturilor asociate acestuia vor fi șterse definitiv. Conturile Discord deconectate înainte de ștergere își păstrează setările din aplicația Discord, întrucât nu mai sunt conectate la contul tău. Înainte de a-ți șterge contul, te rugăm să descarci toate datele sau informațiile pe care dorești să le păstrezi.',
     'deleteButton' => 'Șterge contul',
     'confirmDialog' => [
       'header' => 'Ești sigur că vrei să-ți ștergi contul?',

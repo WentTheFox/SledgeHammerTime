@@ -17,7 +17,7 @@ return [
     'latencyAvgLabel' => 'Medie',
     'latencyP95Label' => 'percentila 95',
     'latencyMedianLabel' => 'Mediană',
-    'latencyLimitLabel' => 'Discord response limit',
+    'latencyLimitLabel' => 'Limita de timp de răspuns Discord',
     'healthChartTitle' => 'Starea aplicației',
     'successRateLabel' => 'Rata de succes',
   ],

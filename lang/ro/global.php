@@ -16,9 +16,9 @@ return [
     ],
   ],
   "botLogin" => [
-    "heading" => "Log in to HammerTime",
-    "account" => "You are about to log in as:",
-    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
+    "heading" => "Conectează-te la HammerTime",
+    "account" => "Ești pe cale să te autentifici ca:",
+    "warning" => "Continuă doar dacă ai solicitat tu însuți acest link de la botul HammerTime. Dacă ți l-a trimis altcineva, închide această pagină.",
     "continue" => "Continua",
   ],
   "maintenanceMode" => [
@@ -37,8 +37,8 @@ return [
   'incompleteTranslations' => 'Traducerile sunt incomplete',
   'contributeTranslations' => 'Contribuie',
   'timezoneBadge' => [
-    'currently' => 'Observed currently',
-    'atPickedDate' => 'Observed at picked time',
+    'currently' => 'În vigoare în prezent',
+    'atPickedDate' => 'În vigoare la momentul selectat',
     'currentlyAndAtPickedDate' => 'Observed currently & at picked time',
   ],
   'copyToClipboard' => 'Copiați în clipboard',
@@ -92,7 +92,7 @@ return [
       ],
       'timezoneStickyHeaders' => [
         'label' => 'Antetele grupurilor de fusuri orare',
-        'description' => 'Show sticky group headers (e.g. America, Europe) in the timezone selector dropdown.',
+        'description' => 'Afișează anteturile de grup fixate (de exemplu, America, Europe) în meniul derulant de selectare a fusului orar.',
       ],
       'hourCycle' => [
         'label' => 'Formatul orei',
@@ -146,7 +146,7 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Tradus de <1></1>',
-      'contributionsBy' => 'With the help of <1></1>',
+      'contributionsBy' => 'Cu ajutorul <1></1>',
       'openSourceSoftware' => 'Software cu sursă deschisă',
       'viewSourceCode' => 'Vezi codul sursă',
       'notAffiliated' => 'Acest proiect nu este afiliat cu Discord.',
