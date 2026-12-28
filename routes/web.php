@@ -15,9 +15,11 @@ use App\Http\Controllers\NotFoundController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RedirectController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\SiteSwitchController;
 use App\Http\Controllers\StaticController;
 use App\Http\Controllers\TimeSyncController;
 use App\Http\Controllers\TranslationProgressController;
+use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -43,6 +45,11 @@ if ($loginEnabled){
 
     Route::get('/oauth/callback/{provider}', [AuthController::class, 'callbackGuest']);
   });
+}
+
+if ($loginEnabled){
+  // Posted by the other site's page, so it has no CSRF token of this one; the signed ticket takes its place
+  Route::post('/site-switch', SiteSwitchController::class)->withoutMiddleware(PreventRequestForgery::class);
 }
 
 Route::middleware('auth')->group(function () use ($loginEnabled) {
