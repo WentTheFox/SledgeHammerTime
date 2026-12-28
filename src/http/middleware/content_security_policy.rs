@@ -28,6 +28,8 @@ pub async fn add_content_security_policy(request: Request, next: Next) -> Respon
         &csp::inline_script_hashes(&String::from_utf8_lossy(&bytes)),
         &site.csp_report_uri,
         &site.csp_img_src_extra,
+        // The switch to the other site posts its ticket there
+        site.site_switch_secret.as_ref().map_or("", |_| &site.site_switch_url),
     );
     let header_name = if site.csp_enforce {
         "content-security-policy"

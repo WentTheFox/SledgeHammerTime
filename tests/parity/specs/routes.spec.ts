@@ -429,6 +429,8 @@ test('every user-facing route is covered', () => {
         '/frontend/user-info', '/frontend/translation-progress/{language}', '/frontend/local-user-info/{provider}/{id}',
         '/frontend/analytics', '/frontend/app-usage', '/frontend/webhook-delivery-stats', '/frontend/ntp', '/frontend/local-settings',
         '/login', '/oauth/redirect/{provider}', '/oauth/callback/{provider}', '/oauth/callback-auth/{provider}', '/bot-login/{discord_user_id}/{locale}', '/logout',
+        // Rust only: tests/site_switch.rs
+        '/frontend/site-switch',
         '/settings', '/settings/{discord_user_id}', '/profile', '/profile/account-links/{provider}',
         '/profile/discord-users/{discord_user_id}', '/profile/crowdin-users/{crowdin_user_id}', '/profile/github-users/{github_user_id}',
         '/credit-overrides/{crowdin_user}/{language_code}', '/credit-overrides/{crowdin_user}/{language_code}/copy',
