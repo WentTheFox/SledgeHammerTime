@@ -59,6 +59,9 @@ return [
     'title' => 'Read-only mode.',
     'body' => 'Everything can still be viewed, but changes such as saving settings or logging in are not possible right now.',
   ],
+  'siteSwitch' => [
+    'toNew' => 'Switch to the new site',
+  ],
   'nav' => [
     'menu' => 'Menu',
     'botSettings' => 'App Settings',
