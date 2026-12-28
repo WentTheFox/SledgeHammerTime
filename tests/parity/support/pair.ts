@@ -275,9 +275,7 @@ export class Pair {
                                 const tag = `${element.tagName.toLowerCase()}.${element.getAttribute('class') ?? ''}`;
                                 return { tag, bottom: box.bottom + window.scrollY, height: box.height, position: style.position, visibility: style.visibility };
                             })
-                            .filter((entry) => entry.height > 0)
-                            .sort((x, y) => y.bottom - x.bottom)
-                            .slice(0, 14);
+                            .filter((entry) => entry.height > 0);
                         const fonts = [...document.fonts].filter((font) => font.status === 'loaded').map((font) => `${font.family} ${font.weight}`);
                         return { scrollHeight: document.documentElement.scrollHeight, body: document.body.getBoundingClientRect().height, lowest, fonts };
                     });
