@@ -8,7 +8,7 @@ return [
       'time' => 'Timpu',
       'dateAndTime' => 'Data și timpu',
       'timezone' => 'Fus orar',
-      'naturalLanguageInput' => '@time input',
+      'naturalLanguageInput' => 'Introducere @time',
       'modeOffset' => 'Offset absolut',
       'modeZoneName' => 'Numele zonei',
     ],
