@@ -456,6 +456,7 @@
   "global.requestFailed.body": "If it keeps happening, include this reference when you report the problem:",
   "global.readOnly.title": "Read-only mode.",
   "global.readOnly.body": "Everything can still be viewed, but changes such as saving settings or logging in are not possible right now.",
+  "global.siteSwitch.toOld": "Switch to the old site",
   "global.nav.menu": "Menu",
   "global.nav.botSettings": "App Settings",
   "global.nav.profile": "Profile",

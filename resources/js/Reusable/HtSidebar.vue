@@ -3,6 +3,7 @@ import LanguageSelector from '@/Components/LanguageSelector.vue';
 import UserMenu from '@/Components/UserMenu.vue';
 import BuildInfo from '@/Components/sidebar/BuildInfo.vue';
 import SidebarCredits from '@/Components/sidebar/SidebarCredits.vue';
+import SiteSwitch from '@/Components/sidebar/SiteSwitch.vue';
 import ThemeButtonGroup from '@/Components/sidebar/ThemeButtonGroup.vue';
 import { layoutOptionsInject, localSettingsInject } from '@/injection-keys';
 import HtButton from '@/Reusable/HtButton.vue';
@@ -39,6 +40,9 @@ const close = () => {
         </div>
         <div class="sidebar-bottom">
             <ul class="actions-wrapper">
+                <li>
+                    <SiteSwitch />
+                </li>
                 <li v-if="layoutOptions?.languageSelector">
                     <LanguageSelector />
                 </li>
