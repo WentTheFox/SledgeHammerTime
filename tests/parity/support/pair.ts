@@ -263,26 +263,6 @@ export class Pair {
                 style: screenshotStyle,
                 mask: masks.map(({ selector }) => page.locator(selector)),
             });
-            // TEMPORARY: the settings page is sometimes 2px taller on one side; remove once explained
-            const measure = async (when: string) => {
-                if (name !== 'settings') return;
-                for (const [side, page] of Object.entries(this.pages)) {
-                    const found = await page.evaluate(() => {
-                        const lowest = [...document.querySelectorAll('*')]
-                            .map((element) => {
-                                const box = element.getBoundingClientRect();
-                                const style = getComputedStyle(element);
-                                const tag = `${element.tagName.toLowerCase()}.${element.getAttribute('class') ?? ''}`;
-                                return { tag, bottom: box.bottom + window.scrollY, height: box.height, position: style.position, visibility: style.visibility };
-                            })
-                            .filter((entry) => entry.height > 0);
-                        const fonts = [...document.fonts].filter((font) => font.status === 'loaded').map((font) => `${font.family} ${font.weight}`);
-                        return { scrollHeight: document.documentElement.scrollHeight, body: document.body.getBoundingClientRect().height, lowest, fonts };
-                    });
-                    console.log(`DIAG ${this.testId} ${when} ${side} ${JSON.stringify(found)}`);
-                }
-            };
-            await measure('before');
             const file = `${this.testId}-${name}.png`;
             const reference = base.info().snapshotPath(file, { kind: 'screenshot' });
             const shot = await this.pages.a.screenshot(options(this.pages.a));
@@ -298,7 +278,6 @@ export class Pair {
                     maxDiffPixels: 0,
                     threshold: 0.1,
                 });
-            await measure('after');
             await Promise.all(viewports.map(([page, viewport]) => page.setViewportSize(viewport)));
         });
     }
