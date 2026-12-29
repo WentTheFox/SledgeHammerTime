@@ -43,6 +43,14 @@ async function settle(page: Page) {
         const images = [...document.images];
         for (const image of images) image.loading = 'eager';
         await document.fonts.ready;
+        // A dropdown laid out before its font arrived can keep the smaller height until something makes it lay out again,
+        // which would be the screenshot itself, after it has already measured the page
+        for (const select of document.querySelectorAll('select')) {
+            const { display } = select.style;
+            select.style.display = 'none';
+            void select.offsetHeight;
+            select.style.display = display;
+        }
         await Promise.all(
             images.filter((image) => image.getClientRects().length > 0).map((image) => image.decode().catch(() => {})),
         );
