@@ -56,7 +56,7 @@ pub fn inline_script_hashes(html: &str) -> Vec<String> {
 }
 
 /// The policy that allows this site, the avatar hosts and the given inline scripts, and nothing else for scripts
-pub fn build(script_hashes: &[String], report_uri: &str, extra_image_hosts: &str) -> String {
+pub fn build(script_hashes: &[String], report_uri: &str, extra_image_hosts: &str, form_target: &str) -> String {
     let image_hosts: Vec<&str> = IMAGE_HOSTS
         .into_iter()
         .chain(extra_image_hosts.split_whitespace())
@@ -75,7 +75,7 @@ pub fn build(script_hashes: &[String], report_uri: &str, extra_image_hosts: &str
         "connect-src 'self'".to_owned(),
         "object-src 'none'".to_owned(),
         "base-uri 'self'".to_owned(),
-        "form-action 'self'".to_owned(),
+        format!("form-action 'self' {form_target}").trim_end().to_owned(),
         "frame-ancestors 'self'".to_owned(),
         format!("report-uri {report_uri}"),
         "report-to csp-endpoint".to_owned(),

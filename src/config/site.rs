@@ -85,6 +85,14 @@ pub struct Site {
     #[env("APP_CONSOLE_USER_UUID")]
     pub console_user_uuid: Option<String>,
 
+    /// The PHP site this app replaced, which the sidebar offers to switch to
+    #[env("SITE_SWITCH_URL", default = "https://beta.hammertime.cyou")]
+    pub site_switch_url: String,
+
+    /// Shared with that site alone, so it can be told who is switching over; nobody stays signed in across while it is unset
+    #[env("SITE_SWITCH_SECRET")]
+    pub site_switch_secret: Option<String>,
+
     /// Shared with the API server, which is the only caller of the `/internal` endpoints
     #[env("INTERNAL_API_SECRET")]
     pub internal_api_secret: Option<String>,

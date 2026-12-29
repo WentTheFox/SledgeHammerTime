@@ -60,6 +60,7 @@ declare module '@went.tf/laravel-rust-ziggy' {
             'public_files.robots': Record<never, never>;
             'settings.edit': Record<never, never> | { 'language': string | number };
             'settings.update': { 'discord_user_id': string | number };
+            'site_switch.store': Record<never, never>;
             'sitemap.show': Record<never, never>;
             'static_pages.add_bot': Record<never, never> | { 'language': string | number };
             'static_pages.design': Record<never, never> | { 'language': string | number };

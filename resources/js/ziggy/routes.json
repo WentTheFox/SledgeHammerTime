@@ -490,6 +490,14 @@
         "PUT"
       ]
     },
+    "site_switch.store": {
+      "uris": [
+        "/frontend/site-switch"
+      ],
+      "methods": [
+        "POST"
+      ]
+    },
     "sitemap.show": {
       "uris": [
         "/sitemap.xml"

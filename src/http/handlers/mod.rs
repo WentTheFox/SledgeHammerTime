@@ -31,6 +31,7 @@ pub mod profile_discord_users;
 pub mod profile_github_users;
 pub mod public_files;
 pub mod settings;
+pub mod site_switch;
 pub mod sitemap;
 pub mod static_pages;
 pub mod status;
