@@ -42,6 +42,11 @@ export async function makeDeterministic(context: BrowserContext, port: number) {
     await context.clock.setFixedTime(NOW);
     await context.addInitScript((css) => {
         document.addEventListener('DOMContentLoaded', () => {
+            // The PHP app inlines Google's files under the same family name, declared for single weights. Ours, declared for a
+            // range, do not reliably take their place, so which file drew a letter was down to timing. Theirs have to go.
+            for (const inlined of document.querySelectorAll('style')) {
+                if (/font-family:\s*'Montserrat';/.test(inlined.textContent ?? '')) inlined.remove();
+            }
             const style = document.createElement('style');
             style.textContent = css;
             document.head.append(style);
