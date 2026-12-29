@@ -100,6 +100,12 @@ return [
     'url' => env('PUBLIC_API_URL', 'https://api.hammertime.cyou'),
   ],
 
+  // The site that replaced this one, which signs its users in here when they switch over (SiteSwitchController)
+  'site_switch' => [
+    'secret' => env('SITE_SWITCH_SECRET'),
+    'origin' => env('SITE_SWITCH_ORIGIN', 'https://hammertime.cyou'),
+  ],
+
   // Shared secret of the /internal endpoints, which only the API server (packages/api in HammerTimeBot) may call
   'internal_api' => [
     'secret' => env('INTERNAL_API_SECRET'),
