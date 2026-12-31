@@ -50,7 +50,13 @@ export const useExponentialBackoff = (key: string, executeFn: () => (boolean | P
     executionTimeout.value = setTimeout(async () => {
       clearProgressInterval();
       progress.value = 1;
-      const result = await executeFn();
+      let result = false;
+      try {
+        result = await executeFn();
+      } catch (error) {
+        // A rejected refresh (e.g. a network error) is retried like an unsuccessful one
+        console.warn('Exponential backoff %s execution failed', key, error);
+      }
       if (result === true) {
         clearExecutionTimeout();
         return;
@@ -69,6 +75,9 @@ export const useExponentialBackoff = (key: string, executeFn: () => (boolean | P
 
   return {
     start() {
+      // Components call this during server-side rendering too, where a timer would outlive the request
+      if (typeof window === 'undefined') return;
+
       refreshCount.value = 0;
       handleExecutionTimeout();
     },
