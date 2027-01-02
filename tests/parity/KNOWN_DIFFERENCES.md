@@ -4,6 +4,8 @@ Findings from the parity suite that were not simply fixed in the Rust app. Delet
 
 ## Intended
 
+- **The link to old.hammertime.cyou is the "legacy website"** in the Rust app, because the site switch calls the PHP app "the old site".
+  The card is hidden in both apps.
 - **The p95 line of the webhook delivery chart is computed differently.** The PHP app takes `percentile_cont(0.95)` of
   `avg_duration_ms` (`BotInfoController::collectWebhookDeliveryStats`), so for a bucket with one row the "95th percentile" equals the
   average. The Rust app takes the percentile of the stored `p95_duration_ms` column (`webhook_delivery_stats.rs`), which is the

@@ -42,6 +42,9 @@ function webhookStats() {
 // places itself against the sidebar as it is when opened.
 const RUST_ONLY = '.sidebar .actions-wrapper li:has(.site-switch) { display: none !important; }';
 
+// The Rust app calls this link the legacy website, now that the PHP one it replaced is the old site
+const RENAMED = '.useful-link:has(a[href^="https://old.hammertime.cyou"]) { display: none !important; }';
+
 export async function makeDeterministic(context: BrowserContext, port: number) {
     await context.clock.setFixedTime(NOW);
     await context.addInitScript((css) => {
@@ -55,7 +58,7 @@ export async function makeDeterministic(context: BrowserContext, port: number) {
             style.textContent = css;
             document.head.append(style);
         });
-    }, fontFaces() + RUST_ONLY);
+    }, fontFaces() + RUST_ONLY + RENAMED);
     await context.addInitScript(() => {
         // Constant rather than seeded: the two apps do not call it the same number of times before a chart is drawn
         Math.random = () => 0.42;
