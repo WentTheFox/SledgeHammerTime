@@ -55,8 +55,8 @@ return [
       'p' => 'Generate timestamps from within Discord using slash commands',
     ],
     'oldSite' => [
-      'header' => 'HammerTime Old Website',
-      'p' => 'The old website of the project, still available until further notice',
+      'header' => 'HammerTime Legacy Website',
+      'p' => 'The legacy website of the project, still available until further notice',
     ],
     'textColor' => [
       'header' => 'Rebane\'s <1>Colored</1> Text Generator',
