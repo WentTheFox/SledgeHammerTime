@@ -1,10 +1,10 @@
-import { AxiosInstance } from 'axios';
+import { requestJson } from '@/utils/http';
 import { Config as ZiggyConfig } from 'ziggy-js';
 import { PageProps as AppPageProps } from './';
 
 declare global {
   interface Window {
-    axios: AxiosInstance;
+    requestJson: typeof requestJson;
   }
 
   const Ziggy: ZiggyConfig;

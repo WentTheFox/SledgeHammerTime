@@ -142,11 +142,11 @@ it('shows the trace id of a request that failed on the server', function () {
   $page = visitHome();
   $traceId = '0af7651916cd43dd8448eb211c80319c';
 
-  // A failed request as axios reports it, with the trace id header the server sends
-  $page->script('() => window.axios.get("/frontend/test-failure", { adapter: (config) => {
-    const response = { status: 503, statusText: "", headers: { "x-trace-id": "'.$traceId.'" }, data: "", config };
-    return Promise.reject(new window.axios.AxiosError("failed", "ERR_BAD_RESPONSE", config, null, response));
-  } }).catch(() => {})');
+  // A failed request, with the trace id header the server sends
+  $page->script('() => {
+    window.fetch = () => Promise.resolve(new Response("", { status: 503, headers: { "x-trace-id": "'.$traceId.'" } }));
+    return window.requestJson("/frontend/test-failure").catch(() => {});
+  }');
 
   $page->assertSee('Something went wrong.');
   $page->assertSee($traceId);
@@ -155,10 +155,10 @@ it('shows the trace id of a request that failed on the server', function () {
 it('shows nothing for a failed request that has no trace id', function () {
   $page = visitHome();
 
-  $page->script('() => window.axios.get("/frontend/test-failure", { adapter: (config) => {
-    const response = { status: 503, statusText: "", headers: {}, data: "", config };
-    return Promise.reject(new window.axios.AxiosError("failed", "ERR_BAD_RESPONSE", config, null, response));
-  } }).catch(() => {})');
+  $page->script('() => {
+    window.fetch = () => Promise.resolve(new Response("", { status: 503, headers: {} }));
+    return window.requestJson("/frontend/test-failure").catch(() => {});
+  }');
 
   $page->wait(1);
   $page->assertDontSee('Something went wrong.');

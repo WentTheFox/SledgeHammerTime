@@ -1,28 +1,17 @@
-/**
- * We'll load the axios HTTP library which allows us to easily issue requests
- * to our Laravel back-end. This library automatically handles sending the
- * CSRF token as a header based on the value of the "XSRF" token cookie.
- */
-
 import { config as fontAwesomeConfig } from '@fortawesome/fontawesome-svg-core';
 import { showRequestFailedToast } from '@/composables/useToasts';
+import { requestJson, setRequestFailureListener } from '@/utils/http';
 import { getFailedRequestTraceId } from '@/utils/request-failed-toast';
-import axios from 'axios';
 
-window.axios = axios;
-
-window.axios.defaults.headers.common['X-Requested-With'] = 'XMLHttpRequest';
+window.requestJson = requestJson;
 
 // A failed request shows the trace id the server sent with it, which a user can report
-window.axios.interceptors.response.use(undefined, (error: unknown) => {
-  if (axios.isAxiosError(error)) {
-    const traceId = getFailedRequestTraceId(error.response?.status, error.response?.headers);
-    if (traceId) {
-      showRequestFailedToast(traceId);
-    }
+setRequestFailureListener((error) => {
+  const headers = error.response && Object.fromEntries(error.response.headers);
+  const traceId = getFailedRequestTraceId(error.status, headers);
+  if (traceId) {
+    showRequestFailedToast(traceId);
   }
-
-  return Promise.reject(error);
 });
 
 fontAwesomeConfig.autoAddCss = false;

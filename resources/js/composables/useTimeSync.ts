@@ -1,7 +1,7 @@
 import { DateTimeLibrary } from '@/classes/DateTimeLibrary';
 import { DateTimeLibraryValue } from '@/classes/DateTimeLibraryValue';
 import { calculateNtpOffset } from '@/utils/time';
-import axios from 'axios';
+import { requestJson } from '@/utils/http';
 import { computed, ComputedRef, DeepReadonly, ref } from 'vue';
 
 export const useTimeSync = (apiEndpoint: string, dtl: DeepReadonly<ComputedRef<DateTimeLibrary>>) => {
@@ -21,7 +21,7 @@ export const useTimeSync = (apiEndpoint: string, dtl: DeepReadonly<ComputedRef<D
     ntpOffsetMs.value = NaN;
     let newT1: number, newT2: number;
     const newT0 = Date.now();
-    const result = await axios.get(apiEndpoint);
+    const result = await requestJson<{ requestTs: number; responseTs: number }>(apiEndpoint);
     const newT3 = Date.now();
     if (result.status !== 200) {
       console.error(`Sync failed (HTTP ${result.status})`);

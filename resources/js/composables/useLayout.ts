@@ -30,7 +30,7 @@ import { PageProps, User } from '@/types';
 import { computeCurrentLanguage } from '@/utils/app';
 import { LocaleReportData } from '@/utils/crowdin';
 import { router, usePage } from '@inertiajs/vue3';
-import axios from 'axios';
+import { requestJson } from '@/utils/http';
 import { loadLanguageAsync } from 'laravel-vue-i18n';
 import { computed, onMounted, onUnmounted, provide, readonly, ref, watch } from 'vue';
 
@@ -43,7 +43,7 @@ export const useLayout = (layoutProps: LayoutProps) => {
   provide(pagePropsInject, pagePropsRef);
   useLazyData(
     () => pagePropsRef.value?.auth?.user ?? null,
-    () => axios.get<User | null>('/frontend/user-info'),
+    () => requestJson<User | null>('/frontend/user-info'),
     userInfoInject,
     userInfoLoadingInject,
   );
@@ -73,7 +73,7 @@ export const useLayout = (layoutProps: LayoutProps) => {
   provide(currentLanguageInject, currentLanguage);
   useLazyData(
     () => pagePropsRef.value?.crowdinData ?? null,
-    () => axios.get<LocaleReportData | null>(`/frontend/translation-progress/${currentLanguage.value.locale}`),
+    () => requestJson<LocaleReportData | null>(`/frontend/translation-progress/${currentLanguage.value.locale}`),
     crowdinDataInject,
     crowdinDataLoadingInject,
   );

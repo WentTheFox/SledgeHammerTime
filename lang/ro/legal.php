@@ -15,16 +15,16 @@ return [
       'pii' => 'În timpul utilizării Proiectului, nu vă solicităm și nu vă încurajăm să ne furnizați informații de identificare personală („PII”, „Informații personale”) care pot fi utilizate pentru a vă identifica ca persoană fizică. PII pot include, fără a se limita la: numele, data nașterii, numerele de identificare naționale, locația, numărul de telefon.',
       'auth' => 'Autentificarea se realizează utilizând API-ul OAuth 2 („API”) al Discord, care este, de asemenea, securizat utilizând HTTPS. În timpul procesului de autentificare OAuth, site-ul nostru nu primește numele de utilizator sau parola, ci doar un token care poate fi utilizat pentru a verifica identitatea utilizatorului utilizând acest API. Din motive de performanță, stocăm local informațiile de bază furnizate de API (ID-ul utilizatorului, numele de utilizator curent, numele afișat, linkul avatarului).',
       'linkedAccounts' => [
-        'heading' => 'Linked accounts.',
-        'text' => 'You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information.',
+        'heading' => 'Conturi asociate.',
+        'text' => 'Puteți conecta conturile Crowdin și GitHub la contul dvs. HammerTime. În cazul unui cont Crowdin, stocăm ID-ul dvs. de utilizator, numele de utilizator, numele complet, linkul către avatar și tokenurile de acces pe care Crowdin ni le furnizează, acestea fiind criptate. În cazul unui cont GitHub, citim doar profilul dvs. public și stocăm ID-ul dvs. de utilizator, numele de utilizator și numele afișat, pe care le actualizăm zilnic. Nu păstrăm niciun token de acces GitHub, iar deconectarea unui cont GitHub duce la ștergerea acestor informații.',
       ],
       'publicCredits' => [
-        'heading' => 'Public credits.',
-        'text' => 'The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits.',
+        'heading' => 'Credite publice.',
+        'text' => 'Site-ul menționează persoanele care au contribuit cu traduceri sau cod la proiect, afișându-le numele, avatarul și un link către profilul lor de pe Crowdin sau GitHub. Traducătorii își pot modifica sau ascunde mențiunea de pe pagina de profil. Cei care au contribuit cu cod ne pot contacta pentru a-și modifica sau elimina mențiunea, întrucât dezactivarea legăturii cu un cont GitHub nu duce la eliminarea lor din lista de mențiuni.',
       ],
       'avatars' => [
-        'heading' => 'Avatars.',
-        'text' => 'Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies.',
+        'heading' => 'Avatare.',
+        'text' => 'Imaginile de profil afișate pe site sunt încărcate direct de pe serviciile care le găzduiesc: Discord, Crowdin, GitHub, Gravatar și Libravatar. Pentru a le afișa, browserul tău se conectează la aceste servicii, care primesc adresa ta IP și informații despre browser și le prelucrează în conformitate cu propriile politici de confidențialitate.',
       ],
       'removal' => 'Aceste informații nu sunt șterse automat din baza noastră de date dacă îți dezactivezi contul Discord, așa că nu uita să ne contactezi dacă dorești ca datele tale să fie șterse.',
     ],

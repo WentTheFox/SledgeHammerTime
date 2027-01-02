@@ -13,9 +13,9 @@ return [
   'accounts' => [
     'heading' => 'Yhdistetyt tilit',
     'description' => 'Voit yhdistää useita tilejä HammerTime tiliisi jotta voit hallita niitä yhdessä paikassa. Tilin perustiedot päivittyvät automaattisesti enintään kerran tunnissa, kun lataat tämän sivun.',
-    'discord' => 'Discord tilit',
-    'crowdin' => 'Crowdin tilit',
-    'github' => 'GitHub Accounts',
+    'discord' => 'Discord-tilit',
+    'crowdin' => 'Crowdin-tilit',
+    'github' => 'GitHub-tilit',
     'noConnectedAccounts' => 'Sinulla ei tällä hetkellä ole yhdistettyjä tilejä',
     'unlink' => [
       'button' => 'Poista linkitys',
@@ -27,7 +27,7 @@ return [
         'confirm' => 'Poista :name linkitys? Se ei ole enää yhteydessä HammerTime-tiliisi, mutta sen käännöskrediittien ohitukset säilytetään, ja sen voi yhdistää toiseen HammerTime-tiliin. Myöhemmin uudelleen linkittäminen edellyttää sen uudelleen valtuuttamista.',
       ],
       'github' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
+        'confirm' => 'Poista :name linkitys? Se ei ole enää yhteydessä HammerTime-tiliisi, ja jos olet merkitty avustajaksi, nimeäsi krediiteissä ei enää päivitetä.',
       ],
     ],
     'linkAdditional' => [
@@ -35,15 +35,15 @@ return [
       'description' => 'Käytä alla olevia nappeja yhdistääksesi lisätilejä nykyiseen HammerTime tiliisi.',
       'discord' => [
         'description' => 'Jos profiilikuvasi tai näyttönimesi on muuttunut, voit myös käyttää tätä päivittäksesi tieto mille vain Discord-tilille, joka on jo linkitetty.',
-        'authorize' => 'Valtuuta Discord tili',
+        'authorize' => 'Valtuuta Discord-tili',
       ],
       'crowdin' => [
         'description' => 'Jos olet projektin kääntäjä, Crowdin-tilisi yhdistäminen antaa sinun muokata miten nimesi näkyy krediiteissä, ja myös palvelee ylimääräisenä varmistustapana, että tilit kuuluvat sinulle, siltä varalta että liityt projektin Discord palvelimelle.',
-        'authorize' => 'Valtuuta Crowdin tili',
+        'authorize' => 'Valtuuta Crowdin-tili',
       ],
       'github' => [
         'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
-        'authorize' => 'Authorize GitHub account',
+        'authorize' => 'Valtuuta GitHub-tili',
       ],
       'error' => [
         'heading' => 'Tiliä ei linkitetty',
@@ -137,7 +137,7 @@ return [
   ],
   'deletion' => [
     'heading' => 'Tilin poistaminen',
-    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
+    'description' => 'Kun tilisi on poistettu, API-avaimesi ja linkitettyjen tilien tiedot poistetaan pysyvästi. Ennen poistoa, irrotetut Discord-tilit pitävät appinsa asetukset, sillä ne eivät ole enää yhdistettynä tiliisi. Ennen tilisi poistoa, lataa kaikki tietosi, mitä haluat pitää.',
     'deleteButton' => 'Poista tili',
     'confirmDialog' => [
       'header' => 'Oletko varma, että haluat poistaa tilisi?',
