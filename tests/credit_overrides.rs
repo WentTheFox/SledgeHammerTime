@@ -431,3 +431,26 @@ async fn a_proposed_name_cannot_ping_anyone_or_add_lines_to_the_announcement(app
             && content.contains(r"Display name: @everyone \[click\]\(https://evil.example\) URL: https://fine.example")
     });
 }
+
+#[laravel::test]
+async fn an_unapproved_suggestion_earns_no_credit_in_the_projects_own_languages(app: Application) {
+    let _social = discord_login();
+    translator(&app).await;
+    for (language_code, approved) in [("en-GB", 0), ("hu", 1)] {
+        create!(Translator {
+            project_id: 0,
+            crowdin_user_id: 7,
+            language_code: language_code,
+            translated: 3,
+            approved: approved,
+            voted: 0
+        })
+        .await
+        .unwrap();
+    }
+
+    for (route, credited) in [("de", 1), ("en-GB", 0), ("hu", 1)] {
+        let data = crowdin::locale_data(route).await.unwrap();
+        assert_eq!(data["credits"].as_array().unwrap().len(), credited, "{route}");
+    }
+}

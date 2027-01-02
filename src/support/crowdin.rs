@@ -16,6 +16,13 @@ use crate::support::{avatars, locales};
 
 const REMOVED_USER: &str = "REMOVED_USER";
 
+/// Languages the project translates itself, where a suggestion nobody approved does not earn a credit
+const OWN_LANGUAGES: [&str; 2] = ["en-GB", "hu"];
+
+fn earns_credit(translator: &Translator) -> bool {
+    translator.approved > 0 || !OWN_LANGUAGES.contains(&translator.language_code.as_str())
+}
+
 fn cache_key(code: &str) -> String {
     format!("crowdin-credits-locale-{code}-v1")
 }
@@ -37,7 +44,10 @@ async fn build_locale_data(code: &str) -> laravel::Result<Value> {
                 & (Translator::translated.gt(0) | Translator::voted.gt(0)),
         )
         .get()
-        .await?;
+        .await?
+        .into_iter()
+        .filter(earns_credit)
+        .collect::<Vec<_>>();
 
     // A person who contributed to several projects counts once, preferring the main project
     let mut by_user: BTreeMap<i64, &Translator> = BTreeMap::new();
@@ -219,7 +229,10 @@ async fn build_indexed_report_data() -> laravel::Result<Value> {
     let translators = Translator::query()
         .filter(Translator::hide.eq(false) & (Translator::translated.gt(0) | Translator::voted.gt(0)))
         .get()
-        .await?;
+        .await?
+        .into_iter()
+        .filter(earns_credit)
+        .collect::<Vec<_>>();
     let user_ids: Vec<i64> = translators
         .iter()
         .map(|translator| translator.crowdin_user_id)
