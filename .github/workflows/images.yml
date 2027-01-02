@@ -1,9 +1,9 @@
 name: Publish container images
 
 # Publishes the Rust app as two multi-arch images, ghcr.io/wentthefox/sledgehammertime-app and sledgehammertime-ssr-rusted (the
-# Inertia server-rendering process, which runs next to the app), for every push to laravel-rust.
+# Inertia server-rendering process, which runs next to the app), for every push to main.
 # There are no version tags: the commit is the version. The tag Argo CD Image Updater follows, sha-<sha7>-rusted (the Rathalos
-# `sledgehammertime-rusted` application, new.hammertime.cyou), is only ever pushed from this branch. No build inputs: the VITE_*
+# `sledgehammertime-rusted` application, new.hammertime.cyou), is only ever pushed from main. No build inputs: the VITE_*
 # values the frontend reads are non-secret defaults in docker/Dockerfile.
 #
 # The image is built in parallel with the checks in build.yml (Rust format, clippy and tests; frontend types, lint and tests;
@@ -15,7 +15,7 @@ name: Publish container images
 # pushed as <sha7>-<arch>, then merged into one multi-arch manifest list.
 on:
   push:
-    branches: [ laravel-rust ]
+    branches: [ main ]
   workflow_dispatch:
 
 # There is deliberately no concurrency group on this workflow: a newer push may cancel the tests of an older commit (see build.yml), which
@@ -122,7 +122,7 @@ jobs:
       - name: Add the sha-<sha7>-rusted tag
         run: |
           sha="${GITHUB_SHA:0:7}"
-          [ "$GITHUB_REF_NAME" = laravel-rust ] || { echo "::error::The -rusted tag is only published from laravel-rust"; exit 1; }
+          [ "$GITHUB_REF_NAME" = main ] || { echo "::error::The -rusted tag is only published from main"; exit 1; }
           # Both manifests are checked before either is tagged, so the two images always move to a commit together
           for image in sledgehammertime-app sledgehammertime-ssr-rusted; do
             docker buildx imagetools inspect "ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/$image:$sha" > /dev/null

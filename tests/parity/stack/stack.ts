@@ -36,22 +36,15 @@ export interface Images {
     rustSsr: string;
 }
 
-async function livePhpTag(): Promise<string> {
-    const response = await fetch('https://hammertime.cyou/status', { headers: { Accept: 'application/json' } });
-    const { build } = (await response.json()) as { build?: string };
-    if (!build || !/^[0-9a-f]{7,40}$/.test(build)) {
-        throw new Error(`hammertime.cyou did not report a usable build (${build}); set PARITY_PHP_TAG`);
-    }
-
-    return build.slice(0, 7);
-}
+// The last PHP release that served hammertime.cyou, before the Rust app took its place
+const LAST_PHP_TAG = '4d25562';
 
 /** Works out which images to run and makes sure they exist locally */
 export async function prepareImages(needs: Set<string>): Promise<Images> {
     const images: Images = { phpTag: '', rustApp: '', rustSsr: '' };
 
     if (needs.has('php')) {
-        images.phpTag = process.env.PARITY_PHP_TAG || (await livePhpTag());
+        images.phpTag = process.env.PARITY_PHP_TAG || LAST_PHP_TAG;
         for (const part of ['fpm', 'web', 'ssr']) {
             await ensureImage(`ghcr.io/wentthefox/sledgehammertime-${part}:sha-${images.phpTag}`);
         }

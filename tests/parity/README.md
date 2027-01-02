@@ -1,6 +1,6 @@
 # Visual parity tests
 
-Runs the Rust app from this checkout next to the PHP app that is live on hammertime.cyou, does the same things to both and fails if the
+Runs the Rust app from this checkout next to the last PHP release that served hammertime.cyou, does the same things to both and fails if the
 screens differ by a pixel or the databases end up holding different things.
 
 ```sh
@@ -16,7 +16,7 @@ so tests are independent and run in parallel.
 | Variable | Default | |
 |---|---|---|
 | `PARITY_WORKERS` | `2` | Pairs of apps to run at once |
-| `PARITY_PHP_TAG` | what hammertime.cyou reports | Commit of the published PHP images to compare against |
+| `PARITY_PHP_TAG` | `4d25562`, the last PHP release | Commit of the published PHP images to compare against |
 | `PARITY_RUST_TAG` | unset | Use published Rust images with this tag instead of building the checkout |
 | `PARITY_SKIP_BUILD` | unset | Reuse the `parity.local/*:dev` images from an earlier run |
 | `PARITY_MODE` | `cross` | `php` or `rust` puts the same app on both sides, to tell flakiness from a real difference |

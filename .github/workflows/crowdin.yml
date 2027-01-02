@@ -1,10 +1,9 @@
 name: Crowdin Sync
 
-# The Rust app (this branch) syncs the JSON source lang/en.json, in the format of the framework's localization, into the project's existing Crowdin branch, main, next
-# to the PHP files: the project's plan cannot create further version branches. main's own sync
-# (crowdin.yml there) only sees the .php files, and this one only the .json files. It only runs when started by hand:
+# Syncs the JSON source lang/en.json, in the format of the framework's localization, with the project's Crowdin branch, main. The PHP
+# files there belong to the PHP site on the beta branch. It only runs when started by hand:
 #
-#   gh workflow run crowdin.yml --ref laravel-rust
+#   gh workflow run crowdin.yml --ref main
 #
 # Crowdin does not get lang/ as it is: `laravel-rust-i18n crowdin split` writes it to crowdin/ with the plurals as Android
 # resources, and `crowdin merge` turns the download back into lang/<locale>.json, which goes into a pull request.
@@ -12,7 +11,7 @@ name: Crowdin Sync
 # The first run for a new source file can also import the translations that already exist in lang/<locale>.json, so existing
 # work carries over instead of starting from zero:
 #
-#   gh workflow run crowdin.yml --ref laravel-rust -f import_translations=true [-f auto_approve=true] [-f language=uk]
+#   gh workflow run crowdin.yml --ref main -f import_translations=true [-f auto_approve=true] [-f language=uk]
 #
 # Strings that equal the English source are skipped by the import (the converted files hold English for anything untranslated).
 # auto_approve marks every imported translation as approved, including ones with an open issue in the review queue, so the
@@ -96,7 +95,7 @@ jobs:
           git add lang
           git commit -m 'chore(i18n): new Crowdin translations'
           git push --force origin i18n_laravel_rust
-          if [ -z "$(gh pr list --head i18n_laravel_rust --base laravel-rust --state open --json number --jq '.[].number')" ]; then
-            gh pr create --base laravel-rust --head i18n_laravel_rust \
-              --title 'chore(i18n): new Crowdin updates (laravel-rust)' --body 'New translations from Crowdin.'
+          if [ -z "$(gh pr list --head i18n_laravel_rust --base main --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head i18n_laravel_rust \
+              --title 'chore(i18n): new Crowdin updates (Rust)' --body 'New translations from Crowdin.'
           fi

@@ -1,4 +1,4 @@
-# Renders the Rust app next to the PHP app running in production, from the same seeded data, and fails on any difference in how they look
+# Renders the Rust app next to the last PHP release that ran in production, from the same seeded data, and fails on any difference in how they look
 # or in what they store. See tests/parity/README.md.
 #
 # Deliberately its own workflow: images.yml does not wait for it, so a difference never holds back a deploy.
@@ -6,13 +6,13 @@ name: Visual parity
 
 on:
   pull_request:
-    branches: [ laravel-rust ]
+    branches: [ main ]
   push:
-    branches: [ laravel-rust ]
+    branches: [ main ]
   workflow_dispatch:
     inputs:
       php_tag:
-        description: 'Commit (7 characters) of the PHP images to compare against; empty uses what hammertime.cyou is running'
+        description: 'Commit (7 characters) of the PHP images to compare against; empty uses the last PHP release'
         required: false
         type: string
 
@@ -26,7 +26,7 @@ permissions:
 
 jobs:
   parity:
-    name: 'Compare against production (${{ matrix.shard }}/4)'
+    name: 'Compare against PHP (${{ matrix.shard }}/4)'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     # Every shard builds from the same cache and starts its own pair of apps; a difference in one must not hide the others'

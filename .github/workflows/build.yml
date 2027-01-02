@@ -4,7 +4,7 @@ name: Build
 # static analysis or test run never produces an image anything deploys.
 on:
   pull_request:
-    branches: [ main, laravel-rust ]
+    branches: [ main ]
   workflow_call:
 
 # A newer run on the same ref cancels the older one. From images.yml that only ever cancels the checks of an older commit, so that
