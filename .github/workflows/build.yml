@@ -56,7 +56,8 @@ jobs:
       - name: Run deploy-window tests (new code on the previous release's schema)
         run: php artisan test --group=deploy-window
         env:
-          DEPLOY_BASE_REF: origin/${{ github.base_ref || 'main' }}
+          # main holds the Rust app now: a push here compares with the last PHP commit it had
+          DEPLOY_BASE_REF: ${{ github.base_ref && format('origin/{0}', github.base_ref) || '4d25562bfab7079ac195c6f481c6452752b440a8' }}
 
   # One job per browser, running side by side once lint-and-test (including PHPStan) has passed; each has its own runner, database and Redis
   browser-tests:
