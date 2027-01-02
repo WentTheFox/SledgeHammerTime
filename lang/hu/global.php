@@ -15,12 +15,6 @@ return [
       "discordButton" => "Csatlakozz a Discord szerverhez",
     ],
   ],
-  "botLogin" => [
-    "heading" => "Log in to HammerTime",
-    "account" => "You are about to log in as:",
-    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
-    "continue" => "Folytatás",
-  ],
   "maintenanceMode" => [
     "heading" => "Karbantartás Mód",
     "content" => [
@@ -48,16 +42,16 @@ return [
     'body' => "A böngésződ vagy nem támogatja a JavaScript-et vagy jelenleg ki van kapcsolva. Egyes böngészők biztonsági okokból alapértelmezetten kikapcsolják, viszont ennek az alkalmazásnak szüksége van rá. Kérlek engedélyezd és töltsd újra az oldalt, vagy használj egy másik böngészőt.",
   ],
   'privacyUpdated' => [
-    'title' => 'Az Adatvédelmi irányelvek frissültek.',
-    'body' => 'Mostantól teljesítménymérést végzünk a hibák és a lassú oldalak megtalálásához. Ezt az <1>Adatvédelmi irányelvekben</1> kikapcsolhatja.',
+    'title' => 'Privacy Policy updated.',
+    'body' => 'We now measure performance to find errors and slow pages. You can opt out in the <1>Privacy Policy</1>.',
   ],
   'requestFailed' => [
-    'title' => 'Valami hiba történt.',
-    'body' => 'Ha a hiba ismétlődik, a probléma jelentésekor adja meg ezt a hivatkozási azonosítót:',
+    'title' => 'Something went wrong.',
+    'body' => 'If it keeps happening, include this reference when you report the problem:',
   ],
   'readOnly' => [
-    'title' => 'Csak olvasható mód.',
-    'body' => 'Minden továbbra is megtekinthető, de a módosítások, például a beállítások mentése vagy a bejelentkezés jelenleg nem lehetségesek.',
+    'title' => 'Read-only mode.',
+    'body' => 'Everything can still be viewed, but changes such as saving settings or logging in are not possible right now.',
   ],
   'nav' => [
     'menu' => 'Menü',
@@ -146,7 +140,6 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Fordítók: <1></1>',
-      'contributionsBy' => '<1></1> közreműködésével',
       'openSourceSoftware' => 'Nyílt forráskódú szoftver',
       'viewSourceCode' => 'Forráskód megtekintése',
       'notAffiliated' => 'A projektnek semmilyen kapcsolata nincs a Discord-al.',

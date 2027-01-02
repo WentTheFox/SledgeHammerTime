@@ -1,5 +1,5 @@
 export interface TranslationCreditOverride {
-  displayName?: string;
-  url?: string;
-  avatarUrl?: string;
+    displayName?: string;
+    url?: string;
+    avatarUrl?: string;
 }

@@ -7,24 +7,15 @@ const toasts = useToasts();
 </script>
 
 <template>
-  <div
-    class="toast-host"
-    aria-live="polite"
-  >
-    <HtAlert
-      v-for="toast in toasts"
-      :key="toast.id"
-      type="error"
-      compact
-      @close="dismissToast(toast.id)"
-    >
-      <template #title>
-        {{ $t('global.requestFailed.title') }}
-      </template>
-      <template #text>
-        {{ $t('global.requestFailed.body') }}
-        <HtCopyableText :data="toast.traceId" />
-      </template>
-    </HtAlert>
-  </div>
+    <div class="toast-host" aria-live="polite">
+        <HtAlert v-for="toast in toasts" :key="toast.id" type="error" compact @close="dismissToast(toast.id)">
+            <template #title>
+                {{ $t('global.requestFailed.title') }}
+            </template>
+            <template #text>
+                {{ $t('global.requestFailed.body') }}
+                <HtCopyableText :data="toast.traceId" />
+            </template>
+        </HtAlert>
+    </div>
 </template>

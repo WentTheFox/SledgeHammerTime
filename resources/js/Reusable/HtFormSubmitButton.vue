@@ -8,43 +8,49 @@ import { faCheck, faSave } from '@fortawesome/free-solid-svg-icons';
 import { InertiaFormProps } from '@inertiajs/vue3';
 import { computed, provide } from 'vue';
 
-const props = withDefaults(defineProps<{
-  id: string;
-  saveText?: string;
-  successText: string;
-  disabled?: boolean;
-  saveIcon?: IconDefinition;
-  form: Pick<InertiaFormProps<object>, 'processing' | 'recentlySuccessful'>;
-}>(), {
-  saveText: undefined,
-  disabled: false,
-  saveIcon: undefined,
-});
+const props = withDefaults(
+    defineProps<{
+        id: string;
+        saveText?: string;
+        successText: string;
+        disabled?: boolean;
+        saveIcon?: IconDefinition;
+        form: Pick<InertiaFormProps<object>, 'processing' | 'recentlySuccessful'>;
+    }>(),
+    {
+        saveText: undefined,
+        disabled: false,
+        saveIcon: undefined,
+    },
+);
 
-provide(formControlIdInject, computed(() => props.id));
-provide(formControlDisabledInject, computed(() => props.disabled));
+provide(
+    formControlIdInject,
+    computed(() => props.id),
+);
+provide(
+    formControlDisabledInject,
+    computed(() => props.disabled),
+);
 </script>
 
 <template>
-  <div class="from-control-submit">
-    <HtButtonGroup :separated="true">
-      <HtButton
-        :id="id"
-        :color="form.recentlySuccessful ? 'success' : 'primary'"
-        :loading="form.processing"
-        type="submit"
-        :icon-start="form.recentlySuccessful ? faCheck : (saveIcon ?? faSave)"
-        :disabled="disabled"
-      >
-        {{ saveText ?? $t('actions.save') }}
-      </HtButton>
+    <div class="from-control-submit">
+        <HtButtonGroup :separated="true">
+            <HtButton
+                :id="id"
+                :color="form.recentlySuccessful ? 'success' : 'primary'"
+                :loading="form.processing"
+                type="submit"
+                :icon-start="form.recentlySuccessful ? faCheck : (saveIcon ?? faSave)"
+                :disabled="disabled"
+            >
+                {{ saveText ?? $t('actions.save') }}
+            </HtButton>
 
-      <slot />
-    </HtButtonGroup>
+            <slot />
+        </HtButtonGroup>
 
-    <FormMessage
-      type="success"
-      :message="form.recentlySuccessful ? successText : undefined"
-    />
-  </div>
+        <FormMessage type="success" :message="form.recentlySuccessful ? successText : undefined" />
+    </div>
 </template>

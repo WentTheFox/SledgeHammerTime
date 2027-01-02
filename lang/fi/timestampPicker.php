@@ -9,7 +9,7 @@ return [
       'dateAndTime' => 'Päivämäärä ja aika',
       'timezone' => 'Aikavyöhyke',
       'naturalLanguageInput' => '@time syöte',
-      'modeOffset' => 'Absoluuttinen offset',
+      'modeOffset' => 'Täydellinen offset',
       'modeZoneName' => 'Alueen nimi',
     ],
     'button' => [
@@ -18,7 +18,7 @@ return [
     ],
     'tooltip' => [
       'setToCurrent' => 'Aseta nykyiseen aikaan',
-      'lock' => 'Lukitse aikaleima URL:n kautta',
+      'lock' => 'Lukitse aikaleima URL',
       'unlock' => 'Avaa aikaleima',
       'previousYear' => 'Edellinen vuosi',
       'previousMonth' => 'Edellinen kuukausi',
@@ -42,7 +42,7 @@ return [
   ],
   'faq' => [
     'title' => 'Usein kysytyt kysymykset',
-    'description' => 'Tämä osio on toistaiseksi vain englanniksi, ja se pohjautuu vahvasti tietoon <1>Discord-palvelimeltamme</1>. Jotkut linkit eivät saata toimia odotetusti ellet ole jäsen.',
+    'description' => 'Tämä osio on vain englanniksi toistaiseksi, ja se pohjautuu vahvasti tietoon <1>Discord-palvelimeltamme</1>. Jotkut linkit eivät saata toimia odotetusti ellet ole jäsen.',
   ],
   'usefulLinks' => [
     'lead' => 'Saatat myös löytää nämä hyödyllisenä:',
@@ -51,11 +51,11 @@ return [
       'p' => 'Keskustele verkkosivustosta, testaa syntaksia ja ehdota ominaisuuksia',
     ],
     'bot' => [
-      'header' => 'HammerTime-appi',
+      'header' => 'HammerTime-sovellus',
       'p' => 'Luo aikaleimoja Discordissa kauttaviivakomennoilla',
     ],
     'oldSite' => [
-      'header' => 'HammerTimen vanha sivu',
+      'header' => 'HammerTime:n vanha sivu',
       'p' => 'Projektin vanha sivu, saatavilla toistaiseksi',
     ],
     'textColor' => [

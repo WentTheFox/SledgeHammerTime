@@ -2,53 +2,30 @@
 
 return [
   'title' => 'Profiili',
-  'intro' => 'Profiili-sivulla voit hallita tiliäsi erityisesti sivuun liittyvia tietoja. Jos etsit missä vaihtaa oletuksia ja muita asetuksia Discord appia varten, vieraile <1>apin asetukset</1> sivulla.',
+  'intro' => 'Profiili-sivulla voit hallita käyttäjäsi erityisesti sivuun liittyvia tietoja. Jos etsit missä vaihtaa oletuksia ja muita asetuksia Discord appia varten, vieraile <1>apin asetukset</1> sivulla.',
   'information' => [
     'heading' => 'Profiilin tiedot',
-    'description' => "Päivitä tilisi profiilitietoja.",
+    'description' => "Päivitä käyttäjäsi profiilitietoja.",
     'displayName' => 'Näyttönimi',
     'hiddenFormats' => 'Muodot piiloitettu valintataulukosta',
     'saveSuccess' => 'Profiilisi on päivitetty onnistuneesti.',
   ],
   'accounts' => [
     'heading' => 'Yhdistetyt tilit',
-    'description' => 'Voit yhdistää useita tilejä HammerTime tiliisi jotta voit hallita niitä yhdessä paikassa. Tilin perustiedot päivittyvät automaattisesti enintään kerran tunnissa, kun lataat tämän sivun.',
-    'discord' => 'Discord-tilit',
-    'crowdin' => 'Crowdin-tilit',
-    'github' => 'GitHub-tilit',
+    'description' => 'Voit yhdistää useita tilejä HammerTime tiliisi jotta voit hallita niitä yhdessä paikassa. Käyttäjän perustiedot päivittyvät automaattisesti enintään kerran tunnissa, kun lataat tämän sivun.',
+    'discord' => 'Discord tilit',
+    'crowdin' => 'Crowdin tilit',
     'noConnectedAccounts' => 'Sinulla ei tällä hetkellä ole yhdistettyjä tilejä',
-    'unlink' => [
-      'button' => 'Poista linkitys',
-      'discord' => [
-        'confirm' => 'Poista :name linkitys? Se ei ole enää yhteydessä HammerTime-tiliisi, mutta sen Discord-sovelluksen asetukset pidetään, ja sen voi yhdistää toiseen HammerTime-tiliin. Tämän Discord-tilin nimissä toimivat API-avaimet lopettavat toimimasta, ja sivuston käyttöoikeus tiliin peruutetaan, eli myöhemmin uudelleen linkittäminen edellyttää sen uudelleen valtuuttamista.',
-        'onlyAccount' => 'Tämä on ainoa Discord-tili jolla kirjaudut sisään, eli sen linkitystä ei voida poistaa. Linkitä toinen Discord-tili ensin, jos haluat poistaa tämän, tai käytä Poista tili -nappia sivun pohjalla, jos haluat poistaa HammerTime-tilisi sen sijaan.',
-      ],
-      'crowdin' => [
-        'confirm' => 'Poista :name linkitys? Se ei ole enää yhteydessä HammerTime-tiliisi, mutta sen käännöskrediittien ohitukset säilytetään, ja sen voi yhdistää toiseen HammerTime-tiliin. Myöhemmin uudelleen linkittäminen edellyttää sen uudelleen valtuuttamista.',
-      ],
-      'github' => [
-        'confirm' => 'Poista :name linkitys? Se ei ole enää yhteydessä HammerTime-tiliisi, ja jos olet merkitty avustajaksi, nimeäsi krediiteissä ei enää päivitetä.',
-      ],
-    ],
     'linkAdditional' => [
       'heading' => 'Yhdistä lisätilejä',
       'description' => 'Käytä alla olevia nappeja yhdistääksesi lisätilejä nykyiseen HammerTime tiliisi.',
       'discord' => [
-        'description' => 'Jos profiilikuvasi tai näyttönimesi on muuttunut, voit myös käyttää tätä päivittäksesi tieto mille vain Discord-tilille, joka on jo linkitetty.',
-        'authorize' => 'Valtuuta Discord-tili',
+        'description' => 'Jos profiilikuvasi tai näyttönimesi on muuttunut, voit myös käyttää tätä päivittäksesi tieto mille vain Discord käyttäjälle, joka on jo linkitetty.',
+        'authorize' => 'Valtuuta Discord tili',
       ],
       'crowdin' => [
-        'description' => 'Jos olet projektin kääntäjä, Crowdin-tilisi yhdistäminen antaa sinun muokata miten nimesi näkyy krediiteissä, ja myös palvelee ylimääräisenä varmistustapana, että tilit kuuluvat sinulle, siltä varalta että liityt projektin Discord palvelimelle.',
-        'authorize' => 'Valtuuta Crowdin-tili',
-      ],
-      'github' => [
-        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
-        'authorize' => 'Valtuuta GitHub-tili',
-      ],
-      'error' => [
-        'heading' => 'Tiliä ei linkitetty',
-        'expired' => 'Tätä valtuutusta ei aloitettu tältä selaimelta, tai se käytettiin jo. Käytä alla olevia nappeja yrittääksesi uudelleen.',
-        'linkedElsewhere' => 'Tämä tili on jo linkitetty toiseen HammerTime-tiliin. Kirjaudu sisään sille HammerTime-tilille, poista sen linkitys, ja valtuuta se täällä uudelleen.',
+        'description' => 'Jos olet projektin kääntäjä, Crowdin käyttäjäsi yhdistäminen antaa sinun muokata miten nimesi näkyy krediiteissä, ja myös palvelee ylimääräisenä varmistustapana, että käyttäjät kuuluvat sinulle, siltä varalta että liityt projektin Discord palvelimelle.',
+        'authorize' => 'Valtuuta Crowdin tili',
       ],
     ],
   ],
@@ -56,6 +33,7 @@ return [
     'heading' => 'API-avaimet',
     'description' => 'API-avainten avulla ohjelmat voivat luoda aikaleimoja ja vaihtaa jonkun sinun linkitetyn Discord-tilin apin asetuksia. Ne noudattavat kyseisen tilin asetuksia, samalla tavalla kuin apin komennot tekee.',
     'none' => 'Et ole vielä luonut API-avaimia.',
+    'limitReached' => 'Sinulla voi olla enintään :max API-avainta, mitätöi yksi luodaksesi toisen.',
     'newKey' => [
       'heading' => 'Uusi API-avaimesi ":name"',
       'warning' => 'Kopio se nyt, sitä ei näytetä uudelleen. Kuka tahansa jolla tämä avain on hallussa voi toimia sen Discord-tilin nimissä, jolle avain oli luotu, myöntämiesi käyttöoikeuksien sisällä.',
@@ -108,7 +86,7 @@ return [
     'gravatarEmail' => 'Sähköpostiosoite',
     'gravatarDescription' => '<1>Gravatar</1> antaa sinun käyttää tiettyä avataria useilla sivustoilla, jotka sitä sallivat. Sähköpostisi tallennetaan MD5-hashina.',
     'libravatarDescription' => '<1>Libravatar</1> on ilmainen ja avoimen lähdekoodin työkalu vaihtoehto Gravatarille, joka sallii sinun käyttävän samaa avatarilla useilla sitä tukevilla sivustoilla. Sähköpostiosoitteesi tallennetaan MD5-tiivisteenä.',
-    'avatarAccount' => 'Tili',
+    'avatarAccount' => 'Käyttäjä',
     'url' => 'Linkki',
     'visibility' => 'Näkyvyys',
     'submit' => 'Lähetä hyväksyttäväksi',
@@ -136,12 +114,12 @@ return [
     ],
   ],
   'deletion' => [
-    'heading' => 'Tilin poistaminen',
-    'description' => 'Kun tilisi on poistettu, API-avaimesi ja linkitettyjen tilien tiedot poistetaan pysyvästi. Ennen poistoa, irrotetut Discord-tilit pitävät appinsa asetukset, sillä ne eivät ole enää yhdistettynä tiliisi. Ennen tilisi poistoa, lataa kaikki tietosi, mitä haluat pitää.',
-    'deleteButton' => 'Poista tili',
+    'heading' => 'Käyttäjän poistaminen',
+    'description' => 'Kun tilisi poistetaan, kaikki sen resurssit ja tiedot poistetaan pysyvästi. Ennen kuin poistat tilisi, lataa tiedot mitä haluat säilyttää.',
+    'deleteButton' => 'Poista käyttäjä',
     'confirmDialog' => [
       'header' => 'Oletko varma, että haluat poistaa tilisi?',
-      'body' => 'Kun tilisi on poistettu, API-avaimesi ja linkitettyjen tilien tiedot poistetaan pysyvästi.',
+      'body' => 'Kun tilisi poistetaan, kaikki sen resurssit ja tiedot poistetaan pysyvästi.',
     ],
   ],
 ];

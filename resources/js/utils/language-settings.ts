@@ -1,5 +1,5 @@
 import { LanguageConfigV3 } from '@/model/language-config';
-import localeConfig from '../../../lang/config.json' with { type: 'json' };
+import localeConfig from '../../../lang/config/languages.json' with { type: 'json' };
 
 export type AvailableLanguage = keyof typeof localeConfig.languages;
 
@@ -11,5 +11,3 @@ export const LANGUAGES = localeConfig.languages as LanguagesConfig;
 export const isAvailableLanguage = (language: string): language is AvailableLanguage => language in LANGUAGES;
 
 export const FALLBACK_LANGUAGE: AvailableLanguage = 'en';
-
-

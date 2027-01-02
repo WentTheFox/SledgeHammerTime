@@ -2,7 +2,7 @@ import { tryOnScopeDispose } from '@vueuse/core';
 import { config } from '@inertiajs/vue3';
 
 export interface RecentlySuccessfulForm {
-  recentlySuccessful: boolean;
+    recentlySuccessful: boolean;
 }
 
 /**
@@ -13,19 +13,25 @@ export interface RecentlySuccessfulForm {
  * do not affect each other, and pending clears are cancelled when the component (or effect scope) is disposed.
  */
 export const useRecentlySuccessful = () => {
-  const timeouts = new Map<RecentlySuccessfulForm, ReturnType<typeof setTimeout>>();
+    const timeouts = new Map<RecentlySuccessfulForm, ReturnType<typeof setTimeout>>();
 
-  tryOnScopeDispose(() => {
-    timeouts.forEach((timeout) => clearTimeout(timeout));
-    timeouts.clear();
-  });
+    tryOnScopeDispose(() => {
+        timeouts.forEach((timeout) => clearTimeout(timeout));
+        timeouts.clear();
+    });
 
-  return (form: RecentlySuccessfulForm, durationMs?: number): void => {
-    clearTimeout(timeouts.get(form));
-    form.recentlySuccessful = true;
-    timeouts.set(form, setTimeout(() => {
-      form.recentlySuccessful = false;
-      timeouts.delete(form);
-    }, durationMs ?? config.get('form.recentlySuccessfulDuration')));
-  };
+    return (form: RecentlySuccessfulForm, durationMs?: number): void => {
+        clearTimeout(timeouts.get(form));
+        form.recentlySuccessful = true;
+        timeouts.set(
+            form,
+            setTimeout(
+                () => {
+                    form.recentlySuccessful = false;
+                    timeouts.delete(form);
+                },
+                durationMs ?? config.get('form.recentlySuccessfulDuration'),
+            ),
+        );
+    };
 };

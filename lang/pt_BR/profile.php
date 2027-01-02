@@ -15,21 +15,7 @@ return [
     'description' => 'Você pode vincular várias contas à sua conta HammerTime para poder gerenciá-las em um só lugar. As informações básicas de usuário exibidas aqui são atualizadas automaticamente no máximo uma vez por hora ao carregar esta página.',
     'discord' => 'Contas do Discord',
     'crowdin' => 'Contas do Crowdin',
-    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => 'Você não tem nenhuma conta conectada no momento',
-    'unlink' => [
-      'button' => 'Unlink',
-      'discord' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
-        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
-      ],
-      'crowdin' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
-      ],
-      'github' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
-      ],
-    ],
     'linkAdditional' => [
       'heading' => 'Conectar outras contas',
       'description' => 'Utilize os botões abaixo para conectar contas adicionais à sua conta atual do HammerTime.',
@@ -41,21 +27,13 @@ return [
         'description' => 'Se você é um tradutor do projeto, vincular sua conta do CrowdIn eventualmente permitirá que você customize como o seu nome aparece nos créditos de tradução, além de servir como um nível a mais de verificação de que estas contas pertencem a você, caso entre no servidor do Discord do projeto.',
         'authorize' => 'Autorizar conta do Crowdin',
       ],
-      'github' => [
-        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
-        'authorize' => 'Authorize GitHub account',
-      ],
-      'error' => [
-        'heading' => 'The account was not linked',
-        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
-        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
-      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'Chaves API',
     'description' => 'As chaves de API permitem que os programas gerem timestamps e alterem as configurações do aplicativo de uma das suas contas do Discord vinculadas. Eles seguem as configurações desta conta, da mesma maneira que os comandos do aplicativo.',
     'none' => 'Você ainda não criou nenhuma chave API.',
+    'limitReached' => 'Você pode ter no máximo :max chaves de API, revogue uma para criar outra.',
     'newKey' => [
       'heading' => 'Sua nova chave API ":name"',
       'warning' => 'Copie-a agora, ela não será mostrada novamente. Qualquer pessoa com essa chave poderá agir em nome da conta do Discord para a qual ela foi criada, com todas as permissões concedidas.',
@@ -137,11 +115,11 @@ return [
   ],
   'deletion' => [
     'heading' => 'Exclusão de Conta',
-    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
+    'description' => 'Uma vez excluída sua conta, todos os recursos e dados nela serão deletados de forma permanente. Antes disso, baixe qualquer dado ou informação que deseja manter.',
     'deleteButton' => 'Excluir Conta',
     'confirmDialog' => [
       'header' => 'Tem certeza de que deseja excluir sua conta?',
-      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
+      'body' => 'Após excluir sua conta, todos os seus recursos e dados serão excluídos permanentemente.',
     ],
   ],
 ];

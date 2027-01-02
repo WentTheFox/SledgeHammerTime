@@ -51,7 +51,7 @@ return [
       'p' => 'Csevegj a weboldalról, próbáld ki a kódokat és javasolj funkciókat',
     ],
     'bot' => [
-      'header' => 'HammerTime alkalmazás',
+      'header' => 'HammerTime App',
       'p' => 'Generálj időbélyegeket slash parancsok használatával',
     ],
     'oldSite' => [

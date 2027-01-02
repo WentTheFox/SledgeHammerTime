@@ -20,108 +20,97 @@ import { Tippy } from 'vue-tippy';
 const ts = inject(timestampInject);
 const settings = inject(localSettingsInject);
 
-const displayCombinedInput = computed(() => Boolean(settings?.combinedInputsEnabled || !settings?.customDateInputEnabled));
-const displayCustomCombinedInput = computed(() => Boolean(settings?.customDateInputEnabled || settings?.customTimeInputEnabled));
+const displayCombinedInput = computed(() =>
+    Boolean(settings?.combinedInputsEnabled || !settings?.customDateInputEnabled),
+);
+const displayCustomCombinedInput = computed(() =>
+    Boolean(settings?.customDateInputEnabled || settings?.customTimeInputEnabled),
+);
 </script>
 
 <template>
-  <HtFormControlGroup>
-    <template v-if="displayCombinedInput">
-      <HtFormControl
-        id="datetimepicker"
-        :label="$t('timestampPicker.picker.label.dateAndTime')"
-      >
-        <InputSelector
-          :custom-input-enabled="displayCustomCombinedInput"
-          :custom-impl="CustomDateTimeInput"
-          :native-impl="NativeDateTimeInput"
-          :disabled="ts?.isLocked.value"
-        />
-      </HtFormControl>
-    </template>
-    <template v-else>
-      <HtFormControl
-        id="datepicker"
-        :label="$t('timestampPicker.picker.label.date')"
-      >
-        <InputSelector
-          :custom-input-enabled="settings?.customDateInputEnabled"
-          :custom-impl="CustomDateInput"
-          :native-impl="NativeDateInput"
-          :disabled="ts?.isLocked.value"
-        />
-      </HtFormControl>
-      <HtFormControl
-        id="timepicker"
-        :label="$t('timestampPicker.picker.label.time')"
-      >
-        <InputSelector
-          :custom-input-enabled="settings?.customTimeInputEnabled"
-          :custom-impl="CustomTimeInput"
-          :native-impl="NativeTimeInput"
-          :disabled="ts?.isLocked.value"
-        />
-      </HtFormControl>
-    </template>
-    <HtFormControl
-      id="timezonepicker"
-      :label="$t('timestampPicker.picker.label.timezone')"
-    >
-      <TimeZonePicker :disabled="ts?.isLocked.value" />
-    </HtFormControl>
-    <HtFormControl
-      v-if="settings?.naturalLanguageInputEnabled"
-      id="nlppicker"
-      :label="$t('timestampPicker.picker.label.naturalLanguageInput')"
-    >
-      <NaturalLanguageInput />
-    </HtFormControl>
-    <div
-      v-if="ts"
-      class="form-control form-control-buttons pt-4"
-    >
-      <Tippy>
-        <HtButton
-          :disabled="ts.isLocked.value"
-          :icon-start="faClockRotateLeft"
-          :icon-only="true"
-          size="input"
-          data-testid="set-current-time-button"
-          @click="ts.setCurrentTime"
-        />
-        <template #content>
-          {{ $t('timestampPicker.picker.tooltip.setToCurrent') }}
+    <HtFormControlGroup>
+        <template v-if="displayCombinedInput">
+            <HtFormControl id="datetimepicker" :label="$t('timestampPicker.picker.label.dateAndTime')">
+                <InputSelector
+                    :custom-input-enabled="displayCustomCombinedInput"
+                    :custom-impl="CustomDateTimeInput"
+                    :native-impl="NativeDateTimeInput"
+                    :disabled="ts?.isLocked.value"
+                />
+            </HtFormControl>
         </template>
-      </Tippy>
-      <Tippy v-if="ts.isLocked.value">
-        <HtLinkButton
-          color="danger"
-          :icon-start="faLockOpen"
-          :icon-only="true"
-          :href="ts.unlockedTimestampUrl.value"
-          :replace="true"
-          size="input"
-          data-testid="unlock-button"
-          @click="ts.unlock"
-        />
-        <template #content>
-          {{ $t('timestampPicker.picker.tooltip.unlock') }}
+        <template v-else>
+            <HtFormControl id="datepicker" :label="$t('timestampPicker.picker.label.date')">
+                <InputSelector
+                    :custom-input-enabled="settings?.customDateInputEnabled"
+                    :custom-impl="CustomDateInput"
+                    :native-impl="NativeDateInput"
+                    :disabled="ts?.isLocked.value"
+                />
+            </HtFormControl>
+            <HtFormControl id="timepicker" :label="$t('timestampPicker.picker.label.time')">
+                <InputSelector
+                    :custom-input-enabled="settings?.customTimeInputEnabled"
+                    :custom-impl="CustomTimeInput"
+                    :native-impl="NativeTimeInput"
+                    :disabled="ts?.isLocked.value"
+                />
+            </HtFormControl>
         </template>
-      </Tippy>
-      <Tippy v-else>
-        <HtLinkButton
-          color="primary"
-          :icon-start="faLock"
-          :icon-only="true"
-          :href="ts.lockedTimestampUrl.value"
-          :replace="true"
-          size="input"
-          data-testid="lock-button"
-        />
-        <template #content>
-          {{ $t('timestampPicker.picker.tooltip.lock') }}
-        </template>
-      </Tippy>
-    </div>
-  </HtFormControlGroup>
+        <HtFormControl id="timezonepicker" :label="$t('timestampPicker.picker.label.timezone')">
+            <TimeZonePicker :disabled="ts?.isLocked.value" />
+        </HtFormControl>
+        <HtFormControl
+            v-if="settings?.naturalLanguageInputEnabled"
+            id="nlppicker"
+            :label="$t('timestampPicker.picker.label.naturalLanguageInput')"
+        >
+            <NaturalLanguageInput />
+        </HtFormControl>
+        <div v-if="ts" class="form-control form-control-buttons pt-4">
+            <Tippy>
+                <HtButton
+                    :disabled="ts.isLocked.value"
+                    :icon-start="faClockRotateLeft"
+                    :icon-only="true"
+                    size="input"
+                    data-testid="set-current-time-button"
+                    @click="ts.setCurrentTime"
+                />
+                <template #content>
+                    {{ $t('timestampPicker.picker.tooltip.setToCurrent') }}
+                </template>
+            </Tippy>
+            <Tippy v-if="ts.isLocked.value">
+                <HtLinkButton
+                    color="danger"
+                    :icon-start="faLockOpen"
+                    :icon-only="true"
+                    :href="ts.unlockedTimestampUrl.value"
+                    :replace="true"
+                    size="input"
+                    data-testid="unlock-button"
+                    @click="ts.unlock"
+                />
+                <template #content>
+                    {{ $t('timestampPicker.picker.tooltip.unlock') }}
+                </template>
+            </Tippy>
+            <Tippy v-else>
+                <HtLinkButton
+                    color="primary"
+                    :icon-start="faLock"
+                    :icon-only="true"
+                    :href="ts.lockedTimestampUrl.value"
+                    :replace="true"
+                    size="input"
+                    data-testid="lock-button"
+                />
+                <template #content>
+                    {{ $t('timestampPicker.picker.tooltip.lock') }}
+                </template>
+            </Tippy>
+        </div>
+    </HtFormControlGroup>
 </template>

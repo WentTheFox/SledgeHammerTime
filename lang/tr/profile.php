@@ -15,21 +15,7 @@ return [
     'description' => 'Tek bir yerden yönetebilmek için HammerTime hesabınıza birden fazla hesap bağlayabilirsiniz. Burada görüntülenen temel kullanıcı bilgileri, bu sayfayı yüklediğinizde saatte en fazla bir kez otomatik olarak güncellenir.',
     'discord' => 'Discord Hesapları',
     'crowdin' => 'Crowdin Hesapları',
-    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => 'Şu anda bağlı bir hesabınız yok',
-    'unlink' => [
-      'button' => 'Unlink',
-      'discord' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
-        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
-      ],
-      'crowdin' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
-      ],
-      'github' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
-      ],
-    ],
     'linkAdditional' => [
       'heading' => 'Ek Hesaplar Bağlayın',
       'description' => 'Mevcut HammerTime hesabınıza ek hesaplar bağlamak için aşağıdaki düğmeleri kullanın.',
@@ -41,28 +27,20 @@ return [
         'description' => 'Projenin çevirmenlerinden biriyseniz, Crowdin hesabınızı bağlamak, çeviri katkılarında adınızın nasıl görüneceğini özelleştirmenizi sağlar ve projenin Discord sunucusuna katılmanız durumunda bu hesapların size ait olduğuna dair ekstra bir doğrulama katmanı sunar.',
         'authorize' => 'Crowdin hesabını yetkilendir',
       ],
-      'github' => [
-        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
-        'authorize' => 'Authorize GitHub account',
-      ],
-      'error' => [
-        'heading' => 'The account was not linked',
-        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
-        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
-      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'API Anahtarları',
     'description' => 'API anahtarları, programların zaman damgaları oluşturmasına ve bağlı Discord hesaplarınızdan birinin uygulama ayarlarını değiştirmesine olanak tanır. Bu anahtarlar, tıpkı uygulama komutları gibi ilgili hesabın ayarlarına göre çalışır.',
     'none' => 'Henüz herhangi bir API anahtarı oluşturmadınız.',
+    'limitReached' => 'En fazla :max API anahtarına sahip olabilirsiniz. Yeni bir anahtar oluşturmak için anahtarlardan birini iptal etmelisiniz.',
     'newKey' => [
       'heading' => 'Yeni API anahtarınız ":name"',
       'warning' => 'Anahtarı şimdi kopyalayın, çünkü bir daha gösterilmeyecektir. Bu anahtara sahip olan herkes, verdiğiniz izinler kapsamında anahtarın oluşturulduğu Discord hesabı adına işlem yapabilir.',
     ],
     'create' => [
       'heading' => 'API Anahtarı Oluştur',
-      'name' => 'Ad',
+      'name' => 'İsim',
       'namePlaceholder' => 'Ne amaçla kullanılacak?',
       'account' => 'İşlem yapılacak Discord hesabı',
       'scopes' => 'İzinler',
@@ -137,11 +115,11 @@ return [
   ],
   'deletion' => [
     'heading' => 'Hesap Silme',
-    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
+    'description' => 'Hesabınız silindiğinde, tüm kaynakları ve verileri kalıcı olarak silinecektir. Hesabınızı silmeden önce, lütfen saklamak istediğiniz tüm veri veya bilgileri indirin.',
     'deleteButton' => 'Hesabı Sil',
     'confirmDialog' => [
       'header' => 'Hesabınızı silmek istediğinizden emin misiniz?',
-      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
+      'body' => 'Hesabınız silindiğinde, tüm kaynakları ve verileri kalıcı olarak silinecektir.',
     ],
   ],
 ];

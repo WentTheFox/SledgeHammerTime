@@ -15,12 +15,6 @@ return [
       "discordButton" => "Discordサーバーに参加",
     ],
   ],
-  "botLogin" => [
-    "heading" => "Log in to HammerTime",
-    "account" => "You are about to log in as:",
-    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
-    "continue" => "継続",
-  ],
   "maintenanceMode" => [
     "heading" => "メンテナンスモード",
     "content" => [
@@ -61,7 +55,7 @@ return [
   ],
   'nav' => [
     'menu' => 'メニュー',
-    'botSettings' => 'アプリ設定',
+    'botSettings' => 'アカウント設定',
     'profile' => 'プロフィール',
     'api' => 'API',
     'legal' => '法的情報',
@@ -146,7 +140,6 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => '翻訳: <1></1>',
-      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'オープンソース',
       'viewSourceCode' => 'ソースコードを見る',
       'notAffiliated' => 'このサイトとDiscordは関係していません。',

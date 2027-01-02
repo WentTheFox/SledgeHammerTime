@@ -15,21 +15,7 @@ return [
     'description' => '您可以将多个账户关联到您的 HammerTime 账户，以便在一个地方进行管理。此处显示的基本用户信息在您加载此页面时最多每小时自动更新一次。',
     'discord' => 'Discord 账号',
     'crowdin' => 'Crowdin 账户',
-    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => '您目前没有关联任何账户',
-    'unlink' => [
-      'button' => 'Unlink',
-      'discord' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
-        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
-      ],
-      'crowdin' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
-      ],
-      'github' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
-      ],
-    ],
     'linkAdditional' => [
       'heading' => '关联更多账户',
       'description' => '使用下方按钮将更多账户关联到您当前的 HammerTime 账户。',
@@ -41,28 +27,20 @@ return [
         'description' => '如果你是项目的译者，关联你的 Crowdin 账户可以自定义你的名字在翻译致谢中的显示方式，同时作为额外的验证方式，证明这些账户属于你，以备你加入项目的 Discord 服务器时使用。',
         'authorize' => '授权 Crowdin 账户',
       ],
-      'github' => [
-        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
-        'authorize' => 'Authorize GitHub account',
-      ],
-      'error' => [
-        'heading' => 'The account was not linked',
-        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
-        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
-      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'API Keys',
     'description' => 'API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account\'s settings, the same way the app commands do.',
     'none' => 'You have not created any API keys yet.',
+    'limitReached' => 'You can have at most :max API keys, revoke one to create another.',
     'newKey' => [
       'heading' => 'Your new API key ":name"',
       'warning' => 'Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it.',
     ],
     'create' => [
       'heading' => 'Create an API key',
-      'name' => '名字',
+      'name' => 'Name',
       'namePlaceholder' => 'What will it be used for?',
       'account' => 'Acts as Discord account',
       'scopes' => 'Permissions',
@@ -97,7 +75,7 @@ return [
     'updateMethodCopyLabel' => '从其他语言复制',
     'updateMethodEditLabel' => '自定义各项信息',
     'creditSourceLanguage' => '复制来源语言',
-    'displayName' => '显示名称',
+    'displayName' => '显示名字',
     'avatarProvider' => '头像',
     'avatarProviders' => [
         'discord' => 'Discord',
@@ -137,11 +115,11 @@ return [
   ],
   'deletion' => [
     'heading' => '删除帐户',
-    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
+    'description' => '账户一旦删除，其所有资源和数据都将被永久删除。在删除账户之前，请下载您希望保留的任何数据或信息。',
     'deleteButton' => '删除帐户',
     'confirmDialog' => [
       'header' => '确定要删除您的账号吗？',
-      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
+      'body' => '一旦您的账户被删除，其所有资源和数据都将被永久删除。',
     ],
   ],
 ];

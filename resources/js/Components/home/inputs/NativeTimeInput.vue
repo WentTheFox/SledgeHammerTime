@@ -15,28 +15,32 @@ const effectiveDisabled = useFormControlDisabled(props);
 const selectedTime = ref('');
 
 const changeTime = () => {
-  ts?.changeTimeString(selectedTime.value);
+    ts?.changeTimeString(selectedTime.value);
 };
 
-watch(ts!.currentTime, (currentTime) => {
-  if (!currentTime) {
-    selectedTime.value = '';
-    return;
-  }
+watch(
+    ts!.currentTime,
+    (currentTime) => {
+        if (!currentTime) {
+            selectedTime.value = '';
+            return;
+        }
 
-  selectedTime.value = currentTime;
-}, { immediate: true });
+        selectedTime.value = currentTime;
+    },
+    { immediate: true },
+);
 </script>
 
 <template>
-  <div>
-    <HtInput
-      :id="id"
-      v-model="selectedTime"
-      type="time"
-      step="1"
-      :disabled="effectiveDisabled"
-      @change="changeTime"
-    />
-  </div>
+    <div>
+        <HtInput
+            :id="id"
+            v-model="selectedTime"
+            type="time"
+            step="1"
+            :disabled="effectiveDisabled"
+            @change="changeTime"
+        />
+    </div>
 </template>

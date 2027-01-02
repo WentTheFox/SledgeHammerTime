@@ -1,0 +1,108 @@
+use laravel::auth::Auth;
+use laravel::lang;
+use laravel::prelude::*;
+use serde::{Deserialize, Serialize};
+
+use crate::models::{DiscordUser, User};
+use crate::support::api_keys::{self, EXPIRY_DAYS, NewKey, SCOPES};
+
+#[derive(Clone, Copy, Debug, Serialize, Deserialize, Enum)]
+pub enum Scope {
+    #[serde(rename = "timestamps:create")]
+    TimestampsCreate,
+    #[serde(rename = "settings:read")]
+    SettingsRead,
+    #[serde(rename = "settings:write")]
+    SettingsWrite,
+}
+
+#[laravel::input]
+#[validate(authenticated)]
+pub struct NewApiKey {
+    #[validate(required, min_length(1), max_length(64))]
+    name: String,
+    discord_user_id: i64,
+    #[validate(required, min_items(1))]
+    scopes: Vec<Scope>,
+    expires_in_days: Option<i32>,
+}
+
+pub async fn store(auth: Auth<User>, Valid(form): Valid<NewApiKey>) -> laravel::Result<Response> {
+    let user = signed_in(&auth).await?;
+    let mut errors = laravel::validation::InvalidInput::new();
+
+    let owns_account = user
+        .discord_users()
+        .filter(DiscordUser::id.eq(form.discord_user_id))
+        .exists()
+        .await?;
+    if !owns_account {
+        errors.add(
+            "discord_user_id",
+            lang::get!("validation.custom.discord_account_not_linked"),
+        );
+    }
+    if form.expires_in_days.is_some_and(|days| !EXPIRY_DAYS.contains(&days)) {
+        errors.add("expires_in_days", lang::get!("validation.custom.invalid_lifespan"));
+    }
+    if !errors.is_empty() {
+        return Err(errors.into());
+    }
+
+    let scopes: Vec<String> = form
+        .scopes
+        .iter()
+        .map(|scope| {
+            serde_json::to_value(scope)
+                .ok()
+                .and_then(|value| value.as_str().map(str::to_owned))
+        })
+        .collect::<Option<_>>()
+        .unwrap_or_default();
+    debug_assert!(scopes.iter().all(|scope| SCOPES.contains(&scope.as_str())));
+    let expires_at = form
+        .expires_in_days
+        .map(|days| laravel::now().timestamp() + (i64::from(days) * 86_400).seconds());
+
+    let key = api_keys::create_key(&user, form.discord_user_id, &form.name, &unique(scopes), expires_at).await?;
+
+    Ok(shown_once(key))
+}
+
+pub async fn rotate(auth: Auth<User>, Params(token_id): Params<i64>) -> laravel::Result<Response> {
+    let user = signed_in(&auth).await?;
+    let Some(key) = api_keys::rotate(&user, token_id).await? else {
+        laravel::abort!(404)
+    };
+
+    Ok(shown_once(key))
+}
+
+pub async fn destroy(auth: Auth<User>, Params(token_id): Params<i64>) -> laravel::Result<Redirect> {
+    let user = signed_in(&auth).await?;
+    let Some(key) = api_keys::find(&user, token_id).await? else {
+        laravel::abort!(404)
+    };
+    key.delete().await?;
+
+    Ok(Redirect::back())
+}
+
+async fn signed_in(auth: &Auth<User>) -> laravel::Result<User> {
+    match auth.user().await? {
+        Some(user) => Ok(user),
+        None => laravel::abort!(401),
+    }
+}
+
+/// Only ever in this response: flash data is rendered into whichever page the session loads next
+fn shown_once(key: NewKey) -> Response {
+    ([("cache-control", "no-store")], Json(key.reveal())).into_response()
+}
+
+fn unique(mut scopes: Vec<String>) -> Vec<String> {
+    scopes.sort();
+    scopes.dedup();
+
+    scopes
+}

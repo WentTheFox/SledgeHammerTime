@@ -1,7 +1,7 @@
 <?php
 
 return [
-  'heading' => 'Discord-alkalmazás',
+  'heading' => 'Discord App',
   'description' => 'A HammerTime App slash és környezeti menü parancsokkal segít könnyen kimásolható időbélyeg kódokat beszerezni a Discord felületén belül.',
   'customizeSettingsGuest' => 'A működése részben testreszabható <1>bejelentkezés</1> után az <3>App Beállítások</3> oldal meglátogatásával (az oldalsávban a felhasználónevedre kattintva is elérhető).',
   'customizeSettingsAuthenticated' => 'A működése részben testreszabható az <1>App Beállítások</1> oldal meglátogatásával (az oldalsávban a felhasználónevedre kattintva is elérhető).',
@@ -61,7 +61,7 @@ return [
     'choices' => 'Lehetséges értékek:',
     'usageGraphNoData' => 'Nem találhatóak friss használati adatok',
     'usageSources' => [
-      'discord-bot' => 'Discord-alkalmazás',
+      'discord-bot' => 'Discord app',
       'api' => 'API',
       'mcp' => 'MCP',
     ],

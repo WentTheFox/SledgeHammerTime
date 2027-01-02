@@ -1,99 +1,112 @@
-import { LocalSettingSource } from '@/model/local-setting-source';
-import { PageProps } from '@/types';
-import { requestJson } from '@/utils/http';
-import { Ref } from 'vue';
+import type { LocalSettingSource } from '@/model/local-setting-source';
+import { route } from '@/utils/route';
 
+/** The settings the server keeps in its cookie */
+const SERVER_SETTINGS = [
+    'combined-inputs',
+    'custom-date-input',
+    'custom-time-input',
+    'first-day-of-week',
+    'flat-ui',
+    'hide-how-to',
+    'hour-cycle',
+    'light-theme',
+    'local-format-order',
+    'local-hidden-formats',
+    'privacy-notice-dismissed-at',
+    'nlp-input',
+    'sidebar-right',
+    'timezone-sticky-headers',
+];
+
+const xsrfToken = (): string | null => {
+    const match = document.cookie.match(/(?:^|;\s*)XSRF-TOKEN=([^;]*)/);
+
+    return match ? decodeURIComponent(match[1]) : null;
+};
+
+/**
+ * Keeps the settings in local storage and copies every change to the server, which saves them in a cookie. The server needs
+ * the theme to render the page in it, so it does not flash the wrong one.
+ */
 export class CookieLocalSettingSource implements LocalSettingSource {
-  protected settingsCookie: Record<string, string | null> | null = null;
-  protected stagedSettings: Record<string, string | null> = {};
-  protected writeTimer: ReturnType<typeof setTimeout> | null = null;
-  protected writeThrottleMs = 200;
+    private stagedSettings: Record<string, string | null> = {};
+    private writeTimer: ReturnType<typeof setTimeout> | null = null;
+    private readonly writeThrottleMs = 200;
+    private synced = false;
 
-  constructor(protected pagePropsRef: Ref<PageProps>, protected fallbackSource: LocalSettingSource) {
-  }
+    constructor(private readonly storage: LocalSettingSource) {}
 
-  getItem(key: string): string | null {
-    const settings = this.readSettings();
-    const settingValue = settings[key];
-    if (typeof settingValue === 'string') {
-      return settingValue;
+    getItem(key: string): string | null {
+        void this.syncOnce();
+
+        return this.storage.getItem(key);
     }
 
-    const fallbackValue = this.fallbackSource.getItem(key);
-    if (fallbackValue !== null) {
-      this.setItem(key, fallbackValue);
+    setItem(key: string, value: string): void {
+        this.storage.setItem(key, value);
+        this.stage(key, value);
     }
 
-    return fallbackValue;
-  }
-
-  setItem(key: string, value: string): void {
-    void this.writeSetting(key, value);
-    try {
-      this.fallbackSource.setItem(key, value);
-    } catch (e) {
-      console.warn(`Could not set key ${key} on fallback source to ${value}`, e);
-    }
-  }
-
-  removeItem(key: string): void {
-    void this.writeSetting(key, null);
-    try {
-      this.fallbackSource.removeItem(key);
-    } catch (e) {
-      console.warn(`Could not remove key ${key} from fallback source`, e);
-    }
-  }
-
-  private readSettings(): Record<string, string | null> {
-    const cookie = this.pagePropsRef.value.app?.settingsCookie;
-
-    if (this.settingsCookie !== null) {
-      return this.settingsCookie;
+    removeItem(key: string): void {
+        this.storage.removeItem(key);
+        this.stage(key, null);
     }
 
-    if (typeof cookie === 'string') {
-      try {
-        const parsedCookie = JSON.parse(cookie);
-        this.settingsCookie = parsedCookie;
-        return parsedCookie;
-      } catch (e) {
-        console.error('Failed to parse settings cookie', e);
-      }
-    } else {
-      console.info('Settings cookie not found');
+    /** Settings saved in this browser before the server kept any are sent to it, so the theme is right from the next visit */
+    private async syncOnce(): Promise<void> {
+        if (this.synced || typeof document === 'undefined') return;
+        this.synced = true;
+
+        try {
+            const response = await fetch(route('local_settings.show'), { headers: { accept: 'application/json' } });
+            if (!response.ok) return;
+
+            const onServer = (await response.json()) as Record<string, string>;
+            for (const key of SERVER_SETTINGS) {
+                const local = this.storage.getItem(key);
+                if (local !== null && !(key in onServer) && !(key in this.stagedSettings)) {
+                    this.stage(key, local);
+                }
+            }
+        } catch (error) {
+            console.warn('Could not compare the settings with the server', error);
+        }
     }
 
-    return {};
-  }
+    private stage(key: string, value: string | null): void {
+        this.stagedSettings[key] = value;
+        if (this.writeTimer) return;
 
-  private async writeSetting(key: string, value: string | null): Promise<void> {
-    this.stagedSettings[key] = value;
-    if (this.writeTimer) return;
-    this.writeTimer = setTimeout(() => {
-      this.writeTimer = null;
-      void this.writeSettings();
-    }, this.writeThrottleMs);
-  }
+        this.writeTimer = setTimeout(() => {
+            this.writeTimer = null;
+            void this.write();
+        }, this.writeThrottleMs);
+    }
 
-  private async writeSettings(): Promise<void> {
-    const stagedSettingsCopy = this.stagedSettings;
-    if (Object.keys(stagedSettingsCopy).length === 0) {
-      console.info('Settings write skipped, no keys staged');
-      return;
+    /** Changes made close together go out in one request */
+    private async write(): Promise<void> {
+        const changes = this.stagedSettings;
+        this.stagedSettings = {};
+        if (Object.keys(changes).length === 0) return;
+
+        const token = xsrfToken();
+        try {
+            const response = await fetch(route('local_settings.store'), {
+                method: 'POST',
+                headers: {
+                    'content-type': 'application/json',
+                    accept: 'application/json',
+                    ...(token ? { 'x-xsrf-token': token } : {}),
+                },
+                body: JSON.stringify(changes),
+            });
+            if (!response.ok) {
+                console.warn('The server did not accept the settings', response.status);
+            }
+        } catch (error) {
+            // The settings are in local storage either way
+            console.warn('Could not save the settings on the server', error);
+        }
     }
-    this.stagedSettings = {};
-    const sentSettingsSet = Object.keys(stagedSettingsCopy).filter(k => stagedSettingsCopy[k] !== null);
-    const request = requestJson<Record<string, string | null>>('/frontend/local-settings', {
-      method: 'POST',
-      body: stagedSettingsCopy,
-    });
-    const receivedSettings = (await request).data;
-    this.settingsCookie = receivedSettings;
-    const receivedSettingsSet = new Set(Object.keys(receivedSettings).filter(k => stagedSettingsCopy[k] !== null));
-    const keysMissingFromReceivedSettings = sentSettingsSet.filter(k => !receivedSettingsSet.has(k));
-    if (keysMissingFromReceivedSettings.length > 0) {
-      console.warn('The following settings are missing from the server response: ', keysMissingFromReceivedSettings);
-    }
-  }
 }

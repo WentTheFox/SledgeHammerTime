@@ -3,7 +3,7 @@
 return [
   "title" => "Valitse minne haluaisit lisätä sovelluksen",
   "user" => [
-    "title" => "Lisää omiin appeihin",
+    "title" => "Lisää omiin sovelluksiin",
     "description" => "Käytä tätä sovellusta kaikkialla!",
   ],
   "guild" => [

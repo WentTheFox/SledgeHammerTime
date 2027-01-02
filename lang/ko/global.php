@@ -15,12 +15,6 @@ return [
       "discordButton" => "Discord 서버 참가하기",
     ],
   ],
-  "botLogin" => [
-    "heading" => "Log in to HammerTime",
-    "account" => "You are about to log in as:",
-    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
-    "continue" => "계속하다",
-  ],
   "maintenanceMode" => [
     "heading" => "점검 모드",
     "content" => [
@@ -120,7 +114,7 @@ return [
         'potentiallyWrong' => '시스템 시간이 틀렸을 수 있습니다.',
         'value' => '시스템 시간과 서버 시간의 차이가 :offset입니다.',
       ],
-      'details' => '세부',
+      'details' => '세부 사항',
       'syncButtonLabel' => '동기화',
       'roundTripDuration' => '왕복 시간',
       't0' => '요청 전송 시점의 클라이언트 타임스탬프',
@@ -146,7 +140,6 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => '번역: <1></1>',
-      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => '오픈 소스 소프트웨어',
       'viewSourceCode' => '소스 코드 보기',
       'notAffiliated' => '이 프로젝트는 Discord와 관련이 없습니다.',

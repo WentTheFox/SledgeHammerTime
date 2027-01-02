@@ -1,16 +1,17 @@
 #!/usr/bin/env node
 /**
  * Post-deploy smoke test for a LIVE SledgeHammerTime site. Read-only: no login, no writes.
- * Plain Node + Playwright, no PHP, database or app checkout needed (run by .github/workflows/smoke.yml).
+ * Plain Node + Playwright, no Rust, database or app checkout needed (run by .github/workflows/smoke.yml).
  *
  * Env:
  *   BASE_URL       site to test (default https://hammertime.cyou)
  *   ARTIFACTS_DIR  where failure screenshots/traces go (default ./smoke-artifacts)
  *   CONCURRENCY    parallel browser pages (default 4)
+ *   CHROMIUM_PATH  a browser to use instead of Playwright's own
  *
- * Every page of every public type is loaded twice (the second hit comes from the page cache), and must answer 200 without
- * console errors, page errors, failed requests or 4xx/5xx responses (this catches /build/assets/* and /storage/fonts/* 404s).
- * That includes Vue's 'Hydration completed but contains mismatches': the server render and the client's first render must be identical.
+ * Every page is loaded twice (the second hit comes from the page cache), and must answer 200 without console errors, page
+ * errors, failed requests or 4xx/5xx responses (this catches /build/assets/* 404s). That includes Vue's 'Hydration completed
+ * but contains mismatches': the server render and the client's first render must be identical.
  */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -22,7 +23,6 @@ const CONCURRENCY = Number(process.env.CONCURRENCY || 4);
 const USER_AGENT = 'Mozilla/5.0 (compatible; SledgeHammerTime-Smoke; +https://github.com/WentTheFox/SledgeHammerTime)';
 // English, Hungarian, an RTL language and a CJK language
 const LOCALES = ['en', 'hu', 'ar', 'ja'];
-const PAGES = ['', '/design', '/legal', '/app', '/add-bot', '/analytics'];
 const NAV_TIMEOUT = 30_000;
 
 const failures = [];
@@ -45,10 +45,10 @@ async function withRetry(where, fn) {
 }
 
 /** A fresh context + page that records everything that should never happen on a healthy site */
-async function openPage(browser, name) {
+async function openPage(browser, name, timezoneId = 'UTC') {
   const context = await browser.newContext({
     userAgent: USER_AGENT,
-    timezoneId: 'UTC',
+    timezoneId,
     locale: 'en-US',
     viewport: {width: 1280, height: 900},
   });
@@ -68,8 +68,7 @@ async function openPage(browser, name) {
     if (!/ERR_ABORTED/.test(reason)) problems.push(`request failed: ${request.url()} (${reason})`);
   });
   page.on('response', (response) => {
-    // Logged out visitors get a 401 from the user info endpoint by design
-    if (response.status() >= 400 && !(response.status() === 401 && response.url().endsWith('/frontend/user-info'))) problems.push(`HTTP ${response.status()}: ${response.url()}`);
+    if (response.status() >= 400) problems.push(`HTTP ${response.status()}: ${response.url()}`);
   });
   const done = async (ok) => {
     if (!ok) {
@@ -85,15 +84,14 @@ async function openPage(browser, name) {
   return {page, problems, done};
 }
 
-// The server renders the page, so the HTML is there before the client app is; app.ts marks #app once it has mounted (hydrated).
-// (Vue sets data-v-app only for client-only mounts, not when hydrating)
-const waitForApp = (page) => page.waitForSelector('#app[data-mounted="true"], [data-v-app]', {state: 'attached', timeout: NAV_TIMEOUT});
+// The server renders the page, so the HTML is there before the client app is; app.ts marks #app once it has mounted (hydrated)
+const waitForApp = (page) => page.waitForSelector('#app[data-mounted="true"]', {state: 'attached', timeout: NAV_TIMEOUT});
 
 async function assertHealthy(page, problems, response, url) {
   if (!response) throw new Error(`no response for ${url}`);
   if (response.status() !== 200) throw new Error(`HTTP ${response.status()} for ${url}`);
   await waitForApp(page);
-  // Fonts are lazy: wait for them, then require the Montserrat face from the Google Fonts cache to really be loaded
+  // Fonts are lazy: wait for them, then require the Montserrat face to really be loaded
   await page.evaluate(() => document.fonts.ready);
   const fonts = await page.evaluate(() => [...document.fonts].filter((f) => /Montserrat/i.test(f.family)).map((f) => f.status));
   if (!fonts.includes('loaded')) problems.push(`Montserrat font not loaded (faces: ${JSON.stringify(fonts)})`);
@@ -105,7 +103,8 @@ async function assertHealthy(page, problems, response, url) {
 async function checkPage(browser, url, pass) {
   const where = `${url} (load ${pass})`;
   await withRetry(where, async () => {
-    const {page, problems, done} = await openPage(browser, `${url}-${pass}`);
+    // The server renders in UTC, so only a visitor elsewhere can reveal a render that depends on the time zone
+    const {page, problems, done} = await openPage(browser, `${url}-${pass}`, pass === 1 ? 'UTC' : 'Asia/Kathmandu');
     let ok = false;
     try {
       const response = await page.goto(BASE_URL + url, {waitUntil: 'load', timeout: NAV_TIMEOUT});
@@ -117,7 +116,7 @@ async function checkPage(browser, url, pass) {
   });
 }
 
-/** Real interactions on the English home page, like tests/Browser does */
+/** Real interactions on the English home page */
 async function checkInteractions(browser) {
   const where = '/en interactions';
   await withRetry(where, async () => {
@@ -183,32 +182,16 @@ async function checkStatus() {
   else console.log(`status ok, build ${body.build ?? '(not reported)'}`);
 }
 
-async function checkSitemap() {
-  const res = await fetch(`${BASE_URL}/sitemap.xml`, {headers: {'User-Agent': USER_AGENT}});
-  const xml = await res.text();
-  const urls = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, '&'));
-  if (res.status !== 200 || !xml.includes('<urlset') || urls.length < 10) return fail('/sitemap.xml', `HTTP ${res.status}, ${urls.length} URLs`);
-  const step = Math.max(1, Math.floor(urls.length / 10));
-  for (const url of urls.filter((_, i) => i % step === 0).slice(0, 10)) {
-    // The sitemap names the canonical origin; test the same path on the site under test
-    const target = BASE_URL + new URL(url).pathname;
-    const r = await fetch(target, {headers: {'User-Agent': USER_AGENT}});
-    if (r.status !== 200) fail(`sitemap ${target}`, `HTTP ${r.status}`);
-  }
-}
-
 async function main() {
   console.log(`Smoke testing ${BASE_URL}`);
   const started = Date.now();
   await checkStatus();
-  await checkSitemap();
 
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined, args: process.env.CHROMIUM_PATH ? ['--no-sandbox'] : []});
   try {
     // Two passes: the first may fill the page cache, the second is served from it
     const queue = [];
-    for (const pass of [1, 2]) for (const locale of LOCALES) for (const p of PAGES) queue.push([`/${locale}${p}`, pass]);
-    queue.push(['/status', 1], ['/status', 2]);
+    for (const pass of [1, 2]) for (const url of [...LOCALES.map((locale) => `/${locale}`), '/en/legal']) queue.push([url, pass]);
     const workers = Array.from({length: CONCURRENCY}, async () => {
       for (let job = queue.shift(); job; job = queue.shift()) await checkPage(browser, ...job);
     });

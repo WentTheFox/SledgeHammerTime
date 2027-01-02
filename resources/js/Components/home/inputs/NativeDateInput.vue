@@ -15,27 +15,25 @@ const effectiveDisabled = useFormControlDisabled(props);
 const selectedDate = ref('');
 
 const changeDate = () => {
-  ts?.changeDateString(selectedDate.value);
+    ts?.changeDateString(selectedDate.value);
 };
 
-watch(ts!.currentDate, (currentDate) => {
-  if (!currentDate) {
-    selectedDate.value = '';
-    return;
-  }
+watch(
+    ts!.currentDate,
+    (currentDate) => {
+        if (!currentDate) {
+            selectedDate.value = '';
+            return;
+        }
 
-  selectedDate.value = currentDate;
-}, { immediate: true });
+        selectedDate.value = currentDate;
+    },
+    { immediate: true },
+);
 </script>
 
 <template>
-  <div>
-    <HtInput
-      :id="id"
-      v-model="selectedDate"
-      type="date"
-      :disabled="effectiveDisabled"
-      @change="changeDate"
-    />
-  </div>
+    <div>
+        <HtInput :id="id" v-model="selectedDate" type="date" :disabled="effectiveDisabled" @change="changeDate" />
+    </div>
 </template>

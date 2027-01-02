@@ -14,18 +14,6 @@ return [
       'heading' => 'Coleta e uso de informações',
       'pii' => 'Ao utilizar o Projeto, não solicitamos nem incentivamos que você nos forneça qualquer Informação de Identificação Pessoal ("IIP", "Informação Pessoal") que possa ser usada para identificá-lo como indivíduo. A IIP pode incluir, entre outras coisas: seu nome, data de nascimento, números de identificação nacional, localização e número de telefone.',
       'auth' => 'O login é feito através da API OAuth 2 do Discord ("API"), que também é protegida por HTTPS. Durante o processo de autenticação OAuth, nosso site não recebe o nome de usuário ou a senha, apenas um token que pode ser usado para verificar a identidade do usuário por meio dessa API. Por motivos de desempenho, armazenamos localmente as informações básicas fornecidas pela API (ID do usuário, nome de usuário atual, nome de exibição, link do avatar).',
-      'linkedAccounts' => [
-        'heading' => 'Linked accounts.',
-        'text' => 'You can link Crowdin and GitHub accounts to your HammerTime account. For a Crowdin account we store your user ID, username, full name, avatar link, and the access tokens Crowdin issues to us, which are encrypted. For a GitHub account we only read your public profile and store your user ID, username and display name, which we update daily. We do not keep a GitHub access token, and unlinking a GitHub account deletes this information.',
-      ],
-      'publicCredits' => [
-        'heading' => 'Public credits.',
-        'text' => 'The Site credits people who have contributed translations or code to the Project by showing their name, avatar and a link to their Crowdin or GitHub profile. Translators can change or hide their credit from their profile page. Code contributors can contact us to have theirs changed or removed, as unlinking a GitHub account does not remove them from the credits.',
-      ],
-      'avatars' => [
-        'heading' => 'Avatars.',
-        'text' => 'Profile pictures shown on the Site are loaded directly from the services that host them: Discord, Crowdin, GitHub, Gravatar and Libravatar. To display them your browser connects to those services, which receive your IP address and browser information and handle it under their own privacy policies.',
-      ],
       'removal' => 'Essas informações não serão removidas automaticamente do nosso banco de dados se você desativar sua conta do Discord. certifique-se de entrar em contato conosco se quiser que seus dados sejam removidos.',
     ],
     'logData' => [
@@ -84,7 +72,7 @@ return [
   ],
   'terms' => [
     'heading' => 'Termos e Condições',
-    'license' => 'Todo o código-fonte do projeto está disponível no GitHub, sem qualquer garantia ou responsabilidade. Para acessar os termos completos da licença,  veja  <1>MIT license</1>',
+    'license' => 'To o código-fonte do projeto está disponível no GitHub, sem qualquer garantia ou responsabilidade. Para acessar os termos completos da licença,  veja  <1>MIT license<1>',
     'noAbuse' => 'Você não deve configurar automações para executar comandos repetidamente por meio da instância. Este bot não foi projetado para ser usado por ferramentas automatizadas, como outros bots, ou qualquer outro software desenvolvido para simular a atividade legítima de um usuário. Em vez de depender da saída do nosso bot para fins de automação, consulte a documentação da linguagem de programação usada pelo seu bot para obter informações sobre como gerar e manipular data e hora UNIX.',
     'fuckWeb3' => 'Esta instância não deve ser usada para auxiliar no processo de treinamento de modelos generativos de IA, nem para facilitar quaisquer eventos e/ou transações relacionadas a tokens não fungíveis ("NFTs") ou qualquer forma de criptomoeda (por exemplo, Ethereum, Bitcoin).',
     'accessRevocation' => 'Seu acesso à Instância poderá ser revogado por qualquer motivo (inclusive sem motivo algum), a critério do Desenvolvedor. Os motivos podem incluir, mas não se limitam a: violação destes termos, uso indevido intencional dos recursos da Instância, ameaças de violência contra o Desenvolvedor ou qualquer um dos colaboradores do Projeto, uso da Instância para fins maliciosos.',

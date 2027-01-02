@@ -11,25 +11,11 @@ return [
     'saveSuccess' => 'A profilod sikeresen frissítésre került.',
   ],
   'accounts' => [
-    'heading' => 'Kapcsolt fiókok',
+    'heading' => 'Connected Accounts',
     'description' => 'Több fiókot is összekapcsolhatsz a HammerTime fiókoddal, hogy egy helyen tudd kezelni őket. Az itt megejelenített alapvető felhasználói adatok automatikusan frissülnek legfeljebb óránként amikor betöltöd ezt az oldalt.',
     'discord' => 'Discord Fiókok',
     'crowdin' => 'Crowdin Fiókok',
-    'github' => 'GitHub Fiókok',
     'noConnectedAccounts' => 'Jelenleg nincs összekapcsolt fiókod',
-    'unlink' => [
-      'button' => 'Unlink',
-      'discord' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
-        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
-      ],
-      'crowdin' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
-      ],
-      'github' => [
-        'confirm' => 'Leválasztod ezt a fiókot: :name? Többé nem lesz összekapcsolva a HammerTime fiókoddal, és ha szerepelsz a közreműködők között, a neved ott többé nem frissül automatikusan.',
-      ],
-    ],
     'linkAdditional' => [
       'heading' => 'További Fiókok Összekapcsolása',
       'description' => 'Az alábbi gombok segítségével további fiókokat kapcsolhatsz össze a jelenlegi HammerTime fiókoddal.',
@@ -41,21 +27,13 @@ return [
         'description' => 'Ha fordíttója vagy a projektnek, a Crowdin-fiókod összekapcsolásával testreszabhatod, hogy a neved hogyan jelenjen meg a projekt névjegyében, és egy másodlagos igazolásként is szolgál, hogy ezek a fiókok hozzád tartoznak, ha csatlakozol a projekt Discord-szerveréhez.',
         'authorize' => 'Crowdin fiók összekapcsolása',
       ],
-      'github' => [
-        'description' => 'Ha kóddal járultál hozzá a projekthez, a GitHub-fiókod összekapcsolásával naprakészen marad a neved a közreműködők listájában. Csak a nyilvános profilodat olvassuk.',
-        'authorize' => 'GitHub fiók összekapcsolása',
-      ],
-      'error' => [
-        'heading' => 'The account was not linked',
-        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
-        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
-      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'API kulcsok',
     'description' => 'Az API-kulcsok segítségével a programok időbélyegeket generálhatnak, és módosíthatják az egyik összekapcsolt Discord-fiókod app beállításait. Ezek az adott fiók beállításait követik, ugyanúgy, mint az app parancsai.',
     'none' => 'Még nem hoztál létre API-kulcsokat.',
+    'limitReached' => 'Legfeljebb :max API-kulcsod lehet. Vonj vissza egyet, ha létre szeretnél hozni egy másikat.',
     'newKey' => [
       'heading' => 'Az új API-kulcsod: „:name”',
       'warning' => 'Másold ki most, mert többé nem jelenik meg. Bárki, aki rendelkezik ezzel a kulccsal, a számodra megadott jogosultságok keretein belül úgy járhat el, mintha az a Discord-fiók lenne, amelyhez a kulcsot létrehozták.',
@@ -107,7 +85,7 @@ return [
     ],
     'gravatarEmail' => 'E-mail cím',
     'gravatarDescription' => 'A <1>Gravatar</1> lehetővé teszi, hogy egyetlen profilképet használj minden olyan weboldalon, ahol támogatott. Az e-mail címed MD5-ös hash-ként kerül elmentésre.',
-    'libravatarDescription' => 'A <1>Libravatar</1> a Gravatar ingyenes és nyílt forráskódú alternatívája, amely lehetővé teszi, hogy egyetlen profilképet használjon az azt támogató több weboldalon. Az e-mail-címe MD5-hash formájában lesz elmentve.',
+    'libravatarDescription' => '<1>Libravatar</1> is a free and open-source alternative to Gravatar that lets you use a single avatar across multiple websites that support it. Your e-mail address will be saved as an MD5 hash.',
     'avatarAccount' => 'Fiók',
     'url' => 'Link',
     'visibility' => 'Láthatóság',
@@ -136,12 +114,12 @@ return [
     ],
   ],
   'deletion' => [
-    'heading' => 'Fiók törlése',
-    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
-    'deleteButton' => 'Fiók törlése',
+    'heading' => 'Account Deletion',
+    'description' => 'Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.',
+    'deleteButton' => 'Delete Account',
     'confirmDialog' => [
-      'header' => 'Biztosan törölni szeretné a fiókját?',
-      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
+      'header' => 'Are you sure you want to delete your account?',
+      'body' => 'Once your account is deleted, all of its resources and data will be permanently deleted.',
     ],
   ],
 ];

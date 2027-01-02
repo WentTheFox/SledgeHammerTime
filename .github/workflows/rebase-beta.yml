@@ -5,9 +5,11 @@
 # A rebase conflict fails this run and leaves beta (branch and deployment) where it was; resolve it by hand and force-push beta.
 name: Rebase beta branch onto main
 
+# Automatic rebases are paused while beta is the Laravel Rust experiment: its tree no longer shares the PHP app with main,
+# so every PHP change on main would conflict. Re-enable the push trigger below once beta tracks main again.
 on:
-  push:
-    branches: [ main ]
+  # push:
+  #   branches: [ main ]
   workflow_dispatch:
 
 concurrency:

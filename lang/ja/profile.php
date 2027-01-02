@@ -15,21 +15,7 @@ return [
     'description' => '複数のアカウントをHammerTimeアカウントに連携させ、一箇所で管理できます。ここに表示される基本ユーザー情報は、このページを読み込む際に最大1時間に1回自動更新されます。',
     'discord' => 'Discordアカウント',
     'crowdin' => 'Crowdinアカウント',
-    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => '現在、接続されているアカウントはありません',
-    'unlink' => [
-      'button' => 'Unlink',
-      'discord' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
-        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
-      ],
-      'crowdin' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
-      ],
-      'github' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
-      ],
-    ],
     'linkAdditional' => [
       'heading' => '連携アカウントの追加',
       'description' => '以下のボタンを使用して、現在のHammerTimeアカウントに追加のアカウントを接続してください。',
@@ -41,21 +27,13 @@ return [
         'description' => 'プロジェクトの翻訳者の方はCrowdinアカウントを連携していただくと、翻訳クレジットでの名前の表示形式の変更が可能なほか、プロジェクトのDiscordサーバーに参加された際により高位の認証を得ることができます。',
         'authorize' => 'Crowdinアカウントを認証する',
       ],
-      'github' => [
-        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
-        'authorize' => 'Authorize GitHub account',
-      ],
-      'error' => [
-        'heading' => 'The account was not linked',
-        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
-        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
-      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'APIキー',
     'description' => 'APIキーを使用すると、タイムスタンプの生成・連携しているDiscordアカウントのアプリ設定の変更をプログラムから行うことができます。アプリコマンドと同様、動作はアカウントの設定に従います。',
     'none' => '作成したAPIキーがありません。',
+    'limitReached' => 'APIキーの保持数上限は :max 個です。新しく作成するには、一つを削除してください。',
     'newKey' => [
       'heading' => '新しいAPIキー「:name」',
       'warning' => 'これは再表示できません。忘れずにコピーしてください。このキーを持つ人は誰でも、与えた権限の範囲内で、作成されたDiscordアカウントとして動作することができます。',
@@ -137,11 +115,11 @@ return [
   ],
   'deletion' => [
     'heading' => 'アカウント削除',
-    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
+    'description' => 'アカウントを削除すると、そのアカウントに関連するすべてのリソースとデータが完全に削除されます。アカウントを削除する前に、保存したいデータや情報は必ずダウンロードしてください。',
     'deleteButton' => 'アカウントを削除する',
     'confirmDialog' => [
       'header' => 'アカウントを削除してもよろしいですか？',
-      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
+      'body' => 'アカウントが削除されると、そのアカウントに関連するすべてのリソースとデータは永久に削除されます。',
     ],
   ],
 ];

@@ -15,12 +15,6 @@ return [
       "discordButton" => "Liity Discord-palvelimelle",
     ],
   ],
-  "botLogin" => [
-    "heading" => "Kirjaudu sisään HammerTimeen",
-    "account" => "Olet kirjautumassa sisään käyttäjänä:",
-    "warning" => "Jatka vain jos pyysit linkkiä HammerTime-botilta itse. Jos joku muu lähetti sen sinulle, sulje tämä sivu.",
-    "continue" => "Continue",
-  ],
   "maintenanceMode" => [
     "heading" => "Huoltotila",
     "content" => [
@@ -61,7 +55,7 @@ return [
   ],
   'nav' => [
     'menu' => 'Valikko',
-    'botSettings' => 'Asetukset',
+    'botSettings' => 'Sovelluksen asetukset',
     'profile' => 'Profiili',
     'api' => 'API',
     'legal' => 'Lailliset tiedot',
@@ -146,7 +140,6 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Käännökset <1></1>',
-      'contributionsBy' => 'Avustanut <1></1>',
       'openSourceSoftware' => 'avoimen lähdekoodin ohjelmisto',
       'viewSourceCode' => 'Vilkaise lähdekoodia',
       'notAffiliated' => 'Tämä projekti ei ole sidoksissa Discordin kanssa.',
@@ -155,7 +148,7 @@ return [
     'themeButton' => [
       'dark' => 'Tumma teema',
       'light' => 'Vaalea teema',
-      'system' => 'Käytä järjestelmän teemaa',
+      'system' => 'Käytä järjestelmänteemaa',
     ],
   ],
   'designEditor' => [

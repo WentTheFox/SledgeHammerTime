@@ -6,7 +6,7 @@ import { ComboboxOption } from '@/utils/combobox';
 import { inject, onMounted, onUnmounted, ref, watch } from 'vue';
 
 const props = defineProps<{
-  option: ComboboxOption;
+    option: ComboboxOption;
 }>();
 
 const localTime = ref<string>('');
@@ -16,31 +16,29 @@ const dateLibLocale = useDateLibraryLocale(dtl);
 const settings = inject(localSettingsInject);
 
 const updateLocalTime = () => {
-  if (!dtl || !dateLibLocale.value) {
-    localTime.value = '';
-    return;
-  }
-  const zonedNowValue = dtl.value
-    .nowInZone(props.option.value)
-    .setLocale(dateLibLocale.value);
-  localTime.value = zonedNowValue.formatDiscordTimestamp(MessageTimestampFormat.SHORT_TIME, settings?.hourCycle);
+    if (!dtl || !dateLibLocale.value) {
+        localTime.value = '';
+        return;
+    }
+    const zonedNowValue = dtl.value.nowInZone(props.option.value).setLocale(dateLibLocale.value);
+    localTime.value = zonedNowValue.formatDiscordTimestamp(MessageTimestampFormat.SHORT_TIME, settings?.hourCycle);
 };
 
 onMounted(() => {
-  updateLocalTime();
-  localTimeCalculatorInterval.value = setInterval(updateLocalTime, 1e3);
+    updateLocalTime();
+    localTimeCalculatorInterval.value = setInterval(updateLocalTime, 1e3);
 });
 onUnmounted(() => {
-  if (localTimeCalculatorInterval.value !== null) {
-    clearInterval(localTimeCalculatorInterval.value);
-  }
+    if (localTimeCalculatorInterval.value !== null) {
+        clearInterval(localTimeCalculatorInterval.value);
+    }
 });
 
 watch([dtl, dateLibLocale], () => {
-  updateLocalTime();
+    updateLocalTime();
 });
 </script>
 
 <template>
-  <span class="local-time">{{ localTime }}</span>
+    <span class="local-time">{{ localTime }}</span>
 </template>

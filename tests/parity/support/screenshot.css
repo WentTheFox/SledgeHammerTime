@@ -1,0 +1,22 @@
+/* The hash is a different string in every build, so without a fixed size the mask over it would differ too */
+.build-info {
+    display: inline-block !important;
+    box-sizing: border-box !important;
+    width: 4rem !important;
+    height: 1rem !important;
+    overflow: hidden !important;
+}
+
+/* The mask alone is not enough: in a full-page shot a fixed element can move after the mask was placed */
+.build-info,
+.build-info * {
+    visibility: hidden !important;
+}
+
+/* Spinners would otherwise be caught at whatever angle they had reached */
+*,
+*::before,
+*::after {
+    animation: none !important;
+    transition: none !important;
+}

@@ -15,12 +15,6 @@ return [
       "discordButton" => "Tritt unserem Discord Server bei",
     ],
   ],
-  "botLogin" => [
-    "heading" => "Log in to HammerTime",
-    "account" => "You are about to log in as:",
-    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
-    "continue" => "Weiter",
-  ],
   "maintenanceMode" => [
     "heading" => "Wartungsmodus",
     "content" => [
@@ -107,7 +101,7 @@ return [
         'label' => 'Erster Tag der Woche',
         'description' => 'Ändere, welcher Tag als erster Tag der Woche im Kalender der benutzerdefinierte Eingabe, gelten soll.',
         'options' => [
-          'default' => 'Sprachstandard',
+          'default' => 'Betriebssystem Standard',
         ],
       ],
       'advancedSettings' => 'Erweiterte Eingabeeinstellungen',
@@ -120,7 +114,7 @@ return [
         'potentiallyWrong' => 'Deine Systemuhr könnte falsch eingestellt sein.',
         'value' => 'Der Unterschied zwischen der lokalen und der Serverzeit ist :offset.',
       ],
-      'details' => 'Einzelheiten',
+      'details' => 'Details',
       'syncButtonLabel' => 'Synchronisieren',
       'roundTripDuration' => 'Rundfahrt Dauer',
       't0' => 'Der Zeitstempel des Clients für die Übertragung der Anfrage',
@@ -146,7 +140,6 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Übersetzungen von <1></1>',
-      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'Open-Source Software',
       'viewSourceCode' => 'Quellcode anzeigen',
       'notAffiliated' => 'Dieses Projekt ist nicht mit Discord assoziiert.',

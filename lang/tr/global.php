@@ -15,12 +15,6 @@ return [
       "discordButton" => "Discord Sunucusuna Katıl",
     ],
   ],
-  "botLogin" => [
-    "heading" => "Log in to HammerTime",
-    "account" => "You are about to log in as:",
-    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
-    "continue" => "Devam Et",
-  ],
   "maintenanceMode" => [
     "heading" => "Bakım Modu",
     "content" => [
@@ -120,7 +114,7 @@ return [
         'potentiallyWrong' => 'Sistem saatiniz yanlış olabilir.',
         'value' => 'Yerel ile sunucu saati arasındaki fark :offset\'dir.',
       ],
-      'details' => 'Detaylar',
+      'details' => 'Ayrıntılar',
       'syncButtonLabel' => 'Senkronize et',
       'roundTripDuration' => 'Gidiş-dönüş süresi',
       't0' => 'İsteğin, istemci tarafından gönderildiği ana ait zaman damgası.',
@@ -146,7 +140,6 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Çevirenler <1></1>',
-      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'Açık kaynak kodlu yazılım',
       'viewSourceCode' => 'Kaynak kodunu görüntüle',
       'notAffiliated' => 'Bu proje Discord ile bağlantılı değildir.',

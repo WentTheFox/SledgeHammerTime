@@ -42,7 +42,7 @@ return [
       3 => 'String',
       4 => 'Integer',
       5 => 'Boolean',
-      6 => 'Користувач',
+      6 => 'User',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',
@@ -62,7 +62,7 @@ return [
     'usageGraphNoData' => 'Не знайдено останніх даних про використання',
     'usageSources' => [
       'discord-bot' => 'Discord app',
-      'api' => 'АПІ',
+      'api' => 'API',
       'mcp' => 'MCP',
     ],
     'additionalDescription' => [

@@ -42,7 +42,7 @@ return [
       3 => 'Stringa',
       4 => 'Intero',
       5 => 'Booleano',
-      6 => 'Utente',
+      6 => 'User',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',

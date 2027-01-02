@@ -15,21 +15,7 @@ return [
     'description' => 'Możesz połączyć wiele kont do swojego konta HammerTime, aby móc zarządzać nimi w jednym miejscu. Podstawowe informacje użytkownika, które są tutaj wyświetlane, są automatycznie aktualizowane najczęściej raz na godzinę po załadowaniu tej strony.',
     'discord' => 'Konta Discord',
     'crowdin' => 'Konta Crowdin',
-    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => 'W tej chwili nie masz żadnych połączonych kont',
-    'unlink' => [
-      'button' => 'Unlink',
-      'discord' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
-        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
-      ],
-      'crowdin' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
-      ],
-      'github' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
-      ],
-    ],
     'linkAdditional' => [
       'heading' => 'Połącz Dodatkowe Konta',
       'description' => 'Użyj przycisków poniżej, aby połączyć dodatkowe konta do swojego obecnego konta HammerTime.',
@@ -41,28 +27,20 @@ return [
         'description' => 'Jeśli jesteś tłumaczem dla projektu, połączenie konta Crowdin pozwoli Ci dostosować Twoją nazwę w podziękowaniach dla tłumaczów, a także służy jako dodatkowy poziom weryfikacji, że te konta należą do Ciebie, jeśli dołączysz do serwera Discord projektu.',
         'authorize' => 'Autoryzuj konto Crowdin',
       ],
-      'github' => [
-        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
-        'authorize' => 'Authorize GitHub account',
-      ],
-      'error' => [
-        'heading' => 'The account was not linked',
-        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
-        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
-      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'API Keys',
     'description' => 'API keys let programs generate timestamps and change the app settings of one of your linked Discord accounts. They follow that account\'s settings, the same way the app commands do.',
     'none' => 'You have not created any API keys yet.',
+    'limitReached' => 'You can have at most :max API keys, revoke one to create another.',
     'newKey' => [
       'heading' => 'Your new API key ":name"',
       'warning' => 'Copy it now, it will not be shown again. Anyone with this key can act as the Discord account it was created for, within the permissions you gave it.',
     ],
     'create' => [
       'heading' => 'Create an API key',
-      'name' => 'Nazwa użytkownika',
+      'name' => 'Name',
       'namePlaceholder' => 'What will it be used for?',
       'account' => 'Acts as Discord account',
       'scopes' => 'Permissions',
@@ -97,7 +75,7 @@ return [
     'updateMethodCopyLabel' => 'Kopiuj z innego języka',
     'updateMethodEditLabel' => 'Określ poszczególne wartości',
     'creditSourceLanguage' => 'Język, z którego kopiować',
-    'displayName' => 'Wyświetlana nazwa',
+    'displayName' => 'Nazwa wyświetlana',
     'avatarProvider' => 'Zdjęcie profilowe',
     'avatarProviders' => [
         'discord' => 'Discord',
@@ -137,11 +115,11 @@ return [
   ],
   'deletion' => [
     'heading' => 'Usunięcie konta',
-    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
+    'description' => 'Po usunięciu Twojego konta, wszystkie jego zasoby i dane zostaną trwale usunięte. Przed usunięciem konta pobierz wszelkie dane lub informacje, które chcesz zachować.',
     'deleteButton' => 'Usuń konto',
     'confirmDialog' => [
       'header' => 'Na pewno chcesz usunąć swoje konto?',
-      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
+      'body' => 'Po usunięciu Twojego konta, wszystkie jego zasoby i dane zostaną trwale usunięte.',
     ],
   ],
 ];

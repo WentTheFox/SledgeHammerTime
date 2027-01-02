@@ -15,21 +15,7 @@ return [
     'description' => 'Вы можете связать несколько учетных записей с вашей учетной записью HammerTime, чтобы управлять ими в одном месте. Основная информация о пользователе, отображаемая здесь, автоматически обновляется не чаще одного раза в час при загрузке этой страницы.',
     'discord' => 'Аккаунты Discord',
     'crowdin' => 'Аккаунты Crowdin',
-    'github' => 'GitHub Accounts',
     'noConnectedAccounts' => 'У вас нет подключенных аккаунтов',
-    'unlink' => [
-      'button' => 'Unlink',
-      'discord' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its Discord app settings are kept, and it can be linked to another HammerTime account. API keys acting as this Discord account will stop working, and this site\'s access to the account is revoked, so linking it again later will require authorizing it again.',
-        'onlyAccount' => 'This is the only Discord account you log in with, so it cannot be unlinked. Link another Discord account first if you want to remove this one, or use Delete Account at the bottom of this page if you want to delete your HammerTime account instead.',
-      ],
-      'crowdin' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, but its translation credit overrides are kept, and it can be linked to another HammerTime account. Linking it again will require authorizing it again.',
-      ],
-      'github' => [
-        'confirm' => 'Unlink :name? It will no longer be connected to your HammerTime account, and if you are credited as a contributor, your name in the credits will no longer be kept up to date.',
-      ],
-    ],
     'linkAdditional' => [
       'heading' => 'Подключить дополнительные аккаунты',
       'description' => 'Используйте кнопки ниже, чтобы подключить дополнительные учетные записи к вашей текущей учетной записи HammerTime.',
@@ -41,28 +27,20 @@ return [
         'description' => 'Если Вы являетесь переводчиком проекта, привязка Вашего аккаунта Crowdin позволит Вам настроить отображение Вашего имени в титрах перевода, а также послужит дополнительным уровнем проверки того, что эти аккаунты принадлежат Вам, в случае, если Вы присоединитесь к Discord-серверу проекта.',
         'authorize' => 'Авторизовать аккаунт Crowdin',
       ],
-      'github' => [
-        'description' => 'If you have contributed code to the project, linking your GitHub account keeps your name in the contributor credits up to date. Only your public profile is read.',
-        'authorize' => 'Authorize GitHub account',
-      ],
-      'error' => [
-        'heading' => 'The account was not linked',
-        'expired' => 'This authorization was not started from this browser, or it was already used. Use the buttons below to try again.',
-        'linkedElsewhere' => 'This account is already linked to a different HammerTime account. Log in to that HammerTime account, unlink it there, then authorize it again here.',
-      ],
     ],
   ],
   'apiKeys' => [
     'heading' => 'Ключи API',
     'description' => 'Ключи API позволяют программам генерировать временные метки и изменять настройки приложения для одного из ваших привязанных аккаунтов Discord. Они следуют настройкам данного аккаунта, так же как и команды приложения.',
     'none' => 'Вы пока не создали ни одного ключа API.',
+    'limitReached' => 'Вы можете иметь не более :max API-ключей; чтобы создать новый ключ, необходимо отозвать один из существующих.',
     'newKey' => [
       'heading' => 'Ваш новый API ключ ":name"',
       'warning' => 'Скопируйте его сейчас, больше он не появится. Любой, у кого есть этот ключ, может использовать учетную запись Discord, для которой он был создан, в рамках предоставленных вами разрешений.',
     ],
     'create' => [
       'heading' => 'Создать ключ API',
-      'name' => 'Имя',
+      'name' => 'Название',
       'namePlaceholder' => 'Для чего он будет использоваться?',
       'account' => 'Используется в качестве учетной записи Discord',
       'scopes' => 'Права доступа',
@@ -137,11 +115,11 @@ return [
   ],
   'deletion' => [
     'heading' => 'Удаление аккаунта',
-    'description' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted. Discord accounts unlinked before deletion keep their Discord app settings, as they are no longer connected to your account. Before deleting your account, please download any data or information that you wish to retain.',
+    'description' => 'После удаления вашей учётной записи все связанные с ней данные и ресурсы будут удалены без возможности восстановления. Перед удалением, пожалуйста, сохраните всё, что хотите оставить.',
     'deleteButton' => 'Удалить аккаунт',
     'confirmDialog' => [
       'header' => 'Вы уверены, что хотите удалить свой аккаунт?',
-      'body' => 'Once your account is deleted, it, your API keys and the data of any accounts linked to it will be permanently deleted.',
+      'body' => 'После удаления вашего аккаунта, все данные будут удалены навсегда.',
     ],
   ],
 ];

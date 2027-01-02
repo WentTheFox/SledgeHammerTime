@@ -15,14 +15,8 @@ return [
       "discordButton" => "Join the Discord Server",
     ],
   ],
-  "botLogin" => [
-    "heading" => "Log in to HammerTime",
-    "account" => "You are about to log in as:",
-    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
-    "continue" => "استمرار",
-  ],
   "maintenanceMode" => [
-    "heading" => "نمط الصيانة",
+    "heading" => "Maintenance Mode",
     "content" => [
       'pleaseWait' => "The application is currently being updated, please try again in a few seconds.",
       'joinSupportServer' => "If the issue persists for more than a few minutes, please join the Discord support server and let us know.",
@@ -147,7 +141,6 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'ترجمة <1></1>',
-      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'الموقع مفتوح المصدر',
       'viewSourceCode' => 'عرض الكود المصدري',
       'notAffiliated' => 'هذا المشروع غير مرتبط بديسكورد.',

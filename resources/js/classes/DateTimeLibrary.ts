@@ -5,82 +5,71 @@ import { AvailableLanguage, LatestLanguageConfigType } from '@/utils/language-se
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Needed for testing
 export interface DateTimeLibrary<T = any, L = any> {
-  readonly timezoneNames: string[];
+    readonly timezoneNames: string[];
 
-  getMinimumOffsetMs(): number;
+    getMinimumOffsetMs(): number;
 
-  getLocaleNameFromLanguage(language: AvailableLanguage): string;
+    getLocaleNameFromLanguage(language: AvailableLanguage): string;
 
-  getLocaleNameFromLanguageConfig(language: AvailableLanguage | undefined, languageConfig: LatestLanguageConfigType | undefined): string;
+    getLocaleNameFromLanguageConfig(
+        language: AvailableLanguage | undefined,
+        languageConfig: LatestLanguageConfigType | undefined,
+    ): string;
 
-  loadLocaleLowLevel(localeName: string): L | undefined;
+    loadLocaleLowLevel(localeName: string): L | undefined;
 
-  localeLoader(localeName: string): DateTimeLibraryLocale<L>;
+    localeLoader(localeName: string): DateTimeLibraryLocale<L>;
 
-  guessInitialTimezoneName(): string;
+    guessInitialTimezoneName(): string;
 
-  getDefaultInitialTimezoneSelection(hint?: string): TimezoneSelection | undefined;
+    getDefaultInitialTimezoneSelection(hint?: string): TimezoneSelection | undefined;
 
-  getMeridiemLabel(isAm: boolean, locale: DateTimeLibraryLocale<L> | undefined | null, minutes?: number): string;
+    getMeridiemLabel(isAm: boolean, locale: DateTimeLibraryLocale<L> | undefined | null, minutes?: number): string;
 
-  getDefaultInitialDateTime(
-    timezone: TimezoneSelection,
-    defaultUnixTimestamp: string | undefined | null,
-  ): [string, string];
+    getDefaultInitialDateTime(
+        timezone: TimezoneSelection,
+        defaultUnixTimestamp: string | undefined | null,
+    ): [string, string];
 
-  getInitialDateTime(
-    timezone: TimezoneSelection,
-    defaultUnixTimestamp?: string | null,
-    zeroSeconds?: boolean,
-  ): [string, string];
+    getInitialDateTime(
+        timezone: TimezoneSelection,
+        defaultUnixTimestamp?: string | null,
+        zeroSeconds?: boolean,
+    ): [string, string];
 
-  now(): DateTimeLibraryValue<T, L>;
+    now(): DateTimeLibraryValue<T, L>;
 
-  nowInZone(timezone: string): DateTimeLibraryValue<T, L>;
+    nowInZone(timezone: string): DateTimeLibraryValue<T, L>;
 
-  convertIsoToLocalizedDateTimeInputValue(
-    date: string,
-    time: string,
-    locale: DateTimeLibraryLocale<L>,
-    hourCycle?: HourCycle | null,
-  ): string;
+    convertIsoToLocalizedDateTimeInputValue(
+        date: string,
+        time: string,
+        locale: DateTimeLibraryLocale<L>,
+        hourCycle?: HourCycle | null,
+    ): string;
 
-  convertIsoToLocalizedDateInputValue(
-    date: string,
-    locale: DateTimeLibraryLocale<L>,
-  ): string;
+    convertIsoToLocalizedDateInputValue(date: string, locale: DateTimeLibraryLocale<L>): string;
 
-  convertIsoToLocalizedTimeInputValue(
-    time: string,
-    locale: DateTimeLibraryLocale<L>,
-    hourCycle?: HourCycle | null,
-  ): string;
+    convertIsoToLocalizedTimeInputValue(
+        time: string,
+        locale: DateTimeLibraryLocale<L>,
+        hourCycle?: HourCycle | null,
+    ): string;
 
-  getValueForIsoZonedDate(
-    date: string,
-    timezone: TimezoneSelection,
-  ): DateTimeLibraryValue<T, L>;
+    getValueForIsoZonedDate(date: string, timezone: TimezoneSelection): DateTimeLibraryValue<T, L>;
 
-  getValueForIsoZonedTime(
-    time: string,
-    timezone: TimezoneSelection,
-  ): DateTimeLibraryValue<T, L>;
+    getValueForIsoZonedTime(time: string, timezone: TimezoneSelection): DateTimeLibraryValue<T, L>;
 
-  getValueForIsoZonedDateTime(
-    date: string,
-    time: string,
-    timezone: TimezoneSelection,
-  ): DateTimeLibraryValue<T, L>;
+    getValueForIsoZonedDateTime(date: string, time: string, timezone: TimezoneSelection): DateTimeLibraryValue<T, L>;
 
-  /**
-   * Months are 0-indexed
-   */
-  getValueForDate(year: number, month: number, date: number): DateTimeLibraryValue<T, L>;
+    /**
+     * Months are 0-indexed
+     */
+    getValueForDate(year: number, month: number, date: number): DateTimeLibraryValue<T, L>;
 
-  fromIsoString(iso: string): DateTimeLibraryValue<T, L>;
+    fromIsoString(iso: string): DateTimeLibraryValue<T, L>;
 
-  fromTimestampMsUtc(number: number): DateTimeLibraryValue<T, L>;
+    fromTimestampMsUtc(number: number): DateTimeLibraryValue<T, L>;
 }
-
 
 export type LocaleLoader = DateTimeLibrary['localeLoader'];

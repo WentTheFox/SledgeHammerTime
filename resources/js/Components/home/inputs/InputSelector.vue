@@ -3,20 +3,17 @@ import type { Component } from 'vue';
 
 export type InputSelectorImplProps = { disabled?: boolean };
 
-defineProps<InputSelectorImplProps & {
-  customInputEnabled: boolean | null | undefined;
-  customImpl: Component<InputSelectorImplProps>;
-  nativeImpl: Component<InputSelectorImplProps>;
-}>();
+defineProps<
+    InputSelectorImplProps & {
+        customInputEnabled: boolean | null | undefined;
+        customImpl: Component<InputSelectorImplProps>;
+        nativeImpl: Component<InputSelectorImplProps>;
+    }
+>();
 </script>
 
 <template>
-  <component
-    :is="customInputEnabled ? customImpl : nativeImpl"
-    :disabled="disabled"
-  />
+    <component :is="customInputEnabled ? customImpl : nativeImpl" :disabled="disabled" />
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

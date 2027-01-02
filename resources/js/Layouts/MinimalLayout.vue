@@ -8,5 +8,5 @@ useLayout(props);
 </script>
 
 <template>
-  <slot />
+    <slot />
 </template>

@@ -12,5 +12,5 @@ const hydrated = ref(false);
 export const clientHydrated = readonly(hydrated);
 
 export const markClientHydrated = () => {
-  hydrated.value = true;
+    hydrated.value = true;
 };

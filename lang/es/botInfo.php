@@ -42,7 +42,7 @@ return [
       3 => 'Cadena de texto',
       4 => 'Número entero',
       5 => 'Booleano',
-      6 => 'Usuario',
+      6 => 'User',
       7 => 'Channel',
       8 => 'Role',
       9 => 'Mentionable',

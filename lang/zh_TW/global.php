@@ -15,12 +15,6 @@ return [
       "discordButton" => "加入 Discord 伺服器",
     ],
   ],
-  "botLogin" => [
-    "heading" => "Log in to HammerTime",
-    "account" => "You are about to log in as:",
-    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
-    "continue" => "繼續",
-  ],
   "maintenanceMode" => [
     "heading" => "維護模式",
     "content" => [
@@ -61,7 +55,7 @@ return [
   ],
   'nav' => [
     'menu' => 'Menu',
-    'botSettings' => '程式設定',
+    'botSettings' => '應用程式設定',
     'profile' => '輪廓',
     'api' => 'API',
     'legal' => '法律資訊',
@@ -120,7 +114,7 @@ return [
         'potentiallyWrong' => '您的系統時鐘可能不準確。',
         'value' => '本地時間和伺服器時間之差為:offset。',
       ],
-      'details' => '細節',
+      'details' => '詳細資訊',
       'syncButtonLabel' => '同步',
       'roundTripDuration' => '往返時長',
       't0' => '客戶端請求傳輸的時間戳',
@@ -146,7 +140,6 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => '譯者：<1></1>',
-      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => '開源軟體',
       'viewSourceCode' => '檢視原始碼',
       'notAffiliated' => '本專案與 Discord 並無任何關聯。',

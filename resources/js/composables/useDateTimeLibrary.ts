@@ -1,12 +1,12 @@
+import { route } from '@/utils/route';
 import { DateFnsDTL } from '@/classes/DateFnsDTL';
 import { DateTimeLibrary } from '@/classes/DateTimeLibrary';
 import { useTimeSync } from '@/composables/useTimeSync';
 import { computed } from 'vue';
-import type { route as ziggyRoute } from 'ziggy-js';
 
-export const useDateTimeLibrary = (route: typeof ziggyRoute) => {
-  const dateTimeLibrary = computed((): DateTimeLibrary => new DateFnsDTL());
-  const timeSync = useTimeSync(route('app.ntp'), dateTimeLibrary);
+export const useDateTimeLibrary = (ntpEndpoint = route('api.ntp')) => {
+    const dateTimeLibrary = computed((): DateTimeLibrary => new DateFnsDTL());
+    const timeSync = useTimeSync(ntpEndpoint, dateTimeLibrary);
 
-  return { dateTimeLibrary, timeSync };
+    return { dateTimeLibrary, timeSync };
 };

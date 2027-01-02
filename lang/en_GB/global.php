@@ -15,12 +15,6 @@ return [
       "discordButton" => "Join the Discord Server",
     ],
   ],
-  "botLogin" => [
-    "heading" => "Log in to HammerTime",
-    "account" => "You are about to log in as:",
-    "warning" => "Only continue if you asked the HammerTime bot for this link yourself. If someone else sent it to you, close this page.",
-    "continue" => "Continue",
-  ],
   "maintenanceMode" => [
     "heading" => "Maintenance Mode",
     "content" => [
@@ -113,15 +107,15 @@ return [
       'advancedSettings' => 'Advanced input settings',
     ],
     'timeSync' => [
-      'title' => 'Time Synchronisation',
+      'title' => 'Time Synchronization',
       'status' => [
-        'syncing' => 'Your system clock is currently being synchronised with our servers, please wait.',
+        'syncing' => 'Your system clock is currently being synchronized with our servers, please wait.',
         'accurate' => 'Your system clock is accurate.',
         'potentiallyWrong' => 'Your system clock might be wrong.',
         'value' => 'The difference between the local and server time is :offset.',
       ],
       'details' => 'Details',
-      'syncButtonLabel' => 'Synchronise',
+      'syncButtonLabel' => 'Synchronize',
       'roundTripDuration' => 'Round-trip duration',
       't0' => 'The client\'s timestamp of the request transmission',
       't1' => 'The server\'s timestamp of the request reception',
@@ -146,7 +140,6 @@ return [
       'chrono' => 'chrono',
       'hammerTimeCss' => 'HammerTimeCSS',
       'translatedBy' => 'Translations by <1></1>',
-      'contributionsBy' => 'With the help of <1></1>',
       'openSourceSoftware' => 'Open-source software',
       'viewSourceCode' => 'View source code',
       'notAffiliated' => 'This project is not affiliated with Discord.',
@@ -162,7 +155,7 @@ return [
     'title' => 'Design Editor',
     'description' => 'You can adjust many aspects of the website\'s appearance using the inputs in the table below. Variable names are based on identifiers in the code and therefore cannot be translated. Values will be reset when refreshing the page.',
     'designPageLink' => 'Design Page',
-    'exportInfo' => 'You may export your changes to a UserStyle file, which can be used with an extension such as <1>Stylus</1> to customise the app\'s appearance permanently. Note, however, that these variables may change at any point, requiring you to manually update your custom styles.',
+    'exportInfo' => 'You may export your changes to a UserStyle file, which can be used with an extension such as <1>Stylus</1> to customize the app\'s appearance permanently. Note, however, that these variables may change at any point, requiring you to manually update your custom styles.',
     'export' => 'Export as UserStyle',
     'variableColumnHeader' => 'CSS Variable',
     'valueColumnHeader' => 'Value',

@@ -1,24 +1,21 @@
-import { faChartColumn, faHammer, faHouse, faPlug, faRobot, faUserGear } from '@fortawesome/free-solid-svg-icons';
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import { faChartColumn, faHammer, faHouse, faPlug, faRobot, faUserGear } from '@fortawesome/free-solid-svg-icons';
 
-/**
- * The pages that have an icon, by the name of their route. The icon of a page is the same in the navigation menu and in
- * the title of the page, so it is defined here and nowhere else.
- */
+/** The pages that have an icon, by the name of their route. The navigation menu and the title of the page share it. */
 export enum PageName {
-  Home = 'home',
-  BotInfo = 'botInfo',
-  Api = 'api',
-  Analytics = 'analytics',
-  Settings = 'settings',
-  Profile = 'profile.edit',
+    Home = 'picker.show',
+    BotInfo = 'bot_info.show',
+    Api = 'api_info.show',
+    Analytics = 'analytics.show',
+    Settings = 'settings.edit',
+    Profile = 'profile.edit',
 }
 
 export const pageIcons: Record<PageName, IconDefinition> = {
-  [PageName.Home]: faHouse,
-  [PageName.BotInfo]: faRobot,
-  [PageName.Api]: faPlug,
-  [PageName.Analytics]: faChartColumn,
-  [PageName.Settings]: faHammer,
-  [PageName.Profile]: faUserGear,
+    [PageName.Home]: faHouse,
+    [PageName.BotInfo]: faRobot,
+    [PageName.Api]: faPlug,
+    [PageName.Analytics]: faChartColumn,
+    [PageName.Settings]: faHammer,
+    [PageName.Profile]: faUserGear,
 };

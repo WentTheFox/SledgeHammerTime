@@ -19,24 +19,24 @@ const timezonepicker = useTemplateRef<TimeZonePickerApi>('timezone-picker');
 const inputEl = useTemplateRef<InputApi>('input-el');
 
 const changeTimezone = (value: TimezoneSelection) => {
-  ts?.changeTimezone(value);
+    ts?.changeTimezone(value);
 };
 
-const inputValue = computed(() => ts ? convertTimeZoneSelectionToString(ts.currentTimezone.value) : '');
+const inputValue = computed(() => (ts ? convertTimeZoneSelectionToString(ts.currentTimezone.value) : ''));
 
 const openPopup = (e: KeyboardEvent | MouseEvent) => {
-  let viaKeyboard = false;
-  if ('key' in e) {
-    if (e.key === 'Tab' || e.key === 'Shift') {
-      return;
+    let viaKeyboard = false;
+    if ('key' in e) {
+        if (e.key === 'Tab' || e.key === 'Shift') {
+            return;
+        }
+        viaKeyboard = true;
     }
-    viaKeyboard = true;
-  }
 
-  e.preventDefault();
-  if (ts) {
-    timezonepicker.value?.open(ts.currentTimezone.value, viaKeyboard ? inputEl.value : null);
-  }
+    e.preventDefault();
+    if (ts) {
+        timezonepicker.value?.open(ts.currentTimezone.value, viaKeyboard ? inputEl.value : null);
+    }
 };
 
 const positionAnchorName = '--timezone-input';
@@ -44,21 +44,18 @@ provide(positionAnchor, positionAnchorName);
 </script>
 
 <template>
-  <div>
-    <HtInput
-      :id="id"
-      ref="input-el"
-      v-model="inputValue"
-      :readonly="true"
-      :disabled="effectiveDisabled"
-      :hide-selection="true"
-      :position-anchor-name="positionAnchorName"
-      @click.prevent="openPopup"
-      @keydown="openPopup"
-    />
-    <TimeZonePicker
-      ref="timezone-picker"
-      @change="changeTimezone"
-    />
-  </div>
+    <div>
+        <HtInput
+            :id="id"
+            ref="input-el"
+            v-model="inputValue"
+            :readonly="true"
+            :disabled="effectiveDisabled"
+            :hide-selection="true"
+            :position-anchor-name="positionAnchorName"
+            @click.prevent="openPopup"
+            @keydown="openPopup"
+        />
+        <TimeZonePicker ref="timezone-picker" @change="changeTimezone" />
+    </div>
 </template>

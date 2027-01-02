@@ -34,7 +34,7 @@ return [
   'table' => [
     'syntaxColumn' => 'Chat syntax',
     'resultColumn' => 'Example result',
-    'editFormats' => 'Customise formats',
+    'editFormats' => 'Customize formats',
     'resetFormats' => 'Reset to defaults',
     'hideFormat' => 'Hide this format',
     'showFormat' => 'Show this format',

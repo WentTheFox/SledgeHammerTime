@@ -3,26 +3,17 @@ import HtButton from '@/Reusable/HtButton.vue';
 import HtButtonGroup from '@/Reusable/HtButtonGroup.vue';
 
 const emit = defineEmits<{
-  (e: 'close'): void;
+    (e: 'close'): void;
 }>();
 </script>
 
 <template>
-  <HtButtonGroup class="mt-2">
-    <HtButton
-      color="primary"
-      justify="center"
-      type="submit"
-      data-testid="picker-form-submit-button"
-    >
-      {{ $t('actions.save_and_close') }}
-    </HtButton>
-    <HtButton
-      justify="center"
-      data-testid="picker-form-close-button"
-      @click="emit('close')"
-    >
-      {{ $t('actions.close') }}
-    </HtButton>
-  </HtButtonGroup>
+    <HtButtonGroup class="mt-2">
+        <HtButton color="primary" justify="center" type="submit" data-testid="picker-form-submit-button">
+            {{ $t('actions.save_and_close') }}
+        </HtButton>
+        <HtButton justify="center" data-testid="picker-form-close-button" @click="emit('close')">
+            {{ $t('actions.close') }}
+        </HtButton>
+    </HtButtonGroup>
 </template>
