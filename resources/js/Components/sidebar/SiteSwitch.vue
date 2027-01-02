@@ -24,11 +24,11 @@ const onClick = async (event: MouseEvent) => {
 
 <template>
     <HtLinkButton
-        class="site-switch"
+        class="site-switch full-width justify-center"
+        color="warning"
         :href="otherSiteUrl"
         :external="true"
         :target-blank="false"
-        :block="true"
         :icon-start="faRightLeft"
         @click="onClick"
     >
