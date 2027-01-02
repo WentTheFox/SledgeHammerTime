@@ -11,11 +11,11 @@ const otherSiteUrl = computed(() => 'https://hammertime.cyou' + page.url);
 
 <template>
   <HtLinkButton
-    class="site-switch"
+    class="site-switch full-width justify-center"
+    color="warning"
     :href="otherSiteUrl"
     :external="true"
     :target-blank="false"
-    :block="true"
     :icon-start="faRightLeft"
   >
     {{ $t('global.siteSwitch.toNew') }}

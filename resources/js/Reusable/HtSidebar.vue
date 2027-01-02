@@ -41,9 +41,6 @@ const close = () => {
     </div>
     <div class="sidebar-bottom">
       <ul class="actions-wrapper">
-        <li>
-          <SiteSwitch />
-        </li>
         <li v-if="layoutOptions?.languageSelector">
           <LanguageSelector />
         </li>
@@ -51,6 +48,9 @@ const close = () => {
           <UserMenu />
           <BuildInfo />
           <ThemeButtonGroup />
+        </li>
+        <li class="site-switch-row">
+          <SiteSwitch />
         </li>
       </ul>
     </div>

@@ -128,10 +128,8 @@ $_sidebar_space_reserved_from_breakpoint: 'lg';
           justify-content: space-between;
         }
 
-        > a {
-          margin-top: 0;
-          margin-bottom: 0;
-          border: 2px solid transparent;
+        &.site-switch-row {
+          margin-top: design.app-value('sidebar-spacing');
         }
       }
     }
