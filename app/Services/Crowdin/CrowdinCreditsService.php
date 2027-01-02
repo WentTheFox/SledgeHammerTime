@@ -112,7 +112,11 @@ class CrowdinCreditsService {
     }
 
     // Filtered here rather than in the query, so reads keep working before the column exists
-    return $translators->with(['crowdinUser'])->get()->reject(fn(Translator $translator) => $translator->hide)->values();
+    return $translators->with(['crowdinUser'])->get()
+      ->reject(fn(Translator $translator) => $translator->hide)
+      // The project translates these itself: a suggestion nobody approved does not earn a credit there
+      ->reject(fn(Translator $translator) => in_array($translator->language_code, ['en-GB', 'hu'], true) && !$translator->approved)
+      ->values();
   }
 
   /**
