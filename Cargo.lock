@@ -689,12 +689,6 @@ dependencies = [
 
 [[package]]
 name = "base64"
-version = "0.22.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "72b3254f16251a8381aa12e40e3c4d2f0199f8c6508fbecb9d91f575e0fbb8c6"
-
-[[package]]
-name = "base64"
 version = "0.23.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5"
@@ -721,7 +715,7 @@ version = "0.19.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a0cd0bd35a28836d528d2b58ad499bc3c5641d59379421b1be9eeb0c2f2b912a"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "blowfish",
  "getrandom 0.4.4",
  "subtle",
@@ -1713,7 +1707,7 @@ version = "0.1.22"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "94af64f0498600fb68aac31ebe9a148489f3f12b989fc22072be2b82368e268a"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "bytes",
  "futures-channel",
  "futures-util",
@@ -2188,7 +2182,7 @@ dependencies = [
  "aws-sdk-sqs",
  "aws-smithy-http-client",
  "axum",
- "base64 0.23.1",
+ "base64",
  "bcrypt",
  "bytes",
  "clap",
@@ -2265,7 +2259,7 @@ version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e761237d4978dfdb417300c2da7610c01a7d8ea75fb3d1240cd491c67f606085"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "futures-util",
  "hex",
  "http",
@@ -2330,7 +2324,7 @@ version = "0.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "27b8e68fc502620bd3b99ec74ade0f6441bbd312c0d079b10fb2dd2f3efa0a4c"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "bytes",
  "futures-util",
  "http",
@@ -2388,7 +2382,7 @@ dependencies = [
  "async-stream",
  "axum-core",
  "backtrace",
- "base64 0.23.1",
+ "base64",
  "bcrypt",
  "bigdecimal",
  "bytes",
@@ -2441,7 +2435,7 @@ checksum = "dc8cbf6457f855e1813f8dfb45bdd3ac373ba41042e9d8d9c25d54c08479dcb1"
 dependencies = [
  "anyhow",
  "async-stream",
- "base64 0.23.1",
+ "base64",
  "bigdecimal",
  "bytes",
  "fake",
@@ -2538,7 +2532,7 @@ dependencies = [
  "anyhow",
  "async-stream",
  "axum",
- "base64 0.23.1",
+ "base64",
  "bytes",
  "cap-std",
  "cookie",
@@ -2676,7 +2670,7 @@ dependencies = [
  "aws-config",
  "aws-smithy-http-client",
  "axum",
- "base64 0.23.1",
+ "base64",
  "bytes",
  "futures-util",
  "hmac",
@@ -3352,7 +3346,7 @@ version = "0.6.13"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "66fa7b6325c7a79f4910bff926c57c858fd5fcd64ce0d8e8da19ab0719466ce0"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "byteorder",
  "bytes",
  "fallible-iterator",
@@ -3589,7 +3583,7 @@ version = "0.13.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029"
 dependencies = [
- "base64 0.23.1",
+ "base64",
  "bytes",
  "futures-channel",
  "futures-core",
@@ -3986,7 +3980,7 @@ checksum = "0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5"
 name = "sledgehammertime-rust"
 version = "0.1.0"
 dependencies = [
- "base64 0.22.1",
+ "base64",
  "hex",
  "hmac",
  "inertia-laravel-rust",
