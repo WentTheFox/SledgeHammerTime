@@ -12,7 +12,8 @@ use Tests\TestCase;
 
 /**
  * Simulates the deploy window where the new code is live but its migrations are not applied yet:
- * the database is reverted to the schema of DEPLOY_BASE_REF (default origin/main) while read-only mode is on.
+ * the database is reverted to the schema of DEPLOY_BASE_REF (default: the last PHP commit of main,
+ * which holds the Rust app now) while read-only mode is on.
  */
 #[Group('deploy-window')]
 class ReadOnlyDeployWindowTest extends TestCase {
@@ -27,7 +28,7 @@ class ReadOnlyDeployWindowTest extends TestCase {
       $this->markTestSkipped('Deploy-window tests only run against a database whose name ends in "_test".');
     }
 
-    $ref = env('DEPLOY_BASE_REF', 'origin/main');
+    $ref = env('DEPLOY_BASE_REF', '4d25562bfab7079ac195c6f481c6452752b440a8');
     $this->reverted = SchemaAtRef::pendingSince($ref);
     if ($this->reverted === []){
       $this->markTestSkipped("No migrations differ from $ref, nothing to simulate.");

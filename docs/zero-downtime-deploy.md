@@ -26,7 +26,7 @@ columns and new tables; drop or rename in a *later* release.
 ## Test
 
 `php artisan test --group=deploy-window` reverts the migrations added since `DEPLOY_BASE_REF`
-(default `origin/main`), enables read-only mode and checks reads stay < 500, writes get 503 and no
+(default `4d25562b`, the last PHP commit of `main`), enables read-only mode and checks reads stay < 500, writes get 503 and no
 page view is recorded. A negative control proves the guard is what keeps `/en` alive. It only runs
 against a database named `*_test` and skips when no migrations differ. Locally:
 
